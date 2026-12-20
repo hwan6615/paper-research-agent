@@ -19,7 +19,7 @@ EMBED_URL = f"{ollama_base()}/api/embed"
 MODEL = "qwen3.5:9b"
 EMBED_MODEL = "bge-m3"
 NUM_CTX = 32768
-USAGE = {"prompt": 0, "output": 0}  # 이 프로세스에서 chat이 쓴 토큰 누계
+USAGE = {"prompt": 0, "output": 0, "calls": 0}  # 이 프로세스에서 chat이 쓴 토큰과 호출 횟수 누계
 
 
 class Truncated(RuntimeError):
@@ -93,6 +93,7 @@ def chat(system: str, user: str, *, schema: dict = None, num_predict: int = 1024
     }
     USAGE["prompt"] += result["prompt_tokens"]
     USAGE["output"] += result["output_tokens"]
+    USAGE["calls"] += 1
     if result["prompt_tokens"] + num_predict > num_ctx:
         raise RuntimeError(f'입력이 문맥에 비해 큽니다: {result["prompt_tokens"]} + {num_predict} > {num_ctx}')
     if data.get("done_reason") == "length":

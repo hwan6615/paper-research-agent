@@ -6,6 +6,7 @@ readme = "README.md"
 requires-python = ">=3.12,<3.13"
 license = { file = "LICENSE" }
 dependencies = [
+    "langgraph>=1.0,<2",
     "mcp>=2.4,<3",
     "rdflib>=7.0",
 ]

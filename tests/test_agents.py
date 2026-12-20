@@ -1,0 +1,290 @@
+"""3단계: 의도별 에이전트와 Verifier(코드 검사). 모델 없이 확인합니다.
+
+- verifier의 코드 검사는 순수 함수라 입력을 만들어 직접 확인합니다.
+- 그래프의 흐름(되묻기, 거절, 통과, 재시도, 질의 다시 고르기, 포기)은 진짜 MCP 서버와 지식 베이스를 쓰고
+  모델 호출(llm.chat)만 가짜로 바꿔서 확인합니다.
+"""
+import json
+
+import pytest
+
+from paper_research_agent import agents, kb_ask, llm, router as router_mod, verifier
+from paper_research_agent.mcp_client import KBClient
+from paper_research_agent.mcp_server import mcp
+from paper_research_agent.verifier import check, plan_failures, salvage
+
+pytestmark = pytest.mark.anyio
+
+DATASETS = {"msrvtt": ["MSRVTT", "MSR-VTT"], "msrvttdidemo": ["MSRVTT->DiDeMo"], "didemo": ["DiDeMo", "DIDEMO"],
+            "activitynet": ["ActivityNet"], "msvd": ["MSVD"]}
+
+
+def plan(**kw):
+    return {"tool": "best", "method": None, "other_method": None, "dataset": "ActivityNet", "metric": "R@1",
+            "direction": "text-to-video", **kw}
+
+
+# ---------- 질의가 질문과 맞는가 ----------
+
+def kinds(failures):
+    return sorted(f.kind for f in failures)
+
+
+def test_plan_matches_question():
+    q = "ActivityNet에서 텍스트-비디오 R@1이 가장 높은 방법은?"
+    assert plan_failures("comparison", q, plan(), DATASETS) == []
+
+
+def test_metric_direction_and_dataset_mismatch_are_replan():
+    q = "MSVD에서 비디오-텍스트 R@5가 가장 높은 방법은?"
+    fs = plan_failures("comparison", q, plan(), DATASETS)
+    assert kinds(fs) == ["dataset_mismatch", "direction_mismatch", "metric_mismatch"]
+    assert all(f.fix == "replan" for f in fs)
+    assert plan_failures("comparison", q, plan(dataset="MSVD", metric="R@5", direction="video-to-text"), DATASETS) == []
+
+
+def test_default_metric_and_direction_when_not_asked():
+    q = "MSR-VTT에서 가장 높은 방법은?"
+    assert plan_failures("comparison", q, plan(dataset="MSR-VTT"), DATASETS) == []
+    assert kinds(plan_failures("comparison", q, plan(dataset="MSR-VTT", metric="R@5"), DATASETS)) == ["metric_mismatch"]
+
+
+def test_longer_dataset_name_hides_the_shorter_one():
+    q = "MSRVTT->DiDeMo 설정에서 R@1이 가장 높은 방법은?"
+    assert verifier.datasets_in(q, DATASETS) == {"msrvttdidemo"}
+
+
+def test_method_must_appear_in_question_and_be_present_when_needed():
+    q = "X-Pool과 비교한 논문은?"
+    assert plan_failures("relation", q, plan(tool="papers_using_method_as_baseline", method="X-Pool", dataset=None), DATASETS) == []
+    assert kinds(plan_failures("relation", q, plan(tool="x", method="CLIP4Clip", dataset=None), DATASETS)) == ["method_not_in_question"]
+    assert kinds(plan_failures("relation", q, plan(tool="x", method=None, dataset=None), DATASETS)) == ["method_missing"]
+    # higher_than은 기준 방법이 있어야 함
+    assert kinds(plan_failures("comparison", "MSVD에서 R@1이 더 높은 방법은?", plan(tool="higher_than", dataset="MSVD"),
+                               DATASETS)) == ["method_missing"]
+
+
+# ---------- 답이 근거와 맞는가 ----------
+
+ROWS = [{"method": "CLIP4Clip", "paper": "2104.08860", "dataset": "MSRVTT", "split": "1k-A", "setting": "",
+         "direction": "text-to-video", "R@1": 44.5, "R@5": 71.4, "R@10": 81.6, "evidence": "2104.08860 Table 2"}]
+MATERIAL = {"1": json.dumps(ROWS[0])}
+CITATIONS = {"cited": 1, "unknown_ids": [], "uncited_items": 0, "rows_given": 1, "pages_given": 0, "unsupported": []}
+
+
+def answer_check(answer, intent="comparison", citations=None, material=None, rows=None, question="MSR-VTT R@1은?", p=None):
+    return check(intent, question, p or plan(dataset="MSR-VTT"), rows or ROWS, [], answer, citations or CITATIONS,
+                 material or MATERIAL, DATASETS)
+
+
+def test_good_answer_passes():
+    assert answer_check("CLIP4Clip의 R@1은 44.5입니다 [1].").passed
+
+
+def test_number_not_in_material_fails():
+    v = answer_check("CLIP4Clip의 R@1은 45.7입니다 [1].")
+    assert [f.kind for f in v.failures] == ["number_not_in_material"] and "45.7" in v.failures[0].detail
+
+
+def test_hanja_and_garbled_fail_but_not_when_the_question_has_hanja():
+    assert [f.kind for f in answer_check("CLIP4Clip은 検索 성능이 44.5입니다 [1].").failures] == ["hanja"]
+    assert answer_check("CLIP4Clip은 検索 성능이 44.5입니다 [1].", question="MSR-VTT 検索 R@1은?").passed
+    assert "garbled" in [f.kind for f in answer_check("정답 정답 정답 정답 정답 정답 정답 정답 정답 정답 44.5 [1]").failures]
+
+
+def test_citation_problems():
+    bad = {**CITATIONS, "cited": 0, "uncited_items": 0}
+    assert [f.kind for f in answer_check("44.5입니다.", citations=bad).failures] == ["no_citation"]
+    bad = {**CITATIONS, "uncited_items": 2}
+    assert [f.kind for f in answer_check("- CLIP4Clip 44.5 [1]\n- 다른 것", citations=bad).failures] == ["uncited_items"]
+    bad = {**CITATIONS, "unknown_ids": ["9"]}
+    assert [f.kind for f in answer_check("44.5 [1] [9]", citations=bad).failures] == ["unknown_id"]
+
+
+def test_unsupported_items_from_the_existing_check_become_failures():
+    cit = {**CITATIONS, "unsupported": [{"item": "- X: 12.0 [1]", "cited": ["1"], "numbers": [12.0], "name": "X"}]}
+    v = answer_check("CLIP4Clip 44.5 [1]", citations=cit)
+    assert [f.kind for f in v.failures] == ["unsupported"] and "12" in v.failures[0].detail
+
+
+def test_answering_without_material_fails_unless_it_says_unknown():
+    empty = {**CITATIONS, "rows_given": 0, "cited": 0}
+    assert [f.kind for f in answer_check("CLIP4Clip이 가장 높습니다.", citations=empty, rows=[], material={}).failures] \
+        == ["answered_without_material"]
+    assert answer_check("지식 베이스에 없어서 알 수 없습니다.", citations=empty, rows=[], material={}).passed
+    assert answer_check("I do not know.", citations=empty, rows=[], material={}).passed
+
+
+def test_relation_names_must_be_in_rows():
+    rel = [{"relation": "X-Pool compared with TeachText", "method": "X-Pool", "paper": "2203.15086"}]
+    mat = {"1": json.dumps(rel[0])}
+    cit = {**CITATIONS, "list_items": 2}
+    ok = answer_check("- X-Pool [1]", "relation", cit, mat, rel, "TeachText와 비교한 논문은?",
+                      plan(tool="papers_using_method_as_baseline", method="TeachText", dataset=None))
+    assert ok.passed
+    bad = answer_check("- X-Pool [1]\n- Cap4Video [1]", "relation", cit, mat, rel, "TeachText와 비교한 논문은?",
+                       plan(tool="papers_using_method_as_baseline", method="TeachText", dataset=None))
+    assert [f.kind for f in bad.failures] == ["name_not_in_rows"] and "Cap4Video" in bad.failures[0].detail
+
+
+def test_explanation_needs_a_wiki_citation_and_known_names():
+    wiki = {"W1": "## [W1] wiki page of 2301.00184\nCap4Video uses captions generated by GPT-2 for retrieval."}
+    cit = {"cited": 1, "unknown_ids": [], "uncited_items": 0, "rows_given": 0, "pages_given": 1, "unsupported": []}
+    p = plan(tool="describe", method="Cap4Video", dataset=None)
+    q = "Cap4Video는 보조 캡션을 어디에 쓰나요?"
+    assert check("explanation", q, p, [], [], "Cap4Video는 캡션을 검색에 씁니다 [W1].", cit, wiki, DATASETS).passed
+    no_cite = check("explanation", q, p, [], [], "Cap4Video는 캡션을 검색에 씁니다.", cit, wiki, DATASETS)
+    assert [f.kind for f in no_cite.failures] == ["wiki_not_cited"]
+    other = check("explanation", q, p, [], [], "Cap4Video는 CLIP4Clip과 비슷합니다 [W1].", cit, wiki, DATASETS)
+    assert [f.kind for f in other.failures] == ["name_not_in_wiki"] and "CLIP4Clip" in other.failures[0].detail
+
+
+def test_feedback_text_lists_failures_by_kind():
+    v = verifier.Verdict([verifier.Failure("a", "one", "rewrite"), verifier.Failure("b", "two", "replan")])
+    assert v.feedback() == "- one\n- two" and v.feedback("replan") == "- two" and v.needs_replan and not v.passed
+
+
+def test_salvage_keeps_only_verified_items():
+    rows = [{"method": "A", "R@1": 10.5, "evidence": "e"}, {"method": "B", "R@1": 20.5, "evidence": "e"}]
+    material = {"1": json.dumps(rows[0]), "2": json.dumps(rows[1])}
+    answer = "- A: R@1 10.5 [1]\n- B: R@1 99.9 [2]\n- C: 아무 근거 없음"
+    text, (kept, dropped) = salvage(answer, "q", rows, [], "R@1", rows, {}, material)
+    assert (kept, dropped) == (1, 2)
+    assert "A: R@1 10.5 [1]" in text and "99.9" not in text and "C:" not in text
+    assert text.startswith(verifier.SALVAGE_NOTICE) and "[1] A" in text.split("Sources")[1]
+    nothing, counts = salvage("- C: 아무 근거 없음", "q", rows, [], "R@1", rows, {}, material)
+    assert nothing == verifier.SALVAGE_NOTHING and counts == (0, 1)
+
+
+def test_model_body_cuts_code_added_blocks():
+    a = "본문 [1]\n\nReference values of the asked method (added by code):\n- x 1.0\n\nSources\n[1] s"
+    assert verifier.model_body(a) == "본문 [1]\n\nReference values of the asked method (added by code):\n- x 1.0".split("\n\nReference")[0]
+
+
+# ---------- 그래프의 흐름 ----------
+
+class FakeRouter:
+    def __init__(self, intent, action="route"):
+        self.decision = router_mod.Decision(intent=intent, action=action, source="embedding", guess=intent,
+                                            message="안내" if action != "route" else None)
+
+    def route(self, question, mode="hybrid"):
+        return self.decision
+
+
+class FakeModel:
+    """plan 호출과 답 쓰기 호출을 구분해 차례로 준비한 출력을 냅니다."""
+
+    def __init__(self, plans, answers):
+        self.plans, self.answers = list(plans), list(answers)
+        self.calls = []
+
+    def __call__(self, system, user, *, schema=None, num_predict=1024, num_ctx=0, think=False):
+        kind = "plan" if schema and "tool" in schema["properties"] else "answer"
+        self.calls.append((kind, user))
+        queue = self.plans if kind == "plan" else self.answers
+        item = queue.pop(0) if len(queue) > 1 else queue[0]
+        return {"text": json.dumps(item if kind == "plan" else {"answer": item})}
+
+    def of(self, kind):
+        return [u for k, u in self.calls if k == kind]
+
+
+REL_PLAN = {"tool": "papers_using_method_as_baseline", "method": "TeachText", "other_method": None, "dataset": None,
+            "metric": "R@1", "direction": "text-to-video"}
+Q_REL = "TeachText와 비교한 논문은 어떤 것들이야?"
+
+
+async def run_agent(monkeypatch, model, intent, question, **kw):
+    monkeypatch.setattr(llm, "chat", model)
+    async with KBClient(mcp) as client:
+        agent = agents.Agent(client, await client.datasets(), FakeRouter(intent, kw.pop("action", "route")), **kw)
+        return await agent.ask(question)
+
+
+async def first_row_method():
+    async with KBClient(mcp) as client:
+        rows, _, _ = await client.run_plan(REL_PLAN)
+    return rows[0]["method"]
+
+
+async def test_ask_back_and_reject_do_not_touch_the_tools(monkeypatch):
+    model = FakeModel([REL_PLAN], ["x"])
+    for action, status in (("ask_back", "ask_back"), ("reject", "rejected")):
+        out = await run_agent(monkeypatch, model, "ambiguous", "성능이 제일 좋은 방법이 뭐야?", action=action)
+        assert out["status"] == status and out["answer"] == "안내" and model.calls == []
+
+
+async def test_good_answer_passes_on_the_first_try(monkeypatch):
+    method = await first_row_method()
+    model = FakeModel([REL_PLAN], [f"- {method} [1]"])
+    out = await run_agent(monkeypatch, model, "relation", Q_REL)
+    assert out["status"] == "answered" and out["attempts"] == 0 and out["verdicts"][-1]["passed"]
+    assert [t["node"] for t in out["trace"]] == ["route", "plan", "query", "write", "verify"]
+    assert "Sources" in out["answer"] and len(model.of("plan")) == 1 and len(model.of("answer")) == 1
+
+
+async def test_plan_only_offers_the_tools_of_the_intent(monkeypatch):
+    method = await first_row_method()
+    model = FakeModel([REL_PLAN], [f"- {method} [1]"])
+    await run_agent(monkeypatch, model, "relation", Q_REL)
+    listing = model.of("plan")[0].split("# Datasets")[0]
+    assert "papers_using_method_as_baseline" in listing and "higher_than" not in listing and "describe" not in listing
+
+
+async def test_bad_answer_is_rewritten_with_the_failure_in_the_prompt(monkeypatch):
+    method = await first_row_method()
+    model = FakeModel([REL_PLAN], [f"- {method} [1]\n- 존재하지않는방법Zzz [1]", f"- {method} [1]"])
+    out = await run_agent(monkeypatch, model, "relation", Q_REL)
+    assert out["status"] == "answered" and out["attempts"] == 1
+    second = model.of("answer")[1]
+    assert "# Your previous answer" in second and "Zzz" in second and "name_not" not in second
+    assert "not in any relation row" in second
+    assert len(model.of("plan")) == 1  # 질의는 다시 고르지 않음
+    assert [t["node"] for t in out["trace"]].count("write") == 2
+
+
+async def test_mismatched_plan_is_chosen_again_with_the_problem_in_the_prompt(monkeypatch):
+    q = "ActivityNet에서 텍스트-비디오 R@5가 가장 높은 방법은?"
+    wrong = {**REL_PLAN, "tool": "best", "method": None, "dataset": "ActivityNet", "metric": "R@1"}
+    right = {**wrong, "metric": "R@5"}
+    async with KBClient(mcp) as client:
+        rows, _, _ = await client.run_plan(right)
+    answer = f"- {rows[0]['method']}: R@5 {rows[0]['R@5']:g} [1]"
+    model = FakeModel([wrong, right], [answer])
+    out = await run_agent(monkeypatch, model, "comparison", q)
+    assert out["status"] == "answered" and out["attempts"] == 1 and out["plan"]["metric"] == "R@5"
+    assert "# Problems found in your previous query" in model.of("plan")[1] and "R@5" in model.of("plan")[1]
+    assert "# Problems found" not in model.of("plan")[0]
+
+
+async def test_retry_budget_ends_with_verified_items_only(monkeypatch):
+    method = await first_row_method()
+    bad = f"- {method} [1]\n- 존재하지않는방법Zzz [1]"
+    model = FakeModel([REL_PLAN], [bad])
+    out = await run_agent(monkeypatch, model, "relation", Q_REL)
+    assert out["status"] == "partial" and out["attempts"] == agents.MAX_RETRIES
+    assert out["kept_items"] == 1 and out["dropped_items"] == 1
+    assert "Zzz" not in out["answer"] and out["answer"].startswith(verifier.SALVAGE_NOTICE)
+    assert len(model.of("answer")) == 1 + agents.MAX_RETRIES
+
+
+async def test_nothing_verified_means_unknown(monkeypatch):
+    model = FakeModel([REL_PLAN], ["- 존재하지않는방법Zzz [1]"])
+    out = await run_agent(monkeypatch, model, "relation", Q_REL)
+    assert out["status"] == "unknown" and out["answer"] == verifier.SALVAGE_NOTHING
+
+
+async def test_without_the_verifier_the_first_answer_goes_out(monkeypatch):
+    model = FakeModel([REL_PLAN], ["- 존재하지않는방법Zzz [1]"])
+    out = await run_agent(monkeypatch, model, "relation", Q_REL, verify=False)
+    assert out["status"] == "answered" and out["attempts"] == 0 and len(model.of("answer")) == 1
+    assert "Zzz" in out["answer"]
+
+
+async def test_explanation_agent_reads_the_wiki(monkeypatch):
+    p = {**REL_PLAN, "tool": "describe", "method": "Cap4Video"}
+    model = FakeModel([p], ["Cap4Video는 보조 캡션을 검색에 씁니다 [W1]."])
+    out = await run_agent(monkeypatch, model, "explanation", "Cap4Video는 보조 캡션을 어디에 쓰나요?")
+    assert out["intent"] == "explanation" and out["plan"]["tool"] == "describe"
+    assert "wiki page of" in out["answer"]

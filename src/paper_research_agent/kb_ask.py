@@ -193,21 +193,26 @@ class KnowledgeBase:
                 [row(method, b, self.label(b)) for b in outgoing])
 
 
-def plan(kb: KnowledgeBase, question: str) -> dict:
+def plan(kb: KnowledgeBase, question: str, tools: dict = None, feedback: str = "") -> dict:
+    """tools: 고를 수 있는 질의(기본은 TOOLS 전부). feedback: 앞선 질의에서 코드가 찾은 문제(다시 고르게 할 때만).
+    둘 다 기본값이면 프롬프트는 예전과 같습니다."""
+    tools = tools or TOOLS
     schema = {"type": "object", "properties": {
-        "tool": {"type": "string", "enum": list(TOOLS)},
+        "tool": {"type": "string", "enum": list(tools)},
         "method": {"type": ["string", "null"]},
         "other_method": {"type": ["string", "null"]},
         "dataset": {"type": ["string", "null"]},
         "metric": {"type": "string", "enum": list(METRICS)},
         "direction": {"type": "string", "enum": ["text-to-video", "video-to-text"]}},
         "required": ["tool", "method", "other_method", "dataset", "metric", "direction"]}
-    tools = "\n".join(f"- {name}: {text}" for name, text in TOOLS.items())
+    listing = "\n".join(f"- {name}: {text}" for name, text in tools.items())
     datasets = ", ".join(labels[0] for labels in kb.kb["datasets"].values())
-    user = (f"# Tools\n{tools}\n\n# Datasets in the knowledge base\n{datasets}\n\n# Question\n{question}\n\n"
+    user = (f"# Tools\n{listing}\n\n# Datasets in the knowledge base\n{datasets}\n\n# Question\n{question}\n\n"
             "Give the tool, the method name and dataset as written in the question (null if none), "
             "a second method name only if the question compares two named methods (other_method, otherwise null), "
             "the metric (R@1 if not stated) and the retrieval direction (text-to-video if not stated).")
+    if feedback:
+        user += f"\n\n# Problems found in your previous query\n{feedback}\nChoose the query again so that these are fixed."
     return json.loads(llm.chat(PLAN_SYSTEM, user, schema=schema, num_predict=256)["text"])
 
 
@@ -367,7 +372,8 @@ def cited_ids(answer: str) -> list:
     return list(dict.fromkeys(found))
 
 
-NUMBER = re.compile(r"(?<![\w.])\d{1,3}\.\d+(?![\w.])")
+# \w는 한글도 포함해 "44.5입니다"의 수치를 놓칩니다(영어 답만 가정했던 정규식). 영문자, 숫자, 점만 경계로 봅니다.
+NUMBER = re.compile(r"(?<![A-Za-z0-9_.])\d{1,3}\.\d+(?![A-Za-z0-9_.])")
 
 
 def numbers_in(text: str) -> set:
@@ -382,7 +388,7 @@ def answer_items(body: str) -> list:
         if re.match(r"([*\-•]|\d+\.)\s", line):
             items.append(line)
         else:
-            items += re.split(r"(?<=[.!?\]])\s+(?=[A-Z(])", line)
+            items += re.split(r"(?<=[.!?\]])\s+(?=[A-Z(가-힣])", line)
     return items
 
 
@@ -462,9 +468,9 @@ def ask(kb: KnowledgeBase, question: str) -> dict:
     return answer_with(question, p, rows, papers, notes, wiki)
 
 
-def answer_with(question: str, p: dict, rows: list, papers: list, notes: list, wiki: dict) -> dict:
-    """질의 결과(행, 논문, 메모)와 위키 본문(논문 id -> 글)으로 답을 씁니다. ask()의 뒷부분을 떼어 낸 것으로,
-    질의 결과를 어디서 받든(직접 호출, MCP 도구) 같은 프롬프트가 만들어지게 합니다."""
+def answer_request(question: str, p: dict, rows: list, papers: list, notes: list, wiki: dict) -> dict:
+    """답 쓰기에 줄 것: 모델에 보낼 요청(request), 준 행(given), 위키 id -> 논문(pages), 점검에 쓸 자료(material).
+    notes에는 행이 많을 때의 안내를 덧붙입니다."""
     if len(rows) > MAX_ROWS:
         notes.append(f"only the first {MAX_ROWS} of {len(rows)} rows are shown")
     given = rows[:MAX_ROWS]
@@ -475,7 +481,14 @@ def answer_with(question: str, p: dict, rows: list, papers: list, notes: list, w
         ensure_ascii=False, indent=1) + "\n\n# Wiki pages\n" + ("\n\n---\n\n".join(texts) or "(none)"))
     material = {str(n): json.dumps(r, ensure_ascii=False) for n, r in enumerate(given, 1)}
     material.update({w: t for w, t in zip(pages, texts)})
-    answer, check = compose(ANSWER_SYSTEM, f"{context}\n\n# Question\n{question}", given, pages, material)
+    return {"request": f"{context}\n\n# Question\n{question}", "given": given, "pages": pages, "material": material}
+
+
+def answer_with(question: str, p: dict, rows: list, papers: list, notes: list, wiki: dict) -> dict:
+    """질의 결과(행, 논문, 메모)와 위키 본문(논문 id -> 글)으로 답을 씁니다. ask()의 뒷부분을 떼어 낸 것으로,
+    질의 결과를 어디서 받든(직접 호출, MCP 도구) 같은 프롬프트가 만들어지게 합니다."""
+    a = answer_request(question, p, rows, papers, notes, wiki)
+    answer, check = compose(ANSWER_SYSTEM, a["request"], a["given"], a["pages"], a["material"])
     answer = with_reference(answer, rows, p["metric"])
     return {"answer": answer, "citations": check, "plan": p, "notes": notes, "rows": rows, "papers": papers}
 
