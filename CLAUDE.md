@@ -1,0 +1,50 @@
+# paper-research-agent
+
+한국어로 물으면 로컬 모델이 도구를 골라 논문 지식 그래프와 위키를 조회하고, 답의 수치와 이름을 코드가 원문과 대조해 근거와 함께 답하는 리서치 에이전트입니다. 전체 설계는 `docs/DESIGN.md`에 있습니다. 작업 전에 먼저 읽습니다.
+
+## 지금 단계
+
+3단계: 의도별 에이전트와 Verifier. LangGraph 하위 그래프 3개(관계/비교/설명)와 Verifier를 만들고, 재시도 2회, 재분류 1회, 실패 경로를 넣습니다. 완료 기준은 기존 단일 단계 kb_ask와의 비교 표입니다(평가 계획은 `docs/DESIGN.md`). 두 의도가 섞인 질문의 처리도 이 단계에서 합니다. 다음 단계로 넘어가기 전에 사용자에게 결과를 보여 줍니다.
+
+끝난 단계(결과는 README에 있음):
+
+- 0단계: 새 레포와 재현. 기존 kb_ask 판정 질문 19개 재현과 회귀 테스트 고정
+- 1단계: 조회 함수를 MCP 도구 5개로 노출. MCP를 거쳐도 0단계와 같은 답
+- 2단계: 의도 Router(`docs/ROUTER.md`). 임베딩/임베딩 + LLM/LLM 조건 비교. Decision 1.0 비교는 아직 하지 않음
+
+## 가져올 기존 레포 (모두 github.com/hwan6615)
+
+- ontology-llm-wiki: 지식 베이스, 조회 함수, 근거 점검, 판정 도구
+- Multi-Agent-Tech-Blog-Automation: LangGraph 구조와 피드백 메모리 아이디어 (OpenAI/Milvus는 쓰지 않음)
+- RAG-Agent-Demo: 하이브리드 도구 검색, 자가 수정 루프
+- Korean-ToolCalling-LoRA: 학습/평가/채점 코드, 한글 값 소실 비율 지표
+
+## 환경
+
+- RTX 3060 12GB, RAM 16GB, WSL2 Ubuntu, Python 3.12, uv
+- Ollama 모델: qwen3.5:9b, bge-m3, Qwen4-35B-A3B IQ2_M (bartowski GGUF)
+- Ollama가 Windows 쪽에서 돌고 있을 수 있으니, WSL에서 접속 주소를 먼저 확인합니다.
+- Qwen4-35B를 띄우면 RAM 2.5GB, VRAM 약 0.5GB만 남습니다. 35B와 다른 모델(의사결정 모델, bge-m3, 9B)을 동시에 올리지 않습니다.
+
+## 확정된 결정
+
+- 논문 묶음: 기존 video retrieval 33편 그대로
+- 의사결정 모델: Jev와 비슷한 공개 모델(Decision 1.0 소형 우선). bge-m3 임베딩 분류와 로컬 LLM 분류를 비교 조건으로 둠
+- finetuning: Qwen3.5 9B를 한국어 tool calling으로 QLoRA 학습. 12GB에 맞는 작은 Qwen4가 나오면 같은 데이터로 교체
+- 답 작성: 어려운 다단계 질문만 Qwen4-35B 생각 모드
+- 아직 정하지 않음: 웹/arXiv 검색 도구 허용 여부
+
+## 원칙
+
+- 완전 로컬. OpenAI, Tavily 같은 외부 API는 쓰지 않습니다.
+- 근거 번호는 모델이 아니라 코드가 붙이고, 원문에 없는 수치와 이름은 코드가 표시합니다.
+- 단계마다 기준선과 비교한 결과 표를 README에 남기고, 차이는 질문 단위 부트스트랩 95% 구간으로 보고합니다. 한계도 함께 적습니다.
+- 논문 원문(raw/), 모델 가중치, 어댑터, 대용량 산출물은 커밋하지 않습니다.
+- 모델이 만든 코드를 실행하는 평가는 별도 프로세스와 시간 제한을 둡니다.
+
+## 문서 작성 규칙 (README, docs)
+
+- 한국어 습니다체, 짧고 직접적인 문장
+- em-dash, 가운뎃점(·) 대신 슬래시(/), 따옴표 남용 금지
+- "파인튜닝" 대신 "finetuning"
+- 무언가를 뺄 때는 "제외하다" (빼다는 산술에만)
