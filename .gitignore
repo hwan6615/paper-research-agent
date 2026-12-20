@@ -1,0 +1,15 @@
+﻿# 기존 레포 clone (참조용)
+refs/
+
+# 환경
+.venv/
+__pycache__/
+*.pyc
+.pytest_cache/
+.env
+
+# 논문 원문, 모델 가중치, 대용량 산출물
+raw/
+*.gguf
+*.safetensors
+adapters/

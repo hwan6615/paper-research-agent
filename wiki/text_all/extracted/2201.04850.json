@@ -1,0 +1,291 @@
+{
+ "proposed_method": {
+  "name": "Multiple Choice Questions (MCQ) with BridgeFormer",
+  "aliases": [
+   "MCQ"
+  ]
+ },
+ "entities": [
+  {
+   "name": "BridgeFormer",
+   "type": "Model",
+   "aliases": [],
+   "facts": [
+    {
+     "text": "It is a parametric module introduced to enable fine-grained interactions between local features of videos and texts during pre-training.",
+     "evidence": "Proposed method section: 'A parametric module, BridgeFormer, is introduced to enable fine-grained interactions...'"
+    },
+    {
+     "text": "It takes intermediate tokens from the TextFormer as queries and intermediate tokens from the VideoFormer as keys and values.",
+     "evidence": "Proposed method section: 'BridgeFormer takes the intermediate tokens from the TextFormer... as queries and intermediate tokens from the VideoFormer as keys and values.'"
+    },
+    {
+     "text": "The BridgeFormer module is removed for downstream retrieval tasks to maintain high retrieval efficiency.",
+     "evidence": "Proposed method section: 'Unlike previous methods that require feeding every text-video pair into a joint encoder during inference, the proposed approach maintains high retrieval efficiency by removing the BridgeFormer module for downstream tasks...'"
+    }
+   ]
+  },
+  {
+   "name": "VideoFormer",
+   "type": "Model",
+   "aliases": [],
+   "facts": [
+    {
+     "text": "It is part of the dual-encoder structure consisting of a VideoFormer and a TextFormer.",
+     "evidence": "Proposed method section: 'The method adopts a "
+    }
+   ]
+  },
+  {
+   "name": "TextFormer",
+   "type": "Model",
+   "aliases": [],
+   "facts": [
+    {
+     "text": "It is part of the dual-encoder structure consisting of a VideoFormer and a TextFormer.",
+     "evidence": "Proposed method section: 'The method adopts a "
+    },
+    {
+     "text": "It uses DistilBERT architecture.",
+     "evidence": "Notes section: 'TextFormer uses DistilBERT architecture.'"
+    }
+   ]
+  },
+  {
+   "name": "CC3M",
+   "type": "Dataset",
+   "aliases": [],
+   "facts": [
+    {
+     "text": "The model is jointly pre-trained on Google Conceptual Captions (CC3M) with 3.3M image-text pairs.",
+     "evidence": "Notes section: 'The model is jointly pre-trained on Google Conceptual Captions (CC3M) with 3.3M image-text pairs...'"
+    },
+    {
+     "text": "It is used as training data for text-to-video retrieval on MSR-VTT, MSVD, LSMDC, DiDeMo, and HowTo100M.",
+     "evidence": "Results tables (e.g., 'Training Data: CC3M, WebVid-2M' in all result tables)."
+    }
+   ]
+  },
+  {
+   "name": "WebVid-2M",
+   "type": "Dataset",
+   "aliases": [],
+   "facts": [
+    {
+     "text": "The model is jointly pre-trained on WebVid-2M with 2.5M video-text pairs.",
+     "evidence": "Notes section: '...and WebVid-2M with 2.5M video-text pairs.'"
+    },
+    {
+     "text": "It is used as training data for text-to-video retrieval on MSR-VTT, MSVD, LSMDC, DiDeMo, and HowTo100M.",
+     "evidence": "Results tables (e.g., 'Training Data: CC3M, WebVid-2M' in all result tables)."
+    }
+   ]
+  },
+  {
+   "name": "MSR-VTT",
+   "type": "Dataset",
+   "aliases": [],
+   "facts": [
+    {
+     "text": "The method is evaluated on MSR-VTT for text-to-video retrieval (zero-shot and fine-tune).",
+     "evidence": "Results section: 'Text-to-Video Retrieval on MSR-VTT (Zero-shot)' and 'Text-to-Video Retrieval on MSR-VTT (Fine-tune)'."
+    },
+    {
+     "text": "Videos are tested on a split of 1K videos.",
+     "evidence": "Results tables: 'Test Split: MSR-VTT (1K videos)'."
+    }
+   ]
+  },
+  {
+   "name": "MSVD",
+   "type": "Dataset",
+   "aliases": [
+    "MSVC"
+   ],
+   "facts": [
+    {
+     "text": "The method is evaluated on MSVD for text-to-video retrieval (zero-shot and fine-tune).",
+     "evidence": "Results section: 'Text-to-Video Retrieval on MSVD (Zero-shot)' and 'Text-to-Video Retrieval on MSVD (Fine-tune)'."
+    },
+    {
+     "text": "Videos are tested on a split of 670 videos.",
+     "evidence": "Results tables: 'Test Split: MSVD (670 videos)'."
+    }
+   ]
+  },
+  {
+   "name": "LSMDC",
+   "type": "Dataset",
+   "aliases": [
+    "MSVC"
+   ],
+   "facts": [
+    {
+     "text": "The method is evaluated on LSMDC for text-to-video retrieval (zero-shot and fine-tune).",
+     "evidence": "Results section: 'Text-to-Video Retrieval on LSMDC (Zero-shot)' and 'Text-to-Video Retrieval on LSMDC (Fine-tune)'."
+    },
+    {
+     "text": "Videos are tested on a split of 1,000 videos.",
+     "evidence": "Results tables: 'Test Split: LSMDC (1,000 videos)'."
+    }
+   ]
+  },
+  {
+   "name": "DiDeMo",
+   "type": "Dataset",
+   "aliases": [],
+   "facts": [
+    {
+     "text": "The method is evaluated on DiDeMo for text-to-video retrieval (zero-shot and fine-tune).",
+     "evidence": "Results section: 'Text-to-Video Retrieval on DiDeMo (Zero-shot)' and 'Text-to-Video Retrieval on DiDeMo (Fine-tune)'."
+    },
+    {
+     "text": "Videos are tested on a split of 1,000 videos.",
+     "evidence": "Results tables: 'Test Split: DiDeMo (1,000 videos)'."
+    }
+   ]
+  },
+  {
+   "name": "HowTo100M",
+   "type": "Dataset",
+   "aliases": [],
+   "facts": [
+    {
+     "text": "The method is evaluated on HowTo100M for text-to-video retrieval (zero-shot) using 1M videos.",
+     "evidence": "Results section: 'Text-to-Video Retrieval on HowTo100M (Zero-shot)'."
+    },
+    {
+     "text": "It is not used for pre-training due to computation cost, but used as a zero-shot benchmark.",
+     "evidence": "Notes section: 'It does not use HowTo100M for pre-training due to computation cost, but uses it as a zero-shot benchmark.'"
+    }
+   ]
+  },
+  {
+   "name": "HMDB51",
+   "type": "Dataset",
+   "aliases": [],
+   "facts": [
+    {
+     "text": "The method is evaluated on HMDB51 for zero-shot action recognition (video-to-text retrieval).",
+     "evidence": "Results section: 'Zero-shot Action Recognition on HMDB51 (Video-to-Text Retrieval)'."
+    }
+   ]
+  },
+  {
+   "name": "UCF101",
+   "type": "Dataset",
+   "aliases": [],
+   "facts": [
+    {
+     "text": "The method is evaluated on UCF101 for zero-shot action recognition (video-to-text retrieval).",
+     "evidence": "Results section: 'Zero-shot Action Recognition on UCF101 (Video-to-Text Retrieval)'."
+    }
+   ]
+  },
+  {
+   "name": "CLIP",
+   "type": "Model",
+   "aliases": [
+    "Contrastive Language-Image Pretraining",
+    "WIT-trained CLIP"
+   ],
+   "facts": [
+    {
+     "text": "The method can be initialized with CLIP weights for text-to-video retrieval on MSR-VTT, MSVD, and LSMDC.",
+     "evidence": "Results section: 'Text-to-Video Retrieval on MSR-VTT initialized from CLIP (Zero-shot)' etc."
+    },
+    {
+     "text": "When initialized with CLIP weights, the method achieves higher R@1 scores on MSR-VTT (33.2) compared to standard initialization (26.0).",
+     "evidence": "Results tables comparing 'Ours' and 'Ours (CLIP-init)'."
+    }
+   ]
+  },
+  {
+   "name": "ViT",
+   "type": "Model",
+   "aliases": [
+    "Vision Transformer"
+   ],
+   "facts": [
+    {
+     "text": "VideoFormer is initialized with ViT weights trained on ImageNet-21k.",
+     "evidence": "Notes section: '...initialized with ViT weights trained on ImageNet-21k.'"
+    }
+   ]
+  },
+  {
+   "name": "DistilBERT",
+   "type": "Model",
+   "aliases": [],
+   "facts": [
+    {
+     "text": "TextFormer uses DistilBERT architecture.",
+     "evidence": "Notes section: 'TextFormer uses DistilBERT architecture.'"
+    }
+   ]
+  },
+  {
+   "name": "ImageNet-21k",
+   "type": "Dataset",
+   "aliases": [],
+   "facts": [
+    {
+     "text": "ViT weights used to initialize VideoFormer are trained on ImageNet-21k.",
+     "evidence": "Notes section: '...initialized with ViT weights trained on ImageNet-21k.'"
+    }
+   ]
+  },
+  {
+   "name": "R@1",
+   "type": "Metric",
+   "aliases": [
+    "Recall at rank 1"
+   ],
+   "facts": [
+    {
+     "text": "The method achieves an R@1 of 26.0 on MSR-VTT (zero-shot) and 37.6 on MSR-VTT (fine-tune).",
+     "evidence": "Results tables for MSR-VTT."
+    }
+   ]
+  },
+  {
+   "name": "R@5",
+   "type": "Metric",
+   "aliases": [
+    "Recall at rank 5"
+   ],
+   "facts": [
+    {
+     "text": "The method achieves an R@5 of 46.4 on MSR-VTT (zero-shot) and 64.8 on MSR-VTT (fine-tune).",
+     "evidence": "Results tables for MSR-VTT."
+    }
+   ]
+  },
+  {
+   "name": "R@10",
+   "type": "Metric",
+   "aliases": [
+    "Recall at rank 10"
+   ],
+   "facts": [
+    {
+     "text": "The method achieves an R@10 of 56.4 on MSR-VTT (zero-shot) and 75.1 on MSR-VTT (fine-tune).",
+     "evidence": "Results tables for MSR-VTT."
+    }
+   ]
+  },
+  {
+   "name": "MdR",
+   "type": "Metric",
+   "aliases": [
+    "Median Rank"
+   ],
+   "facts": [
+    {
+     "text": "The method achieves a MedR of 7.0 on MSR-VTT (zero-shot) and 3.0 on MSR-VTT (fine-tune).",
+     "evidence": "Results tables for MSR-VTT."
+    }
+   ]
+  }
+ ]
+}

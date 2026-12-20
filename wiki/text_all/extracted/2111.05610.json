@@ -1,0 +1,251 @@
+{
+ "proposed_method": {
+  "name": "CLIP2TV",
+  "aliases": [
+   "CLIP2TV w/o DS"
+  ]
+ },
+ "entities": [
+  {
+   "name": "MSR-VTT",
+   "type": "Dataset",
+   "aliases": [],
+   "facts": [
+    {
+     "text": "The experiments are conducted on the MSR-VTT dataset, which consists of 10,000 videos with 20 captions each.",
+     "evidence": "Notes - Dataset"
+    },
+    {
+     "text": "The paper reports results on the standard full split (6513 training, 497 validating, 2990 testing) and the 1K-A split (9000 training, 1000 testing).",
+     "evidence": "Notes - Dataset"
+    },
+    {
+     "text": "Results are reported for both Text-to-Video and Video-to-Text retrieval directions on MSR-VTT.",
+     "evidence": "Table 1 / Table 2"
+    }
+   ]
+  },
+  {
+   "name": "CLIP",
+   "type": "Model",
+   "aliases": [
+    "Contrastive Language-Image Pretraining",
+    "WIT-trained CLIP"
+   ],
+   "facts": [
+    {
+     "text": "The framework uses a CLIP model as the multi-modal encoder and follows the CLIP4Clip basic structure.",
+     "evidence": "Proposed method - How it works - Framework"
+    },
+    {
+     "text": "The text encoder uses a BERT-like transformer from CLIP, projecting token embeddings into a common subspace where the [EOS] token representation serves as the caption representation.",
+     "evidence": "Proposed method - How it works - Framework"
+    },
+    {
+     "text": "The basic video and text encoders are initialized with CLIP(ViT-B-16).",
+     "evidence": "Notes - Implementation Details"
+    }
+   ]
+  },
+  {
+   "name": "BERT",
+   "type": "Model",
+   "aliases": [],
+   "facts": [
+    {
+     "text": "The text encoder uses a BERT-like transformer from CLIP.",
+     "evidence": "Proposed method - How it works - Framework"
+    },
+    {
+     "text": "Frame position embedding is initialized from CLIP's text encoder (which utilizes a BERT-like architecture).",
+     "evidence": "Notes - Implementation Details"
+    }
+   ]
+  },
+  {
+   "name": "ViT",
+   "type": "Model",
+   "aliases": [
+    "Vision Transformer"
+   ],
+   "facts": [
+    {
+     "text": "The basic video and text encoders are initialized with CLIP(ViT-B-16).",
+     "evidence": "Notes - Implementation Details"
+    }
+   ]
+  },
+  {
+   "name": "InfoNCE",
+   "type": "Method",
+   "aliases": [
+    "OT loss"
+   ],
+   "facts": [
+    {
+     "text": "A matching head composed of LN-FC-ReLU-FC calculates the matching score using an InfoNCE loss.",
+     "evidence": "Proposed method - How it works - Multi-Modal Fusion"
+    }
+   ]
+  },
+  {
+   "name": "Temporal Transformer",
+   "type": "Method",
+   "aliases": [],
+   "facts": [
+    {
+     "text": "The video encoder extracts frames, applies a temporal transformer with frame position embedding and residual connection to enhance temporal information.",
+     "evidence": "Proposed method - How it works - Framework"
+    },
+    {
+     "text": "The temporal transformer uses 4 layers, 8 heads, and a width of 512.",
+     "evidence": "Notes - Implementation Details"
+    }
+   ]
+  },
+  {
+   "name": "Multi-Modal Transformer",
+   "type": "Method",
+   "aliases": [],
+   "facts": [
+    {
+     "text": "A multi-modal encoder consisting of self-attention layers takes video frame embeddings and caption token embeddings as input to output fusion embeddings.",
+     "evidence": "Proposed method - How it works - Multi-Modal Fusion"
+    },
+    {
+     "text": "The temporal transformer and multi-modal transformer use 4 layers, 8 heads, and a width of 512.",
+     "evidence": "Notes - Implementation Details"
+    }
+   ]
+  },
+  {
+   "name": "Momentum Distillation",
+   "type": "Method",
+   "aliases": [],
+   "facts": [
+    {
+     "text": "To handle weak correlations between image-text pairs, the method maintains two queues storing recent representations from a teacher model.",
+     "evidence": "Proposed method - How it works - Momentum Distillation"
+    },
+    {
+     "text": "The teacher is initialized with the student and updated via an exponential-moving-average (EMA) strategy.",
+     "evidence": "Proposed method - How it works - Momentum Distillation"
+    },
+    {
+     "text": "A pseudo soft label is combined with the ground-truth label using a distillation coefficient alpha set to 0.4.",
+     "evidence": "Notes - Implementation Details"
+    }
+   ]
+  },
+  {
+   "name": "Dual Softmax",
+   "type": "Method",
+   "aliases": [],
+   "facts": [
+    {
+     "text": "At the inference stage, a symmetric dual-softmax operation is applied to the video-text similarity matrix to correct the original similarity matrix.",
+     "evidence": "Proposed method - How it works - Dual Softmax at Inference"
+    },
+    {
+     "text": "CLIP2TV w/o DS denotes the variant without this dual softmax operation.",
+     "evidence": "Proposed method - Other names/variants"
+    }
+   ]
+  },
+  {
+   "name": "Adam",
+   "type": "Method",
+   "aliases": [],
+   "facts": [
+    {
+     "text": "Training uses Adam optimizer for 10 epochs with a batch size of 192.",
+     "evidence": "Notes - Implementation Details"
+    }
+   ]
+  },
+  {
+   "name": "R@1",
+   "type": "Metric",
+   "aliases": [
+    "Recall at rank 1"
+   ],
+   "facts": [
+    {
+     "text": "CLIP2TV achieves 52.9@R1 on the MSR-VTT dataset (Text-to-Video).",
+     "evidence": "Notes - Performance Improvement"
+    },
+    {
+     "text": "Table 1 reports R@1 scores of 48.3, 46.5, 52.9, and 54.1 for different configurations.",
+     "evidence": "Table 1"
+    }
+   ]
+  },
+  {
+   "name": "R@5",
+   "type": "Metric",
+   "aliases": [
+    "Recall at rank 5"
+   ],
+   "facts": [
+    {
+     "text": "Table 1 reports R@5 scores of 74.6, 75.4, 78.5, and 77.4 for different configurations.",
+     "evidence": "Table 1"
+    }
+   ]
+  },
+  {
+   "name": "R@10",
+   "type": "Metric",
+   "aliases": [
+    "Recall at rank 10"
+   ],
+   "facts": [
+    {
+     "text": "Table 1 reports R@10 scores of 82.8, 84.9, 86.5, and 85.7 for different configurations.",
+     "evidence": "Table 1"
+    }
+   ]
+  },
+  {
+   "name": "MdR",
+   "type": "Metric",
+   "aliases": [
+    "Median Rank"
+   ],
+   "facts": [
+    {
+     "text": "Table 1 reports MdR scores of 2.0, 2.0, 1.0, and 1.0 for different configurations.",
+     "evidence": "Table 1"
+    }
+   ]
+  },
+  {
+   "name": "MnR",
+   "type": "Metric",
+   "aliases": [
+    "Mean Rank"
+   ],
+   "facts": [
+    {
+     "text": "Table 1 reports MnR scores of 14.9, 10.2, 12.8, and 9.0 for different configurations.",
+     "evidence": "Table 1"
+    }
+   ]
+  },
+  {
+   "name": "CLIP4Clip",
+   "type": "Method",
+   "aliases": [],
+   "facts": [
+    {
+     "text": "The framework follows the CLIP4Clip basic structure.",
+     "evidence": "Summary"
+    },
+    {
+     "text": "The framework uses a CLIP model as the multi-modal encoder and follows the CLIP4Clip basic structure.",
+     "evidence": "Proposed method - How it works - Framework"
+    }
+   ]
+  }
+ ]
+}

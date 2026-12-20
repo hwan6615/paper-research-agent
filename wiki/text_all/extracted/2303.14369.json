@@ -1,0 +1,278 @@
+{
+ "proposed_method": {
+  "name": "Hierarchical Banzhaf Interaction",
+  "aliases": [
+   "HBI"
+  ]
+ },
+ "entities": [
+  {
+   "name": "MSRVTT",
+   "type": "Dataset",
+   "aliases": [],
+   "facts": [
+    {
+     "text": "The paper reports HBI results on the MSRVTT dataset using the 1K-A testing split.",
+     "evidence": "Table 2 (a), Table 2 (b)"
+    },
+    {
+     "text": "HBI achieves an R@1 of 48.6 for Text-to-Video retrieval on this dataset.",
+     "evidence": "Table 2 (a)"
+    }
+   ]
+  },
+  {
+   "name": "ActivityNet Captions",
+   "type": "Dataset",
+   "aliases": [
+    "ActivityNet"
+   ],
+   "facts": [
+    {
+     "text": "The paper reports HBI results on the ActivityNet Captions dataset using the 5K 'val1' split.",
+     "evidence": "Table 2 (a), Table 2 (b)"
+    },
+    {
+     "text": "HBI achieves an R@1 of 42.2 for Text-to-Video retrieval on this dataset.",
+     "evidence": "Table 2 (a)"
+    }
+   ]
+  },
+  {
+   "name": "DiDeMo",
+   "type": "Dataset",
+   "aliases": [],
+   "facts": [
+    {
+     "text": "The paper reports HBI results on the DiDeMo dataset following the protocol in reference [37].",
+     "evidence": "Table 2 (a), Table 2 (b)"
+    },
+    {
+     "text": "HBI achieves an R@1 of 46.9 for Text-to-Video retrieval on this dataset.",
+     "evidence": "Table 2 (a)"
+    }
+   ]
+  },
+  {
+   "name": "MSRVTT-QA",
+   "type": "Dataset",
+   "aliases": [],
+   "facts": [
+    {
+     "text": "The paper reports HBI results on the MSRVTT-QA dataset for Video Question Answering tasks.",
+     "evidence": "Table 3"
+    },
+    {
+     "text": "HBI achieves a Top1 Acc of 46.2 on this dataset.",
+     "evidence": "Table 3"
+    }
+   ]
+  },
+  {
+   "name": "Banzhaf Interaction",
+   "type": "Method",
+   "aliases": [],
+   "facts": [
+    {
+     "text": "The method uses the Banzhaf Interaction index to value correspondences between video frames and text words.",
+     "evidence": "Summary"
+    },
+    {
+     "text": "Exact calculation of the Banzhaf Interaction is NP-hard, so a pre-trained tiny model estimates it.",
+     "evidence": "How it works"
+    },
+    {
+     "text": "The index satisfies Symmetry, Dummy, Additivity, and Recursivity axioms.",
+     "evidence": "Notes: Banzhaf Interaction Axioms"
+    }
+   ]
+  },
+  {
+   "name": "DPC-KNN",
+   "type": "Method",
+   "aliases": [],
+   "facts": [
+    {
+     "text": "The method employs a token merge module based on DPC-KNN clustering.",
+     "evidence": "Proposed method"
+    }
+   ]
+  },
+  {
+   "name": "CNN+SA",
+   "type": "Model",
+   "aliases": [],
+   "facts": [
+    {
+     "text": "The method utilizes a prediction header with a 'CNN+SA' structure combining convolutional layers and self-attention.",
+     "evidence": "Proposed method"
+    },
+    {
+     "text": "This structure was found beneficial for predicting fine-grained relationships by capturing local and global interaction.",
+     "evidence": "Notes: Prediction Header Structure"
+    }
+   ]
+  },
+  {
+   "name": "Self-Distillation",
+   "type": "Method",
+   "aliases": [],
+   "facts": [
+    {
+     "text": "The approach includes a self-distillation mechanism to improve generalization.",
+     "evidence": "Summary"
+    },
+    {
+     "text": "The method distills entity-level similarity to action-level and event-level similarities because the entity level converges first.",
+     "evidence": "Notes: Self-Distillation Strategy"
+    }
+   ]
+  },
+  {
+   "name": "Cross-Modal Contrastive Loss",
+   "type": "Method",
+   "aliases": [
+    "Contrastive Loss"
+   ],
+   "facts": [
+    {
+     "text": "The total loss combines cross-modal contrastive loss ($\\mathcal{L}_C$).",
+     "evidence": "Proposed method: Training Objective"
+    }
+   ]
+  },
+  {
+   "name": "Banzhaf Interaction Loss",
+   "type": "Method",
+   "aliases": [],
+   "facts": [
+    {
+     "text": "The total loss combines Banzhaf Interaction loss ($\\mathcal{L}_I$).",
+     "evidence": "Proposed method: Training Objective"
+    }
+   ]
+  },
+  {
+   "name": "Deep Supervision",
+   "type": "Method",
+   "aliases": [],
+   "facts": [
+    {
+     "text": "The total loss includes deep supervision losses across levels.",
+     "evidence": "Proposed method: Training Objective"
+    }
+   ]
+  },
+  {
+   "name": "Entity-level",
+   "type": "Method",
+   "aliases": [],
+   "facts": [
+    {
+     "text": "The method clusters tokens to achieve interactions at the entity-level (frames and words).",
+     "evidence": "How it works: Hierarchical Structure"
+    }
+   ]
+  },
+  {
+   "name": "Action-level",
+   "type": "Method",
+   "aliases": [],
+   "facts": [
+    {
+     "text": "The method achieves interactions at the action-level (clips and phrases).",
+     "evidence": "How it works: Hierarchical Structure"
+    }
+   ]
+  },
+  {
+   "name": "Event-level",
+   "type": "Method",
+   "aliases": [],
+   "facts": [
+    {
+     "text": "The method achieves interactions at the event-level (segments and paragraphs).",
+     "evidence": "How it works: Hierarchical Structure"
+    }
+   ]
+  },
+  {
+   "name": "R@1",
+   "type": "Metric",
+   "aliases": [
+    "Recall at rank 1"
+   ],
+   "facts": [
+    {
+     "text": "HBI achieves an R@1 of 48.6 on MSRVTT for Text-to-Video.",
+     "evidence": "Table 2 (a)"
+    }
+   ]
+  },
+  {
+   "name": "R@5",
+   "type": "Metric",
+   "aliases": [
+    "Recall at rank 5"
+   ],
+   "facts": [
+    {
+     "text": "HBI achieves an R@5 of 74.6 on MSRVTT for Text-to-Video.",
+     "evidence": "Table 2 (a)"
+    }
+   ]
+  },
+  {
+   "name": "R@10",
+   "type": "Metric",
+   "aliases": [
+    "Recall at rank 10"
+   ],
+   "facts": [
+    {
+     "text": "HBI achieves an R@10 of 83.4 on MSRVTT for Text-to-Video.",
+     "evidence": "Table 2 (a)"
+    }
+   ]
+  },
+  {
+   "name": "MdR",
+   "type": "Metric",
+   "aliases": [
+    "Median Rank"
+   ],
+   "facts": [
+    {
+     "text": "HBI achieves an MdR of 2.0 on MSRVTT for Text-to-Video.",
+     "evidence": "Table 2 (a)"
+    }
+   ]
+  },
+  {
+   "name": "MnR",
+   "type": "Metric",
+   "aliases": [
+    "Mean Rank"
+   ],
+   "facts": [
+    {
+     "text": "HBI achieves an MnR of 12.0 on MSRVTT for Text-to-Video.",
+     "evidence": "Table 2 (a)"
+    }
+   ]
+  },
+  {
+   "name": "Top1 Acc",
+   "type": "Metric",
+   "aliases": [
+    "Accuracy"
+   ],
+   "facts": [
+    {
+     "text": "HBI achieves a Top1 Acc of 46.2 on MSRVTT-QA.",
+     "evidence": "Table 3"
+    }
+   ]
+  }
+ ]
+}

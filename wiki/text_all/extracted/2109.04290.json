@@ -1,0 +1,266 @@
+{
+ "proposed_method": {
+  "name": "CAMoE",
+  "aliases": [
+   "Corpus Alignment network with single gate Mixture-of-Experts"
+  ]
+ },
+ "entities": [
+  {
+   "name": "CLIP",
+   "type": "Model",
+   "aliases": [
+    "Contrastive Language-Image Pretraining",
+    "WIT-trained CLIP"
+   ],
+   "facts": [
+    {
+     "text": "The model uses ViT pre-trained by CLIP as the feature extractor.",
+     "evidence": "Proposed method - Architecture: Visual Side"
+    },
+    {
+     "text": "Bert is pre-trained by CLIP for encoding semantic sentences.",
+     "evidence": "Proposed method - Architecture: Semantic Side"
+    },
+    {
+     "text": "The learning rate of Bert and Vit is set to 1e-7, and other parameters' are 1e-4. The optimizer is Adam and scheduler is warmup.",
+     "evidence": "Notes - Implementation Details"
+    }
+   ]
+  },
+  {
+   "name": "ViT",
+   "type": "Model",
+   "aliases": [
+    "Vision Transformer"
+   ],
+   "facts": [
+    {
+     "text": "The model uses ViT pre-trained by CLIP as the feature extractor.",
+     "evidence": "Proposed method - Architecture: Visual Side"
+    },
+    {
+     "text": "The dimension of visual and semantic embedding is 512.",
+     "evidence": "Notes - Implementation Details"
+    }
+   ]
+  },
+  {
+   "name": "BERT",
+   "type": "Model",
+   "aliases": [],
+   "facts": [
+    {
+     "text": "Uses pre-trained part-of-speech tagging to select nouns and verbs, transforming them into separate sentences via a Sentence Generation Strategy (SGS). These are encoded using Bert pre-trained by CLIP.",
+     "evidence": "Proposed method - Architecture: Semantic Side"
+    },
+    {
+     "text": "The learning rate of Bert and Vit is set to 1e-7, and other parameters' are 1e-4.",
+     "evidence": "Notes - Implementation Details"
+    }
+   ]
+  },
+  {
+   "name": "MSR-VTT",
+   "type": "Dataset",
+   "aliases": [],
+   "facts": [
+    {
+     "text": "Training data consists of 9k videos and 18w captions for the standard setting.",
+     "evidence": "Results - MSR-VTT table"
+    },
+    {
+     "text": "Test split is the 1K-A split (1k videos).",
+     "evidence": "Results - MSR-VTT table"
+    },
+    {
+     "text": "CAMoE+DSL achieves R@1 of 47.3% on Text-to-Video Retrieval.",
+     "evidence": "Results - MSR-VTT table"
+    }
+   ]
+  },
+  {
+   "name": "MSVD",
+   "type": "Dataset",
+   "aliases": [
+    "MSVC"
+   ],
+   "facts": [
+    {
+     "text": "Training data consists of 1200 videos.",
+     "evidence": "Results - MSVD table"
+    },
+    {
+     "text": "Test split consists of 670 videos.",
+     "evidence": "Results - MSVD table"
+    },
+    {
+     "text": "CAMoE+DSL achieves R@1 of 49.8% on Text-to-Video Retrieval.",
+     "evidence": "Results - MSVD table"
+    }
+   ]
+  },
+  {
+   "name": "LSMDC",
+   "type": "Dataset",
+   "aliases": [],
+   "facts": [
+    {
+     "text": "Training data consists of 109673 videos.",
+     "evidence": "Results - LSMDC table"
+    },
+    {
+     "text": "Test split consists of 1000 videos.",
+     "evidence": "Results - LSMDC table"
+    },
+    {
+     "text": "CAMoE+DSL achieves R@1 of 25.9% on Text-to-Video Retrieval.",
+     "evidence": "Results - LSMDC table"
+    }
+   ]
+  },
+  {
+   "name": "DiDeMo",
+   "type": "Dataset",
+   "aliases": [],
+   "facts": [
+    {
+     "text": "Uses concatenated captions for training.",
+     "evidence": "Results - MSR-VTT Full, DiDeMo, Activitynet table"
+    },
+    {
+     "text": "Uses traditional split for testing.",
+     "evidence": "Results - MSR-VTT Full, DiDeMo, Activitynet table"
+    },
+    {
+     "text": "CAMoE achieves R@1 of 43.8% on Text-to-Video Retrieval.",
+     "evidence": "Results - MSR-VTT Full, DiDeMo, Activitynet table"
+    }
+   ]
+  },
+  {
+   "name": "ActivityNet",
+   "type": "Dataset",
+   "aliases": [],
+   "facts": [
+    {
+     "text": "Uses concatenated descriptions for training.",
+     "evidence": "Results - MSR-VTT Full, DiDeMo, Activitynet table"
+    },
+    {
+     "text": "Uses traditional split for testing.",
+     "evidence": "Results - MSR-VTT Full, DiDeMo, Activitynet table"
+    },
+    {
+     "text": "CAMoE achieves R@1 of 51.0% on Text-to-Video Retrieval.",
+     "evidence": "Results - MSR-VTT Full, DiDeMo, Activitynet table"
+    }
+   ]
+  },
+  {
+   "name": "R@1",
+   "type": "Metric",
+   "aliases": [
+    "Recall at rank 1"
+   ],
+   "facts": [
+    {
+     "text": "CAMoE achieves 44.6% on MSR-VTT Text-to-Video Retrieval.",
+     "evidence": "Results - MSR-VTT table"
+    },
+    {
+     "text": "CAMoE+DSL achieves 47.3% on MSR-VTT Text-to-Video Retrieval.",
+     "evidence": "Results - MSR-VTT table"
+    },
+    {
+     "text": "CAMoE achieves 46.9% on MSVD Text-to-Video Retrieval.",
+     "evidence": "Results - MSVD table"
+    }
+   ]
+  },
+  {
+   "name": "R@5",
+   "type": "Metric",
+   "aliases": [
+    "Recall at rank 5"
+   ],
+   "facts": [
+    {
+     "text": "CAMoE achieves 72.6% on MSR-VTT Text-to-Video Retrieval.",
+     "evidence": "Results - MSR-VTT table"
+    },
+    {
+     "text": "CAMoE+DSL achieves 74.2% on MSR-VTT Text-to-Video Retrieval.",
+     "evidence": "Results - MSR-VTT table"
+    },
+    {
+     "text": "CAMoE achieves 76.1% on MSVD Text-to-Video Retrieval.",
+     "evidence": "Results - MSVD table"
+    }
+   ]
+  },
+  {
+   "name": "R@10",
+   "type": "Metric",
+   "aliases": [
+    "Recall at rank 10"
+   ],
+   "facts": [
+    {
+     "text": "CAMoE achieves 81.8% on MSR-VTT Text-to-Video Retrieval.",
+     "evidence": "Results - MSR-VTT table"
+    },
+    {
+     "text": "CAMoE+DSL achieves 84.5% on MSR-VTT Text-to-Video Retrieval.",
+     "evidence": "Results - MSR-VTT table"
+    },
+    {
+     "text": "CAMoE achieves 85.5% on MSVD Text-to-Video Retrieval.",
+     "evidence": "Results - MSVD table"
+    }
+   ]
+  },
+  {
+   "name": "MdR",
+   "type": "Metric",
+   "aliases": [
+    "Median Rank"
+   ],
+   "facts": [
+    {
+     "text": "CAMoE achieves 2.0 on MSR-VTT Text-to-Video Retrieval.",
+     "evidence": "Results - MSR-VTT table"
+    },
+    {
+     "text": "CAMoE+DSL achieves 2.0 on MSR-VTT Text-to-Video Retrieval.",
+     "evidence": "Results - MSR-VTT table"
+    },
+    {
+     "text": "CAMoE achieves 56.5 on LSMDC Text-to-Video Retrieval.",
+     "evidence": "Results - LSMDC table"
+    }
+   ]
+  },
+  {
+   "name": "MnR",
+   "type": "Metric",
+   "aliases": [
+    "Mean Rank"
+   ],
+   "facts": [
+    {
+     "text": "CAMoE achieves 13.3 on MSR-VTT Text-to-Video Retrieval.",
+     "evidence": "Results - MSR-VTT table"
+    },
+    {
+     "text": "CAMoE+DSL achieves 11.9 on MSR-VTT Text-to-Video Retrieval.",
+     "evidence": "Results - MSR-VTT table"
+    },
+    {
+     "text": "CAMoE achieves 9.8 on MSVD Text-to-Video Retrieval.",
+     "evidence": "Results - MSVD table"
+    }
+   ]
+  }
+ ]
+}

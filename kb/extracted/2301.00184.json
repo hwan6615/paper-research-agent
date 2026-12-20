@@ -1,0 +1,646 @@
+{
+ "data": {
+  "proposed_method": {
+   "name": "Cap4Video",
+   "aliases": []
+  },
+  "builds_on": [
+   {
+    "name": "CLIP",
+    "evidence": "All experiments use the visual encoder in CLIP [30] as the video encoder, and the textual encoder in CLIP as both the caption encoder and query encoder.",
+    "cites": [
+     "19"
+    ],
+    "title": "Less is more: Clipbert for video-and-language learning via sparse sampling"
+   },
+   {
+    "name": "GPT-2",
+    "evidence": "We utilize the video extension [33] of ZeroCap [34] for zero-shot video captioning.",
+    "cites": [
+     "31"
+    ],
+    "title": "Language models are unsupervised multitask learners"
+   },
+   {
+    "name": "ZeroCap",
+    "evidence": "In Cap4Video, the captioner can be replaced with other methods if desired.",
+    "cites": [
+     "34"
+    ],
+    "title": "Zerocap: Zero-shot image-to-text generation for visual-semantic arithmetic"
+   }
+  ],
+  "compared_with": [
+   {
+    "name": "CE",
+    "where": "Table 1",
+    "cites": [
+     "21"
+    ],
+    "title": "Use what you have: Video retrieval using representations from collaborative experts"
+   },
+   {
+    "name": "ClipBERT",
+    "where": "Table 1",
+    "cites": [
+     "19"
+    ],
+    "title": "Less is more: Clipbert for video-and-language learning via sparse sampling"
+   },
+   {
+    "name": "Frozen",
+    "where": "Table 1",
+    "cites": [
+     "2"
+    ],
+    "title": "Frozen in time: A joint video and image encoder for end-to-end retrieval"
+   },
+   {
+    "name": "TMVM",
+    "where": "Table 1",
+    "cites": [
+     "20"
+    ],
+    "title": "Text-adaptive multiple visual prototype matching for video-text retrieval"
+   },
+   {
+    "name": "CLIP4Clip",
+    "where": "Table 1",
+    "cites": [
+     "24"
+    ],
+    "title": "Clip4clip: An empirical study of clip for end to end video clip retrieval and captioning"
+   },
+   {
+    "name": "TS2-Net",
+    "where": "Table 1",
+    "cites": [
+     "22"
+    ],
+    "title": "Ts2-net: Token shift and selection transformer for text-video retrieval"
+   },
+   {
+    "name": "HunYuan",
+    "where": "Table 1",
+    "cites": [
+     "28"
+    ],
+    "title": "Hunyuan_tvr for text-video retrivial"
+   },
+   {
+    "name": "DRL",
+    "where": "Table 1",
+    "cites": [
+     "36"
+    ],
+    "title": "Disentangled representation learning for text-video retrieval"
+   },
+   {
+    "name": "MMT",
+    "where": "Table 2",
+    "cites": [
+     "10"
+    ],
+    "title": "Multi-modal transformer for video retrieval"
+   },
+   {
+    "name": "T2VLAD",
+    "where": "Table 2",
+    "cites": [
+     "39"
+    ],
+    "title": "T2vlad: global-local sequence alignment for text-video retrieval"
+   },
+   {
+    "name": "SupportSet",
+    "where": "Table 2",
+    "cites": [
+     "29"
+    ],
+    "title": "Support-set bottlenecks for video-text representation learning"
+   },
+   {
+    "name": "BridgeFormer",
+    "where": "Table 2",
+    "cites": [
+     "12"
+    ],
+    "title": "Bridging video-text retrieval with multiple choice questions"
+   },
+   {
+    "name": "CenterCLIP",
+    "where": "Table 2",
+    "cites": [
+     "48"
+    ],
+    "title": "Centerclip: Token clustering for efficient text-video retrieval"
+   },
+   {
+    "name": "CAMoE",
+    "where": "Table 2",
+    "cites": [
+     "7"
+    ],
+    "title": "Improving video-text retrieval by multi-stream corpus alignment and dual softmax loss"
+   },
+   {
+    "name": "CLIP2Video",
+    "where": "Table 2",
+    "cites": [
+     "9"
+    ],
+    "title": "Clip2video: Mastering video-text retrieval via image clip"
+   },
+   {
+    "name": "X-Pool",
+    "where": "Table 2",
+    "cites": [
+     "13"
+    ],
+    "title": "X-pool: Cross-modal language-video attention for text-video retrieval"
+   },
+   {
+    "name": "QB-Norm",
+    "where": "Table 2",
+    "cites": [
+     "4"
+    ],
+    "title": "Cross modal retrieval with querybank normalisation"
+   },
+   {
+    "name": "DRL",
+    "where": "Table 2",
+    "cites": [
+     "36"
+    ],
+    "title": "Disentangled representation learning for text-video retrieval"
+   },
+   {
+    "name": "CLIP2TV",
+    "where": "Table 2",
+    "cites": [
+     "11"
+    ],
+    "title": "Clip2tv: An empirical study on transformer-based methods for video-text retrieval"
+   },
+   {
+    "name": "SUPPORT",
+    "where": "Table 3",
+    "cites": [
+     "29"
+    ],
+    "title": "Support-set bottlenecks for video-text representation learning"
+   },
+   {
+    "name": "CLIP",
+    "where": "Table 3",
+    "cites": [
+     "19"
+    ],
+    "title": "Less is more: Clipbert for video-and-language learning via sparse sampling"
+   },
+   {
+    "name": "Frozen",
+    "where": "Table 3",
+    "cites": [
+     "2"
+    ],
+    "title": "Frozen in time: A joint video and image encoder for end-to-end retrieval"
+   },
+   {
+    "name": "TMVM",
+    "where": "Table 3",
+    "cites": [
+     "20"
+    ],
+    "title": "Text-adaptive multiple visual prototype matching for video-text retrieval"
+   },
+   {
+    "name": "HGR",
+    "where": "Table 4",
+    "cites": [
+     "6"
+    ],
+    "title": "Fine-grained video-text retrieval with hierarchical graph reasoning"
+   },
+   {
+    "name": "SUPPORT",
+    "where": "Table 4",
+    "cites": [
+     "29"
+    ],
+    "title": "Support-set bottlenecks for video-text representation learning"
+   },
+   {
+    "name": "CLIP4Clip",
+    "where": "Table 4",
+    "cites": [
+     "24"
+    ],
+    "title": "Clip4clip: An empirical study of clip for end to end video clip retrieval and captioning"
+   },
+   {
+    "name": "Clip2Video",
+    "where": "Table 4",
+    "cites": [
+     "9"
+    ],
+    "title": "Clip2video: Mastering video-text retrieval via image clip"
+   },
+   {
+    "name": "QB-Norm",
+    "where": "Table 4",
+    "cites": [
+     "4"
+    ],
+    "title": "Cross modal retrieval with querybank normalisation"
+   },
+   {
+    "name": "TS2-Net",
+    "where": "Table 4",
+    "cites": [
+     "22"
+    ],
+    "title": "Ts2-net: Token shift and selection transformer for text-video retrieval"
+   },
+   {
+    "name": "Baseline",
+    "where": "Table 5",
+    "cites": [],
+    "title": null
+   },
+   {
+    "name": "Video Title from Source URL",
+    "where": "Table 5",
+    "cites": [],
+    "title": null
+   },
+   {
+    "name": "Zero-shot Video Captioning",
+    "where": "Table 5",
+    "cites": [
+     "33"
+    ],
+    "title": "Zero-shot video captioning with evolving pseudo-tokens"
+   },
+   {
+    "name": "Top-1",
+    "where": "Table 5",
+    "cites": [],
+    "title": null
+   },
+   {
+    "name": "Top-3",
+    "where": "Table 5",
+    "cites": [],
+    "title": null
+   },
+   {
+    "name": "Top-5",
+    "where": "Table 5",
+    "cites": [],
+    "title": null
+   },
+   {
+    "name": "Video Only",
+    "where": "Table 5",
+    "cites": [],
+    "title": null
+   },
+   {
+    "name": "Sum",
+    "where": "Table 5",
+    "cites": [],
+    "title": null
+   },
+   {
+    "name": "Concat-MLP",
+    "where": "Table 5",
+    "cites": [],
+    "title": null
+   },
+   {
+    "name": "Cross Transformer",
+    "where": "Table 5",
+    "cites": [],
+    "title": null
+   },
+   {
+    "name": "Co-attention Transformer",
+    "where": "Table 5",
+    "cites": [],
+    "title": null
+   }
+  ],
+  "components": [
+   {
+    "name": "CLIP",
+    "evidence": "All experiments use the visual encoder in CLIP [30] as the video encoder, and the textual encoder in CLIP as both the caption encoder and query encoder."
+   },
+   {
+    "name": "GPT-2",
+    "evidence": "For caption generation, we directly use the original pre-trained CLIP and GPT-2, without any additional tuning."
+   }
+  ],
+  "results": [
+   {
+    "where": "Table 1",
+    "dataset": "DiDeMo",
+    "split": "",
+    "direction": "text-to-video",
+    "setting": "",
+    "R@1": "52",
+    "R@5": "79.4",
+    "R@10": "87.5"
+   },
+   {
+    "where": "Table 2",
+    "dataset": "MSR-VTT",
+    "split": "validation set",
+    "direction": "text-to-video",
+    "setting": "ViT-B/32",
+    "R@1": "49.3",
+    "R@5": "74.3",
+    "R@10": "83.8"
+   },
+   {
+    "where": "Table 2",
+    "dataset": "MSR-VTT",
+    "split": "validation set",
+    "direction": "text-to-video",
+    "setting": "ViT-B/16",
+    "R@1": "51.4",
+    "R@5": "75.7",
+    "R@10": "83.9"
+   },
+   {
+    "where": "Table 3",
+    "dataset": "MSVD",
+    "split": "",
+    "direction": "text-to-video",
+    "setting": "ViT-B/16",
+    "R@1": "51.8",
+    "R@5": "80.8",
+    "R@10": "88.3"
+   },
+   {
+    "where": "Table 4",
+    "dataset": "VATEX",
+    "split": "",
+    "direction": "text-to-video",
+    "setting": "ViT-B/16",
+    "R@1": "66.6",
+    "R@5": "93.1",
+    "R@10": "97"
+   }
+  ]
+ },
+ "raw": {
+  "proposed_method": {
+   "name": "Cap4Video",
+   "aliases": []
+  },
+  "builds_on": [
+   {
+    "name": "CLIP",
+    "evidence": "All experiments use the visual encoder in CLIP [30] as the video encoder, and the textual encoder in CLIP as both the caption encoder and query encoder."
+   },
+   {
+    "name": "GPT-2",
+    "evidence": "We utilize the video extension [33] of ZeroCap [34] for zero-shot video captioning."
+   },
+   {
+    "name": "ZeroCap",
+    "evidence": "In Cap4Video, the captioner can be replaced with other methods if desired."
+   }
+  ],
+  "compared_with": [
+   {
+    "name": "CE",
+    "where": "Table 1"
+   },
+   {
+    "name": "ClipBERT",
+    "where": "Table 1"
+   },
+   {
+    "name": "Frozen",
+    "where": "Table 1"
+   },
+   {
+    "name": "TMVM",
+    "where": "Table 1"
+   },
+   {
+    "name": "CLIP4Clip",
+    "where": "Table 1"
+   },
+   {
+    "name": "TS2-Net",
+    "where": "Table 1"
+   },
+   {
+    "name": "HunYuan",
+    "where": "Table 1"
+   },
+   {
+    "name": "DRL",
+    "where": "Table 1"
+   },
+   {
+    "name": "MMT",
+    "where": "Table 2"
+   },
+   {
+    "name": "T2VLAD",
+    "where": "Table 2"
+   },
+   {
+    "name": "SupportSet",
+    "where": "Table 2"
+   },
+   {
+    "name": "BridgeFormer",
+    "where": "Table 2"
+   },
+   {
+    "name": "CenterCLIP",
+    "where": "Table 2"
+   },
+   {
+    "name": "CAMoE",
+    "where": "Table 2"
+   },
+   {
+    "name": "CLIP2Video",
+    "where": "Table 2"
+   },
+   {
+    "name": "X-Pool",
+    "where": "Table 2"
+   },
+   {
+    "name": "QB-Norm",
+    "where": "Table 2"
+   },
+   {
+    "name": "DRL",
+    "where": "Table 2"
+   },
+   {
+    "name": "CLIP2TV",
+    "where": "Table 2"
+   },
+   {
+    "name": "SUPPORT",
+    "where": "Table 3"
+   },
+   {
+    "name": "CLIP",
+    "where": "Table 3"
+   },
+   {
+    "name": "Frozen",
+    "where": "Table 3"
+   },
+   {
+    "name": "TMVM",
+    "where": "Table 3"
+   },
+   {
+    "name": "HGR",
+    "where": "Table 4"
+   },
+   {
+    "name": "SUPPORT",
+    "where": "Table 4"
+   },
+   {
+    "name": "CLIP4Clip",
+    "where": "Table 4"
+   },
+   {
+    "name": "Clip2Video",
+    "where": "Table 4"
+   },
+   {
+    "name": "QB-Norm",
+    "where": "Table 4"
+   },
+   {
+    "name": "TS2-Net",
+    "where": "Table 4"
+   },
+   {
+    "name": "Baseline",
+    "where": "Table 5"
+   },
+   {
+    "name": "Video Title from Source URL",
+    "where": "Table 5"
+   },
+   {
+    "name": "Zero-shot Video Captioning",
+    "where": "Table 5"
+   },
+   {
+    "name": "Top-1",
+    "where": "Table 5"
+   },
+   {
+    "name": "Top-3",
+    "where": "Table 5"
+   },
+   {
+    "name": "Top-5",
+    "where": "Table 5"
+   },
+   {
+    "name": "Video Only",
+    "where": "Table 5"
+   },
+   {
+    "name": "Sum",
+    "where": "Table 5"
+   },
+   {
+    "name": "Concat-MLP",
+    "where": "Table 5"
+   },
+   {
+    "name": "Cross Transformer",
+    "where": "Table 5"
+   },
+   {
+    "name": "Co-attention Transformer",
+    "where": "Table 5"
+   }
+  ],
+  "components": [
+   {
+    "name": "CLIP",
+    "evidence": "All experiments use the visual encoder in CLIP [30] as the video encoder, and the textual encoder in CLIP as both the caption encoder and query encoder."
+   },
+   {
+    "name": "GPT-2",
+    "evidence": "For caption generation, we directly use the original pre-trained CLIP and GPT-2, without any additional tuning."
+   }
+  ],
+  "results": [
+   {
+    "where": "Table 1",
+    "dataset": "DiDeMo",
+    "split": "",
+    "direction": "text-to-video",
+    "setting": "",
+    "R@1": 52.0,
+    "R@5": 79.4,
+    "R@10": 87.5
+   },
+   {
+    "where": "Table 2",
+    "dataset": "MSR-VTT",
+    "split": "validation set",
+    "direction": "text-to-video",
+    "setting": "ViT-B/32",
+    "R@1": 49.3,
+    "R@5": 74.3,
+    "R@10": 83.8
+   },
+   {
+    "where": "Table 2",
+    "dataset": "MSR-VTT",
+    "split": "validation set",
+    "direction": "text-to-video",
+    "setting": "ViT-B/16",
+    "R@1": 51.4,
+    "R@5": 75.7,
+    "R@10": 83.9
+   },
+   {
+    "where": "Table 3",
+    "dataset": "MSVD",
+    "split": "",
+    "direction": "text-to-video",
+    "setting": "ViT-B/16",
+    "R@1": 51.8,
+    "R@5": 80.8,
+    "R@10": 88.3
+   },
+   {
+    "where": "Table 4",
+    "dataset": "VATEX",
+    "split": "",
+    "direction": "text-to-video",
+    "setting": "ViT-B/16",
+    "R@1": 66.6,
+    "R@5": 93.1,
+    "R@10": 97.0
+   }
+  ]
+ },
+ "blanked": [],
+ "bib_entries": 48,
+ "retries": 0,
+ "output_tokens": 1233
+}

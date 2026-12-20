@@ -1,0 +1,728 @@
+{
+ "data": {
+  "proposed_method": {
+   "name": "Frozen in Time",
+   "aliases": [
+    "dual encoder architecture"
+   ]
+  },
+  "builds_on": [
+   {
+    "name": "ViT and Timesformer",
+    "evidence": "Our model is an adaptation and extension of the recent ViT and Timesformer architectures, and consists of attention in both space and time.",
+    "cites": [
+     "6"
+    ],
+    "title": "Is space-time attention all you need for video understanding?"
+   },
+   {
+    "name": "Divided Space-Time attention",
+    "evidence": "We make a minor modification to the Divided Space-Time attention introduced by [6], by replacing the residual connection between the block input and the temporal attention output with a residual connection between the block input and the spatial attention output",
+    "cites": [],
+    "title": null
+   }
+  ],
+  "compared_with": [
+   {
+    "name": "JSFusion",
+    "where": "Table 4",
+    "cites": [
+     "75"
+    ],
+    "title": "A joint sequence fusion model for video question answering and retrieval"
+   },
+   {
+    "name": "HT MIL-NCE",
+    "where": "Table 4",
+    "cites": [
+     "44"
+    ],
+    "title": "Howto100m: Learning a text-video embedding by watching hundred million narrated video clips"
+   },
+   {
+    "name": "ActBERT",
+    "where": "Table 4",
+    "cites": [
+     "80"
+    ],
+    "title": "Actbert: Learning global-local video-text representations"
+   },
+   {
+    "name": "HERO",
+    "where": "Table 4",
+    "cites": [
+     "34"
+    ],
+    "title": "Hero: Hierarchical encoder for video+ language omni-representation pre-training"
+   },
+   {
+    "name": "VidTranslate",
+    "where": "Table 4",
+    "cites": [
+     "28"
+    ],
+    "title": "Video understanding as machine translation"
+   },
+   {
+    "name": "NoiseEst.",
+    "where": "Table 4",
+    "cites": [
+     "2"
+    ],
+    "title": "Noise estimation using density estimation for self-supervised multimodal learning"
+   },
+   {
+    "name": "CE",
+    "where": "Table 4",
+    "cites": [
+     "38"
+    ],
+    "title": "Use what you have: Video retrieval using representations from collaborative experts"
+   },
+   {
+    "name": "UniVL",
+    "where": "Table 4",
+    "cites": [
+     "40"
+    ],
+    "title": "UniVL: A unified video and language pre-training model for multimodal understanding and generation"
+   },
+   {
+    "name": "ClipBERT",
+    "where": "Table 4",
+    "cites": [
+     "32"
+    ],
+    "title": "Less is more: Clipbert for video-and-language learning via sparse sampling"
+   },
+   {
+    "name": "AVLnet",
+    "where": "Table 4",
+    "cites": [
+     "55"
+    ],
+    "title": "AVLnet: Learning audio-visual language representations from instructional videos"
+   },
+   {
+    "name": "MMT",
+    "where": "Table 4",
+    "cites": [
+     "21"
+    ],
+    "title": "Multi-modal transformer for video retrieval"
+   },
+   {
+    "name": "T2VLAD",
+    "where": "Table 4",
+    "cites": [
+     "69"
+    ],
+    "title": "T2vlad: Global-local sequence alignment for text-video retrieval"
+   },
+   {
+    "name": "Support Set",
+    "where": "Table 4",
+    "cites": [
+     "48"
+    ],
+    "title": "Support-set bottlenecks for video-text representation learning"
+   },
+   {
+    "name": "VSE",
+    "where": "Table 5",
+    "cites": [
+     "27"
+    ],
+    "title": "Unifying visual-semantic embeddings with multimodal neural language models"
+   },
+   {
+    "name": "VSE++",
+    "where": "Table 5",
+    "cites": [
+     "20"
+    ],
+    "title": "Vse++: Improving visual-semantic embeddings with hard negatives"
+   },
+   {
+    "name": "Multi. Cues",
+    "where": "Table 5",
+    "cites": [
+     "45"
+    ],
+    "title": "Learning joint embedding with multimodal cues for cross-modal video-text retrieval"
+   },
+   {
+    "name": "S2VT",
+    "where": "Table 6",
+    "cites": [
+     "64"
+    ],
+    "title": "Translating videos to natural language using deep recurrent neural networks"
+   },
+   {
+    "name": "FSE",
+    "where": "Table 6",
+    "cites": [
+     "77"
+    ],
+    "title": "Cross-modal and hierarchical modeling of video and text"
+   },
+   {
+    "name": "ClipBERT",
+    "where": "Table 6",
+    "cites": [
+     "32"
+    ],
+    "title": "Less is more: Clipbert for video-and-language learning via sparse sampling"
+   },
+   {
+    "name": "JSFusion",
+    "where": "Table 7",
+    "cites": [
+     "75"
+    ],
+    "title": "A joint sequence fusion model for video question answering and retrieval"
+   },
+   {
+    "name": "MEE",
+    "where": "Table 7",
+    "cites": [
+     "43"
+    ],
+    "title": "Learning a text-video embedding from incomplete and heterogeneous data"
+   },
+   {
+    "name": "CE",
+    "where": "Table 7",
+    "cites": [
+     "38"
+    ],
+    "title": "Use what you have: Video retrieval using representations from collaborative experts"
+   },
+   {
+    "name": "MMT (HowTo100M)",
+    "where": "Table 7",
+    "cites": [
+     "21"
+    ],
+    "title": "Multi-modal transformer for video retrieval"
+   },
+   {
+    "name": "SCANM",
+    "where": "Table 8",
+    "cites": [
+     "31"
+    ],
+    "title": "Stacked cross attention for image-text matching"
+   },
+   {
+    "name": "IMRAM",
+    "where": "Table 8",
+    "cites": [
+     "11"
+    ],
+    "title": "IMRAM: Iterative matching with recurrent attention memory for cross-modal image-text retrieval"
+   },
+   {
+    "name": "SGRAF",
+    "where": "Table 8",
+    "cites": [
+     "18"
+    ],
+    "title": "Similarity reasoning and filtration for image-text matching"
+   },
+   {
+    "name": "FSE",
+    "where": "Table 10",
+    "cites": [
+     "77"
+    ],
+    "title": "Cross-modal and hierarchical modeling of video and text"
+   },
+   {
+    "name": "CE",
+    "where": "Table 10",
+    "cites": [
+     "38"
+    ],
+    "title": "Use what you have: Video retrieval using representations from collaborative experts"
+   },
+   {
+    "name": "CLIPBERT",
+    "where": "Table 10",
+    "cites": [
+     "32"
+    ],
+    "title": "Less is more: Clipbert for video-and-language learning via sparse sampling"
+   },
+   {
+    "name": "MMT",
+    "where": "Table 10",
+    "cites": [
+     "21"
+    ],
+    "title": "Multi-modal transformer for video retrieval"
+   },
+   {
+    "name": "SupportSet",
+    "where": "Table 10",
+    "cites": [
+     "48"
+    ],
+    "title": "Support-set bottlenecks for video-text representation learning"
+   }
+  ],
+  "components": [
+   {
+    "name": "ViT weights trained on ImageNet-21k",
+    "evidence": "Following [6], we initialise the spatial attention weights in the space-time transformer model with ViT [19] weights trained on ImageNet-21k, and initialise the temporal attention weights to zero."
+   },
+   {
+    "name": "DistilBERT base-uncased",
+    "evidence": "The text encoder of all models, unless specified otherwise, is instantiated as DistilBERT base-uncased [56] pretrained on English Wikipedia and Toronto Book Corpus."
+   }
+  ],
+  "results": [
+   {
+    "where": "Table 4",
+    "dataset": "MSR-VTT",
+    "split": "1K-A",
+    "direction": "text-to-video",
+    "setting": "CC3M",
+    "R@1": "25.5",
+    "R@5": "54.5",
+    "R@10": "66.1"
+   },
+   {
+    "where": "Table 4",
+    "dataset": "MSR-VTT",
+    "split": "1K-A",
+    "direction": "text-to-video",
+    "setting": "CC3M,WV-2M",
+    "R@1": "31",
+    "R@5": "59.5",
+    "R@10": "70.5"
+   },
+   {
+    "where": "Table 4",
+    "dataset": "MSR-VTT",
+    "split": "1K-A",
+    "direction": "text-to-video",
+    "setting": "CC3M,WV-2M,COCO",
+    "R@1": "32.5",
+    "R@5": "61.5",
+    "R@10": "71.2"
+   },
+   {
+    "where": "Table 4",
+    "dataset": "MSR-VTT",
+    "split": "zero-shot",
+    "direction": "text-to-video",
+    "setting": "CC3M,WV-2M",
+    "R@1": "23.2",
+    "R@5": "44.6",
+    "R@10": "56.6"
+   },
+   {
+    "where": "Table 4",
+    "dataset": "MSR-VTT",
+    "split": "zero-shot",
+    "direction": "text-to-video",
+    "setting": "CC3M,WV-2M,COCO",
+    "R@1": "24.7",
+    "R@5": "46.9",
+    "R@10": "57.2"
+   },
+   {
+    "where": "Table 5",
+    "dataset": "MSVD",
+    "split": "test",
+    "direction": "text-to-video",
+    "setting": "",
+    "R@1": "33.7",
+    "R@5": "64.7",
+    "R@10": "76.3"
+   },
+   {
+    "where": "Table 6",
+    "dataset": "DiDeMo",
+    "split": "test",
+    "direction": "text-to-video",
+    "setting": "",
+    "R@1": "31",
+    "R@5": "59.8",
+    "R@10": "72.4"
+   },
+   {
+    "where": "Table 6",
+    "dataset": "DiDeMo",
+    "split": "test",
+    "direction": "text-to-video",
+    "setting": "GT prop.",
+    "R@1": "34.6",
+    "R@5": "65",
+    "R@10": "74.7"
+   },
+   {
+    "where": "Table 6",
+    "dataset": "DiDeMo",
+    "split": "zero-shot",
+    "direction": "text-to-video",
+    "setting": "",
+    "R@1": "21.1",
+    "R@5": "46",
+    "R@10": "56.2"
+   },
+   {
+    "where": "Table 6",
+    "dataset": "DiDeMo",
+    "split": "zero-shot",
+    "direction": "text-to-video",
+    "setting": "GT prop.",
+    "R@1": "20.2",
+    "R@5": "46.4",
+    "R@10": "58.5"
+   },
+   {
+    "where": "Table 7",
+    "dataset": "LSMDC",
+    "split": "test",
+    "direction": "text-to-video",
+    "setting": "",
+    "R@1": "15",
+    "R@5": "30.8",
+    "R@10": "40.3"
+   },
+   {
+    "where": "Table 8",
+    "dataset": "Flickr30K",
+    "split": "test",
+    "direction": "text-to-image",
+    "setting": "CC (3.0M)",
+    "R@1": "54.2",
+    "R@5": "83.2",
+    "R@10": "89.8"
+   },
+   {
+    "where": "Table 8",
+    "dataset": "Flickr30K",
+    "split": "test",
+    "direction": "text-to-image",
+    "setting": "CC,WV-2M (5.5M)",
+    "R@1": "61",
+    "R@5": "87.5",
+    "R@10": "92.7"
+   },
+   {
+    "where": "Table 10",
+    "dataset": "ActivityNet",
+    "split": "val1k",
+    "direction": "text-to-video",
+    "setting": "CC,WebVid-2M",
+    "R@1": "28.8",
+    "R@5": "60.9",
+    "R@10": ""
+   }
+  ]
+ },
+ "raw": {
+  "proposed_method": {
+   "name": "Frozen in Time",
+   "aliases": [
+    "dual encoder architecture"
+   ]
+  },
+  "builds_on": [
+   {
+    "name": "ViT and Timesformer",
+    "evidence": "Our model is an adaptation and extension of the recent ViT and Timesformer architectures, and consists of attention in both space and time."
+   },
+   {
+    "name": "Divided Space-Time attention",
+    "evidence": "We make a minor modification to the Divided Space-Time attention introduced by [6], by replacing the residual connection between the block input and the temporal attention output with a residual connection between the block input and the spatial attention output"
+   }
+  ],
+  "compared_with": [
+   {
+    "name": "JSFusion",
+    "where": "Table 4"
+   },
+   {
+    "name": "HT MIL-NCE",
+    "where": "Table 4"
+   },
+   {
+    "name": "ActBERT",
+    "where": "Table 4"
+   },
+   {
+    "name": "HERO",
+    "where": "Table 4"
+   },
+   {
+    "name": "VidTranslate",
+    "where": "Table 4"
+   },
+   {
+    "name": "NoiseEst.",
+    "where": "Table 4"
+   },
+   {
+    "name": "CE",
+    "where": "Table 4"
+   },
+   {
+    "name": "UniVL",
+    "where": "Table 4"
+   },
+   {
+    "name": "ClipBERT",
+    "where": "Table 4"
+   },
+   {
+    "name": "AVLnet",
+    "where": "Table 4"
+   },
+   {
+    "name": "MMT",
+    "where": "Table 4"
+   },
+   {
+    "name": "T2VLAD",
+    "where": "Table 4"
+   },
+   {
+    "name": "Support Set",
+    "where": "Table 4"
+   },
+   {
+    "name": "VSE",
+    "where": "Table 5"
+   },
+   {
+    "name": "VSE++",
+    "where": "Table 5"
+   },
+   {
+    "name": "Multi. Cues",
+    "where": "Table 5"
+   },
+   {
+    "name": "S2VT",
+    "where": "Table 6"
+   },
+   {
+    "name": "FSE",
+    "where": "Table 6"
+   },
+   {
+    "name": "ClipBERT",
+    "where": "Table 6"
+   },
+   {
+    "name": "JSFusion",
+    "where": "Table 7"
+   },
+   {
+    "name": "MEE",
+    "where": "Table 7"
+   },
+   {
+    "name": "CE",
+    "where": "Table 7"
+   },
+   {
+    "name": "MMT (HowTo100M)",
+    "where": "Table 7"
+   },
+   {
+    "name": "SCANM",
+    "where": "Table 8"
+   },
+   {
+    "name": "IMRAM",
+    "where": "Table 8"
+   },
+   {
+    "name": "SGRAF",
+    "where": "Table 8"
+   },
+   {
+    "name": "FSE",
+    "where": "Table 10"
+   },
+   {
+    "name": "CE",
+    "where": "Table 10"
+   },
+   {
+    "name": "CLIPBERT",
+    "where": "Table 10"
+   },
+   {
+    "name": "MMT",
+    "where": "Table 10"
+   },
+   {
+    "name": "SupportSet",
+    "where": "Table 10"
+   }
+  ],
+  "components": [
+   {
+    "name": "ViT weights trained on ImageNet-21k",
+    "evidence": "Following [6], we initialise the spatial attention weights in the space-time transformer model with ViT [19] weights trained on ImageNet-21k, and initialise the temporal attention weights to zero."
+   },
+   {
+    "name": "DistilBERT base-uncased",
+    "evidence": "The text encoder of all models, unless specified otherwise, is instantiated as DistilBERT base-uncased [56] pretrained on English Wikipedia and Toronto Book Corpus."
+   }
+  ],
+  "results": [
+   {
+    "where": "Table 4",
+    "dataset": "MSR-VTT",
+    "split": "1K-A",
+    "direction": "text-to-video",
+    "setting": "CC3M",
+    "R@1": 25.5,
+    "R@5": 54.5,
+    "R@10": 66.1
+   },
+   {
+    "where": "Table 4",
+    "dataset": "MSR-VTT",
+    "split": "1K-A",
+    "direction": "text-to-video",
+    "setting": "CC3M,WV-2M",
+    "R@1": 31.0,
+    "R@5": 59.5,
+    "R@10": 70.5
+   },
+   {
+    "where": "Table 4",
+    "dataset": "MSR-VTT",
+    "split": "1K-A",
+    "direction": "text-to-video",
+    "setting": "CC3M,WV-2M,COCO",
+    "R@1": 32.5,
+    "R@5": 61.5,
+    "R@10": 71.2
+   },
+   {
+    "where": "Table 4",
+    "dataset": "MSR-VTT",
+    "split": "zero-shot",
+    "direction": "text-to-video",
+    "setting": "CC3M,WV-2M",
+    "R@1": 23.2,
+    "R@5": 44.6,
+    "R@10": 56.6
+   },
+   {
+    "where": "Table 4",
+    "dataset": "MSR-VTT",
+    "split": "zero-shot",
+    "direction": "text-to-video",
+    "setting": "CC3M,WV-2M,COCO",
+    "R@1": 24.7,
+    "R@5": 46.9,
+    "R@10": 57.2
+   },
+   {
+    "where": "Table 5",
+    "dataset": "MSVD",
+    "split": "test",
+    "direction": "text-to-video",
+    "setting": "",
+    "R@1": 33.7,
+    "R@5": 64.7,
+    "R@10": 76.3
+   },
+   {
+    "where": "Table 6",
+    "dataset": "DiDeMo",
+    "split": "test",
+    "direction": "text-to-video",
+    "setting": "",
+    "R@1": 31.0,
+    "R@5": 59.8,
+    "R@10": 72.4
+   },
+   {
+    "where": "Table 6",
+    "dataset": "DiDeMo",
+    "split": "test",
+    "direction": "text-to-video",
+    "setting": "GT prop.",
+    "R@1": 34.6,
+    "R@5": 65.0,
+    "R@10": 74.7
+   },
+   {
+    "where": "Table 6",
+    "dataset": "DiDeMo",
+    "split": "zero-shot",
+    "direction": "text-to-video",
+    "setting": "",
+    "R@1": 21.1,
+    "R@5": 46.0,
+    "R@10": 56.2
+   },
+   {
+    "where": "Table 6",
+    "dataset": "DiDeMo",
+    "split": "zero-shot",
+    "direction": "text-to-video",
+    "setting": "GT prop.",
+    "R@1": 20.2,
+    "R@5": 46.4,
+    "R@10": 58.5
+   },
+   {
+    "where": "Table 7",
+    "dataset": "LSMDC",
+    "split": "test",
+    "direction": "text-to-video",
+    "setting": "",
+    "R@1": 15.0,
+    "R@5": 30.8,
+    "R@10": 40.3
+   },
+   {
+    "where": "Table 8",
+    "dataset": "Flickr30K",
+    "split": "test",
+    "direction": "text-to-image",
+    "setting": "CC (3.0M)",
+    "R@1": 54.2,
+    "R@5": 83.2,
+    "R@10": 89.8
+   },
+   {
+    "where": "Table 8",
+    "dataset": "Flickr30K",
+    "split": "test",
+    "direction": "text-to-image",
+    "setting": "CC,WV-2M (5.5M)",
+    "R@1": 61.0,
+    "R@5": 87.5,
+    "R@10": 92.7
+   },
+   {
+    "where": "Table 10",
+    "dataset": "ActivityNet",
+    "split": "val1k",
+    "direction": "text-to-video",
+    "setting": "CC,WebVid-2M",
+    "R@1": 28.8,
+    "R@5": 60.9,
+    "R@10": null
+   }
+  ]
+ },
+ "blanked": [],
+ "bib_entries": 80,
+ "retries": 0,
+ "output_tokens": 1795
+}

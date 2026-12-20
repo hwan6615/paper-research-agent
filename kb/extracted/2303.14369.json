@@ -1,0 +1,356 @@
+{
+ "data": {
+  "proposed_method": {
+   "name": "Hierarchical Banzhaf Interaction",
+   "aliases": [
+    "HBI"
+   ]
+  },
+  "builds_on": [
+   {
+    "name": "CLIP",
+    "evidence": "For text-video retrieval, we utilize the CLIP (ViT-B/32) [45] as the pre-trained model.",
+    "cites": [
+     "37"
+    ],
+    "title": "Clip4clip: An empirical study of clip for end to end video clip retrieval and captioning"
+   },
+   {
+    "name": "Cooperative Game Theory",
+    "evidence": "In this paper, we creatively model video-text as game players with multivariate cooperative game theory to wisely handle the uncertainty during fine-grained semantic interaction with diverse granularity, flexible combination, and vague intensity.",
+    "cites": [],
+    "title": null
+   }
+  ],
+  "compared_with": [
+   {
+    "name": "MMT",
+    "where": "Table 2",
+    "cites": [
+     "19"
+    ],
+    "title": "Multi-modal transformer for video retrieval"
+   },
+   {
+    "name": "T2VLAD",
+    "where": "Table 2",
+    "cites": [
+     "52"
+    ],
+    "title": "T2vlad: Global-local sequence alignment for text-video retrieval"
+   },
+   {
+    "name": "Support-Set",
+    "where": "Table 2",
+    "cites": [
+     "42"
+    ],
+    "title": "Support-set bottlenecks for video-text representation learning"
+   },
+   {
+    "name": "CLIP4Clip",
+    "where": "Table 2",
+    "cites": [
+     "37"
+    ],
+    "title": "Clip4clip: An empirical study of clip for end to end video clip retrieval and captioning"
+   },
+   {
+    "name": "EMCL-Net",
+    "where": "Table 2",
+    "cites": [
+     "23"
+    ],
+    "title": "Expectation-maximization contrastive learning for compact video-and-language representations"
+   },
+   {
+    "name": "X-Pool",
+    "where": "Table 2",
+    "cites": [
+     "20"
+    ],
+    "title": "X-pool: Cross-modal language-video attention for text-video retrieval"
+   },
+   {
+    "name": "TS2-Net",
+    "where": "Table 2",
+    "cites": [
+     "36"
+    ],
+    "title": "Ts2-net: Token shift and selection transformer for text-video retrieval"
+   },
+   {
+    "name": "ClipBERT",
+    "where": "Table 2",
+    "cites": [
+     "28"
+    ],
+    "title": "Less is more: Clipbert for video-and-language learning via sparse sampling"
+   },
+   {
+    "name": "HSE",
+    "where": "Table 2",
+    "cites": [
+     "66"
+    ],
+    "title": "Cross-modal and hierarchical modeling of video and text"
+   },
+   {
+    "name": "FSE",
+    "where": "Table 2",
+    "cites": [
+     "66"
+    ],
+    "title": "Cross-modal and hierarchical modeling of video and text"
+   },
+   {
+    "name": "S2VT",
+    "where": "Table 2",
+    "cites": [
+     "50"
+    ],
+    "title": "Translating videos to natural language using deep recurrent neural networks"
+   },
+   {
+    "name": "CE",
+    "where": "Table 2",
+    "cites": [
+     "35"
+    ],
+    "title": "Use what you have: Video retrieval using representations from collaborative experts"
+   },
+   {
+    "name": "TT-CE",
+    "where": "Table 2",
+    "cites": [
+     "13"
+    ],
+    "title": "Teachtext: Crossmodal generalized distillation for text-video retrieval"
+   },
+   {
+    "name": "Frozen",
+    "where": "Table 2",
+    "cites": [
+     "3"
+    ],
+    "title": "Frozen in time: A joint video and image encoder for end-to-end retrieval"
+   }
+  ],
+  "components": [
+   {
+    "name": "CLIP (ViT-B/32)",
+    "evidence": "For text-video retrieval, we utilize the CLIP (ViT-B/32) [45] as the pre-trained model."
+   }
+  ],
+  "results": [
+   {
+    "where": "Table 2",
+    "dataset": "MSRVTT",
+    "split": "1K-A testing split",
+    "direction": "text-to-video retrieval",
+    "setting": "",
+    "R@1": "48.6",
+    "R@5": "74.6",
+    "R@10": "83.4"
+   },
+   {
+    "where": "Table 2",
+    "dataset": "MSRVTT",
+    "split": "1K-A testing split",
+    "direction": "video-to-text retrieval",
+    "setting": "",
+    "R@1": "46.8",
+    "R@5": "74.3",
+    "R@10": "84.3"
+   },
+   {
+    "where": "Table 2",
+    "dataset": "ActivityNet Captions",
+    "split": "5K val1 split",
+    "direction": "text-to-video retrieval",
+    "setting": "",
+    "R@1": "42.2",
+    "R@5": "73",
+    "R@10": "84.6"
+   },
+   {
+    "where": "Table 2",
+    "dataset": "ActivityNet Captions",
+    "split": "5K val1 split",
+    "direction": "video-to-text retrieval",
+    "setting": "",
+    "R@1": "42.4",
+    "R@5": "73",
+    "R@10": "86"
+   },
+   {
+    "where": "Table 2",
+    "dataset": "DiDeMo",
+    "split": "",
+    "direction": "text-to-video retrieval",
+    "setting": "",
+    "R@1": "46.9",
+    "R@5": "74.9",
+    "R@10": "82.7"
+   },
+   {
+    "where": "Table 2",
+    "dataset": "DiDeMo",
+    "split": "",
+    "direction": "video-to-text retrieval",
+    "setting": "",
+    "R@1": "46.2",
+    "R@5": "73",
+    "R@10": "82.7"
+   }
+  ]
+ },
+ "raw": {
+  "proposed_method": {
+   "name": "Hierarchical Banzhaf Interaction",
+   "aliases": [
+    "HBI"
+   ]
+  },
+  "builds_on": [
+   {
+    "name": "CLIP",
+    "evidence": "For text-video retrieval, we utilize the CLIP (ViT-B/32) [45] as the pre-trained model."
+   },
+   {
+    "name": "Cooperative Game Theory",
+    "evidence": "In this paper, we creatively model video-text as game players with multivariate cooperative game theory to wisely handle the uncertainty during fine-grained semantic interaction with diverse granularity, flexible combination, and vague intensity."
+   }
+  ],
+  "compared_with": [
+   {
+    "name": "MMT",
+    "where": "Table 2"
+   },
+   {
+    "name": "T2VLAD",
+    "where": "Table 2"
+   },
+   {
+    "name": "Support-Set",
+    "where": "Table 2"
+   },
+   {
+    "name": "CLIP4Clip",
+    "where": "Table 2"
+   },
+   {
+    "name": "EMCL-Net",
+    "where": "Table 2"
+   },
+   {
+    "name": "X-Pool",
+    "where": "Table 2"
+   },
+   {
+    "name": "TS2-Net",
+    "where": "Table 2"
+   },
+   {
+    "name": "ClipBERT",
+    "where": "Table 2"
+   },
+   {
+    "name": "HSE",
+    "where": "Table 2"
+   },
+   {
+    "name": "FSE",
+    "where": "Table 2"
+   },
+   {
+    "name": "S2VT",
+    "where": "Table 2"
+   },
+   {
+    "name": "CE",
+    "where": "Table 2"
+   },
+   {
+    "name": "TT-CE",
+    "where": "Table 2"
+   },
+   {
+    "name": "Frozen",
+    "where": "Table 2"
+   }
+  ],
+  "components": [
+   {
+    "name": "CLIP (ViT-B/32)",
+    "evidence": "For text-video retrieval, we utilize the CLIP (ViT-B/32) [45] as the pre-trained model."
+   }
+  ],
+  "results": [
+   {
+    "where": "Table 2",
+    "dataset": "MSRVTT",
+    "split": "1K-A testing split",
+    "direction": "text-to-video retrieval",
+    "setting": "",
+    "R@1": 48.6,
+    "R@5": 74.6,
+    "R@10": 83.4
+   },
+   {
+    "where": "Table 2",
+    "dataset": "MSRVTT",
+    "split": "1K-A testing split",
+    "direction": "video-to-text retrieval",
+    "setting": "",
+    "R@1": 46.8,
+    "R@5": 74.3,
+    "R@10": 84.3
+   },
+   {
+    "where": "Table 2",
+    "dataset": "ActivityNet Captions",
+    "split": "5K val1 split",
+    "direction": "text-to-video retrieval",
+    "setting": "",
+    "R@1": 42.2,
+    "R@5": 73.0,
+    "R@10": 84.6
+   },
+   {
+    "where": "Table 2",
+    "dataset": "ActivityNet Captions",
+    "split": "5K val1 split",
+    "direction": "video-to-text retrieval",
+    "setting": "",
+    "R@1": 42.4,
+    "R@5": 73.0,
+    "R@10": 86.0
+   },
+   {
+    "where": "Table 2",
+    "dataset": "DiDeMo",
+    "split": "",
+    "direction": "text-to-video retrieval",
+    "setting": "",
+    "R@1": 46.9,
+    "R@5": 74.9,
+    "R@10": 82.7
+   },
+   {
+    "where": "Table 2",
+    "dataset": "DiDeMo",
+    "split": "",
+    "direction": "video-to-text retrieval",
+    "setting": "",
+    "R@1": 46.2,
+    "R@5": 73.0,
+    "R@10": 82.7
+   }
+  ]
+ },
+ "blanked": [],
+ "bib_entries": 71,
+ "retries": 0,
+ "output_tokens": 1162
+}

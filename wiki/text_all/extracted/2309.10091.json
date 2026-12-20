@@ -1,0 +1,237 @@
+{
+ "proposed_method": {
+  "name": "UCoFiA",
+  "aliases": [
+   "Unified Coarse-to-Fine Alignment"
+  ]
+ },
+ "entities": [
+  {
+   "name": "CLIP",
+   "type": "Model",
+   "aliases": [
+    "Contrastive Language-Image Pretraining",
+    "WIT-trained CLIP"
+   ],
+   "facts": [
+    {
+     "text": "The model uses CLIP encoders to extract features for both text and video inputs.",
+     "evidence": "Section: Proposed method -> Text and Video Encoders"
+    },
+    {
+     "text": "The visual encoder is initialized with CLIP pre-trained weights using the ViT-B/32 architecture.",
+     "evidence": "Section: Notes -> Encoder Initialization"
+    }
+   ]
+  },
+  {
+   "name": "ViT",
+   "type": "Model",
+   "aliases": [
+    "Vision Transformer"
+   ],
+   "facts": [
+    {
+     "text": "The visual encoder leverages CLIP pre-trained weights specifically from the ViT-B/32 model.",
+     "evidence": "Section: Notes -> Encoder Initialization"
+    },
+    {
+     "text": "A backbone variant of UCoFiA uses ViT-16, achieving an R@1 score of 49.8% on MSR-VTT text-to-video retrieval.",
+     "evidence": "Table: Backbone Variants (MSR-VTT Text-to-video)"
+    }
+   ]
+  },
+  {
+   "name": "Cosine Similarity",
+   "type": "Method",
+   "aliases": [
+    "Cosine"
+   ],
+   "facts": [
+    {
+     "text": "Cosine similarity is used to compute cross-modal similarity for video-sentence, frame-sentence, and patch-word alignments.",
+     "evidence": "Section: Proposed method -> Coarse-to-fine Alignment Module"
+    }
+   ]
+  },
+  {
+   "name": "Sinkhorn-Knopp",
+   "type": "Method",
+   "aliases": [],
+   "facts": [
+    {
+     "text": "The Sinkhorn-Knopp algorithm is applied to normalize similarity scores across different granularity levels before summation.",
+     "evidence": "Section: Summary"
+    },
+    {
+     "text": "It is used during inference with the training query set to approximate test set distribution for computing video bias.",
+     "evidence": "Section: Notes -> Normalization Condition"
+    }
+   ]
+  },
+  {
+   "name": "MSR-VTT",
+   "type": "Dataset",
+   "aliases": [],
+   "facts": [
+    {
+     "text": "The model is trained on 9,000 videos from MSR-VTT and achieves an R@1 of 49.4% in text-to-video retrieval.",
+     "evidence": "Table: Text-to-video Retrieval"
+    },
+    {
+     "text": "For MSR-VTT, 12 frames are sampled per video during inference.",
+     "evidence": "Section: Notes -> Frame Sampling"
+    }
+   ]
+  },
+  {
+   "name": "ActivityNet",
+   "type": "Dataset",
+   "aliases": [
+    "ActivityNet Captions"
+   ],
+   "facts": [
+    {
+     "text": "The model is trained on 10,000 videos from ActivityNet and achieves an R@1 of 45.7% in paragraph-to-video retrieval.",
+     "evidence": "Table: Text-to-video Retrieval"
+    },
+    {
+     "text": "For ActivityNet, 64 frames are sampled per video during inference.",
+     "evidence": "Section: Notes -> Frame Sampling"
+    }
+   ]
+  },
+  {
+   "name": "DiDeMo",
+   "type": "Dataset",
+   "aliases": [],
+   "facts": [
+    {
+     "text": "The model is trained on 8,395 videos from DiDeMo and achieves an R@1 of 46.5% in paragraph-to-video retrieval.",
+     "evidence": "Table: Text-to-video Retrieval"
+    },
+    {
+     "text": "For DiDeMo, 64 frames are sampled per video during inference.",
+     "evidence": "Section: Notes -> Frame Sampling"
+    }
+   ]
+  },
+  {
+   "name": "MSVD",
+   "type": "Dataset",
+   "aliases": [
+    "MSVC"
+   ],
+   "facts": [
+    {
+     "text": "The model is trained on 1,200 videos from MSVD and achieves an R@1 of 47.4% in text-to-video retrieval.",
+     "evidence": "Table: Text-to-video Retrieval"
+    },
+    {
+     "text": "For MSVD, 12 frames are sampled per video during inference.",
+     "evidence": "Section: Notes -> Frame Sampling"
+    }
+   ]
+  },
+  {
+   "name": "VATEX",
+   "type": "Dataset",
+   "aliases": [],
+   "facts": [
+    {
+     "text": "The model is trained on 25,991 videos from VATEX and achieves an R@1 of 61.1% in text-to-video retrieval.",
+     "evidence": "Table: Text-to-video Retrieval"
+    },
+    {
+     "text": "For VATEX, 12 frames are sampled per video during inference.",
+     "evidence": "Section: Notes -> Frame Sampling"
+    }
+   ]
+  },
+  {
+   "name": "R@1",
+   "type": "Metric",
+   "aliases": [
+    "Recall at rank 1"
+   ],
+   "facts": [
+    {
+     "text": "UCoFiA achieves an R@1 of 49.4% on MSR-VTT text-to-video retrieval.",
+     "evidence": "Table: Text-to-video Retrieval"
+    },
+    {
+     "text": "UCoFiA achieves an R@1 of 47.1% on MSR-VTT video-to-text retrieval.",
+     "evidence": "Table: Video-to-text Retrieval"
+    }
+   ]
+  },
+  {
+   "name": "R@5",
+   "type": "Metric",
+   "aliases": [
+    "Recall at rank 5"
+   ],
+   "facts": [
+    {
+     "text": "UCoFiA achieves an R@5 of 72.1% on MSR-VTT text-to-video retrieval.",
+     "evidence": "Table: Additional Metrics and Settings (MSR-VTT Text-to-video)"
+    },
+    {
+     "text": "UCoFiA achieves an R@5 of 76.6% on ActivityNet video-to-text retrieval.",
+     "evidence": "Table: Additional Metrics and Settings (ActivityNet Video-to-text)"
+    }
+   ]
+  },
+  {
+   "name": "R@10",
+   "type": "Metric",
+   "aliases": [
+    "Recall at rank 10"
+   ],
+   "facts": [
+    {
+     "text": "UCoFiA achieves an R@10 of 83.5% on MSR-VTT text-to-video retrieval.",
+     "evidence": "Table: Additional Metrics and Settings (MSR-VTT Text-to-video)"
+    },
+    {
+     "text": "UCoFiA achieves an R@10 of 86.6% on ActivityNet video-to-text retrieval.",
+     "evidence": "Table: Additional Metrics and Settings (ActivityNet Video-to-text)"
+    }
+   ]
+  },
+  {
+   "name": "MdR",
+   "type": "Metric",
+   "aliases": [
+    "Median Rank"
+   ],
+   "facts": [
+    {
+     "text": "UCoFiA achieves an MdR of 2.0 on MSR-VTT text-to-video retrieval.",
+     "evidence": "Table: Additional Metrics and Settings (MSR-VTT Text-to-video)"
+    },
+    {
+     "text": "UCoFiA achieves an MdR of 2.0 on ActivityNet video-to-text retrieval.",
+     "evidence": "Table: Additional Metrics and Settings (ActivityNet Video-to-text)"
+    }
+   ]
+  },
+  {
+   "name": "MnR",
+   "type": "Metric",
+   "aliases": [
+    "Mean Rank"
+   ],
+   "facts": [
+    {
+     "text": "UCoFiA achieves an MnR of 12.9 on MSR-VTT text-to-video retrieval.",
+     "evidence": "Table: Additional Metrics and Settings (MSR-VTT Text-to-video)"
+    },
+    {
+     "text": "UCoFiA achieves an MnR of 6.4 on ActivityNet video-to-text retrieval.",
+     "evidence": "Table: Additional Metrics and Settings (ActivityNet Video-to-text)"
+    }
+   ]
+  }
+ ]
+}

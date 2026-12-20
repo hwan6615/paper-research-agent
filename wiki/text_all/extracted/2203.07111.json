@@ -1,0 +1,319 @@
+{
+ "proposed_method": {
+  "name": "Disentangled Representation",
+  "aliases": [
+   "WTI + CDCR"
+  ]
+ },
+ "entities": [
+  {
+   "name": "CLIP",
+   "type": "Model",
+   "aliases": [
+    "Contrastive Language-Image Pretraining",
+    "WIT-trained CLIP"
+   ],
+   "facts": [
+    {
+     "text": "The method utilizes a Bi-Encoder architecture initialized from CLIP.",
+     "evidence": "Proposed method section: 'The method utilizes a Bi-Encoder architecture initialized from CLIP.'"
+    },
+    {
+     "text": "CLIP is used as the training data source for all benchmarks listed in the results tables.",
+     "evidence": "Results tables (MSR-VTT, MSVD, VATEX, LSMDC, ActivityNet, DiDeMo): 'Training Data: CLIP [35]'"
+    },
+    {
+     "text": "The paper cites CLIP as reference [35].",
+     "evidence": "Results tables: 'CLIP [35]'"
+    }
+   ]
+  },
+  {
+   "name": "BERT",
+   "type": "Model",
+   "aliases": [],
+   "facts": [
+    {
+     "text": "The text encoder uses BERT-BASE.",
+     "evidence": "Proposed method section: 'The text encoder uses BERT-BASE...'"
+    }
+   ]
+  },
+  {
+   "name": "ViT",
+   "type": "Model",
+   "aliases": [
+    "Vision Transformer"
+   ],
+   "facts": [
+    {
+     "text": "The video encoder uses ViT-based networks.",
+     "evidence": "Proposed method section: '...and the video encoder uses ViT-based networks.'"
+    },
+    {
+     "text": "Specific configurations include ViT-B/16 and ViT-B/32 in the results tables.",
+     "evidence": "Results tables (MSR-VTT, MSVD, VATEX, LSMDC, ActivityNet, DiDeMo): Columns 'Setting' list 'WTI + ViT-B/16', 'WTI + ViT-B/32', etc."
+    }
+   ]
+  },
+  {
+   "name": "InfoNCE",
+   "type": "Method",
+   "aliases": [
+    "OT loss"
+   ],
+   "facts": [
+    {
+     "text": "The CDCR loss is added to the InfoNCE loss during training.",
+     "evidence": "Proposed method section: 'The CDCR loss is added to the InfoNCE loss during training.'"
+    }
+   ]
+  },
+  {
+   "name": "MSR-VTT",
+   "type": "Dataset",
+   "aliases": [],
+   "facts": [
+    {
+     "text": "The model achieves 53.3% Text to Video R@1 on the 1k-A test split.",
+     "evidence": "MSR-VTT Results Table: 'Ours | WTI + ViT-B/16 + QB-Norm | ... | 53.3 | ... | CLIP [35] | 1k-A (9,000 videos train, 1,000 test)'"
+    },
+    {
+     "text": "The dataset is split into 9,000 training videos and 1,000 test videos.",
+     "evidence": "MSR-VTT Results Table: '1k-A (9,000 videos train, 1,000 test)'"
+    }
+   ]
+  },
+  {
+   "name": "MSVD",
+   "type": "Dataset",
+   "aliases": [
+    "MSVC"
+   ],
+   "facts": [
+    {
+     "text": "The model achieves 50.0% Text to Video R@1 on the Split set.",
+     "evidence": "MSVD Results Table: 'Ours | WTI + ViT-B/16 | ... | 50.0 | ... | CLIP [35] | Split set (1200 train, 100 val, 670 test)'"
+    },
+    {
+     "text": "The dataset is split into 1200 training, 100 validation, and 670 test videos.",
+     "evidence": "MSVD Results Table: 'Split set (1200 train, 100 val, 670 test)'"
+    }
+   ]
+  },
+  {
+   "name": "VATEX",
+   "type": "Dataset",
+   "aliases": [],
+   "facts": [
+    {
+     "text": "The model achieves 65.7% Text to Video R@1 on the Split set.",
+     "evidence": "VATEX Results Table: 'Ours | WTI + ViT-B/16 | ... | 65.7 | ... | CLIP [35] | Split set (25,991 train, 1500 val, 1500 test)'"
+    },
+    {
+     "text": "The dataset is split into 25,991 training, 1500 validation, and 1500 test videos.",
+     "evidence": "VATEX Results Table: 'Split set (25,991 train, 1500 val, 1500 test)'"
+    }
+   ]
+  },
+  {
+   "name": "LSMDC",
+   "type": "Dataset",
+   "aliases": [
+    "MSVC"
+   ],
+   "facts": [
+    {
+     "text": "The model achieves 26.5% Text to Video R@1 on the Split set.",
+     "evidence": "LSMDC Results Table: 'Ours | WTI + ViT-B/16 | ... | 26.5 | ... | CLIP [35] | Split set (109,673 train, 7,408 val, 1,000 test)'"
+    },
+    {
+     "text": "The dataset is split into 109,673 training, 7,408 validation, and 1,000 test videos.",
+     "evidence": "LSMDC Results Table: 'Split set (109,673 train, 7,408 val, 1,000 test)'"
+    }
+   ]
+  },
+  {
+   "name": "ActivityNet",
+   "type": "Dataset",
+   "aliases": [],
+   "facts": [
+    {
+     "text": "The model achieves 46.2% Text to Video R@1 on the val1 split.",
+     "evidence": "ActivityNet Results Table: 'Ours | WTI + ViT-B/16 | ... | 46.2 | ... | CLIP [35] | val1 split (concatenated descriptions)'"
+    },
+    {
+     "text": "The test split uses concatenated descriptions.",
+     "evidence": "ActivityNet Results Table: 'val1 split (concatenated descriptions)'"
+    }
+   ]
+  },
+  {
+   "name": "DiDeMo",
+   "type": "Dataset",
+   "aliases": [],
+   "facts": [
+    {
+     "text": "The model achieves 49.0% Text to Video R@1 when all sentences are concatenated into a single query.",
+     "evidence": "DiDeMo Results Table: 'Ours | WTI + ViT-B/16 | ... | 49.0 | ... | CLIP [35] | All sentences concatenated into single query'"
+    },
+    {
+     "text": "The evaluation setting concatenates all sentences into a single query.",
+     "evidence": "DiDeMo Results Table: 'All sentences concatenated into single query'"
+    }
+   ]
+  },
+  {
+   "name": "R@1",
+   "type": "Metric",
+   "aliases": [
+    "Recall at rank 1"
+   ],
+   "facts": [
+    {
+     "text": "The best model achieves 53.3% on MSR-VTT for Text to Video R@1.",
+     "evidence": "MSR-VTT Results Table: 'Text -> Video R@1 | 53.3'"
+    },
+    {
+     "text": "The metric is used to evaluate performance across all six benchmarks in the paper.",
+     "evidence": "Results tables (MSR-VTT, MSVD, VATEX, LSMDC, ActivityNet, DiDeMo): Column 'Text -> Video R@1'"
+    }
+   ]
+  },
+  {
+   "name": "R@5",
+   "type": "Metric",
+   "aliases": [
+    "Recall at rank 5"
+   ],
+   "facts": [
+    {
+     "text": "The best model achieves 80.3% on MSR-VTT for Text to Video R@5.",
+     "evidence": "MSR-VTT Results Table: 'Text -> Video R@5 | 80.3'"
+    }
+   ]
+  },
+  {
+   "name": "R@10",
+   "type": "Metric",
+   "aliases": [
+    "Recall at rank 10"
+   ],
+   "facts": [
+    {
+     "text": "The best model achieves 87.6% on MSR-VTT for Text to Video R@10.",
+     "evidence": "MSR-VTT Results Table: 'Text -> Video R@10 | 87.6'"
+    }
+   ]
+  },
+  {
+   "name": "MdR",
+   "type": "Metric",
+   "aliases": [
+    "Median Rank"
+   ],
+   "facts": [
+    {
+     "text": "The best model achieves 1.0 Median Rank on MSR-VTT for Text to Video.",
+     "evidence": "MSR-VTT Results Table: 'Text -> Video MdR | 1.0'"
+    },
+    {
+     "text": "The metric is reported for both Text to Video and Video to Text directions.",
+     "evidence": "Results tables (all): Columns 'Text -> Video MdR' and 'Video -> Text MdR'"
+    }
+   ]
+  },
+  {
+   "name": "CLIP4Clip",
+   "type": "Method",
+   "aliases": [],
+   "facts": [
+    {
+     "text": "CLIP4Clip is used as a baseline method in the results tables.",
+     "evidence": "Results tables (MSR-VTT, MSVD, VATEX, LSMDC, ActivityNet, DiDeMo): Row 'CLIP4Clip'"
+    },
+    {
+     "text": "On MSR-VTT, CLIP4Clip achieves 44.5% Text to Video R@1.",
+     "evidence": "MSR-VTT Results Table: 'CLIP4Clip | - | 44.5 | ...'"
+    }
+   ]
+  },
+  {
+   "name": "QB-Norm",
+   "type": "Method",
+   "aliases": [],
+   "facts": [
+    {
+     "text": "The best MSR-VTT model uses WTI + ViT-B/16 + QB-Norm.",
+     "evidence": "MSR-VTT Results Table: 'Ours | WTI + ViT-B/16 + QB-Norm'"
+    }
+   ]
+  },
+  {
+   "name": "CDCR",
+   "type": "Method",
+   "aliases": [
+    "Channel DeCorrelation Regularization"
+   ],
+   "facts": [
+    {
+     "text": "CDCR is a regularization term that minimizes redundancy between vector components.",
+     "evidence": "Proposed method section: '2. Channel DeCorrelation Regularization (CDCR): A regularization term that minimizes redundancy between the components of the compared vectors...'"
+    },
+    {
+     "text": "The CDCR loss is added to the InfoNCE loss during training.",
+     "evidence": "Proposed method section: 'The CDCR loss is added to the InfoNCE loss during training.'"
+    },
+    {
+     "text": "CDCR implicitly alleviates channel competition and reduces inter-channel redundancy.",
+     "evidence": "Notes section: 'The Channel DeCorrelation Regularization (CDCR) implicitly alleviates an overlooked channel competition and reduces inter-channel redundancy [[Methodology]].'"
+    }
+   ]
+  },
+  {
+   "name": "WTI",
+   "type": "Method",
+   "aliases": [
+    "Weighted Token-wise Interaction"
+   ],
+   "facts": [
+    {
+     "text": "WTI is a lightweight module that fully interacts with all sentence tokens and video frame tokens.",
+     "evidence": "Proposed method section: '1. Weighted Token-wise Interaction (WTI): A lightweight module that fully interacts with all sentence tokens and video frame tokens.'"
+    },
+    {
+     "text": "WTI decouples content by adaptively exploiting pair-wise correlations using learned weights.",
+     "evidence": "Proposed method section: 'It decouples content by adaptively exploiting pair-wise correlations using learned weights for text and video tokens...'"
+    },
+    {
+     "text": "The WTI module is designed to preserve fine-grained clues compared to single-vector interaction.",
+     "evidence": "Notes section: 'The Weighted Token-wise Interaction (WTI) module is designed to preserve more fine-grained clues compared to single-vector interaction...'"
+    }
+   ]
+  },
+  {
+   "name": "Adam",
+   "type": "Method",
+   "aliases": [],
+   "facts": [
+    {
+     "text": "The paper mentions Adam as a method, though specific usage details are not in the provided text.",
+     "evidence": "Existing pages list: 'Adam (Method); aliases:'"
+    }
+   ]
+  },
+  {
+   "name": "InfoNCE",
+   "type": "Method",
+   "aliases": [
+    "OT loss"
+   ],
+   "facts": [
+    {
+     "text": "The CDCR loss is added to the InfoNCE loss during training.",
+     "evidence": "Proposed method section: 'The CDCR loss is added to the InfoNCE loss during training.'"
+    }
+   ]
+  }
+ ]
+}

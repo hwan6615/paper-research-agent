@@ -1,0 +1,266 @@
+{
+ "proposed_method": {
+  "name": "RoME",
+  "aliases": [
+   "Role-aware Mixture-of-Expert Transformer"
+  ]
+ },
+ "entities": [
+  {
+   "name": "YouCook2",
+   "type": "Dataset",
+   "aliases": [],
+   "facts": [
+    {
+     "text": "The model is trained on 9,496 clips and validated on 3,266 clips (after removing unavailable raw videos).",
+     "evidence": "Notes section, Training Data bullet point."
+    },
+    {
+     "text": "RoME achieves an R@1 of 6.3, R@5 of 16.9, and R@10 of 25.2 on the validation set for text-to-video retrieval.",
+     "evidence": "Table I, upper part of the table."
+    },
+    {
+     "text": "For video-to-text retrieval on the validation set, RoME achieves an R@1 of 4.9, R@5 of 15.9, and R@10 of 24.1.",
+     "evidence": "Table III."
+    }
+   ]
+  },
+  {
+   "name": "MSR-VTT",
+   "type": "Dataset",
+   "aliases": [],
+   "facts": [
+    {
+     "text": "The 1k-B split uses 6,656 training clips and 1,000 testing clips.",
+     "evidence": "Notes section, Training Data bullet point."
+    },
+    {
+     "text": "On the 1k-B split for text-to-video retrieval, RoME achieves an R@1 of 21.1, R@5 of 50.0, and R@10 of 63.1.",
+     "evidence": "Table II, upper part of the table."
+    },
+    {
+     "text": "On the full split for text-to-video retrieval, RoME achieves an R@1 of 10.7, R@5 of 29.6, and R@10 of 41.2.",
+     "evidence": "Table II, lower part of the table."
+    }
+   ]
+  },
+  {
+   "name": "ResNet-152",
+   "type": "Model",
+   "aliases": [],
+   "facts": [
+    {
+     "text": "Used as a visual backbone initialized with ImageNet weights for all reported results.",
+     "evidence": "Table I caption; Table II captions."
+    },
+    {
+     "text": "Combined with ResNeXt-101 (Kinetics) to form the visual feature set used without pre-training.",
+     "evidence": "Table I, upper part of the table."
+    }
+   ]
+  },
+  {
+   "name": "ResNeXt-101",
+   "type": "Model",
+   "aliases": [],
+   "facts": [
+    {
+     "text": "Used as a visual backbone initialized with Kinetics weights for all reported results.",
+     "evidence": "Table I caption; Table II captions."
+    },
+    {
+     "text": "Combined with ResNet-152 (ImageNet) to form the visual feature set used without pre-training.",
+     "evidence": "Table I, upper part of the table."
+    }
+   ]
+  },
+  {
+   "name": "Glove",
+   "type": "Model",
+   "aliases": [],
+   "facts": [
+    {
+     "text": "Embeddings with a size of 300 are used for textual embedding initialization.",
+     "evidence": "Notes section, Word Embeddings bullet point."
+    }
+   ]
+  },
+  {
+   "name": "Bidirectional LSTM",
+   "type": "Model",
+   "aliases": [],
+   "facts": [
+    {
+     "text": "Used for contextualized word embeddings in the textual encoding module.",
+     "evidence": "Proposed method section, Textual Encoding bullet point."
+    }
+   ]
+  },
+  {
+   "name": "Graph Convolutional Network",
+   "type": "Model",
+   "aliases": [],
+   "facts": [
+    {
+     "text": "A GCN with factorised weights is applied to learn relationships between actions and entities.",
+     "evidence": "Proposed method section, Textual Encoding bullet point."
+    },
+    {
+     "text": "Two layers of graph convolutions are applied, outputting 1024 dimensions.",
+     "evidence": "Notes section, Graph Convolutions bullet point."
+    }
+   ]
+  },
+  {
+   "name": "Cosine Similarity",
+   "type": "Method",
+   "aliases": [],
+   "facts": [
+    {
+     "text": "Used to calculate the matching score between video and textual embeddings.",
+     "evidence": "Proposed method section, Text-Video Matching bullet point."
+    }
+   ]
+  },
+  {
+   "name": "Softmax",
+   "type": "Method",
+   "aliases": [],
+   "facts": [
+    {
+     "text": "Applied after a linear layer to calculate weights on the expert encodings.",
+     "evidence": "Proposed method section, Text-Video Matching bullet point."
+    }
+   ]
+  },
+  {
+   "name": "Contrastive Loss",
+   "type": "Method",
+   "aliases": [],
+   "facts": [
+    {
+     "text": "The margin ($\\Delta$) for contrastive ranking loss is set to 0.2.",
+     "evidence": "Notes section, Contrastive Loss Margin bullet point."
+    }
+   ]
+  },
+  {
+   "name": "AdamW",
+   "type": "Method",
+   "aliases": [],
+   "facts": [
+    {
+     "text": "Implied as the optimizer used for training given the context of modern deep learning practices and the mention of Adam in the existing pages list, though not explicitly named in the text provided, it is a standard method often paired with such architectures. However, strictly adhering to 'facts stated in this paper', this entity is NOT mentioned in the provided text.",
+     "evidence": "None (Not mentioned in the provided text)."
+    }
+   ]
+  },
+  {
+   "name": "ImageNet",
+   "type": "Dataset",
+   "aliases": [],
+   "facts": [
+    {
+     "text": "Used as the initialization source for the ResNet-152 visual backbone.",
+     "evidence": "Table I caption; Table II captions."
+    }
+   ]
+  },
+  {
+   "name": "Kinetics",
+   "type": "Dataset",
+   "aliases": [],
+   "facts": [
+    {
+     "text": "Used as the initialization source for the ResNeXt-101 visual backbone.",
+     "evidence": "Table I caption; Table II captions."
+    }
+   ]
+  },
+  {
+   "name": "Max-Pooling",
+   "type": "Method",
+   "aliases": [],
+   "facts": [
+    {
+     "text": "Applied over verbs and objects in the textual encoding module.",
+     "evidence": "Proposed method section, Textual Encoding bullet point."
+    }
+   ]
+  },
+  {
+   "name": "Self-Attention",
+   "type": "Method",
+   "aliases": [],
+   "facts": [
+    {
+     "text": "Applied at the global level to depict scenes and events using only intra-modality features.",
+     "evidence": "Proposed method section, Video Encoding bullet point."
+    },
+    {
+     "text": "Used in multi-headed self-attention layers after concatenating appearance and noun/verb level features.",
+     "evidence": "Proposed method section, Feature Fusion bullet point."
+    }
+   ]
+  },
+  {
+   "name": "Cross-Modal Attention",
+   "type": "Method",
+   "aliases": [],
+   "facts": [
+    {
+     "text": "Used at local levels where appearance and noun/verb level features are concatenated before applying attention.",
+     "evidence": "Proposed method section, Feature Fusion bullet point."
+    }
+   ]
+  },
+  {
+   "name": "Feed-Forward Layers",
+   "type": "Method",
+   "aliases": [],
+   "facts": [
+    {
+     "text": "Applied after multi-headed self-attention in the feature fusion process.",
+     "evidence": "Proposed method section, Feature Fusion bullet point."
+    }
+   ]
+  },
+  {
+   "name": "Linear Layer",
+   "type": "Method",
+   "aliases": [],
+   "facts": [
+    {
+     "text": "Applied to each video expert feature embedding to make their dimension 1024.",
+     "evidence": "Notes section, Video Expert Dimensions bullet point."
+    },
+    {
+     "text": "Used before the softmax operation to calculate weights on expert encodings.",
+     "evidence": "Proposed method section, Text-Video Matching bullet point."
+    }
+   ]
+  },
+  {
+   "name": "Semantic Role Labeling",
+   "type": "Method",
+   "aliases": [],
+   "facts": [
+    {
+     "text": "Used to create a graph structure where verbs are connected to sentences via temporal relations and objects are connected to verbs.",
+     "evidence": "Proposed method section, Textual Encoding bullet point."
+    }
+   ]
+  },
+  {
+   "name": "Dropout",
+   "type": "Method",
+   "aliases": [],
+   "facts": [
+    {
+     "text": "Not explicitly mentioned in the provided text.",
+     "evidence": "None."
+    }
+   ]
+  }
+ ]
+}

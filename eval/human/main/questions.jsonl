@@ -1,0 +1,30 @@
+{"id": "m01", "type": "relation", "question": "Which papers compare against TeachText?"}
+{"id": "m02", "type": "relation", "question": "Which papers compare against HERO?"}
+{"id": "m03", "type": "relation", "question": "Which papers compare against CLIP2Video?"}
+{"id": "m04", "type": "relation", "question": "Which papers compare against X-Pool?"}
+{"id": "m05", "type": "relation", "question": "Which papers compare against JSFusion?"}
+{"id": "m06", "type": "relation", "question": "Which papers compare against MDMMT?"}
+{"id": "m07", "type": "relation", "question": "Which papers compare against TACo?"}
+{"id": "m08", "type": "relation", "question": "What baselines does Cap4Video compare against?"}
+{"id": "m09", "type": "relation", "question": "Which methods does X-CLIP compare against?"}
+{"id": "m10", "type": "relation", "question": "What does DiffusionRet build on?"}
+{"id": "m11", "type": "relation", "question": "Which methods build on CLIP?"}
+{"id": "m12", "type": "relation", "question": "What does Cap4Video build on?"}
+{"id": "m13", "type": "comparison", "question": "Which methods report a higher text-to-video R@1 than CLIP4Clip on DiDeMo?"}
+{"id": "m14", "type": "comparison", "question": "Which methods report a higher text-to-video R@1 than CLIP2Video on MSVD?"}
+{"id": "m15", "type": "comparison", "question": "Which methods report a higher text-to-video R@1 than Frozen in Time on MSR-VTT?"}
+{"id": "m16", "type": "comparison", "question": "Which method reports the best text-to-video R@1 on ActivityNet?"}
+{"id": "m17", "type": "comparison", "question": "Which method reports the best text-to-video R@1 on LSMDC?"}
+{"id": "m18", "type": "comparison", "question": "Which method reports the best video-to-text R@1 on DiDeMo?"}
+{"id": "m19", "type": "comparison", "question": "Does CLIP2TV or X-Pool report a higher text-to-video R@1 on MSR-VTT?"}
+{"id": "m20", "type": "comparison", "question": "How does Cap4Video compare with CLIP4Clip on MSR-VTT text-to-video R@1?"}
+{"id": "m21", "type": "comparison", "question": "Which method reports the best text-to-video R@5 on MSVD?"}
+{"id": "m22", "type": "comparison", "question": "Which methods report a higher text-to-video R@1 than CenterCLIP on ActivityNet?"}
+{"id": "m23", "type": "explanation", "question": "How does CLIP2Video model temporal relations between frames?"}
+{"id": "m24", "type": "explanation", "question": "What problem does Querybank Normalisation address, and how?"}
+{"id": "m25", "type": "explanation", "question": "How does DiffusionRet use a diffusion model for retrieval?"}
+{"id": "m26", "type": "explanation", "question": "What does Cap4Video use auxiliary captions for?"}
+{"id": "m27", "type": "explanation", "question": "How does X-CLIP combine coarse-grained and fine-grained similarities?"}
+{"id": "m28", "type": "explanation", "question": "What is the main idea of Expectation-Maximization Contrastive Learning?"}
+{"id": "m29", "type": "explanation", "question": "How does VindLU decide its video-language pretraining recipe?"}
+{"id": "m30", "type": "explanation", "question": "How does Frozen in Time train on both images and videos?"}

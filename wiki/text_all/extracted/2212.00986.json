@@ -1,0 +1,301 @@
+{
+ "proposed_method": {
+  "name": "Masked Contrastive Pre-Training",
+  "aliases": [
+   "MAC"
+  ]
+ },
+ "entities": [
+  {
+   "name": "CC3M",
+   "type": "Dataset",
+   "aliases": [],
+   "facts": [
+    {
+     "text": "Used as a pre-training dataset for the MAC method.",
+     "evidence": "Table 1 caption: 'PT Dataset' column lists 'CC3M, WebVid2M'."
+    },
+    {
+     "text": "Used as a pre-training dataset for the MAC method on ActivityNet.",
+     "evidence": "Table 2 caption: 'PT Config' column lists 'V,T' and text description mentions 'Training data includes CC3M...'."
+    },
+    {
+     "text": "Used as a pre-training dataset for the MAC method on Flickr30k.",
+     "evidence": "Table 3 caption: 'PT Dataset' column lists 'CC3M, WV2M'."
+    }
+   ]
+  },
+  {
+   "name": "WebVid-2M",
+   "type": "Dataset",
+   "aliases": [
+    "WV2M",
+    "WebImageText"
+   ],
+   "facts": [
+    {
+     "text": "Used as a pre-training dataset for the MAC method.",
+     "evidence": "Table 1 caption: 'PT Dataset' column lists 'CC3M, WebVid2M'."
+    },
+    {
+     "text": "Used as a pre-training dataset for the MAC method on ActivityNet.",
+     "evidence": "Table 2 caption: 'PT Config' column lists 'V,T' and text description mentions 'Training data includes CC3M...'."
+    },
+    {
+     "text": "Used as a pre-training dataset for the MAC method on Flickr30k.",
+     "evidence": "Table 3 caption: 'PT Dataset' column lists 'CC3M, WV2M'."
+    }
+   ]
+  },
+  {
+   "name": "DistilBERT",
+   "type": "Model",
+   "aliases": [],
+   "facts": [
+    {
+     "text": "Used as the text encoder in the Dual-stream Encoder of MAC.",
+     "evidence": "Section 'Dual-stream Encoder': '...and a text encoder (DistilBERT).'"
+    },
+    {
+     "text": "Trained on Wikipedia and Toronto Book Corpus.",
+     "evidence": "Section 'Notes': 'The text encoder uses DistilBERT trained on Wikipedia and Toronto Book Corpus.'"
+    }
+   ]
+  },
+  {
+   "name": "ViT-B/16",
+   "type": "Model",
+   "aliases": [
+    "Vision Transformer"
+   ],
+   "facts": [
+    {
+     "text": "Used to initialize the video encoder of MAC.",
+     "evidence": "Section 'Notes': '...initialized with ViT-B/16 pretrained on ImageNet-21k.'"
+    }
+   ]
+  },
+  {
+   "name": "ImageNet-21k",
+   "type": "Dataset",
+   "aliases": [],
+   "facts": [
+    {
+     "text": "Used to pretrain the ViT-B/16 model which initializes the video encoder.",
+     "evidence": "Section 'Notes': '...initialized with ViT-B/16 pretrained on ImageNet-21k.'"
+    }
+   ]
+  },
+  {
+   "name": "InfoNCE",
+   "type": "Method",
+   "aliases": [
+    "OT loss",
+    "info-NCE loss"
+   ],
+   "facts": [
+    {
+     "text": "Applied as the contrastive loss to align masked video patches and text tokens.",
+     "evidence": "Section 'Contrastive Objective': 'A contrastive loss (InfoNCE) is applied directly to the [CLS] embeddings...'"
+    }
+   ]
+  },
+  {
+   "name": "MSR-VTT",
+   "type": "Dataset",
+   "aliases": [],
+   "facts": [
+    {
+     "text": "Used for text-to-video retrieval evaluation of MAC.",
+     "evidence": "Section 'Results': 'Text-to-Video Retrieval on MSR-VTT'."
+    },
+    {
+     "text": "Evaluated using the 1k-A test split.",
+     "evidence": "Section 'Results': 'Table 1 in the paper reports results for text-to-video retrieval on MSR-VTT (1k-A test split).'"
+    }
+   ]
+  },
+  {
+   "name": "ActivityNet",
+   "type": "Dataset",
+   "aliases": [
+    "ActivityNet Captions"
+   ],
+   "facts": [
+    {
+     "text": "Used for text-to-video retrieval evaluation of MAC.",
+     "evidence": "Section 'Results': 'Text-to-Video Retrieval on ActivityNet, DiDeMo, and MSVD'."
+    },
+    {
+     "text": "Evaluated using the 180s split.",
+     "evidence": "Table 2 column header: 'ActivityNet(180s) R@1 ↑'."
+    }
+   ]
+  },
+  {
+   "name": "DiDeMo",
+   "type": "Dataset",
+   "aliases": [],
+   "facts": [
+    {
+     "text": "Used for text-to-video retrieval evaluation of MAC.",
+     "evidence": "Section 'Results': 'Text-to-Video Retrieval on ActivityNet, DiDeMo, and MSVD'."
+    },
+    {
+     "text": "Evaluated using the 28s split.",
+     "evidence": "Table 2 column header: 'DiDeMo(28s) R@1 ↑'."
+    }
+   ]
+  },
+  {
+   "name": "MSVD",
+   "type": "Dataset",
+   "aliases": [
+    "MSVC"
+   ],
+   "facts": [
+    {
+     "text": "Used for text-to-video retrieval evaluation of MAC.",
+     "evidence": "Section 'Results': 'Text-to-Video Retrieval on ActivityNet, DiDeMo, and MSVD'."
+    },
+    {
+     "text": "Evaluated using the 10s split.",
+     "evidence": "Table 2 column header: 'MSVD(10s) R@1 ↑'."
+    }
+   ]
+  },
+  {
+   "name": "Flickr30K",
+   "type": "Dataset",
+   "aliases": [],
+   "facts": [
+    {
+     "text": "Used for text-to-image retrieval evaluation of MAC.",
+     "evidence": "Section 'Results': 'Text-to-Image Retrieval on Flickr30k'."
+    },
+    {
+     "text": "Evaluated using the standard 1k images test split.",
+     "evidence": "Section 'Results': 'Test split is standard (1k images).'"
+    }
+   ]
+  },
+  {
+   "name": "NVIDIA Tesla V100",
+   "type": "Model",
+   "aliases": [],
+   "facts": [
+    {
+     "text": "Used for pre-training acceleration (32 GPUs).",
+     "evidence": "Section 'Notes': '...using 32 Tesla V100 GPUs for about 15 hours on 5M pairs.'"
+    }
+   ]
+  },
+  {
+   "name": "Masked Contrastive Video-language Pretraining",
+   "type": "Method",
+   "aliases": [],
+   "facts": [
+    {
+     "text": "The full name of the proposed framework MAC.",
+     "evidence": "Section 'Summary': 'This paper presents Masked Contrastive Video-language Pretraining (MAC)...'"
+    }
+   ]
+  },
+  {
+   "name": "DistilBERT",
+   "type": "Model",
+   "aliases": [],
+   "facts": [
+    {
+     "text": "Used as the text encoder in the Dual-stream Encoder of MAC.",
+     "evidence": "Section 'Dual-stream Encoder': '...and a text encoder (DistilBERT).'"
+    }
+   ]
+  },
+  {
+   "name": "ViT-B/16",
+   "type": "Model",
+   "aliases": [
+    "Vision Transformer"
+   ],
+   "facts": [
+    {
+     "text": "Used to initialize the video encoder of MAC.",
+     "evidence": "Section 'Notes': '...initialized with ViT-B/16 pretrained on ImageNet-21k.'"
+    }
+   ]
+  },
+  {
+   "name": "ImageNet-21k",
+   "type": "Dataset",
+   "aliases": [],
+   "facts": [
+    {
+     "text": "Used to pretrain the ViT-B/16 model which initializes the video encoder.",
+     "evidence": "Section 'Notes': '...initialized with ViT-B/16 pretrained on ImageNet-21k.'"
+    }
+   ]
+  },
+  {
+   "name": "InfoNCE",
+   "type": "Method",
+   "aliases": [
+    "OT loss",
+    "info-NCE loss"
+   ],
+   "facts": [
+    {
+     "text": "Applied as the contrastive loss to align masked video patches and text tokens.",
+     "evidence": "Section 'Contrastive Objective': 'A contrastive loss (InfoNCE) is applied directly to the [CLS] embeddings...'"
+    }
+   ]
+  },
+  {
+   "name": "MSR-VTT",
+   "type": "Dataset",
+   "aliases": [],
+   "facts": [
+    {
+     "text": "Used for text-to-video retrieval evaluation of MAC.",
+     "evidence": "Section 'Results': 'Text-to-Video Retrieval on MSR-VTT'."
+    },
+    {
+     "text": "Evaluated using the 1k-A test split.",
+     "evidence": "Section 'Results': 'Table 1 in the paper reports results for text-to-video retrieval on MSR-VTT (1k-A test split).'"
+    }
+   ]
+  },
+  {
+   "name": "ActivityNet",
+   "type": "Dataset",
+   "aliases": [
+    "ActivityNet Captions"
+   ],
+   "facts": [
+    {
+     "text": "Used for text-to-video retrieval evaluation of MAC.",
+     "evidence": "Section 'Results': 'Text-to-Video Retrieval on ActivityNet, DiDeMo, and MSVD'."
+    },
+    {
+     "text": "Evaluated using the 180s split.",
+     "evidence": "Table 2 column header: 'ActivityNet(180s) R@1 ↑'."
+    }
+   ]
+  },
+  {
+   "name": "DiDeMo",
+   "type": "Dataset",
+   "aliases": [],
+   "facts": [
+    {
+     "text": "Used for text-to-video retrieval evaluation of MAC.",
+     "evidence": "Section 'Results': 'Text-to-Video Retrieval on ActivityNet, DiDeMo, and MSVD'."
+    },
+    {
+     "text": "Evaluated using the 28s split.",
+     "evidence": "Table 2 column header: 'DiDeMo(28s) R@1 ↑'."
+    }
+   ]
+  }
+ ]
+}

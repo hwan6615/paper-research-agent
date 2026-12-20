@@ -1,0 +1,672 @@
+[
+ {
+  "from": "paper:2103.10699",
+  "relation": "compared_with",
+  "to": "name:randombaseline",
+  "name_in_paper": "Random baseline",
+  "paper": "2103.10699",
+  "evidence": "Table 7",
+  "cites": [],
+  "reason": "generic name"
+ },
+ {
+  "from": "paper:2104.08860",
+  "relation": "compared_with",
+  "to": "name:oursmeanp",
+  "name_in_paper": "(Ours)-meanP",
+  "paper": "2104.08860",
+  "evidence": "Table 1",
+  "cites": [],
+  "reason": "the paper's own method or variant"
+ },
+ {
+  "from": "paper:2104.08860",
+  "relation": "compared_with",
+  "to": "name:oursseqlstm",
+  "name_in_paper": "(Ours)-seqLSTM",
+  "paper": "2104.08860",
+  "evidence": "Table 1",
+  "cites": [],
+  "reason": "the paper's own method or variant"
+ },
+ {
+  "from": "paper:2104.08860",
+  "relation": "compared_with",
+  "to": "name:oursseqtransf",
+  "name_in_paper": "(Ours)-seqTransf",
+  "paper": "2104.08860",
+  "evidence": "Table 1",
+  "cites": [],
+  "reason": "the paper's own method or variant"
+ },
+ {
+  "from": "paper:2104.08860",
+  "relation": "compared_with",
+  "to": "name:ourstighttransf",
+  "name_in_paper": "(Ours)-tightTransf",
+  "paper": "2104.08860",
+  "evidence": "Table 1",
+  "cites": [],
+  "reason": "the paper's own method or variant"
+ },
+ {
+  "from": "paper:2106.11097",
+  "relation": "compared_with",
+  "to": "name:randombaseline",
+  "name_in_paper": "Random Baseline",
+  "paper": "2106.11097",
+  "evidence": "Table 5",
+  "cites": [],
+  "reason": "generic name"
+ },
+ {
+  "from": "paper:2109.04290",
+  "relation": "compared_with",
+  "to": "name:collaborativeexpert",
+  "name_in_paper": "Collaborative Expert",
+  "paper": "2109.04290",
+  "evidence": "Table 2",
+  "cites": [],
+  "reason": "table without any external method (ablation table)"
+ },
+ {
+  "from": "paper:2111.05610",
+  "relation": "compared_with",
+  "to": "name:clip2tvwods",
+  "name_in_paper": "CLIP2TV w/o DS",
+  "paper": "2111.05610",
+  "evidence": "Table 1",
+  "cites": [],
+  "reason": "the paper's own method or variant"
+ },
+ {
+  "from": "paper:2112.12777",
+  "relation": "compared_with",
+  "to": "name:noquerybank",
+  "name_in_paper": "No querybank",
+  "paper": "2112.12777",
+  "evidence": "Table 1",
+  "cites": [],
+  "reason": "table without any external method (ablation table)"
+ },
+ {
+  "from": "paper:2112.12777",
+  "relation": "compared_with",
+  "to": "name:trainingset",
+  "name_in_paper": "Training set",
+  "paper": "2112.12777",
+  "evidence": "Table 1",
+  "cites": [],
+  "reason": "table without any external method (ablation table)"
+ },
+ {
+  "from": "paper:2112.12777",
+  "relation": "compared_with",
+  "to": "name:valset",
+  "name_in_paper": "Val set",
+  "paper": "2112.12777",
+  "evidence": "Table 1",
+  "cites": [],
+  "reason": "table without any external method (ablation table)"
+ },
+ {
+  "from": "paper:2112.12777",
+  "relation": "compared_with",
+  "to": "name:testset",
+  "name_in_paper": "Test set",
+  "paper": "2112.12777",
+  "evidence": "Table 1",
+  "cites": [],
+  "reason": "table without any external method (ablation table)"
+ },
+ {
+  "from": "paper:2112.12777",
+  "relation": "compared_with",
+  "to": "name:qbnormgc28",
+  "name_in_paper": "QB-Norm (GC [28])",
+  "paper": "2112.12777",
+  "evidence": "Table 2",
+  "cites": [],
+  "reason": "the paper's own method or variant"
+ },
+ {
+  "from": "paper:2112.12777",
+  "relation": "compared_with",
+  "to": "name:qbnormcsls25",
+  "name_in_paper": "QB-Norm (CSLS [25])",
+  "paper": "2112.12777",
+  "evidence": "Table 2",
+  "cites": [],
+  "reason": "the paper's own method or variant"
+ },
+ {
+  "from": "paper:2112.12777",
+  "relation": "compared_with",
+  "to": "name:qbnormis102",
+  "name_in_paper": "QB-Norm (IS [102])",
+  "paper": "2112.12777",
+  "evidence": "Table 2",
+  "cites": [],
+  "reason": "the paper's own method or variant"
+ },
+ {
+  "from": "paper:2112.12777",
+  "relation": "compared_with",
+  "to": "name:qbnormdis",
+  "name_in_paper": "QB-Norm (DIS)",
+  "paper": "2112.12777",
+  "evidence": "Table 2",
+  "cites": [],
+  "reason": "the paper's own method or variant"
+ },
+ {
+  "from": "paper:2203.07111",
+  "relation": "compared_with",
+  "to": "name:dp",
+  "name_in_paper": "DP",
+  "paper": "2203.07111",
+  "evidence": "Table 1",
+  "cites": [],
+  "reason": "table without any external method (ablation table)"
+ },
+ {
+  "from": "paper:2203.07111",
+  "relation": "compared_with",
+  "to": "name:hi",
+  "name_in_paper": "HI",
+  "paper": "2203.07111",
+  "evidence": "Table 1",
+  "cites": [],
+  "reason": "table without any external method (ablation table)"
+ },
+ {
+  "from": "paper:2203.07111",
+  "relation": "compared_with",
+  "to": "name:mlp",
+  "name_in_paper": "MLP",
+  "paper": "2203.07111",
+  "evidence": "Table 1",
+  "cites": [],
+  "reason": "table without any external method (ablation table)"
+ },
+ {
+  "from": "paper:2203.07111",
+  "relation": "compared_with",
+  "to": "name:xti",
+  "name_in_paper": "XTI",
+  "paper": "2203.07111",
+  "evidence": "Table 1",
+  "cites": [],
+  "reason": "table without any external method (ablation table)"
+ },
+ {
+  "from": "paper:2203.07111",
+  "relation": "compared_with",
+  "to": "name:ti",
+  "name_in_paper": "TI",
+  "paper": "2203.07111",
+  "evidence": "Table 1",
+  "cites": [],
+  "reason": "table without any external method (ablation table)"
+ },
+ {
+  "from": "paper:2203.07111",
+  "relation": "compared_with",
+  "to": "name:wti",
+  "name_in_paper": "WTI",
+  "paper": "2203.07111",
+  "evidence": "Table 1",
+  "cites": [],
+  "reason": "the paper's own method or variant"
+ },
+ {
+  "from": "paper:2203.07111",
+  "relation": "compared_with",
+  "to": "name:ours",
+  "name_in_paper": "Ours",
+  "paper": "2203.07111",
+  "evidence": "Table 4",
+  "cites": [],
+  "reason": "generic name"
+ },
+ {
+  "from": "paper:2205.00823",
+  "relation": "compared_with",
+  "to": "name:centerclipkmedoids++b6449",
+  "name_in_paper": "CenterCLIP (k-medoids++, B_{6}-4,49 )",
+  "paper": "2205.00823",
+  "evidence": "Table 1",
+  "cites": [],
+  "reason": "the paper's own method or variant"
+ },
+ {
+  "from": "paper:2205.00823",
+  "relation": "compared_with",
+  "to": "name:centerclipkmedoids++b6349",
+  "name_in_paper": "CenterCLIP (k-medoids++, B_{6}-3,49 )",
+  "paper": "2205.00823",
+  "evidence": "Table 1",
+  "cites": [],
+  "reason": "the paper's own method or variant"
+ },
+ {
+  "from": "paper:2205.00823",
+  "relation": "compared_with",
+  "to": "name:centerclipspectralb6449",
+  "name_in_paper": "CenterCLIP (spectral, B_{6}-4,49 )",
+  "paper": "2205.00823",
+  "evidence": "Table 1",
+  "cites": [],
+  "reason": "the paper's own method or variant"
+ },
+ {
+  "from": "paper:2205.00823",
+  "relation": "compared_with",
+  "to": "name:centerclipspectralb6349",
+  "name_in_paper": "CenterCLIP (spectral, B_{6}-3,49 )",
+  "paper": "2205.00823",
+  "evidence": "Table 1",
+  "cites": [],
+  "reason": "the paper's own method or variant"
+ },
+ {
+  "from": "paper:2205.00823",
+  "relation": "compared_with",
+  "to": "name:centerclipkmedoids++b64160",
+  "name_in_paper": "CenterCLIP (k-medoids++, B_{6}-4,160 )",
+  "paper": "2205.00823",
+  "evidence": "Table 1",
+  "cites": [],
+  "reason": "the paper's own method or variant"
+ },
+ {
+  "from": "paper:2205.00823",
+  "relation": "compared_with",
+  "to": "name:centerclipkmedoids++b61549",
+  "name_in_paper": "CenterCLIP (k-medoids++, B_{6}-{15},49 )",
+  "paper": "2205.00823",
+  "evidence": "Table 2",
+  "cites": [],
+  "reason": "the paper's own method or variant"
+ },
+ {
+  "from": "paper:2205.00823",
+  "relation": "compared_with",
+  "to": "name:centerclipkmedoids++b61249",
+  "name_in_paper": "CenterCLIP (k-medoids++, B_{6}-{12},49 )",
+  "paper": "2205.00823",
+  "evidence": "Table 2",
+  "cites": [],
+  "reason": "the paper's own method or variant"
+ },
+ {
+  "from": "paper:2205.00823",
+  "relation": "compared_with",
+  "to": "name:centerclipspectralb62049",
+  "name_in_paper": "CenterCLIP (spectral, B_{6}-{20},49 )",
+  "paper": "2205.00823",
+  "evidence": "Table 2",
+  "cites": [],
+  "reason": "the paper's own method or variant"
+ },
+ {
+  "from": "paper:2205.00823",
+  "relation": "compared_with",
+  "to": "name:centerclipspectralb61549",
+  "name_in_paper": "CenterCLIP (spectral, B_{6}-{15},49 )",
+  "paper": "2205.00823",
+  "evidence": "Table 2",
+  "cites": [],
+  "reason": "the paper's own method or variant"
+ },
+ {
+  "from": "paper:2205.00823",
+  "relation": "compared_with",
+  "to": "name:centerclipkmedoids++b615160vitb16",
+  "name_in_paper": "CenterCLIP (k-medoids++, B_{6}-{15},160 , ViT-B/16)",
+  "paper": "2205.00823",
+  "evidence": "Table 2",
+  "cites": [],
+  "reason": "the paper's own method or variant"
+ },
+ {
+  "from": "paper:2205.01917",
+  "relation": "compared_with",
+  "to": "name:cocabase",
+  "name_in_paper": "CoCa-Base",
+  "paper": "2205.01917",
+  "evidence": "Table 3",
+  "cites": [],
+  "reason": "the paper's own method or variant"
+ },
+ {
+  "from": "paper:2205.01917",
+  "relation": "compared_with",
+  "to": "name:cocalarge",
+  "name_in_paper": "CoCa-Large",
+  "paper": "2205.01917",
+  "evidence": "Table 3",
+  "cites": [],
+  "reason": "the paper's own method or variant"
+ },
+ {
+  "from": "paper:2205.01917",
+  "relation": "compared_with",
+  "to": "name:cocasubset",
+  "name_in_paper": "CoCa (subset)",
+  "paper": "2205.01917",
+  "evidence": "Table 5",
+  "cites": [],
+  "reason": "the paper's own method or variant"
+ },
+ {
+  "from": "paper:2206.12845",
+  "relation": "compared_with",
+  "to": "name:random",
+  "name_in_paper": "Random",
+  "paper": "2206.12845",
+  "evidence": "Table I",
+  "cites": [],
+  "reason": "generic name"
+ },
+ {
+  "from": "paper:2207.07285",
+  "relation": "compared_with",
+  "to": "name:xclipvitb32",
+  "name_in_paper": "X-CLIP (ViT-B/32)",
+  "paper": "2207.07285",
+  "evidence": "Table 1",
+  "cites": [],
+  "reason": "the paper's own method or variant"
+ },
+ {
+  "from": "paper:2207.07285",
+  "relation": "compared_with",
+  "to": "name:xclipvitb16",
+  "name_in_paper": "X-CLIP (ViT-B/16)",
+  "paper": "2207.07285",
+  "evidence": "Table 1",
+  "cites": [],
+  "reason": "the paper's own method or variant"
+ },
+ {
+  "from": "paper:2209.06430",
+  "relation": "compared_with",
+  "to": "name:meanpool",
+  "name_in_paper": "MeanPool",
+  "paper": "2209.06430",
+  "evidence": "Table 4",
+  "cites": [],
+  "reason": "table without any external method (ablation table)"
+ },
+ {
+  "from": "paper:2209.06430",
+  "relation": "compared_with",
+  "to": "name:seqtransformer",
+  "name_in_paper": "SeqTransformer",
+  "paper": "2209.06430",
+  "evidence": "Table 4",
+  "cites": [],
+  "reason": "table without any external method (ablation table)"
+ },
+ {
+  "from": "paper:2209.06430",
+  "relation": "compared_with",
+  "to": "name:fullattention",
+  "name_in_paper": "Full Attention",
+  "paper": "2209.06430",
+  "evidence": "Table 4",
+  "cites": [],
+  "reason": "table without any external method (ablation table)"
+ },
+ {
+  "from": "paper:2209.06430",
+  "relation": "compared_with",
+  "to": "name:2videoproxytokens",
+  "name_in_paper": "2 Video Proxy Tokens",
+  "paper": "2209.06430",
+  "evidence": "Table 4",
+  "cites": [],
+  "reason": "table without any external method (ablation table)"
+ },
+ {
+  "from": "paper:2209.06430",
+  "relation": "compared_with",
+  "to": "name:4videoproxytokens",
+  "name_in_paper": "4 Video Proxy Tokens",
+  "paper": "2209.06430",
+  "evidence": "Table 4",
+  "cites": [],
+  "reason": "table without any external method (ablation table)"
+ },
+ {
+  "from": "paper:2209.06430",
+  "relation": "compared_with",
+  "to": "name:8videoproxytokens",
+  "name_in_paper": "8 Video Proxy Tokens",
+  "paper": "2209.06430",
+  "evidence": "Table 4",
+  "cites": [],
+  "reason": "table without any external method (ablation table)"
+ },
+ {
+  "from": "paper:2209.06430",
+  "relation": "compared_with",
+  "to": "name:clipmeanpool",
+  "name_in_paper": "CLIP-MeanPool",
+  "paper": "2209.06430",
+  "evidence": "Table 5",
+  "cites": [],
+  "reason": "table without any external method (ablation table)"
+ },
+ {
+  "from": "paper:2209.06430",
+  "relation": "compared_with",
+  "to": "name:+lvs",
+  "name_in_paper": "+L_V<->S",
+  "paper": "2209.06430",
+  "evidence": "Table 5",
+  "cites": [],
+  "reason": "table without any external method (ablation table)"
+ },
+ {
+  "from": "paper:2209.06430",
+  "relation": "compared_with",
+  "to": "name:+lvs+lfc",
+  "name_in_paper": "+L_V<->S+L_F<->C",
+  "paper": "2209.06430",
+  "evidence": "Table 5",
+  "cites": [],
+  "reason": "table without any external method (ablation table)"
+ },
+ {
+  "from": "paper:2209.06430",
+  "relation": "compared_with",
+  "to": "name:+lvs+lvc",
+  "name_in_paper": "+L_V<->S+L_V<->C",
+  "paper": "2209.06430",
+  "evidence": "Table 5",
+  "cites": [],
+  "reason": "table without any external method (ablation table)"
+ },
+ {
+  "from": "paper:2209.06430",
+  "relation": "compared_with",
+  "to": "name:+lvs+lvc+lfc",
+  "name_in_paper": "+L_V<->S+L_V<->C+L_F<->C",
+  "paper": "2209.06430",
+  "evidence": "Table 5",
+  "cites": [],
+  "reason": "table without any external method (ablation table)"
+ },
+ {
+  "from": "paper:2209.06430",
+  "relation": "compared_with",
+  "to": "name:+lvsc+lfc",
+  "name_in_paper": "+L_V<->S,C+L_F<->C",
+  "paper": "2209.06430",
+  "evidence": "Table 5",
+  "cites": [],
+  "reason": "table without any external method (ablation table)"
+ },
+ {
+  "from": "paper:2209.06430",
+  "relation": "compared_with",
+  "to": "name:wopostpretrain",
+  "name_in_paper": "w/o Post-pretrain",
+  "paper": "2209.06430",
+  "evidence": "Table 6",
+  "cites": [],
+  "reason": "table without any external method (ablation table)"
+ },
+ {
+  "from": "paper:2209.06430",
+  "relation": "compared_with",
+  "to": "name:hdvilasub",
+  "name_in_paper": "HD-VILAsub",
+  "paper": "2209.06430",
+  "evidence": "Table 6",
+  "cites": [],
+  "reason": "table without any external method (ablation table)"
+ },
+ {
+  "from": "paper:2209.06430",
+  "relation": "compared_with",
+  "to": "name:hdvilacap",
+  "name_in_paper": "HD-VILAcap",
+  "paper": "2209.06430",
+  "evidence": "Table 6",
+  "cites": [],
+  "reason": "table without any external method (ablation table)"
+ },
+ {
+  "from": "paper:2209.06430",
+  "relation": "compared_with",
+  "to": "name:hdvilasub+cap",
+  "name_in_paper": "HD-VILAsub+cap",
+  "paper": "2209.06430",
+  "evidence": "Table 6",
+  "cites": [],
+  "reason": "table without any external method (ablation table)"
+ },
+ {
+  "from": "paper:2209.06430",
+  "relation": "compared_with",
+  "to": "name:imagecaption",
+  "name_in_paper": "ImageCaption",
+  "paper": "2209.06430",
+  "evidence": "Table 6",
+  "cites": [],
+  "reason": "table without any external method (ablation table)"
+ },
+ {
+  "from": "paper:2209.06430",
+  "relation": "compared_with",
+  "to": "name:hdvilasub+imagecaption",
+  "name_in_paper": "HD-VILAsub + ImageCaption",
+  "paper": "2209.06430",
+  "evidence": "Table 6",
+  "cites": [],
+  "reason": "table without any external method (ablation table)"
+ },
+ {
+  "from": "paper:2209.06430",
+  "relation": "compared_with",
+  "to": "name:ours",
+  "name_in_paper": "Ours",
+  "paper": "2209.06430",
+  "evidence": "Table 7",
+  "cites": [],
+  "reason": "generic name"
+ },
+ {
+  "from": "paper:2301.00184",
+  "relation": "compared_with",
+  "to": "name:baseline",
+  "name_in_paper": "Baseline",
+  "paper": "2301.00184",
+  "evidence": "Table 5",
+  "cites": [],
+  "reason": "generic name"
+ },
+ {
+  "from": "paper:2301.11116",
+  "relation": "compared_with",
+  "to": "name:stanselfb32",
+  "name_in_paper": "STAN-self-B/32",
+  "paper": "2301.11116",
+  "evidence": "Table 1",
+  "cites": [],
+  "reason": "the paper's own method or variant"
+ },
+ {
+  "from": "paper:2301.11116",
+  "relation": "compared_with",
+  "to": "name:stanconvb32",
+  "name_in_paper": "STAN-conv-B/32",
+  "paper": "2301.11116",
+  "evidence": "Table 1",
+  "cites": [],
+  "reason": "the paper's own method or variant"
+ },
+ {
+  "from": "paper:2301.11116",
+  "relation": "compared_with",
+  "to": "name:stanconvb16",
+  "name_in_paper": "STAN-conv-B/16",
+  "paper": "2301.11116",
+  "evidence": "Table 2",
+  "cites": [],
+  "reason": "the paper's own method or variant"
+ },
+ {
+  "from": "paper:2301.11116",
+  "relation": "compared_with",
+  "to": "name:stanselfb16",
+  "name_in_paper": "STAN-self-B/16",
+  "paper": "2301.11116",
+  "evidence": "Table 3",
+  "cites": [],
+  "reason": "the paper's own method or variant"
+ },
+ {
+  "from": "paper:2303.09867",
+  "relation": "compared_with",
+  "to": "name:diffusionret+qbnorm",
+  "name_in_paper": "DiffusionRet + QB-Norm",
+  "paper": "2303.09867",
+  "evidence": "Table 1",
+  "cites": [],
+  "reason": "the paper's own method or variant"
+ },
+ {
+  "from": "paper:2309.11082",
+  "relation": "compared_with",
+  "to": "name:baseline",
+  "name_in_paper": "Baseline",
+  "paper": "2309.11082",
+  "evidence": "Table 1",
+  "cites": [],
+  "reason": "generic name"
+ },
+ {
+  "from": "paper:2309.17093",
+  "relation": "compared_with",
+  "to": "name:baseline",
+  "name_in_paper": "Baseline",
+  "paper": "2309.17093",
+  "evidence": "Table 1",
+  "cites": [],
+  "reason": "generic name"
+ },
+ {
+  "from": "paper:2309.17093",
+  "relation": "compared_with",
+  "to": "name:ours",
+  "name_in_paper": "ours",
+  "paper": "2309.17093",
+  "evidence": "Table 1",
+  "cites": [],
+  "reason": "generic name"
+ }
+]

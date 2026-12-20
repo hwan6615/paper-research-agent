@@ -1,0 +1,314 @@
+{
+ "data": {
+  "proposed_method": {
+   "name": "CAMoE",
+   "aliases": [
+    "multi-stream Corpus Alignment network with single gate Mixture-of-Experts"
+   ]
+  },
+  "builds_on": [
+   {
+    "name": "CLIP",
+    "evidence": "Employing large-scale pre-trained model CLIP to conduct video-text retrieval task (VTR) has become a new trend, which exceeds previous VTR methods.",
+    "cites": [],
+    "title": null
+   },
+   {
+    "name": "Bert",
+    "evidence": "Then we adopt Bert (Devlin et al. 2018) pre-trained by CLIP (Radford et al. 2021) to encode them into semantic representations.",
+    "cites": [],
+    "title": null
+   },
+   {
+    "name": "Vit",
+    "evidence": "Referring to the visual side, for fair comparison and keeping the efficiency, we adopt only Vit (Dosovitskiy et al. 2020) pre-trained by CLIP (Radford et al. 2021) as the bottom feature extractor, which is the same as the previous SOTA method.",
+    "cites": [],
+    "title": null
+   }
+  ],
+  "compared_with": [
+   {
+    "name": "Collaborative Experts",
+    "where": "Table 1",
+    "cites": [],
+    "title": null
+   },
+   {
+    "name": "MMT",
+    "where": "Table 1",
+    "cites": [],
+    "title": null
+   },
+   {
+    "name": "FROZEN",
+    "where": "Table 1",
+    "cites": [],
+    "title": null
+   },
+   {
+    "name": "CLIP",
+    "where": "Table 1",
+    "cites": [],
+    "title": null
+   },
+   {
+    "name": "MDMMT",
+    "where": "Table 1",
+    "cites": [],
+    "title": null
+   },
+   {
+    "name": "CLIP4Clip",
+    "where": "Table 1",
+    "cites": [],
+    "title": null
+   },
+   {
+    "name": "CAMoE",
+    "where": "Table 2",
+    "cites": [],
+    "title": null
+   },
+   {
+    "name": "Collaborative Expert",
+    "where": "Table 2",
+    "cites": [],
+    "title": null
+   },
+   {
+    "name": "FROZEN",
+    "where": "Table 2",
+    "cites": [],
+    "title": null
+   },
+   {
+    "name": "CLIP",
+    "where": "Table 2",
+    "cites": [],
+    "title": null
+   },
+   {
+    "name": "CLIP4Clip",
+    "where": "Table 2",
+    "cites": [],
+    "title": null
+   },
+   {
+    "name": "CLIP",
+    "where": "Table 3",
+    "cites": [],
+    "title": null
+   },
+   {
+    "name": "FROZEN",
+    "where": "Table 3",
+    "cites": [],
+    "title": null
+   },
+   {
+    "name": "MDMMT",
+    "where": "Table 3",
+    "cites": [],
+    "title": null
+   },
+   {
+    "name": "CLIP4Clip",
+    "where": "Table 3",
+    "cites": [],
+    "title": null
+   }
+  ],
+  "components": [
+   {
+    "name": "Bert",
+    "evidence": "Then we adopt Bert (Devlin et al. 2018) pre-trained by CLIP (Radford et al. 2021) to encode them into semantic representations."
+   },
+   {
+    "name": "Vit",
+    "evidence": "Referring to the visual side, for fair comparison and keeping the efficiency, we adopt only Vit (Dosovitskiy et al. 2020) pre-trained by CLIP (Radford et al. 2021) as the bottom feature extractor, which is the same as the previous SOTA method."
+   }
+  ],
+  "results": [
+   {
+    "where": "Table 1",
+    "dataset": "MSR-VTT",
+    "split": "1K-A split",
+    "direction": "text-to-video",
+    "setting": "CAMoE+DSL",
+    "R@1": "47.3",
+    "R@5": "74.2",
+    "R@10": "84.5"
+   },
+   {
+    "where": "Table 1",
+    "dataset": "MSR-VTT",
+    "split": "1K-A split",
+    "direction": "video-to-text",
+    "setting": "CAMoE+DSL",
+    "R@1": "49.1",
+    "R@5": "74.3",
+    "R@10": "84.3"
+   },
+   {
+    "where": "Table 2",
+    "dataset": "MSVD",
+    "split": "test set",
+    "direction": "text-to-video",
+    "setting": "CAMoE+DSL",
+    "R@1": "49.8",
+    "R@5": "79.2",
+    "R@10": "87"
+   },
+   {
+    "where": "Table 3",
+    "dataset": "LSMDC",
+    "split": "test set",
+    "direction": "text-to-video",
+    "setting": "CAMoE+DSL",
+    "R@1": "25.9",
+    "R@5": "46.1",
+    "R@10": "53.7"
+   }
+  ]
+ },
+ "raw": {
+  "proposed_method": {
+   "name": "CAMoE",
+   "aliases": [
+    "multi-stream Corpus Alignment network with single gate Mixture-of-Experts"
+   ]
+  },
+  "builds_on": [
+   {
+    "name": "CLIP",
+    "evidence": "Employing large-scale pre-trained model CLIP to conduct video-text retrieval task (VTR) has become a new trend, which exceeds previous VTR methods."
+   },
+   {
+    "name": "Bert",
+    "evidence": "Then we adopt Bert (Devlin et al. 2018) pre-trained by CLIP (Radford et al. 2021) to encode them into semantic representations."
+   },
+   {
+    "name": "Vit",
+    "evidence": "Referring to the visual side, for fair comparison and keeping the efficiency, we adopt only Vit (Dosovitskiy et al. 2020) pre-trained by CLIP (Radford et al. 2021) as the bottom feature extractor, which is the same as the previous SOTA method."
+   }
+  ],
+  "compared_with": [
+   {
+    "name": "Collaborative Experts",
+    "where": "Table 1"
+   },
+   {
+    "name": "MMT",
+    "where": "Table 1"
+   },
+   {
+    "name": "FROZEN",
+    "where": "Table 1"
+   },
+   {
+    "name": "CLIP",
+    "where": "Table 1"
+   },
+   {
+    "name": "MDMMT",
+    "where": "Table 1"
+   },
+   {
+    "name": "CLIP4Clip",
+    "where": "Table 1"
+   },
+   {
+    "name": "CAMoE",
+    "where": "Table 2"
+   },
+   {
+    "name": "Collaborative Expert",
+    "where": "Table 2"
+   },
+   {
+    "name": "FROZEN",
+    "where": "Table 2"
+   },
+   {
+    "name": "CLIP",
+    "where": "Table 2"
+   },
+   {
+    "name": "CLIP4Clip",
+    "where": "Table 2"
+   },
+   {
+    "name": "CLIP",
+    "where": "Table 3"
+   },
+   {
+    "name": "FROZEN",
+    "where": "Table 3"
+   },
+   {
+    "name": "MDMMT",
+    "where": "Table 3"
+   },
+   {
+    "name": "CLIP4Clip",
+    "where": "Table 3"
+   }
+  ],
+  "components": [
+   {
+    "name": "Bert",
+    "evidence": "Then we adopt Bert (Devlin et al. 2018) pre-trained by CLIP (Radford et al. 2021) to encode them into semantic representations."
+   },
+   {
+    "name": "Vit",
+    "evidence": "Referring to the visual side, for fair comparison and keeping the efficiency, we adopt only Vit (Dosovitskiy et al. 2020) pre-trained by CLIP (Radford et al. 2021) as the bottom feature extractor, which is the same as the previous SOTA method."
+   }
+  ],
+  "results": [
+   {
+    "where": "Table 1",
+    "dataset": "MSR-VTT",
+    "split": "1K-A split",
+    "direction": "text-to-video",
+    "setting": "CAMoE+DSL",
+    "R@1": 47.3,
+    "R@5": 74.2,
+    "R@10": 84.5
+   },
+   {
+    "where": "Table 1",
+    "dataset": "MSR-VTT",
+    "split": "1K-A split",
+    "direction": "video-to-text",
+    "setting": "CAMoE+DSL",
+    "R@1": 49.1,
+    "R@5": 74.3,
+    "R@10": 84.3
+   },
+   {
+    "where": "Table 2",
+    "dataset": "MSVD",
+    "split": "test set",
+    "direction": "text-to-video",
+    "setting": "CAMoE+DSL",
+    "R@1": 49.8,
+    "R@5": 79.2,
+    "R@10": 87.0
+   },
+   {
+    "where": "Table 3",
+    "dataset": "LSMDC",
+    "split": "test set",
+    "direction": "text-to-video",
+    "setting": "CAMoE+DSL",
+    "R@1": 25.9,
+    "R@5": 46.1,
+    "R@10": 53.7
+   }
+  ]
+ },
+ "blanked": [],
+ "bib_entries": 12,
+ "retries": 0,
+ "output_tokens": 908
+}

@@ -1,0 +1,556 @@
+{
+ "data": {
+  "proposed_method": {
+   "name": "CLIP2Video",
+   "aliases": [
+    "CLIP2video"
+   ]
+  },
+  "builds_on": [
+   {
+    "name": "CLIP",
+    "evidence": "We present CLIP2Video network to transfer the image-language pre-training model to video-text retrieval in an end-to-end manner.",
+    "cites": [
+     "29"
+    ],
+    "title": "A straightforward framework for video retrieval using clip"
+   },
+   {
+    "name": "Contrastive Language-Image Pretraining",
+    "evidence": "Based on the spatial semantics captured by Contrastive Language-Image Pretraining (CLIP) model, our model involves a Temporal Difference Block to capture motions at fine temporal video frames, and a Temporal Alignment Block to re-align the tokens of video clips and phrases and enhance the multi-modal correlation.",
+    "cites": [],
+    "title": null
+   }
+  ],
+  "compared_with": [
+   {
+    "name": "Mean Pooling",
+    "where": "Table 1",
+    "cites": [
+     "23"
+    ],
+    "title": "Clip4clip: An empirical study of clip for end to end video clip retrieval"
+   },
+   {
+    "name": "Temporal Transformer",
+    "where": "Table 1",
+    "cites": [
+     "23"
+    ],
+    "title": "Clip4clip: An empirical study of clip for end to end video clip retrieval"
+   },
+   {
+    "name": "TDB-Sub",
+    "where": "Table 1",
+    "cites": [],
+    "title": null
+   },
+   {
+    "name": "TDB-MLP",
+    "where": "Table 1",
+    "cites": [],
+    "title": null
+   },
+   {
+    "name": "TDB-All",
+    "where": "Table 1",
+    "cites": [],
+    "title": null
+   },
+   {
+    "name": "TDB",
+    "where": "Table 1",
+    "cites": [],
+    "title": null
+   },
+   {
+    "name": "TDB+TAB-Base",
+    "where": "Table 1",
+    "cites": [],
+    "title": null
+   },
+   {
+    "name": "TDB+TAB-Temporal",
+    "where": "Table 1",
+    "cites": [],
+    "title": null
+   },
+   {
+    "name": "TDB+TAB-Transformer",
+    "where": "Table 1",
+    "cites": [],
+    "title": null
+   },
+   {
+    "name": "TDB+TAB-TDB",
+    "where": "Table 1",
+    "cites": [],
+    "title": null
+   },
+   {
+    "name": "JSFusion",
+    "where": "Table 3",
+    "cites": [
+     "40"
+    ],
+    "title": "A joint sequence fusion model for video question answering and retrieval"
+   },
+   {
+    "name": "HT-pretrained",
+    "where": "Table 3",
+    "cites": [
+     "26"
+    ],
+    "title": "Howto100m: Learning a text-video embedding by watching hundred million narrated video clips"
+   },
+   {
+    "name": "CE",
+    "where": "Table 3",
+    "cites": [
+     "21"
+    ],
+    "title": "Use what you have: Video retrieval using representations from collaborative experts"
+   },
+   {
+    "name": "MMT-Pretrained",
+    "where": "Table 3",
+    "cites": [
+     "13"
+    ],
+    "title": "Multi-modal transformer for video retrieval"
+   },
+   {
+    "name": "SUPPORT-SET",
+    "where": "Table 3",
+    "cites": [
+     "28"
+    ],
+    "title": "Support-set bottlenecks for video-text representation learning"
+   },
+   {
+    "name": "FROZEN",
+    "where": "Table 3",
+    "cites": [
+     "5"
+    ],
+    "title": "Frozen in time: A joint video and image encoder for end-to-end retrieval"
+   },
+   {
+    "name": "CLIP",
+    "where": "Table 3",
+    "cites": [
+     "29"
+    ],
+    "title": "A straightforward framework for video retrieval using clip"
+   },
+   {
+    "name": "HIT-pretrained",
+    "where": "Table 3",
+    "cites": [
+     "20"
+    ],
+    "title": "Hit: Hierarchical transformer with momentum contrast for video-text retrieval"
+   },
+   {
+    "name": "MDMMT",
+    "where": "Table 3",
+    "cites": [
+     "11"
+    ],
+    "title": "Mdmmt: Multidomain multimodal transformer for video retrieval"
+   },
+   {
+    "name": "CLIP4Clip-meanP",
+    "where": "Table 3",
+    "cites": [
+     "23"
+    ],
+    "title": "Clip4clip: An empirical study of clip for end to end video clip retrieval"
+   },
+   {
+    "name": "CLIP4Clip-seqTransf",
+    "where": "Table 3",
+    "cites": [
+     "23"
+    ],
+    "title": "Clip4clip: An empirical study of clip for end to end video clip retrieval"
+   },
+   {
+    "name": "Dual Enc.",
+    "where": "Table 3",
+    "cites": [
+     "9"
+    ],
+    "title": "Dual encoding for zero-example video retrieval"
+   },
+   {
+    "name": "E2E",
+    "where": "Table 3",
+    "cites": [
+     "24"
+    ],
+    "title": "End-to-end learning of visual representations from uncurated instructional videos"
+   },
+   {
+    "name": "UNiVL",
+    "where": "Table 3",
+    "cites": [
+     "22"
+    ],
+    "title": "Univilm: A unified video and language pre-training model for multimodal understanding and generation"
+   },
+   {
+    "name": "VSE",
+    "where": "Table 4",
+    "cites": [
+     "17"
+    ],
+    "title": "Unifying visual-semantic embeddings with multimodal neural language models"
+   },
+   {
+    "name": "SSML",
+    "where": "Table 4",
+    "cites": [
+     "1"
+    ],
+    "title": "Noise estimation using density estimation for self-supervised multimodal learning"
+   },
+   {
+    "name": "Random Baseline",
+    "where": "Table 5",
+    "cites": [],
+    "title": null
+   },
+   {
+    "name": "SE++",
+    "where": "Table 5",
+    "cites": [],
+    "title": null
+   },
+   {
+    "name": "HGR",
+    "where": "Table 5",
+    "cites": [
+     "8"
+    ],
+    "title": "Fine-grained video-text retrieval with hierarchical graph reasoning"
+   }
+  ],
+  "components": [
+   {
+    "name": "CLIP (ViT-B/32)",
+    "evidence": "We initialize the basic text transformer and spatial transformer (ViT) with CLIP (ViT-B/32)."
+   }
+  ],
+  "results": [
+   {
+    "where": "Table 1",
+    "dataset": "MSR-VTT",
+    "split": "1k-A",
+    "direction": "text-to-video",
+    "setting": "TDB+TAB-TDB",
+    "R@1": "45.6",
+    "R@5": "72.6",
+    "R@10": "81.7"
+   },
+   {
+    "where": "Table 1",
+    "dataset": "MSR-VTT",
+    "split": "1k-A",
+    "direction": "video-to-text",
+    "setting": "TDB+TAB-TDB",
+    "R@1": "43.3",
+    "R@5": "72.3",
+    "R@10": "82.1"
+   },
+   {
+    "where": "Table 3",
+    "dataset": "MSR-VTT",
+    "split": "full",
+    "direction": "text-to-video",
+    "setting": "",
+    "R@1": "",
+    "R@5": "",
+    "R@10": ""
+   },
+   {
+    "where": "Table 3",
+    "dataset": "MSR-VTT",
+    "split": "full",
+    "direction": "video-to-text",
+    "setting": "",
+    "R@1": "",
+    "R@5": "",
+    "R@10": ""
+   },
+   {
+    "where": "Table 4",
+    "dataset": "MSVD",
+    "split": "test",
+    "direction": "text-to-video",
+    "setting": "",
+    "R@1": "47",
+    "R@5": "76.8",
+    "R@10": "85.9"
+   },
+   {
+    "where": "Table 4",
+    "dataset": "MSVD",
+    "split": "test",
+    "direction": "video-to-text",
+    "setting": "",
+    "R@1": "58.7",
+    "R@5": "85.6",
+    "R@10": "91.6"
+   },
+   {
+    "where": "Table 5",
+    "dataset": "VATEX",
+    "split": "validation/test",
+    "direction": "text-to-video",
+    "setting": "",
+    "R@1": "57.3",
+    "R@5": "90",
+    "R@10": "95.5"
+   },
+   {
+    "where": "Table 5",
+    "dataset": "VATEX",
+    "split": "validation/test",
+    "direction": "video-to-text",
+    "setting": "",
+    "R@1": "76",
+    "R@5": "97.7",
+    "R@10": "99.9"
+   }
+  ]
+ },
+ "raw": {
+  "proposed_method": {
+   "name": "CLIP2Video",
+   "aliases": [
+    "CLIP2video"
+   ]
+  },
+  "builds_on": [
+   {
+    "name": "CLIP",
+    "evidence": "We present CLIP2Video network to transfer the image-language pre-training model to video-text retrieval in an end-to-end manner."
+   },
+   {
+    "name": "Contrastive Language-Image Pretraining",
+    "evidence": "Based on the spatial semantics captured by Contrastive Language-Image Pretraining (CLIP) model, our model involves a Temporal Difference Block to capture motions at fine temporal video frames, and a Temporal Alignment Block to re-align the tokens of video clips and phrases and enhance the multi-modal correlation."
+   }
+  ],
+  "compared_with": [
+   {
+    "name": "Mean Pooling",
+    "where": "Table 1"
+   },
+   {
+    "name": "Temporal Transformer",
+    "where": "Table 1"
+   },
+   {
+    "name": "TDB-Sub",
+    "where": "Table 1"
+   },
+   {
+    "name": "TDB-MLP",
+    "where": "Table 1"
+   },
+   {
+    "name": "TDB-All",
+    "where": "Table 1"
+   },
+   {
+    "name": "TDB",
+    "where": "Table 1"
+   },
+   {
+    "name": "TDB+TAB-Base",
+    "where": "Table 1"
+   },
+   {
+    "name": "TDB+TAB-Temporal",
+    "where": "Table 1"
+   },
+   {
+    "name": "TDB+TAB-Transformer",
+    "where": "Table 1"
+   },
+   {
+    "name": "TDB+TAB-TDB",
+    "where": "Table 1"
+   },
+   {
+    "name": "JSFusion",
+    "where": "Table 3"
+   },
+   {
+    "name": "HT-pretrained",
+    "where": "Table 3"
+   },
+   {
+    "name": "CE",
+    "where": "Table 3"
+   },
+   {
+    "name": "MMT-Pretrained",
+    "where": "Table 3"
+   },
+   {
+    "name": "SUPPORT-SET",
+    "where": "Table 3"
+   },
+   {
+    "name": "FROZEN",
+    "where": "Table 3"
+   },
+   {
+    "name": "CLIP",
+    "where": "Table 3"
+   },
+   {
+    "name": "HIT-pretrained",
+    "where": "Table 3"
+   },
+   {
+    "name": "MDMMT",
+    "where": "Table 3"
+   },
+   {
+    "name": "CLIP4Clip-meanP",
+    "where": "Table 3"
+   },
+   {
+    "name": "CLIP4Clip-seqTransf",
+    "where": "Table 3"
+   },
+   {
+    "name": "Dual Enc.",
+    "where": "Table 3"
+   },
+   {
+    "name": "E2E",
+    "where": "Table 3"
+   },
+   {
+    "name": "UNiVL",
+    "where": "Table 3"
+   },
+   {
+    "name": "VSE",
+    "where": "Table 4"
+   },
+   {
+    "name": "SSML",
+    "where": "Table 4"
+   },
+   {
+    "name": "Random Baseline",
+    "where": "Table 5"
+   },
+   {
+    "name": "SE++",
+    "where": "Table 5"
+   },
+   {
+    "name": "HGR",
+    "where": "Table 5"
+   }
+  ],
+  "components": [
+   {
+    "name": "CLIP (ViT-B/32)",
+    "evidence": "We initialize the basic text transformer and spatial transformer (ViT) with CLIP (ViT-B/32)."
+   }
+  ],
+  "results": [
+   {
+    "where": "Table 1",
+    "dataset": "MSR-VTT",
+    "split": "1k-A",
+    "direction": "text-to-video",
+    "setting": "TDB+TAB-TDB",
+    "R@1": 45.6,
+    "R@5": 72.6,
+    "R@10": 81.7
+   },
+   {
+    "where": "Table 1",
+    "dataset": "MSR-VTT",
+    "split": "1k-A",
+    "direction": "video-to-text",
+    "setting": "TDB+TAB-TDB",
+    "R@1": 43.3,
+    "R@5": 72.3,
+    "R@10": 82.1
+   },
+   {
+    "where": "Table 3",
+    "dataset": "MSR-VTT",
+    "split": "full",
+    "direction": "text-to-video",
+    "setting": "",
+    "R@1": null,
+    "R@5": null,
+    "R@10": null
+   },
+   {
+    "where": "Table 3",
+    "dataset": "MSR-VTT",
+    "split": "full",
+    "direction": "video-to-text",
+    "setting": "",
+    "R@1": null,
+    "R@5": null,
+    "R@10": null
+   },
+   {
+    "where": "Table 4",
+    "dataset": "MSVD",
+    "split": "test",
+    "direction": "text-to-video",
+    "setting": "",
+    "R@1": 47.0,
+    "R@5": 76.8,
+    "R@10": 85.9
+   },
+   {
+    "where": "Table 4",
+    "dataset": "MSVD",
+    "split": "test",
+    "direction": "video-to-text",
+    "setting": "",
+    "R@1": 58.7,
+    "R@5": 85.6,
+    "R@10": 91.6
+   },
+   {
+    "where": "Table 5",
+    "dataset": "VATEX",
+    "split": "validation/test",
+    "direction": "text-to-video",
+    "setting": "",
+    "R@1": 57.3,
+    "R@5": 90.0,
+    "R@10": 95.5
+   },
+   {
+    "where": "Table 5",
+    "dataset": "VATEX",
+    "split": "validation/test",
+    "direction": "video-to-text",
+    "setting": "",
+    "R@1": 76,
+    "R@5": 97.7,
+    "R@10": 99.9
+   }
+  ]
+ },
+ "blanked": [],
+ "bib_entries": 43,
+ "retries": 0,
+ "output_tokens": 1229
+}

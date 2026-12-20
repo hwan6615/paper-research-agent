@@ -1,0 +1,336 @@
+{
+ "data": {
+  "proposed_method": {
+   "name": "CLIP2TV",
+   "aliases": []
+  },
+  "builds_on": [
+   {
+    "name": "CLIP4Clip",
+    "evidence": "We start from basing our framework on CLIP4Clip, then introduce momentum distillation, multi-modal transformer with matching head and revised symmetric dual-softmax at the inference stage.",
+    "cites": [
+     "11"
+    ],
+    "title": "Clip4clip: An empirical study of clip for end to end video clip retrieval"
+   },
+   {
+    "name": "CLIP",
+    "evidence": "we adopt CLIP model [15] as our multi-modal encoder and follow [11] as our basic framework.",
+    "cites": [
+     "11"
+    ],
+    "title": "Clip4clip: An empirical study of clip for end to end video clip retrieval"
+   }
+  ],
+  "compared_with": [
+   {
+    "name": "JSFusion",
+    "where": "Table 1",
+    "cites": [
+     "18"
+    ],
+    "title": "A joint sequence fusion model for video question answering and retrieval"
+   },
+   {
+    "name": "HT-pretrained",
+    "where": "Table 1",
+    "cites": [
+     "12"
+    ],
+    "title": "Howto100m: Learning a text-video embedding by watching hundred million narrated video clips"
+   },
+   {
+    "name": "CE",
+    "where": "Table 1",
+    "cites": [
+     "10"
+    ],
+    "title": "Use what you have: Video retrieval using representations from collaborative experts"
+   },
+   {
+    "name": "TACo",
+    "where": "Table 1",
+    "cites": [
+     "17"
+    ],
+    "title": "Taco: Token-aware cascade contrastive learning for video-text alignment"
+   },
+   {
+    "name": "MMT-Pretrained",
+    "where": "Table 1",
+    "cites": [
+     "6"
+    ],
+    "title": "Multi-modal transformer for video retrieval"
+   },
+   {
+    "name": "SUPPORT-SET",
+    "where": "Table 1",
+    "cites": [
+     "13"
+    ],
+    "title": "Support-set bottlenecks for video-text representation learning"
+   },
+   {
+    "name": "FROZEN",
+    "where": "Table 1",
+    "cites": [
+     "1"
+    ],
+    "title": "Frozen in time: A joint video and image encoder for end-to-end retrieval"
+   },
+   {
+    "name": "HIT-pretrained",
+    "where": "Table 1",
+    "cites": [
+     "9"
+    ],
+    "title": "Hit: Hierarchical transformer with momentum contrast for video-text retrieval"
+   },
+   {
+    "name": "CLIP",
+    "where": "Table 1",
+    "cites": [
+     "11"
+    ],
+    "title": "Clip4clip: An empirical study of clip for end to end video clip retrieval"
+   },
+   {
+    "name": "MDMMT",
+    "where": "Table 1",
+    "cites": [
+     "4"
+    ],
+    "title": "Mdmmt: Multidomain multimodal transformer for video retrieval"
+   },
+   {
+    "name": "CLIP4Clip-meanP",
+    "where": "Table 1",
+    "cites": [
+     "11"
+    ],
+    "title": "Clip4clip: An empirical study of clip for end to end video clip retrieval"
+   },
+   {
+    "name": "CLIP4Clip-seqTransf",
+    "where": "Table 1",
+    "cites": [
+     "11"
+    ],
+    "title": "Clip4clip: An empirical study of clip for end to end video clip retrieval"
+   },
+   {
+    "name": "CLIP2Video",
+    "where": "Table 1",
+    "cites": [],
+    "title": null
+   },
+   {
+    "name": "CAMoE",
+    "where": "Table 1",
+    "cites": [
+     "2"
+    ],
+    "title": "Improving video-text retrieval by multi-stream corpus alignment and dual softmax loss"
+   },
+   {
+    "name": "CAMoE+DS",
+    "where": "Table 1",
+    "cites": [
+     "2"
+    ],
+    "title": "Improving video-text retrieval by multi-stream corpus alignment and dual softmax loss"
+   },
+   {
+    "name": "CAMoE*",
+    "where": "Table 1",
+    "cites": [
+     "2"
+    ],
+    "title": "Improving video-text retrieval by multi-stream corpus alignment and dual softmax loss"
+   },
+   {
+    "name": "CLIP2TV w/o DS",
+    "where": "Table 1",
+    "cites": [],
+    "title": null
+   },
+   {
+    "name": "UNiVL",
+    "where": "Table 2",
+    "cites": [],
+    "title": null
+   }
+  ],
+  "components": [
+   {
+    "name": "CLIP(ViT-B-16)",
+    "evidence": "The basic video encoder and text encoder are both initialized by CLIP(ViT-B-16) [15]."
+   }
+  ],
+  "results": [
+   {
+    "where": "Table 1",
+    "dataset": "MSR-VTT",
+    "split": "1k split",
+    "direction": "text-to-video",
+    "setting": "",
+    "R@1": "52.9",
+    "R@5": "78.5",
+    "R@10": "86.5"
+   },
+   {
+    "where": "Table 1",
+    "dataset": "MSR-VTT",
+    "split": "1k split",
+    "direction": "video-to-text",
+    "setting": "",
+    "R@1": "54.1",
+    "R@5": "77.4",
+    "R@10": "85.7"
+   },
+   {
+    "where": "Table 2",
+    "dataset": "MSR-VTT",
+    "split": "full split",
+    "direction": "text-to-video",
+    "setting": "",
+    "R@1": "33.1",
+    "R@5": "58.9",
+    "R@10": "68.9"
+   }
+  ]
+ },
+ "raw": {
+  "proposed_method": {
+   "name": "CLIP2TV",
+   "aliases": []
+  },
+  "builds_on": [
+   {
+    "name": "CLIP4Clip",
+    "evidence": "We start from basing our framework on CLIP4Clip, then introduce momentum distillation, multi-modal transformer with matching head and revised symmetric dual-softmax at the inference stage."
+   },
+   {
+    "name": "CLIP",
+    "evidence": "we adopt CLIP model [15] as our multi-modal encoder and follow [11] as our basic framework."
+   }
+  ],
+  "compared_with": [
+   {
+    "name": "JSFusion",
+    "where": "Table 1"
+   },
+   {
+    "name": "HT-pretrained",
+    "where": "Table 1"
+   },
+   {
+    "name": "CE",
+    "where": "Table 1"
+   },
+   {
+    "name": "TACo",
+    "where": "Table 1"
+   },
+   {
+    "name": "MMT-Pretrained",
+    "where": "Table 1"
+   },
+   {
+    "name": "SUPPORT-SET",
+    "where": "Table 1"
+   },
+   {
+    "name": "FROZEN",
+    "where": "Table 1"
+   },
+   {
+    "name": "HIT-pretrained",
+    "where": "Table 1"
+   },
+   {
+    "name": "CLIP",
+    "where": "Table 1"
+   },
+   {
+    "name": "MDMMT",
+    "where": "Table 1"
+   },
+   {
+    "name": "CLIP4Clip-meanP",
+    "where": "Table 1"
+   },
+   {
+    "name": "CLIP4Clip-seqTransf",
+    "where": "Table 1"
+   },
+   {
+    "name": "CLIP2Video",
+    "where": "Table 1"
+   },
+   {
+    "name": "CAMoE",
+    "where": "Table 1"
+   },
+   {
+    "name": "CAMoE+DS",
+    "where": "Table 1"
+   },
+   {
+    "name": "CAMoE*",
+    "where": "Table 1"
+   },
+   {
+    "name": "CLIP2TV w/o DS",
+    "where": "Table 1"
+   },
+   {
+    "name": "UNiVL",
+    "where": "Table 2"
+   }
+  ],
+  "components": [
+   {
+    "name": "CLIP(ViT-B-16)",
+    "evidence": "The basic video encoder and text encoder are both initialized by CLIP(ViT-B-16) [15]."
+   }
+  ],
+  "results": [
+   {
+    "where": "Table 1",
+    "dataset": "MSR-VTT",
+    "split": "1k split",
+    "direction": "text-to-video",
+    "setting": "",
+    "R@1": 52.9,
+    "R@5": 78.5,
+    "R@10": 86.5
+   },
+   {
+    "where": "Table 1",
+    "dataset": "MSR-VTT",
+    "split": "1k split",
+    "direction": "video-to-text",
+    "setting": "",
+    "R@1": 54.1,
+    "R@5": 77.4,
+    "R@10": 85.7
+   },
+   {
+    "where": "Table 2",
+    "dataset": "MSR-VTT",
+    "split": "full split",
+    "direction": "text-to-video",
+    "setting": "",
+    "R@1": 33.1,
+    "R@5": 58.9,
+    "R@10": 68.9
+   }
+  ]
+ },
+ "blanked": [],
+ "bib_entries": 18,
+ "retries": 0,
+ "output_tokens": 687
+}

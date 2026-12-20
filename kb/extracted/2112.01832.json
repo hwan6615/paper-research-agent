@@ -1,0 +1,575 @@
+{
+ "data": {
+  "proposed_method": {
+   "name": "LAFF",
+   "aliases": [
+    "Lightweight Attentional Feature Fusion"
+   ]
+  },
+  "builds_on": [
+   {
+    "name": "Multi-head Self-Attention (MHSA)",
+    "evidence": "Compared with MHSA, LAFF has much fewer trainable parameters and is thus more data-efficient.",
+    "cites": [],
+    "title": null
+   },
+   {
+    "name": "Mixture of Experts (MoE)",
+    "evidence": "CE [35] also uses late fusion, but resorts to a learning based method, i.e. Mixture of Experts (MoE), to determine the fusion weights on the fly.",
+    "cites": [],
+    "title": null
+   },
+   {
+    "name": "Attention-based multiple instance learning (MIL)",
+    "evidence": "LAFF is technically inspired by attention-based multiple instance learning (MIL) [22], wherein there is a need of aggregating multiple instance-level features into a case-level feature.",
+    "cites": [
+     "22"
+    ],
+    "title": "Attention-based deep multiple instance learning"
+   }
+  ],
+  "compared_with": [
+   {
+    "name": "JE",
+    "where": "Table 7",
+    "cites": [
+     "41"
+    ],
+    "title": "Joint embeddings with multimodal cues for video-text retrieval"
+   },
+   {
+    "name": "W2VV++",
+    "where": "Table 7",
+    "cites": [
+     "28"
+    ],
+    "title": "W2VV++: Fully deep learning for ad-hoc video search"
+   },
+   {
+    "name": "SEA",
+    "where": "Table 7",
+    "cites": [
+     "31"
+    ],
+    "title": "SEA: Sentence encoder assembly for video retrieval by textual queries"
+   },
+   {
+    "name": "MMT",
+    "where": "Table 7",
+    "cites": [
+     "19"
+    ],
+    "title": "Multi-modal transformer for video retrieval"
+   },
+   {
+    "name": "CLIP-FT",
+    "where": "Table 7",
+    "cites": [],
+    "title": null
+   },
+   {
+    "name": "CLIP2Video",
+    "where": "Table 7",
+    "cites": [
+     "17"
+    ],
+    "title": "CLIP2Video: Mastering video-text retrieval via image clip"
+   },
+   {
+    "name": "DE",
+    "where": "Table 7",
+    "cites": [
+     "15"
+    ],
+    "title": "Dual encoding for video retrieval by text"
+   },
+   {
+    "name": "SSB",
+    "where": "Table 7",
+    "cites": [
+     "46"
+    ],
+    "title": "Support-set bottlenecks for video-text representation learning"
+   },
+   {
+    "name": "SSML",
+    "where": "Table 7",
+    "cites": [
+     "1"
+    ],
+    "title": "Noise estimation using density estimation for self-supervised multimodal learning"
+   }
+  ],
+  "components": [
+   {
+    "name": "rx101",
+    "evidence": "Video features: rx101 | Dim. | 2,048 | ResNeXt-101 trained on the full set of ImageNet [39]."
+   },
+   {
+    "name": "re152",
+    "evidence": "Video features: re152 | Dim. | 2,048 | ResNet-152 from the MXNet model zoo."
+   },
+   {
+    "name": "wsl",
+    "evidence": "Video features: wsl | Dim. | 2,048 | ResNeXt-101 pre-trained by weakly supervised learning on 940 million public images, followed by fine-tuning on ImageNet1k [37]."
+   },
+   {
+    "name": "clip",
+    "evidence": "Video features: clip | Dim. | 512 | CLIP (ViT-B/32) pre-trained on web images and corpus by contrastive learning [48]."
+   },
+   {
+    "name": "c3d",
+    "evidence": "Video features: c3d | Dim. | 2,048 | C3D trained on Kinetics400 [53]."
+   },
+   {
+    "name": "ircsn",
+    "evidence": "Video features: ircsn | Dim. | 2,048 | irCSN-152 which trained by weakly supervised learning on IG-65M [20]."
+   },
+   {
+    "name": "tf",
+    "evidence": "Video features: tf | Dim. | 768 | TimeSformer trained on HowTo100M [7]."
+   },
+   {
+    "name": "x3d",
+    "evidence": "Video features: x3d | Dim. | 2,048 | X3D trained on Kinetics400 [18]."
+   },
+   {
+    "name": "bow",
+    "evidence": "Text features: bow | Dim. | m -dimensional Bag-of-words feature, with m being 7,675 (MSR-VTT), 2,916 (MSVD), 3,980 (TGIF), or 10,312 (VATEX)"
+   },
+   {
+    "name": "w2v",
+    "evidence": "Text features: w2v | Dim. | 500 | Word2Vec trained on Flickr tags [14]."
+   },
+   {
+    "name": "gru",
+    "evidence": "Text features: gru | Dim. | 1,024 | Mean pooling over hidden vectors of GRU trained from scratch [14]."
+   },
+   {
+    "name": "bert",
+    "evidence": "Text features: bert | Dim. | 768 | The base version of BERT, pre-trained on BooksCorpus and English Wikipedia [13]."
+   }
+  ],
+  "results": [
+   {
+    "where": "Table 7",
+    "dataset": "MSR-VTT",
+    "split": "MV-test3k",
+    "direction": "text-to-video",
+    "setting": "LAFF",
+    "R@1": "28",
+    "R@5": "53.8",
+    "R@10": "64.9"
+   },
+   {
+    "where": "Table 7",
+    "dataset": "MSR-VTT",
+    "split": "MV-test1k",
+    "direction": "text-to-video",
+    "setting": "LAFF",
+    "R@1": "42.2",
+    "R@5": "70.7",
+    "R@10": "81.2"
+   },
+   {
+    "where": "Table 7",
+    "dataset": "MSVD",
+    "split": "",
+    "direction": "text-to-video",
+    "setting": "LAFF",
+    "R@1": "45.2",
+    "R@5": "75.8",
+    "R@10": "84.3"
+   },
+   {
+    "where": "Table 7",
+    "dataset": "TGIF",
+    "split": "",
+    "direction": "text-to-video",
+    "setting": "LAFF",
+    "R@1": "45.2",
+    "R@5": "76",
+    "R@10": "84.6"
+   },
+   {
+    "where": "Table 7",
+    "dataset": "VATEX",
+    "split": "",
+    "direction": "text-to-video",
+    "setting": "LAFF",
+    "R@1": "24.1",
+    "R@5": "44.7",
+    "R@10": "54.3"
+   },
+   {
+    "where": "Table 8",
+    "dataset": "TRECVID AVS",
+    "split": "TV16",
+    "direction": "text-to-video",
+    "setting": "LAFF",
+    "R@1": "",
+    "R@5": "",
+    "R@10": ""
+   },
+   {
+    "where": "Table 8",
+    "dataset": "TRECVID AVS",
+    "split": "TV17",
+    "direction": "text-to-video",
+    "setting": "LAFF",
+    "R@1": "",
+    "R@5": "",
+    "R@10": ""
+   },
+   {
+    "where": "Table 8",
+    "dataset": "TRECVID AVS",
+    "split": "TV18",
+    "direction": "text-to-video",
+    "setting": "LAFF",
+    "R@1": "",
+    "R@5": "",
+    "R@10": ""
+   },
+   {
+    "where": "Table 8",
+    "dataset": "TRECVID AVS",
+    "split": "TV19",
+    "direction": "text-to-video",
+    "setting": "LAFF",
+    "R@1": "",
+    "R@5": "",
+    "R@10": ""
+   },
+   {
+    "where": "Table 8",
+    "dataset": "TRECVID AVS",
+    "split": "TV20",
+    "direction": "text-to-video",
+    "setting": "LAFF",
+    "R@1": "",
+    "R@5": "",
+    "R@10": ""
+   }
+  ]
+ },
+ "raw": {
+  "proposed_method": {
+   "name": "LAFF",
+   "aliases": [
+    "Lightweight Attentional Feature Fusion"
+   ]
+  },
+  "builds_on": [
+   {
+    "name": "Multi-head Self-Attention (MHSA)",
+    "evidence": "Compared with MHSA, LAFF has much fewer trainable parameters and is thus more data-efficient."
+   },
+   {
+    "name": "Mixture of Experts (MoE)",
+    "evidence": "CE [35] also uses late fusion, but resorts to a learning based method, i.e. Mixture of Experts (MoE), to determine the fusion weights on the fly."
+   },
+   {
+    "name": "Attention-based multiple instance learning (MIL)",
+    "evidence": "LAFF is technically inspired by attention-based multiple instance learning (MIL) [22], wherein there is a need of aggregating multiple instance-level features into a case-level feature."
+   }
+  ],
+  "compared_with": [
+   {
+    "name": "JE",
+    "where": "Table 7"
+   },
+   {
+    "name": "W2VV++",
+    "where": "Table 7"
+   },
+   {
+    "name": "SEA",
+    "where": "Table 7"
+   },
+   {
+    "name": "MMT",
+    "where": "Table 7"
+   },
+   {
+    "name": "CLIP-FT",
+    "where": "Table 7"
+   },
+   {
+    "name": "CLIP2Video",
+    "where": "Table 7"
+   },
+   {
+    "name": "DE",
+    "where": "Table 7"
+   },
+   {
+    "name": "SSB",
+    "where": "Table 7"
+   },
+   {
+    "name": "SSML",
+    "where": "Table 7"
+   }
+  ],
+  "components": [
+   {
+    "name": "rx101",
+    "evidence": "Video features: rx101 | Dim. | 2,048 | ResNeXt-101 trained on the full set of ImageNet [39]."
+   },
+   {
+    "name": "re152",
+    "evidence": "Video features: re152 | Dim. | 2,048 | ResNet-152 from the MXNet model zoo."
+   },
+   {
+    "name": "wsl",
+    "evidence": "Video features: wsl | Dim. | 2,048 | ResNeXt-101 pre-trained by weakly supervised learning on 940 million public images, followed by fine-tuning on ImageNet1k [37]."
+   },
+   {
+    "name": "clip",
+    "evidence": "Video features: clip | Dim. | 512 | CLIP (ViT-B/32) pre-trained on web images and corpus by contrastive learning [48]."
+   },
+   {
+    "name": "c3d",
+    "evidence": "Video features: c3d | Dim. | 2,048 | C3D trained on Kinetics400 [53]."
+   },
+   {
+    "name": "ircsn",
+    "evidence": "Video features: ircsn | Dim. | 2,048 | irCSN-152 which trained by weakly supervised learning on IG-65M [20]."
+   },
+   {
+    "name": "tf",
+    "evidence": "Video features: tf | Dim. | 768 | TimeSformer trained on HowTo100M [7]."
+   },
+   {
+    "name": "x3d",
+    "evidence": "Video features: x3d | Dim. | 2,048 | X3D trained on Kinetics400 [18]."
+   },
+   {
+    "name": "bow",
+    "evidence": "Text features: bow | Dim. | m -dimensional Bag-of-words feature, with m being 7,675 (MSR-VTT), 2,916 (MSVD), 3,980 (TGIF), or 10,312 (VATEX)"
+   },
+   {
+    "name": "w2v",
+    "evidence": "Text features: w2v | Dim. | 500 | Word2Vec trained on Flickr tags [14]."
+   },
+   {
+    "name": "gru",
+    "evidence": "Text features: gru | Dim. | 1,024 | Mean pooling over hidden vectors of GRU trained from scratch [14]."
+   },
+   {
+    "name": "bert",
+    "evidence": "Text features: bert | Dim. | 768 | The base version of BERT, pre-trained on BooksCorpus and English Wikipedia [13]."
+   }
+  ],
+  "results": [
+   {
+    "where": "Table 7",
+    "dataset": "MSR-VTT",
+    "split": "MV-test3k",
+    "direction": "text-to-video",
+    "setting": "LAFF",
+    "R@1": 28.0,
+    "R@5": 53.8,
+    "R@10": 64.9
+   },
+   {
+    "where": "Table 7",
+    "dataset": "MSR-VTT",
+    "split": "MV-test1k",
+    "direction": "text-to-video",
+    "setting": "LAFF",
+    "R@1": 42.2,
+    "R@5": 70.7,
+    "R@10": 81.2
+   },
+   {
+    "where": "Table 7",
+    "dataset": "MSVD",
+    "split": "",
+    "direction": "text-to-video",
+    "setting": "LAFF",
+    "R@1": 45.2,
+    "R@5": 75.8,
+    "R@10": 84.3
+   },
+   {
+    "where": "Table 7",
+    "dataset": "TGIF",
+    "split": "",
+    "direction": "text-to-video",
+    "setting": "LAFF",
+    "R@1": 45.2,
+    "R@5": 76.0,
+    "R@10": 84.6
+   },
+   {
+    "where": "Table 7",
+    "dataset": "VATEX",
+    "split": "",
+    "direction": "text-to-video",
+    "setting": "LAFF",
+    "R@1": 24.1,
+    "R@5": 44.7,
+    "R@10": 54.3
+   },
+   {
+    "where": "Table 8",
+    "dataset": "TRECVID AVS",
+    "split": "TV16",
+    "direction": "text-to-video",
+    "setting": "LAFF",
+    "R@1": null,
+    "R@5": null,
+    "R@10": null
+   },
+   {
+    "where": "Table 8",
+    "dataset": "TRECVID AVS",
+    "split": "TV17",
+    "direction": "text-to-video",
+    "setting": "LAFF",
+    "R@1": null,
+    "R@5": null,
+    "R@10": null
+   },
+   {
+    "where": "Table 8",
+    "dataset": "TRECVID AVS",
+    "split": "TV18",
+    "direction": "text-to-video",
+    "setting": "LAFF",
+    "R@1": null,
+    "R@5": null,
+    "R@10": null
+   },
+   {
+    "where": "Table 8",
+    "dataset": "TRECVID AVS",
+    "split": "TV19",
+    "direction": "text-to-video",
+    "setting": "LAFF",
+    "R@1": null,
+    "R@5": null,
+    "R@10": null
+   },
+   {
+    "where": "Table 8",
+    "dataset": "TRECVID AVS",
+    "split": "TV20",
+    "direction": "text-to-video",
+    "setting": "LAFF",
+    "R@1": null,
+    "R@5": null,
+    "R@10": null
+   }
+  ]
+ },
+ "raw_reread": [
+  {
+   "where": "Table 7",
+   "dataset": "MSR-VTT",
+   "split": "MV-test3k",
+   "direction": "text-to-video",
+   "setting": "LAFF",
+   "R@1": "28",
+   "R@5": "53.8",
+   "R@10": "64.9"
+  },
+  {
+   "where": "Table 7",
+   "dataset": "MSR-VTT",
+   "split": "MV-test1k",
+   "direction": "text-to-video",
+   "setting": "LAFF",
+   "R@1": "42.2",
+   "R@5": "70.7",
+   "R@10": "81.2"
+  },
+  {
+   "where": "Table 7",
+   "dataset": "MSVD",
+   "split": "",
+   "direction": "text-to-video",
+   "setting": "LAFF",
+   "R@1": "45.2",
+   "R@5": "76",
+   "R@10": "84.3"
+  },
+  {
+   "where": "Table 7",
+   "dataset": "TGIF",
+   "split": "",
+   "direction": "text-to-video",
+   "setting": "LAFF",
+   "R@1": "45.2",
+   "R@5": "76",
+   "R@10": "84.3"
+  },
+  {
+   "where": "Table 7",
+   "dataset": "VATEX",
+   "split": "",
+   "direction": "text-to-video",
+   "setting": "LAFF",
+   "R@1": "24.1",
+   "R@5": "44.7",
+   "R@10": "54.3"
+  },
+  {
+   "where": "Table 8",
+   "dataset": "TRECVID AVS",
+   "split": "TV16",
+   "direction": "text-to-video",
+   "setting": "LAFF",
+   "R@1": "0.211",
+   "R@5": "",
+   "R@10": ""
+  },
+  {
+   "where": "Table 8",
+   "dataset": "TRECVID AVS",
+   "split": "TV17",
+   "direction": "text-to-video",
+   "setting": "LAFF",
+   "R@1": "0.285",
+   "R@5": "",
+   "R@10": ""
+  },
+  {
+   "where": "Table 8",
+   "dataset": "TRECVID AVS",
+   "split": "TV18",
+   "direction": "text-to-video",
+   "setting": "LAFF",
+   "R@1": "0.137",
+   "R@5": "",
+   "R@10": ""
+  },
+  {
+   "where": "Table 8",
+   "dataset": "TRECVID AVS",
+   "split": "TV19",
+   "direction": "text-to-video",
+   "setting": "LAFF",
+   "R@1": "0.192",
+   "R@5": "",
+   "R@10": ""
+  },
+  {
+   "where": "Table 8",
+   "dataset": "TRECVID AVS",
+   "split": "TV20",
+   "direction": "text-to-video",
+   "setting": "LAFF",
+   "R@1": "0.265",
+   "R@5": "",
+   "R@10": ""
+  }
+ ],
+ "flagged_first": 6,
+ "blanked": [],
+ "bib_entries": 68,
+ "retries": 0,
+ "output_tokens": 1607
+}

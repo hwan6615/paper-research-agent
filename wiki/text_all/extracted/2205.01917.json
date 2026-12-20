@@ -1,0 +1,219 @@
+{
+ "proposed_method": {
+  "name": "Contrastive Captioners",
+  "aliases": [
+   "CoCa"
+  ]
+ },
+ "entities": [
+  {
+   "name": "Vision Transformer",
+   "type": "Model",
+   "aliases": [
+    "ViT"
+   ],
+   "facts": [
+    {
+     "text": "CoCa utilizes a modified encoder-decoder architecture where the image encoder defaults to Vision Transformer.",
+     "evidence": "Section 3.2"
+    },
+    {
+     "text": "The largest CoCa model uses a ViT-giant setup in the image encoder.",
+     "evidence": "Table 1"
+    }
+   ]
+  },
+  {
+   "name": "JFT-3B",
+   "type": "Dataset",
+   "aliases": [],
+   "facts": [
+    {
+     "text": "CoCa is pretrained from scratch on JFT-3B with label names treated as paired texts.",
+     "evidence": "Section 4.1"
+    }
+   ]
+  },
+  {
+   "name": "ALIGN",
+   "type": "Dataset",
+   "aliases": [],
+   "facts": [
+    {
+     "text": "CoCa is pretrained from scratch on the ALIGN datasets alongside JFT-3B.",
+     "evidence": "Section 4.1"
+    }
+   ]
+  },
+  {
+   "name": "Flickr30K",
+   "type": "Dataset",
+   "aliases": [],
+   "facts": [
+    {
+     "text": "Zero-shot image-text retrieval performance is evaluated on Flickr30K (1K test set).",
+     "evidence": "Table 3"
+    }
+   ]
+  },
+  {
+   "name": "MSCOCO",
+   "type": "Dataset",
+   "aliases": [
+    "COCO",
+    "MSCoCo"
+   ],
+   "facts": [
+    {
+     "text": "Zero-shot image-text retrieval performance is evaluated on MSCOCO (5K test set).",
+     "evidence": "Table 3"
+    },
+    {
+     "text": "Image captioning performance is evaluated on MSCOCO (Karpathy-test).",
+     "evidence": "Table 7"
+    }
+   ]
+  },
+  {
+   "name": "MSR-VTT",
+   "type": "Dataset",
+   "aliases": [],
+   "facts": [
+    {
+     "text": "Zero-shot video-text retrieval performance is evaluated on MSR-VTT Full.",
+     "evidence": "Table 5"
+    }
+   ]
+  },
+  {
+   "name": "VQA",
+   "type": "Dataset",
+   "aliases": [],
+   "facts": [
+    {
+     "text": "Multimodal understanding performance is evaluated on VQA (test-dev).",
+     "evidence": "Table 6"
+    }
+   ]
+  },
+  {
+   "name": "SNLI-VE",
+   "type": "Dataset",
+   "aliases": [],
+   "facts": [
+    {
+     "text": "Multimodal understanding performance is evaluated on SNLI-VE (test-std).",
+     "evidence": "Table 6"
+    }
+   ]
+  },
+  {
+   "name": "NLVR2",
+   "type": "Dataset",
+   "aliases": [],
+   "facts": [
+    {
+     "text": "Multimodal understanding performance is evaluated on NLVR2 (dev) and NLVR2 (test-p).",
+     "evidence": "Table 6"
+    }
+   ]
+  },
+  {
+   "name": "NoCaps",
+   "type": "Dataset",
+   "aliases": [],
+   "facts": [
+    {
+     "text": "Image captioning performance is evaluated on NoCaps (Validation) and NoCaps (Test).",
+     "evidence": "Table 7"
+    }
+   ]
+  },
+  {
+   "name": "R@1",
+   "type": "Metric",
+   "aliases": [
+    "Recall at rank 1"
+   ],
+   "facts": [
+    {
+     "text": "Zero-shot image-text retrieval R@1 is reported for Flickr30K and MSCOCO.",
+     "evidence": "Table 3"
+    },
+    {
+     "text": "Zero-shot video-text retrieval R@1 is reported for MSR-VTT.",
+     "evidence": "Table 5"
+    }
+   ]
+  },
+  {
+   "name": "R@5",
+   "type": "Metric",
+   "aliases": [
+    "Recall at rank 5"
+   ],
+   "facts": [
+    {
+     "text": "Zero-shot video-text retrieval R@5 is reported for MSR-VTT.",
+     "evidence": "Table 5"
+    }
+   ]
+  },
+  {
+   "name": "R@10",
+   "type": "Metric",
+   "aliases": [
+    "Recall at rank 10"
+   ],
+   "facts": [
+    {
+     "text": "Zero-shot video-text retrieval R@10 is reported for MSR-VTT.",
+     "evidence": "Table 5"
+    }
+   ]
+  },
+  {
+   "name": "CIDEr",
+   "type": "Metric",
+   "aliases": [],
+   "facts": [
+    {
+     "text": "Image captioning performance is measured using CIDEr on MSCOCO (Karpathy-test), NoCaps (Validation), and NoCaps (Test).",
+     "evidence": "Table 7"
+    }
+   ]
+  },
+  {
+   "name": "B@4",
+   "type": "Metric",
+   "aliases": [],
+   "facts": [
+    {
+     "text": "Image captioning performance on MSCOCO (Karpathy-test) is measured using B@4.",
+     "evidence": "Table 7"
+    }
+   ]
+  },
+  {
+   "name": "Contrastive Captioners",
+   "type": "Method",
+   "aliases": [
+    "CoCa"
+   ],
+   "facts": [
+    {
+     "text": "CoCa is pretrained end-to-end from scratch on web-scale alt-text data and annotated images using both contrastive loss and captioning loss.",
+     "evidence": "Summary"
+    },
+    {
+     "text": "The total loss is a weighted sum: L_CoCa = lambda_Con * L_Con + lambda_Cap * L_Cap.",
+     "evidence": "Proposed method"
+    },
+    {
+     "text": "CoCa achieves state-of-the-art performance across visual recognition, crossmodal retrieval, multimodal understanding, and image captioning tasks with zero-shot transfer or minimal adaptation.",
+     "evidence": "Summary"
+    }
+   ]
+  }
+ ]
+}

@@ -1,0 +1,634 @@
+{
+ "data": {
+  "proposed_method": {
+   "name": "Prototype-based Aleatoric Uncertainty Quantification",
+   "aliases": [
+    "PAU"
+   ]
+  },
+  "builds_on": [
+   {
+    "name": "CLIP",
+    "evidence": "In this paper, we follow the setting of the above work, which inherits the knowledge from CLIP.",
+    "cites": [
+     "49"
+    ],
+    "title": "Clip4clip: An empirical study of CLIP for end to end video clip retrieval and captioning"
+   },
+   {
+    "name": "Dempster-Shafer Theory",
+    "evidence": "Then Dempster-Shafer Theory and Subjective Logic Theory are utilized to build an evidential theoretical framework by associating evidence with Dirichlet Distribution parameters.",
+    "cites": [],
+    "title": null
+   },
+   {
+    "name": "Subjective Logic Theory",
+    "evidence": "Then Dempster-Shafer Theory and Subjective Logic Theory are utilized to build an evidential theoretical framework by associating evidence with Dirichlet Distribution parameters.",
+    "cites": [],
+    "title": null
+   }
+  ],
+  "compared_with": [
+   {
+    "name": "CLIP4Clip-meanP",
+    "where": "Table 1",
+    "cites": [
+     "49"
+    ],
+    "title": "Clip4clip: An empirical study of CLIP for end to end video clip retrieval and captioning"
+   },
+   {
+    "name": "CLIP4Clip-seqTransf",
+    "where": "Table 1",
+    "cites": [
+     "49"
+    ],
+    "title": "Clip4clip: An empirical study of CLIP for end to end video clip retrieval and captioning"
+   },
+   {
+    "name": "CenterCLIP",
+    "where": "Table 1",
+    "cites": [
+     "66"
+    ],
+    "title": "Centerclip: Token clustering for efficient text-video retrieval"
+   },
+   {
+    "name": "MILES",
+    "where": "Table 1",
+    "cites": [
+     "23"
+    ],
+    "title": "MILES: visual BERT pre-training with injected language semantics for video-text retrieval"
+   },
+   {
+    "name": "CLIP2Video",
+    "where": "Table 1",
+    "cites": [
+     "18"
+    ],
+    "title": "Clip2video: Mastering video-text retrieval via image CLIP"
+   },
+   {
+    "name": "CLIP2TV",
+    "where": "Table 1",
+    "cites": [
+     "22"
+    ],
+    "title": "CLIP2TV: an empirical study on transformer-based methods for video-text retrieval"
+   },
+   {
+    "name": "XPool",
+    "where": "Table 1",
+    "cites": [
+     "26"
+    ],
+    "title": "X-pool: Cross-modal language-video attention for text-video retrieval"
+   },
+   {
+    "name": "Baseline",
+    "where": "Table 1",
+    "cites": [],
+    "title": null
+   },
+   {
+    "name": "ours",
+    "where": "Table 1",
+    "cites": [],
+    "title": null
+   },
+   {
+    "name": "CLIP4Clip-meanP",
+    "where": "Table 2",
+    "cites": [
+     "49"
+    ],
+    "title": "Clip4clip: An empirical study of CLIP for end to end video clip retrieval and captioning"
+   },
+   {
+    "name": "CLIP4Clip-seqTransf",
+    "where": "Table 2",
+    "cites": [
+     "49"
+    ],
+    "title": "Clip4clip: An empirical study of CLIP for end to end video clip retrieval and captioning"
+   },
+   {
+    "name": "CenterCLIP",
+    "where": "Table 2",
+    "cites": [
+     "66"
+    ],
+    "title": "Centerclip: Token clustering for efficient text-video retrieval"
+   },
+   {
+    "name": "CLIP2Video",
+    "where": "Table 2",
+    "cites": [
+     "18"
+    ],
+    "title": "Clip2video: Mastering video-text retrieval via image CLIP"
+   },
+   {
+    "name": "CLIP2TV",
+    "where": "Table 2",
+    "cites": [
+     "22"
+    ],
+    "title": "CLIP2TV: an empirical study on transformer-based methods for video-text retrieval"
+   },
+   {
+    "name": "XPool",
+    "where": "Table 2",
+    "cites": [
+     "26"
+    ],
+    "title": "X-pool: Cross-modal language-video attention for text-video retrieval"
+   },
+   {
+    "name": "Baseline",
+    "where": "Table 2",
+    "cites": [],
+    "title": null
+   },
+   {
+    "name": "ours",
+    "where": "Table 2",
+    "cites": [],
+    "title": null
+   },
+   {
+    "name": "CLIP4Clip-meanP",
+    "where": "Table 3",
+    "cites": [
+     "49"
+    ],
+    "title": "Clip4clip: An empirical study of CLIP for end to end video clip retrieval and captioning"
+   },
+   {
+    "name": "CLIP4Clip-seqTransf",
+    "where": "Table 3",
+    "cites": [
+     "49"
+    ],
+    "title": "Clip4clip: An empirical study of CLIP for end to end video clip retrieval and captioning"
+   },
+   {
+    "name": "CLIP2TV",
+    "where": "Table 3",
+    "cites": [
+     "22"
+    ],
+    "title": "CLIP2TV: an empirical study on transformer-based methods for video-text retrieval"
+   },
+   {
+    "name": "Baseline",
+    "where": "Table 3",
+    "cites": [],
+    "title": null
+   },
+   {
+    "name": "ours",
+    "where": "Table 3",
+    "cites": [],
+    "title": null
+   },
+   {
+    "name": "PVSE",
+    "where": "Table 4",
+    "cites": [
+     "60"
+    ],
+    "title": "Polysemous visual-semantic embedding for cross-modal retrieval"
+   },
+   {
+    "name": "SGRAF",
+    "where": "Table 4",
+    "cites": [
+     "13"
+    ],
+    "title": "Similarity reasoning and filtration for image-text matching"
+   },
+   {
+    "name": "NAAF",
+    "where": "Table 4",
+    "cites": [
+     "65"
+    ],
+    "title": "Negative-aware attention framework for image-text matching"
+   },
+   {
+    "name": "DAA",
+    "where": "Table 4",
+    "cites": [
+     "43"
+    ],
+    "title": "A differentiable semantic metric approximation in probabilistic embedding for cross-modal retrieval"
+   },
+   {
+    "name": "VSE \\infty",
+    "where": "Table 4",
+    "cites": [
+     "8"
+    ],
+    "title": "Learning the best pooling strategy for visual semantic embedding"
+   },
+   {
+    "name": "PCME",
+    "where": "Table 4",
+    "cites": [
+     "11"
+    ],
+    "title": "Probabilistic embeddings for cross-modal retrieval"
+   },
+   {
+    "name": "PCME++",
+    "where": "Table 4",
+    "cites": [
+     "10"
+    ],
+    "title": "Improved probabilistic image-text representations"
+   },
+   {
+    "name": "Baseline",
+    "where": "Table 4",
+    "cites": [],
+    "title": null
+   },
+   {
+    "name": "ours",
+    "where": "Table 4",
+    "cites": [],
+    "title": null
+   }
+  ],
+  "components": [
+   {
+    "name": "CLIP",
+    "evidence": "Recent works [54, 49, 22, 18, 66, 26] have shown CLIP's strong performance and generalization in various downstream tasks, inspiring us to employ CLIP as our backbone."
+   }
+  ],
+  "results": [
+   {
+    "where": "Table 1",
+    "dataset": "MSR-VTT",
+    "split": "",
+    "direction": "text-to-video",
+    "setting": "",
+    "R@1": "48.5",
+    "R@5": "72.7",
+    "R@10": "82.5"
+   },
+   {
+    "where": "Table 1",
+    "dataset": "MSR-VTT",
+    "split": "",
+    "direction": "video-to-text",
+    "setting": "",
+    "R@1": "48.3",
+    "R@5": "73",
+    "R@10": "83.2"
+   },
+   {
+    "where": "Table 2",
+    "dataset": "MSVD",
+    "split": "",
+    "direction": "text-to-video",
+    "setting": "",
+    "R@1": "47.3",
+    "R@5": "77.4",
+    "R@10": "85.5"
+   },
+   {
+    "where": "Table 2",
+    "dataset": "MSVD",
+    "split": "",
+    "direction": "video-to-text",
+    "setting": "",
+    "R@1": "68.9",
+    "R@5": "93.1",
+    "R@10": "97.1"
+   },
+   {
+    "where": "Table 3",
+    "dataset": "DiDeMo",
+    "split": "",
+    "direction": "text-to-video",
+    "setting": "",
+    "R@1": "48.6",
+    "R@5": "76",
+    "R@10": "84.5"
+   },
+   {
+    "where": "Table 3",
+    "dataset": "DiDeMo",
+    "split": "",
+    "direction": "video-to-text",
+    "setting": "",
+    "R@1": "48.1",
+    "R@5": "74.2",
+    "R@10": "85.7"
+   },
+   {
+    "where": "Table 4",
+    "dataset": "MS-COCO",
+    "split": "1K",
+    "direction": "image-to-text",
+    "setting": "",
+    "R@1": "80.4",
+    "R@5": "96.2",
+    "R@10": "98.5"
+   },
+   {
+    "where": "Table 4",
+    "dataset": "MS-COCO",
+    "split": "1K",
+    "direction": "text-to-image",
+    "setting": "",
+    "R@1": "67.7",
+    "R@5": "91.8",
+    "R@10": "96.6"
+   },
+   {
+    "where": "Table 4",
+    "dataset": "MS-COCO",
+    "split": "5K",
+    "direction": "image-to-text",
+    "setting": "",
+    "R@1": "63.6",
+    "R@5": "85.2",
+    "R@10": "92.2"
+   },
+   {
+    "where": "Table 4",
+    "dataset": "MS-COCO",
+    "split": "5K",
+    "direction": "text-to-image",
+    "setting": "",
+    "R@1": "46.8",
+    "R@5": "74.4",
+    "R@10": "83.7"
+   }
+  ]
+ },
+ "raw": {
+  "proposed_method": {
+   "name": "Prototype-based Aleatoric Uncertainty Quantification",
+   "aliases": [
+    "PAU"
+   ]
+  },
+  "builds_on": [
+   {
+    "name": "CLIP",
+    "evidence": "In this paper, we follow the setting of the above work, which inherits the knowledge from CLIP."
+   },
+   {
+    "name": "Dempster-Shafer Theory",
+    "evidence": "Then Dempster-Shafer Theory and Subjective Logic Theory are utilized to build an evidential theoretical framework by associating evidence with Dirichlet Distribution parameters."
+   },
+   {
+    "name": "Subjective Logic Theory",
+    "evidence": "Then Dempster-Shafer Theory and Subjective Logic Theory are utilized to build an evidential theoretical framework by associating evidence with Dirichlet Distribution parameters."
+   }
+  ],
+  "compared_with": [
+   {
+    "name": "CLIP4Clip-meanP",
+    "where": "Table 1"
+   },
+   {
+    "name": "CLIP4Clip-seqTransf",
+    "where": "Table 1"
+   },
+   {
+    "name": "CenterCLIP",
+    "where": "Table 1"
+   },
+   {
+    "name": "MILES",
+    "where": "Table 1"
+   },
+   {
+    "name": "CLIP2Video",
+    "where": "Table 1"
+   },
+   {
+    "name": "CLIP2TV",
+    "where": "Table 1"
+   },
+   {
+    "name": "XPool",
+    "where": "Table 1"
+   },
+   {
+    "name": "Baseline",
+    "where": "Table 1"
+   },
+   {
+    "name": "ours",
+    "where": "Table 1"
+   },
+   {
+    "name": "CLIP4Clip-meanP",
+    "where": "Table 2"
+   },
+   {
+    "name": "CLIP4Clip-seqTransf",
+    "where": "Table 2"
+   },
+   {
+    "name": "CenterCLIP",
+    "where": "Table 2"
+   },
+   {
+    "name": "CLIP2Video",
+    "where": "Table 2"
+   },
+   {
+    "name": "CLIP2TV",
+    "where": "Table 2"
+   },
+   {
+    "name": "XPool",
+    "where": "Table 2"
+   },
+   {
+    "name": "Baseline",
+    "where": "Table 2"
+   },
+   {
+    "name": "ours",
+    "where": "Table 2"
+   },
+   {
+    "name": "CLIP4Clip-meanP",
+    "where": "Table 3"
+   },
+   {
+    "name": "CLIP4Clip-seqTransf",
+    "where": "Table 3"
+   },
+   {
+    "name": "CLIP2TV",
+    "where": "Table 3"
+   },
+   {
+    "name": "Baseline",
+    "where": "Table 3"
+   },
+   {
+    "name": "ours",
+    "where": "Table 3"
+   },
+   {
+    "name": "PVSE",
+    "where": "Table 4"
+   },
+   {
+    "name": "SGRAF",
+    "where": "Table 4"
+   },
+   {
+    "name": "NAAF",
+    "where": "Table 4"
+   },
+   {
+    "name": "DAA",
+    "where": "Table 4"
+   },
+   {
+    "name": "VSE \\infty",
+    "where": "Table 4"
+   },
+   {
+    "name": "PCME",
+    "where": "Table 4"
+   },
+   {
+    "name": "PCME++",
+    "where": "Table 4"
+   },
+   {
+    "name": "Baseline",
+    "where": "Table 4"
+   },
+   {
+    "name": "ours",
+    "where": "Table 4"
+   }
+  ],
+  "components": [
+   {
+    "name": "CLIP",
+    "evidence": "Recent works [54, 49, 22, 18, 66, 26] have shown CLIP's strong performance and generalization in various downstream tasks, inspiring us to employ CLIP as our backbone."
+   }
+  ],
+  "results": [
+   {
+    "where": "Table 1",
+    "dataset": "MSR-VTT",
+    "split": "",
+    "direction": "text-to-video",
+    "setting": "",
+    "R@1": 48.5,
+    "R@5": 72.7,
+    "R@10": 82.5
+   },
+   {
+    "where": "Table 1",
+    "dataset": "MSR-VTT",
+    "split": "",
+    "direction": "video-to-text",
+    "setting": "",
+    "R@1": 48.3,
+    "R@5": 73.0,
+    "R@10": 83.2
+   },
+   {
+    "where": "Table 2",
+    "dataset": "MSVD",
+    "split": "",
+    "direction": "text-to-video",
+    "setting": "",
+    "R@1": 47.3,
+    "R@5": 77.4,
+    "R@10": 85.5
+   },
+   {
+    "where": "Table 2",
+    "dataset": "MSVD",
+    "split": "",
+    "direction": "video-to-text",
+    "setting": "",
+    "R@1": 68.9,
+    "R@5": 93.1,
+    "R@10": 97.1
+   },
+   {
+    "where": "Table 3",
+    "dataset": "DiDeMo",
+    "split": "",
+    "direction": "text-to-video",
+    "setting": "",
+    "R@1": 48.6,
+    "R@5": 76.0,
+    "R@10": 84.5
+   },
+   {
+    "where": "Table 3",
+    "dataset": "DiDeMo",
+    "split": "",
+    "direction": "video-to-text",
+    "setting": "",
+    "R@1": 48.1,
+    "R@5": 74.2,
+    "R@10": 85.7
+   },
+   {
+    "where": "Table 4",
+    "dataset": "MS-COCO",
+    "split": "1K",
+    "direction": "image-to-text",
+    "setting": "",
+    "R@1": 80.4,
+    "R@5": 96.2,
+    "R@10": 98.5
+   },
+   {
+    "where": "Table 4",
+    "dataset": "MS-COCO",
+    "split": "1K",
+    "direction": "text-to-image",
+    "setting": "",
+    "R@1": 67.7,
+    "R@5": 91.8,
+    "R@10": 96.6
+   },
+   {
+    "where": "Table 4",
+    "dataset": "MS-COCO",
+    "split": "5K",
+    "direction": "image-to-text",
+    "setting": "",
+    "R@1": 63.6,
+    "R@5": 85.2,
+    "R@10": 92.2
+   },
+   {
+    "where": "Table 4",
+    "dataset": "MS-COCO",
+    "split": "5K",
+    "direction": "text-to-image",
+    "setting": "",
+    "R@1": 46.8,
+    "R@5": 74.4,
+    "R@10": 83.7
+   }
+  ]
+ },
+ "blanked": [],
+ "bib_entries": 67,
+ "retries": 0,
+ "output_tokens": 1416
+}

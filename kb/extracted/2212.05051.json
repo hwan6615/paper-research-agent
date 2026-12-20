@@ -1,0 +1,1281 @@
+{
+ "data": {
+  "proposed_method": {
+   "name": "VindLU",
+   "aliases": [
+    "VIdeo aND Language Understanding"
+   ]
+  },
+  "builds_on": [
+   {
+    "name": "ViT-B/16",
+    "evidence": "We start with a standard ViT-B/16 [14] transformer trained on single frames of the WebVid-2M dataset[2].",
+    "cites": [
+     "14"
+    ],
+    "title": "An image is worth 16x16 words: Transformers for image recognition at scale"
+   },
+   {
+    "name": "BERT",
+    "evidence": "For text encoder, we use BERT [13] throughout all of our experiments.",
+    "cites": [
+     "13"
+    ],
+    "title": "Bert: Pre-training of deep bidirectional transformers for language understanding"
+   },
+   {
+    "name": "BEiT",
+    "evidence": "Following [31], we use BEiT [4] initialization for our image transformer, whereas the text encoder is initialized with {BERT}_{base} .",
+    "cites": [
+     "73"
+    ],
+    "title": "Image as a foreign language: Beit pretraining for all vision and vision-language tasks"
+   },
+   {
+    "name": "V2T-MF",
+    "evidence": "For our remaining experiments, we use V2T-MF as our multimodal fusion encoder.",
+    "cites": [],
+    "title": null
+   },
+   {
+    "name": "ViT-L/16",
+    "evidence": "VindLU-L uses ViT-L/16 as video encoders.",
+    "cites": [],
+    "title": null
+   }
+  ],
+  "compared_with": [
+   {
+    "name": "ClipBERT",
+    "where": "Table 4",
+    "cites": [
+     "32"
+    ],
+    "title": "Less is more: Clipbert for video-and-language learning via sparse sampling"
+   },
+   {
+    "name": "VideoCLIP",
+    "where": "Table 4",
+    "cites": [
+     "76"
+    ],
+    "title": "Videoclip: Contrastive pre-training for zero-shot video-text understanding"
+   },
+   {
+    "name": "Frozen",
+    "where": "Table 4",
+    "cites": [
+     "2"
+    ],
+    "title": "Frozen in time: A joint video and image encoder for end-to-end retrieval"
+   },
+   {
+    "name": "ALPRO",
+    "where": "Table 4",
+    "cites": [
+     "34"
+    ],
+    "title": "Align and prompt: Video-and-language pre-training with entity prompts"
+   },
+   {
+    "name": "VIOLET",
+    "where": "Table 4",
+    "cites": [
+     "19"
+    ],
+    "title": "Violet: End-to-end video-language transformers with masked visual-token modeling"
+   },
+   {
+    "name": "All-in-one",
+    "where": "Table 4",
+    "cites": [
+     "67"
+    ],
+    "title": "All in one: Exploring unified video-language pre-training"
+   },
+   {
+    "name": "LAVENDER",
+    "where": "Table 4",
+    "cites": [
+     "38"
+    ],
+    "title": "Lavender: Unifying video-language understanding as masked language modeling"
+   },
+   {
+    "name": "Singularity",
+    "where": "Table 4",
+    "cites": [
+     "31"
+    ],
+    "title": "Revealing single frame bias for video-and-language learning"
+   },
+   {
+    "name": "OmniVL",
+    "where": "Table 4",
+    "cites": [
+     "69"
+    ],
+    "title": "Omnivl: One foundation model for image-language and video-language tasks"
+   },
+   {
+    "name": "CLIP4Clip",
+    "where": "Table 4",
+    "cites": [
+     "49"
+    ],
+    "title": "Clip4clip: An empirical study of clip for end to end video clip retrieval and captioning"
+   },
+   {
+    "name": "ECLIPSE",
+    "where": "Table 4",
+    "cites": [
+     "40"
+    ],
+    "title": "Eclipse: Efficient long-range video retrieval using sight and sound"
+   },
+   {
+    "name": "CLIP-Hitchhiker",
+    "where": "Table 4",
+    "cites": [
+     "3"
+    ],
+    "title": "A clip-hitchhiker’s guide to long video retrieval"
+   },
+   {
+    "name": "CLIP-ViP",
+    "where": "Table 4",
+    "cites": [
+     "78"
+    ],
+    "title": "Clip-vip: Adapting pre-trained image-text model to video-language representation alignment"
+   },
+   {
+    "name": "TimeSformer",
+    "where": "Table 7",
+    "cites": [
+     "5"
+    ],
+    "title": "Is space-time attention all you need for video understanding?"
+   },
+   {
+    "name": "OmniVL",
+    "where": "Table 7",
+    "cites": [
+     "69"
+    ],
+    "title": "Omnivl: One foundation model for image-language and video-language tasks"
+   }
+  ],
+  "components": [
+   {
+    "name": "ViT-B/16",
+    "evidence": "Our final VindLU uses a vision encoder based on ViT [14] architecture initialized with {BEIT}_{base} [4] weights, pretrained on ImageNet-21k."
+   },
+   {
+    "name": "BERT-base",
+    "evidence": "As our text encoder, we use the first 9 layers of {BERT}_{base} [13]."
+   },
+   {
+    "name": "V2T-MF module",
+    "evidence": "The multimodal fusion encoder is our previously described V2T-MF module built using the last 3 layers of the same {BERT}_{base} model."
+   }
+  ],
+  "results": [
+   {
+    "where": "Table 4",
+    "dataset": "MSR-VTT",
+    "split": "",
+    "direction": "text-to-video",
+    "setting": "5M corpus",
+    "R@1": "66.5",
+    "R@5": "",
+    "R@10": ""
+   },
+   {
+    "where": "Table 4",
+    "dataset": "DiDeMo",
+    "split": "",
+    "direction": "text-to-video",
+    "setting": "5M corpus",
+    "R@1": "79.3",
+    "R@5": "",
+    "R@10": ""
+   },
+   {
+    "where": "Table 4",
+    "dataset": "ActivityNet-Captions",
+    "split": "",
+    "direction": "text-to-video",
+    "setting": "5M corpus",
+    "R@1": "84.6",
+    "R@5": "",
+    "R@10": ""
+   },
+   {
+    "where": "Table 4",
+    "dataset": "SSv2-Label",
+    "split": "",
+    "direction": "text-to-video",
+    "setting": "5M corpus",
+    "R@1": "75",
+    "R@5": "",
+    "R@10": ""
+   },
+   {
+    "where": "Table 4",
+    "dataset": "SSv2-Template",
+    "split": "",
+    "direction": "text-to-video",
+    "setting": "5M corpus",
+    "R@1": "84.6",
+    "R@5": "",
+    "R@10": ""
+   },
+   {
+    "where": "Table 4",
+    "dataset": "MSR-VTT",
+    "split": "",
+    "direction": "text-to-video",
+    "setting": "17M corpus",
+    "R@1": "68.2",
+    "R@5": "",
+    "R@10": ""
+   },
+   {
+    "where": "Table 4",
+    "dataset": "DiDeMo",
+    "split": "",
+    "direction": "text-to-video",
+    "setting": "17M corpus",
+    "R@1": "75.4",
+    "R@5": "",
+    "R@10": ""
+   },
+   {
+    "where": "Table 4",
+    "dataset": "ActivityNet-Captions",
+    "split": "",
+    "direction": "text-to-video",
+    "setting": "17M corpus",
+    "R@1": "84.6",
+    "R@5": "",
+    "R@10": ""
+   },
+   {
+    "where": "Table 4",
+    "dataset": "SSv2-Label",
+    "split": "",
+    "direction": "text-to-video",
+    "setting": "17M corpus",
+    "R@1": "79.3",
+    "R@5": "",
+    "R@10": ""
+   },
+   {
+    "where": "Table 4",
+    "dataset": "SSv2-Template",
+    "split": "",
+    "direction": "text-to-video",
+    "setting": "17M corpus",
+    "R@1": "84.6",
+    "R@5": "",
+    "R@10": ""
+   },
+   {
+    "where": "Table 4",
+    "dataset": "MSR-VTT",
+    "split": "",
+    "direction": "text-to-video",
+    "setting": "25M corpus",
+    "R@1": "66.1",
+    "R@5": "",
+    "R@10": ""
+   },
+   {
+    "where": "Table 4",
+    "dataset": "DiDeMo",
+    "split": "",
+    "direction": "text-to-video",
+    "setting": "25M corpus",
+    "R@1": "75.4",
+    "R@5": "",
+    "R@10": ""
+   },
+   {
+    "where": "Table 4",
+    "dataset": "ActivityNet-Captions",
+    "split": "",
+    "direction": "text-to-video",
+    "setting": "25M corpus",
+    "R@1": "84.6",
+    "R@5": "",
+    "R@10": ""
+   },
+   {
+    "where": "Table 4",
+    "dataset": "SSv2-Label",
+    "split": "",
+    "direction": "text-to-video",
+    "setting": "25M corpus",
+    "R@1": "79.3",
+    "R@5": "",
+    "R@10": ""
+   },
+   {
+    "where": "Table 4",
+    "dataset": "SSv2-Template",
+    "split": "",
+    "direction": "text-to-video",
+    "setting": "25M corpus",
+    "R@1": "84.6",
+    "R@5": "",
+    "R@10": ""
+   },
+   {
+    "where": "Table 4",
+    "dataset": "MSR-VTT",
+    "split": "",
+    "direction": "text-to-video",
+    "setting": "VindLU-L (25M corpus)",
+    "R@1": "67.8",
+    "R@5": "",
+    "R@10": ""
+   },
+   {
+    "where": "Table 4",
+    "dataset": "DiDeMo",
+    "split": "",
+    "direction": "text-to-video",
+    "setting": "VindLU-L (25M corpus)",
+    "R@1": "79.3",
+    "R@5": "",
+    "R@10": ""
+   },
+   {
+    "where": "Table 4",
+    "dataset": "ActivityNet-Captions",
+    "split": "",
+    "direction": "text-to-video",
+    "setting": "VindLU-L (25M corpus)",
+    "R@1": "84.6",
+    "R@5": "",
+    "R@10": ""
+   },
+   {
+    "where": "Table 4",
+    "dataset": "SSv2-Label",
+    "split": "",
+    "direction": "text-to-video",
+    "setting": "VindLU-L (25M corpus)",
+    "R@1": "79.3",
+    "R@5": "",
+    "R@10": ""
+   },
+   {
+    "where": "Table 4",
+    "dataset": "SSv2-Template",
+    "split": "",
+    "direction": "text-to-video",
+    "setting": "VindLU-L (25M corpus)",
+    "R@1": "84.6",
+    "R@5": "",
+    "R@10": ""
+   },
+   {
+    "where": "Table 5",
+    "dataset": "SSv2-Label",
+    "split": "",
+    "direction": "text-to-video",
+    "setting": "5M corpus",
+    "R@1": "51.2",
+    "R@5": "78.8",
+    "R@10": ""
+   },
+   {
+    "where": "Table 5",
+    "dataset": "SSv2-Template",
+    "split": "",
+    "direction": "text-to-video",
+    "setting": "5M corpus",
+    "R@1": "82.2",
+    "R@5": "98.9",
+    "R@10": ""
+   },
+   {
+    "where": "Table 5",
+    "dataset": "SSv2-Label",
+    "split": "",
+    "direction": "text-to-video",
+    "setting": "17M corpus",
+    "R@1": "53",
+    "R@5": "80.8",
+    "R@10": ""
+   },
+   {
+    "where": "Table 5",
+    "dataset": "SSv2-Template",
+    "split": "",
+    "direction": "text-to-video",
+    "setting": "17M corpus",
+    "R@1": "86.2",
+    "R@5": "99.4",
+    "R@10": ""
+   },
+   {
+    "where": "Table 5",
+    "dataset": "SSv2-Label",
+    "split": "",
+    "direction": "text-to-video",
+    "setting": "25M corpus",
+    "R@1": "53.1",
+    "R@5": "81.8",
+    "R@10": ""
+   },
+   {
+    "where": "Table 5",
+    "dataset": "SSv2-Template",
+    "split": "",
+    "direction": "text-to-video",
+    "setting": "25M corpus",
+    "R@1": "83.3",
+    "R@5": "100",
+    "R@10": ""
+   },
+   {
+    "where": "Table 6",
+    "dataset": "ActivityNet-QA",
+    "split": "",
+    "direction": "video-to-text",
+    "setting": "5M corpus",
+    "R@1": "44.2",
+    "R@5": "",
+    "R@10": ""
+   },
+   {
+    "where": "Table 6",
+    "dataset": "MSRVTT-QA",
+    "split": "",
+    "direction": "video-to-text",
+    "setting": "5M corpus",
+    "R@1": "95.4",
+    "R@5": "",
+    "R@10": ""
+   },
+   {
+    "where": "Table 6",
+    "dataset": "MSRVTT-MC",
+    "split": "",
+    "direction": "video-to-text",
+    "setting": "5M corpus",
+    "R@1": "",
+    "R@5": "",
+    "R@10": ""
+   },
+   {
+    "where": "Table 6",
+    "dataset": "TVQA",
+    "split": "",
+    "direction": "video-to-text",
+    "setting": "5M corpus",
+    "R@1": "79",
+    "R@5": "",
+    "R@10": ""
+   },
+   {
+    "where": "Table 6",
+    "dataset": "ActivityNet-QA",
+    "split": "",
+    "direction": "video-to-text",
+    "setting": "17M corpus",
+    "R@1": "44.6",
+    "R@5": "",
+    "R@10": ""
+   },
+   {
+    "where": "Table 6",
+    "dataset": "MSRVTT-QA",
+    "split": "",
+    "direction": "video-to-text",
+    "setting": "17M corpus",
+    "R@1": "93.8",
+    "R@5": "",
+    "R@10": ""
+   },
+   {
+    "where": "Table 6",
+    "dataset": "MSRVTT-MC",
+    "split": "",
+    "direction": "video-to-text",
+    "setting": "17M corpus",
+    "R@1": "",
+    "R@5": "",
+    "R@10": ""
+   },
+   {
+    "where": "Table 6",
+    "dataset": "TVQA",
+    "split": "",
+    "direction": "video-to-text",
+    "setting": "17M corpus",
+    "R@1": "78.8",
+    "R@5": "",
+    "R@10": ""
+   },
+   {
+    "where": "Table 6",
+    "dataset": "ActivityNet-QA",
+    "split": "",
+    "direction": "video-to-text",
+    "setting": "25M corpus",
+    "R@1": "44.7",
+    "R@5": "",
+    "R@10": ""
+   },
+   {
+    "where": "Table 6",
+    "dataset": "MSRVTT-QA",
+    "split": "",
+    "direction": "video-to-text",
+    "setting": "25M corpus",
+    "R@1": "95.5",
+    "R@5": "",
+    "R@10": ""
+   },
+   {
+    "where": "Table 6",
+    "dataset": "MSRVTT-MC",
+    "split": "",
+    "direction": "video-to-text",
+    "setting": "25M corpus",
+    "R@1": "",
+    "R@5": "",
+    "R@10": ""
+   },
+   {
+    "where": "Table 6",
+    "dataset": "TVQA",
+    "split": "",
+    "direction": "video-to-text",
+    "setting": "25M corpus",
+    "R@1": "79",
+    "R@5": "",
+    "R@10": ""
+   },
+   {
+    "where": "Table 7",
+    "dataset": "Kinetics-400",
+    "split": "",
+    "direction": "video classification",
+    "setting": "VindLU",
+    "R@1": "80.1",
+    "R@5": "",
+    "R@10": ""
+   }
+  ]
+ },
+ "raw": {
+  "proposed_method": {
+   "name": "VindLU",
+   "aliases": [
+    "VIdeo aND Language Understanding"
+   ]
+  },
+  "builds_on": [
+   {
+    "name": "ViT-B/16",
+    "evidence": "We start with a standard ViT-B/16 [14] transformer trained on single frames of the WebVid-2M dataset[2]."
+   },
+   {
+    "name": "BERT",
+    "evidence": "For text encoder, we use BERT [13] throughout all of our experiments."
+   },
+   {
+    "name": "BEiT",
+    "evidence": "Following [31], we use BEiT [4] initialization for our image transformer, whereas the text encoder is initialized with {BERT}_{base} ."
+   },
+   {
+    "name": "V2T-MF",
+    "evidence": "For our remaining experiments, we use V2T-MF as our multimodal fusion encoder."
+   },
+   {
+    "name": "ViT-L/16",
+    "evidence": "VindLU-L uses ViT-L/16 as video encoders."
+   }
+  ],
+  "compared_with": [
+   {
+    "name": "ClipBERT",
+    "where": "Table 4"
+   },
+   {
+    "name": "VideoCLIP",
+    "where": "Table 4"
+   },
+   {
+    "name": "Frozen",
+    "where": "Table 4"
+   },
+   {
+    "name": "ALPRO",
+    "where": "Table 4"
+   },
+   {
+    "name": "VIOLET",
+    "where": "Table 4"
+   },
+   {
+    "name": "All-in-one",
+    "where": "Table 4"
+   },
+   {
+    "name": "LAVENDER",
+    "where": "Table 4"
+   },
+   {
+    "name": "Singularity",
+    "where": "Table 4"
+   },
+   {
+    "name": "OmniVL",
+    "where": "Table 4"
+   },
+   {
+    "name": "CLIP4Clip",
+    "where": "Table 4"
+   },
+   {
+    "name": "ECLIPSE",
+    "where": "Table 4"
+   },
+   {
+    "name": "CLIP-Hitchhiker",
+    "where": "Table 4"
+   },
+   {
+    "name": "CLIP-ViP",
+    "where": "Table 4"
+   },
+   {
+    "name": "TimeSformer",
+    "where": "Table 7"
+   },
+   {
+    "name": "OmniVL",
+    "where": "Table 7"
+   }
+  ],
+  "components": [
+   {
+    "name": "ViT-B/16",
+    "evidence": "Our final VindLU uses a vision encoder based on ViT [14] architecture initialized with {BEIT}_{base} [4] weights, pretrained on ImageNet-21k."
+   },
+   {
+    "name": "BERT-base",
+    "evidence": "As our text encoder, we use the first 9 layers of {BERT}_{base} [13]."
+   },
+   {
+    "name": "V2T-MF module",
+    "evidence": "The multimodal fusion encoder is our previously described V2T-MF module built using the last 3 layers of the same {BERT}_{base} model."
+   }
+  ],
+  "results": [
+   {
+    "where": "Table 4",
+    "dataset": "MSR-VTT",
+    "split": "",
+    "direction": "text-to-video",
+    "setting": "5M corpus",
+    "R@1": 66.5,
+    "R@5": null,
+    "R@10": null
+   },
+   {
+    "where": "Table 4",
+    "dataset": "DiDeMo",
+    "split": "",
+    "direction": "text-to-video",
+    "setting": "5M corpus",
+    "R@1": 79.3,
+    "R@5": null,
+    "R@10": null
+   },
+   {
+    "where": "Table 4",
+    "dataset": "ActivityNet-Captions",
+    "split": "",
+    "direction": "text-to-video",
+    "setting": "5M corpus",
+    "R@1": 84.6,
+    "R@5": null,
+    "R@10": null
+   },
+   {
+    "where": "Table 4",
+    "dataset": "SSv2-Label",
+    "split": "",
+    "direction": "text-to-video",
+    "setting": "5M corpus",
+    "R@1": 75.0,
+    "R@5": null,
+    "R@10": null
+   },
+   {
+    "where": "Table 4",
+    "dataset": "SSv2-Template",
+    "split": "",
+    "direction": "text-to-video",
+    "setting": "5M corpus",
+    "R@1": 84.6,
+    "R@5": null,
+    "R@10": null
+   },
+   {
+    "where": "Table 4",
+    "dataset": "MSR-VTT",
+    "split": "",
+    "direction": "text-to-video",
+    "setting": "17M corpus",
+    "R@1": 68.2,
+    "R@5": null,
+    "R@10": null
+   },
+   {
+    "where": "Table 4",
+    "dataset": "DiDeMo",
+    "split": "",
+    "direction": "text-to-video",
+    "setting": "17M corpus",
+    "R@1": 75.4,
+    "R@5": null,
+    "R@10": null
+   },
+   {
+    "where": "Table 4",
+    "dataset": "ActivityNet-Captions",
+    "split": "",
+    "direction": "text-to-video",
+    "setting": "17M corpus",
+    "R@1": 84.6,
+    "R@5": null,
+    "R@10": null
+   },
+   {
+    "where": "Table 4",
+    "dataset": "SSv2-Label",
+    "split": "",
+    "direction": "text-to-video",
+    "setting": "17M corpus",
+    "R@1": 79.3,
+    "R@5": null,
+    "R@10": null
+   },
+   {
+    "where": "Table 4",
+    "dataset": "SSv2-Template",
+    "split": "",
+    "direction": "text-to-video",
+    "setting": "17M corpus",
+    "R@1": 84.6,
+    "R@5": null,
+    "R@10": null
+   },
+   {
+    "where": "Table 4",
+    "dataset": "MSR-VTT",
+    "split": "",
+    "direction": "text-to-video",
+    "setting": "25M corpus",
+    "R@1": 66.1,
+    "R@5": null,
+    "R@10": null
+   },
+   {
+    "where": "Table 4",
+    "dataset": "DiDeMo",
+    "split": "",
+    "direction": "text-to-video",
+    "setting": "25M corpus",
+    "R@1": 75.4,
+    "R@5": null,
+    "R@10": null
+   },
+   {
+    "where": "Table 4",
+    "dataset": "ActivityNet-Captions",
+    "split": "",
+    "direction": "text-to-video",
+    "setting": "25M corpus",
+    "R@1": 84.6,
+    "R@5": null,
+    "R@10": null
+   },
+   {
+    "where": "Table 4",
+    "dataset": "SSv2-Label",
+    "split": "",
+    "direction": "text-to-video",
+    "setting": "25M corpus",
+    "R@1": 79.3,
+    "R@5": null,
+    "R@10": null
+   },
+   {
+    "where": "Table 4",
+    "dataset": "SSv2-Template",
+    "split": "",
+    "direction": "text-to-video",
+    "setting": "25M corpus",
+    "R@1": 84.6,
+    "R@5": null,
+    "R@10": null
+   },
+   {
+    "where": "Table 4",
+    "dataset": "MSR-VTT",
+    "split": "",
+    "direction": "text-to-video",
+    "setting": "VindLU-L (25M corpus)",
+    "R@1": 67.8,
+    "R@5": null,
+    "R@10": null
+   },
+   {
+    "where": "Table 4",
+    "dataset": "DiDeMo",
+    "split": "",
+    "direction": "text-to-video",
+    "setting": "VindLU-L (25M corpus)",
+    "R@1": 79.3,
+    "R@5": null,
+    "R@10": null
+   },
+   {
+    "where": "Table 4",
+    "dataset": "ActivityNet-Captions",
+    "split": "",
+    "direction": "text-to-video",
+    "setting": "VindLU-L (25M corpus)",
+    "R@1": 84.6,
+    "R@5": null,
+    "R@10": null
+   },
+   {
+    "where": "Table 4",
+    "dataset": "SSv2-Label",
+    "split": "",
+    "direction": "text-to-video",
+    "setting": "VindLU-L (25M corpus)",
+    "R@1": 79.3,
+    "R@5": null,
+    "R@10": null
+   },
+   {
+    "where": "Table 4",
+    "dataset": "SSv2-Template",
+    "split": "",
+    "direction": "text-to-video",
+    "setting": "VindLU-L (25M corpus)",
+    "R@1": 84.6,
+    "R@5": null,
+    "R@10": null
+   },
+   {
+    "where": "Table 5",
+    "dataset": "SSv2-Label",
+    "split": "",
+    "direction": "text-to-video",
+    "setting": "5M corpus",
+    "R@1": 51.2,
+    "R@5": 78.8,
+    "R@10": null
+   },
+   {
+    "where": "Table 5",
+    "dataset": "SSv2-Template",
+    "split": "",
+    "direction": "text-to-video",
+    "setting": "5M corpus",
+    "R@1": 82.2,
+    "R@5": 98.9,
+    "R@10": null
+   },
+   {
+    "where": "Table 5",
+    "dataset": "SSv2-Label",
+    "split": "",
+    "direction": "text-to-video",
+    "setting": "17M corpus",
+    "R@1": 53.0,
+    "R@5": 80.8,
+    "R@10": null
+   },
+   {
+    "where": "Table 5",
+    "dataset": "SSv2-Template",
+    "split": "",
+    "direction": "text-to-video",
+    "setting": "17M corpus",
+    "R@1": 86.2,
+    "R@5": 99.4,
+    "R@10": null
+   },
+   {
+    "where": "Table 5",
+    "dataset": "SSv2-Label",
+    "split": "",
+    "direction": "text-to-video",
+    "setting": "25M corpus",
+    "R@1": 53.1,
+    "R@5": 81.8,
+    "R@10": null
+   },
+   {
+    "where": "Table 5",
+    "dataset": "SSv2-Template",
+    "split": "",
+    "direction": "text-to-video",
+    "setting": "25M corpus",
+    "R@1": 83.3,
+    "R@5": 100,
+    "R@10": null
+   },
+   {
+    "where": "Table 6",
+    "dataset": "ActivityNet-QA",
+    "split": "",
+    "direction": "video-to-text",
+    "setting": "5M corpus",
+    "R@1": 44.2,
+    "R@5": null,
+    "R@10": null
+   },
+   {
+    "where": "Table 6",
+    "dataset": "MSRVTT-QA",
+    "split": "",
+    "direction": "video-to-text",
+    "setting": "5M corpus",
+    "R@1": 95.4,
+    "R@5": null,
+    "R@10": null
+   },
+   {
+    "where": "Table 6",
+    "dataset": "MSRVTT-MC",
+    "split": "",
+    "direction": "video-to-text",
+    "setting": "5M corpus",
+    "R@1": null,
+    "R@5": null,
+    "R@10": null
+   },
+   {
+    "where": "Table 6",
+    "dataset": "TVQA",
+    "split": "",
+    "direction": "video-to-text",
+    "setting": "5M corpus",
+    "R@1": 79.0,
+    "R@5": null,
+    "R@10": null
+   },
+   {
+    "where": "Table 6",
+    "dataset": "ActivityNet-QA",
+    "split": "",
+    "direction": "video-to-text",
+    "setting": "17M corpus",
+    "R@1": 44.6,
+    "R@5": null,
+    "R@10": null
+   },
+   {
+    "where": "Table 6",
+    "dataset": "MSRVTT-QA",
+    "split": "",
+    "direction": "video-to-text",
+    "setting": "17M corpus",
+    "R@1": 93.8,
+    "R@5": null,
+    "R@10": null
+   },
+   {
+    "where": "Table 6",
+    "dataset": "MSRVTT-MC",
+    "split": "",
+    "direction": "video-to-text",
+    "setting": "17M corpus",
+    "R@1": null,
+    "R@5": null,
+    "R@10": null
+   },
+   {
+    "where": "Table 6",
+    "dataset": "TVQA",
+    "split": "",
+    "direction": "video-to-text",
+    "setting": "17M corpus",
+    "R@1": 78.8,
+    "R@5": null,
+    "R@10": null
+   },
+   {
+    "where": "Table 6",
+    "dataset": "ActivityNet-QA",
+    "split": "",
+    "direction": "video-to-text",
+    "setting": "25M corpus",
+    "R@1": 44.7,
+    "R@5": null,
+    "R@10": null
+   },
+   {
+    "where": "Table 6",
+    "dataset": "MSRVTT-QA",
+    "split": "",
+    "direction": "video-to-text",
+    "setting": "25M corpus",
+    "R@1": 95.5,
+    "R@5": null,
+    "R@10": null
+   },
+   {
+    "where": "Table 6",
+    "dataset": "MSRVTT-MC",
+    "split": "",
+    "direction": "video-to-text",
+    "setting": "25M corpus",
+    "R@1": null,
+    "R@5": null,
+    "R@10": null
+   },
+   {
+    "where": "Table 6",
+    "dataset": "TVQA",
+    "split": "",
+    "direction": "video-to-text",
+    "setting": "25M corpus",
+    "R@1": 79.0,
+    "R@5": null,
+    "R@10": null
+   },
+   {
+    "where": "Table 7",
+    "dataset": "Kinetics-400",
+    "split": "",
+    "direction": "video classification",
+    "setting": "VindLU",
+    "R@1": 80.1,
+    "R@5": null,
+    "R@10": null
+   }
+  ]
+ },
+ "raw_reread": [
+  {
+   "where": "Table 4",
+   "dataset": "MSR-VTT",
+   "split": "",
+   "direction": "text-to-video retrieval",
+   "setting": "5M corpus",
+   "R@1": "66.5",
+   "R@5": "",
+   "R@10": ""
+  },
+  {
+   "where": "Table 4",
+   "dataset": "DiDeMo",
+   "split": "",
+   "direction": "text-to-video retrieval",
+   "setting": "5M corpus",
+   "R@1": "79.3",
+   "R@5": "",
+   "R@10": ""
+  },
+  {
+   "where": "Table 4",
+   "dataset": "ActivityNet-Captions",
+   "split": "",
+   "direction": "text-to-video retrieval",
+   "setting": "5M corpus",
+   "R@1": "84.6",
+   "R@5": "",
+   "R@10": ""
+  },
+  {
+   "where": "Table 4",
+   "dataset": "SSv2-Label",
+   "split": "",
+   "direction": "text-to-video retrieval",
+   "setting": "5M corpus",
+   "R@1": "75",
+   "R@5": "",
+   "R@10": ""
+  },
+  {
+   "where": "Table 4",
+   "dataset": "SSv2-Template",
+   "split": "",
+   "direction": "text-to-video retrieval",
+   "setting": "5M corpus",
+   "R@1": "84.6",
+   "R@5": "",
+   "R@10": ""
+  },
+  {
+   "where": "Table 4",
+   "dataset": "MSR-VTT",
+   "split": "",
+   "direction": "text-to-video retrieval",
+   "setting": "17M corpus",
+   "R@1": "68.2",
+   "R@5": "",
+   "R@10": ""
+  },
+  {
+   "where": "Table 4",
+   "dataset": "DiDeMo",
+   "split": "",
+   "direction": "text-to-video retrieval",
+   "setting": "17M corpus",
+   "R@1": "75.4",
+   "R@5": "",
+   "R@10": ""
+  },
+  {
+   "where": "Table 4",
+   "dataset": "ActivityNet-Captions",
+   "split": "",
+   "direction": "text-to-video retrieval",
+   "setting": "17M corpus",
+   "R@1": "84.6",
+   "R@5": "",
+   "R@10": ""
+  },
+  {
+   "where": "Table 4",
+   "dataset": "SSv2-Label",
+   "split": "",
+   "direction": "text-to-video retrieval",
+   "setting": "17M corpus",
+   "R@1": "79.3",
+   "R@5": "",
+   "R@10": ""
+  },
+  {
+   "where": "Table 4",
+   "dataset": "SSv2-Template",
+   "split": "",
+   "direction": "text-to-video retrieval",
+   "setting": "17M corpus",
+   "R@1": "84.6",
+   "R@5": "",
+   "R@10": ""
+  },
+  {
+   "where": "Table 4",
+   "dataset": "MSR-VTT",
+   "split": "",
+   "direction": "text-to-video retrieval",
+   "setting": "25M corpus",
+   "R@1": "66.1",
+   "R@5": "",
+   "R@10": ""
+  },
+  {
+   "where": "Table 4",
+   "dataset": "DiDeMo",
+   "split": "",
+   "direction": "text-to-video retrieval",
+   "setting": "25M corpus",
+   "R@1": "75.4",
+   "R@5": "",
+   "R@10": ""
+  },
+  {
+   "where": "Table 4",
+   "dataset": "ActivityNet-Captions",
+   "split": "",
+   "direction": "text-to-video retrieval",
+   "setting": "25M corpus",
+   "R@1": "84.6",
+   "R@5": "",
+   "R@10": ""
+  },
+  {
+   "where": "Table 4",
+   "dataset": "SSv2-Label",
+   "split": "",
+   "direction": "text-to-video retrieval",
+   "setting": "25M corpus",
+   "R@1": "79.3",
+   "R@5": "",
+   "R@10": ""
+  },
+  {
+   "where": "Table 4",
+   "dataset": "SSv2-Template",
+   "split": "",
+   "direction": "text-to-video retrieval",
+   "setting": "25M corpus",
+   "R@1": "84.6",
+   "R@5": "",
+   "R@10": ""
+  },
+  {
+   "where": "Table 4",
+   "dataset": "MSR-VTT",
+   "split": "",
+   "direction": "text-to-video retrieval",
+   "setting": "VindLU-L (25M corpus)",
+   "R@1": "67.8",
+   "R@5": "",
+   "R@10": ""
+  },
+  {
+   "where": "Table 4",
+   "dataset": "DiDeMo",
+   "split": "",
+   "direction": "text-to-video retrieval",
+   "setting": "VindLU-L (25M corpus)",
+   "R@1": "79.3",
+   "R@5": "",
+   "R@10": ""
+  },
+  {
+   "where": "Table 4",
+   "dataset": "ActivityNet-Captions",
+   "split": "",
+   "direction": "text-to-video retrieval",
+   "setting": "VindLU-L (25M corpus)",
+   "R@1": "84.6",
+   "R@5": "",
+   "R@10": ""
+  },
+  {
+   "where": "Table 4",
+   "dataset": "SSv2-Label",
+   "split": "",
+   "direction": "text-to-video retrieval",
+   "setting": "VindLU-L (25M corpus)",
+   "R@1": "79.3",
+   "R@5": "",
+   "R@10": ""
+  },
+  {
+   "where": "Table 4",
+   "dataset": "SSv2-Template",
+   "split": "",
+   "direction": "text-to-video retrieval",
+   "setting": "VindLU-L (25M corpus)",
+   "R@1": "84.6",
+   "R@5": "",
+   "R@10": ""
+  }
+ ],
+ "flagged_first": 33,
+ "blanked": [],
+ "bib_entries": 93,
+ "retries": 0,
+ "output_tokens": 3153
+}

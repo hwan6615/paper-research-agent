@@ -1,0 +1,513 @@
+{
+ "data": {
+  "proposed_method": {
+   "name": "Masked Contrastive Pre-Training",
+   "aliases": [
+    "MAC"
+   ]
+  },
+  "builds_on": [
+   {
+    "name": "ViT",
+    "evidence": "We initialize the spatial blocks with ViT-B/16 [15] pretrained on the ImageNet-21k [27].",
+    "cites": [
+     "15",
+     "2"
+    ],
+    "title": null
+   },
+   {
+    "name": "DistilBERT",
+    "evidence": "For the text encoder, we use DistilBERT [40], which is trained on Wikipedia and Toronto Book Corpus.",
+    "cites": [
+     "40"
+    ],
+    "title": "Distilbert, a distilled version of bert: smaller, faster, cheaper and lighter"
+   },
+   {
+    "name": "divided space-time attention",
+    "evidence": "Our architecture is dual-stream encoder, containing a video and text encoder. For the video encoder, we adopt a divided space-time attention architecture [6, 2], which consists of 12 space-time attention blocks with patch size P =16.",
+    "cites": [],
+    "title": null
+   }
+  ],
+  "compared_with": [
+   {
+    "name": "ActBERT",
+    "where": "Table 1",
+    "cites": [
+     "61"
+    ],
+    "title": "Actbert: Learning global-local video-text representations"
+   },
+   {
+    "name": "HERO",
+    "where": "Table 1",
+    "cites": [
+     "30"
+    ],
+    "title": "Hero: Hierarchical encoder for video+ language omni-representation pre-training"
+   },
+   {
+    "name": "CE",
+    "where": "Table 1",
+    "cites": [
+     "33"
+    ],
+    "title": "Use what you have: Video retrieval using representations from collaborative experts"
+   },
+   {
+    "name": "UniVL",
+    "where": "Table 1",
+    "cites": [
+     "36"
+    ],
+    "title": "Univl: A unified video and language pre-training model for multimodal understanding and generation"
+   },
+   {
+    "name": "ClipBERT",
+    "where": "Table 1",
+    "cites": [
+     "28"
+    ],
+    "title": "Less is more: Clipbert for video-and-language learning via sparse sampling"
+   },
+   {
+    "name": "MMT",
+    "where": "Table 1",
+    "cites": [
+     "19"
+    ],
+    "title": "Multi-modal transformer for video retrieval"
+   },
+   {
+    "name": "TACo",
+    "where": "Table 1",
+    "cites": [
+     "57"
+    ],
+    "title": "Taco: Token-aware cascade contrastive learning for video-text alignment"
+   },
+   {
+    "name": "SupportSet",
+    "where": "Table 1",
+    "cites": [
+     "39"
+    ],
+    "title": "Support-set bottlenecks for video-text representation learning"
+   },
+   {
+    "name": "HiT",
+    "where": "Table 1",
+    "cites": [
+     "32"
+    ],
+    "title": "Hit: Hierarchical transformer with momentum contrast for video-text retrieval"
+   },
+   {
+    "name": "ALPRO",
+    "where": "Table 1",
+    "cites": [
+     "29"
+    ],
+    "title": "Align and prompt: Video-and-language pre-training with entity prompts"
+   },
+   {
+    "name": "Frozen",
+    "where": "Table 1",
+    "cites": [
+     "3"
+    ],
+    "title": "Frozen in time: A joint video and image encoder for end-to-end retrieval"
+   },
+   {
+    "name": "VIOLET",
+    "where": "Table 1",
+    "cites": [
+     "18"
+    ],
+    "title": "Violet: End-to-end video-language transformers with masked visual-token modeling"
+   },
+   {
+    "name": "BridgeFormer",
+    "where": "Table 1",
+    "cites": [
+     "20"
+    ],
+    "title": "Bridging video-text retrieval with multiple choice questions"
+   },
+   {
+    "name": "MILES",
+    "where": "Table 1",
+    "cites": [
+     "21"
+    ],
+    "title": "Miles: Visual bert pre-training with injected language semantics for video-text retrieval"
+   },
+   {
+    "name": "All-in-one",
+    "where": "Table 1",
+    "cites": [
+     "48"
+    ],
+    "title": "All in one: Exploring unified video-language pre-training"
+   },
+   {
+    "name": "SGRAF",
+    "where": "Table 3",
+    "cites": [
+     "14"
+    ],
+    "title": "Similarity reasoning and filtration for image-text matching"
+   },
+   {
+    "name": "ViLT",
+    "where": "Table 3",
+    "cites": [
+     "25"
+    ],
+    "title": "Vilt: Vision-and-language transformer without convolution or region supervision"
+   },
+   {
+    "name": "UNITER",
+    "where": "Table 3",
+    "cites": [
+     "9"
+    ],
+    "title": "Uniter: Universal image-text representation learning"
+   },
+   {
+    "name": "Frozen",
+    "where": "Table 4",
+    "cites": [
+     "3"
+    ],
+    "title": "Frozen in time: A joint video and image encoder for end-to-end retrieval"
+   },
+   {
+    "name": "VIOLET",
+    "where": "Table 4",
+    "cites": [
+     "18"
+    ],
+    "title": "Violet: End-to-end video-language transformers with masked visual-token modeling"
+   },
+   {
+    "name": "BridgeFormer",
+    "where": "Table 4",
+    "cites": [
+     "20"
+    ],
+    "title": "Bridging video-text retrieval with multiple choice questions"
+   },
+   {
+    "name": "MILES",
+    "where": "Table 4",
+    "cites": [
+     "21"
+    ],
+    "title": "Miles: Visual bert pre-training with injected language semantics for video-text retrieval"
+   }
+  ],
+  "components": [
+   {
+    "name": "ViT-B/16",
+    "evidence": "We initialize the spatial blocks with ViT-B/16 [15] pretrained on the ImageNet-21k [27]."
+   },
+   {
+    "name": "DistilBERT",
+    "evidence": "For the text encoder, we use DistilBERT [40], which is trained on Wikipedia and Toronto Book Corpus."
+   }
+  ],
+  "results": [
+   {
+    "where": "Table 1",
+    "dataset": "MSR-VTT",
+    "split": "",
+    "direction": "text-to-video",
+    "setting": "",
+    "R@1": "38.9",
+    "R@5": "63.1",
+    "R@10": "73.9"
+   },
+   {
+    "where": "Table 2",
+    "dataset": "ActivityNet(180s)",
+    "split": "",
+    "direction": "text-to-video",
+    "setting": "4 frames",
+    "R@1": "30.6",
+    "R@5": "60.5",
+    "R@10": "74.7"
+   },
+   {
+    "where": "Table 2",
+    "dataset": "DiDeMo(28s)",
+    "split": "",
+    "direction": "text-to-video",
+    "setting": "4 frames",
+    "R@1": "36.7",
+    "R@5": "64.5",
+    "R@10": "75.3"
+   },
+   {
+    "where": "Table 2",
+    "dataset": "MSVD(10s)",
+    "split": "",
+    "direction": "text-to-video",
+    "setting": "4 frames",
+    "R@1": "36.9",
+    "R@5": "65.1",
+    "R@10": "75.7"
+   },
+   {
+    "where": "Table 2",
+    "dataset": "ActivityNet(180s)",
+    "split": "",
+    "direction": "text-to-video",
+    "setting": "8 frames",
+    "R@1": "34.4",
+    "R@5": "64.8",
+    "R@10": "78.3"
+   },
+   {
+    "where": "Table 2",
+    "dataset": "DiDeMo(28s)",
+    "split": "",
+    "direction": "text-to-video",
+    "setting": "8 frames",
+    "R@1": "38.1",
+    "R@5": "65.7",
+    "R@10": "76.8"
+   },
+   {
+    "where": "Table 2",
+    "dataset": "MSVD(10s)",
+    "split": "",
+    "direction": "text-to-video",
+    "setting": "8 frames",
+    "R@1": "39.3",
+    "R@5": "67.5",
+    "R@10": "79.4"
+   },
+   {
+    "where": "Table 3",
+    "dataset": "Flickr30k",
+    "split": "",
+    "direction": "text-to-image",
+    "setting": "",
+    "R@1": "79.3",
+    "R@5": "94.7",
+    "R@10": "97.2"
+   }
+  ]
+ },
+ "raw": {
+  "proposed_method": {
+   "name": "Masked Contrastive Pre-Training",
+   "aliases": [
+    "MAC"
+   ]
+  },
+  "builds_on": [
+   {
+    "name": "ViT",
+    "evidence": "We initialize the spatial blocks with ViT-B/16 [15] pretrained on the ImageNet-21k [27]."
+   },
+   {
+    "name": "DistilBERT",
+    "evidence": "For the text encoder, we use DistilBERT [40], which is trained on Wikipedia and Toronto Book Corpus."
+   },
+   {
+    "name": "divided space-time attention",
+    "evidence": "Our architecture is dual-stream encoder, containing a video and text encoder. For the video encoder, we adopt a divided space-time attention architecture [6, 2], which consists of 12 space-time attention blocks with patch size P =16."
+   }
+  ],
+  "compared_with": [
+   {
+    "name": "ActBERT",
+    "where": "Table 1"
+   },
+   {
+    "name": "HERO",
+    "where": "Table 1"
+   },
+   {
+    "name": "CE",
+    "where": "Table 1"
+   },
+   {
+    "name": "UniVL",
+    "where": "Table 1"
+   },
+   {
+    "name": "ClipBERT",
+    "where": "Table 1"
+   },
+   {
+    "name": "MMT",
+    "where": "Table 1"
+   },
+   {
+    "name": "TACo",
+    "where": "Table 1"
+   },
+   {
+    "name": "SupportSet",
+    "where": "Table 1"
+   },
+   {
+    "name": "HiT",
+    "where": "Table 1"
+   },
+   {
+    "name": "ALPRO",
+    "where": "Table 1"
+   },
+   {
+    "name": "Frozen",
+    "where": "Table 1"
+   },
+   {
+    "name": "VIOLET",
+    "where": "Table 1"
+   },
+   {
+    "name": "BridgeFormer",
+    "where": "Table 1"
+   },
+   {
+    "name": "MILES",
+    "where": "Table 1"
+   },
+   {
+    "name": "All-in-one",
+    "where": "Table 1"
+   },
+   {
+    "name": "SGRAF",
+    "where": "Table 3"
+   },
+   {
+    "name": "ViLT",
+    "where": "Table 3"
+   },
+   {
+    "name": "UNITER",
+    "where": "Table 3"
+   },
+   {
+    "name": "Frozen",
+    "where": "Table 4"
+   },
+   {
+    "name": "VIOLET",
+    "where": "Table 4"
+   },
+   {
+    "name": "BridgeFormer",
+    "where": "Table 4"
+   },
+   {
+    "name": "MILES",
+    "where": "Table 4"
+   }
+  ],
+  "components": [
+   {
+    "name": "ViT-B/16",
+    "evidence": "We initialize the spatial blocks with ViT-B/16 [15] pretrained on the ImageNet-21k [27]."
+   },
+   {
+    "name": "DistilBERT",
+    "evidence": "For the text encoder, we use DistilBERT [40], which is trained on Wikipedia and Toronto Book Corpus."
+   }
+  ],
+  "results": [
+   {
+    "where": "Table 1",
+    "dataset": "MSR-VTT",
+    "split": "",
+    "direction": "text-to-video",
+    "setting": "",
+    "R@1": 38.9,
+    "R@5": 63.1,
+    "R@10": 73.9
+   },
+   {
+    "where": "Table 2",
+    "dataset": "ActivityNet(180s)",
+    "split": "",
+    "direction": "text-to-video",
+    "setting": "4 frames",
+    "R@1": 30.6,
+    "R@5": 60.5,
+    "R@10": 74.7
+   },
+   {
+    "where": "Table 2",
+    "dataset": "DiDeMo(28s)",
+    "split": "",
+    "direction": "text-to-video",
+    "setting": "4 frames",
+    "R@1": 36.7,
+    "R@5": 64.5,
+    "R@10": 75.3
+   },
+   {
+    "where": "Table 2",
+    "dataset": "MSVD(10s)",
+    "split": "",
+    "direction": "text-to-video",
+    "setting": "4 frames",
+    "R@1": 36.9,
+    "R@5": 65.1,
+    "R@10": 75.7
+   },
+   {
+    "where": "Table 2",
+    "dataset": "ActivityNet(180s)",
+    "split": "",
+    "direction": "text-to-video",
+    "setting": "8 frames",
+    "R@1": 34.4,
+    "R@5": 64.8,
+    "R@10": 78.3
+   },
+   {
+    "where": "Table 2",
+    "dataset": "DiDeMo(28s)",
+    "split": "",
+    "direction": "text-to-video",
+    "setting": "8 frames",
+    "R@1": 38.1,
+    "R@5": 65.7,
+    "R@10": 76.8
+   },
+   {
+    "where": "Table 2",
+    "dataset": "MSVD(10s)",
+    "split": "",
+    "direction": "text-to-video",
+    "setting": "8 frames",
+    "R@1": 39.3,
+    "R@5": 67.5,
+    "R@10": 79.4
+   },
+   {
+    "where": "Table 3",
+    "dataset": "Flickr30k",
+    "split": "",
+    "direction": "text-to-image",
+    "setting": "",
+    "R@1": 79.3,
+    "R@5": 94.7,
+    "R@10": 97.2
+   }
+  ]
+ },
+ "blanked": [],
+ "bib_entries": 61,
+ "retries": 0,
+ "output_tokens": 1176
+}

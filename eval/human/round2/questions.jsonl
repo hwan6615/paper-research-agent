@@ -1,0 +1,10 @@
+{"id": "m02", "type": "relation", "question": "Which papers compare against HERO?"}
+{"id": "m05", "type": "relation", "question": "Which papers compare against JSFusion?"}
+{"id": "m08", "type": "relation", "question": "What baselines does Cap4Video compare against?"}
+{"id": "m11", "type": "relation", "question": "Which methods build on CLIP?"}
+{"id": "m14", "type": "comparison", "question": "Which methods report a higher text-to-video R@1 than CLIP2Video on MSVD?"}
+{"id": "m17", "type": "comparison", "question": "Which method reports the best text-to-video R@1 on LSMDC?"}
+{"id": "m20", "type": "comparison", "question": "How does Cap4Video compare with CLIP4Clip on MSR-VTT text-to-video R@1?"}
+{"id": "m23", "type": "explanation", "question": "How does CLIP2Video model temporal relations between frames?"}
+{"id": "m26", "type": "explanation", "question": "What does Cap4Video use auxiliary captions for?"}
+{"id": "m29", "type": "explanation", "question": "How does VindLU decide its video-language pretraining recipe?"}

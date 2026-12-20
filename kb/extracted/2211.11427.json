@@ -1,0 +1,510 @@
+{
+ "data": {
+  "proposed_method": {
+   "name": "Expectation-Maximization Contrastive Learning",
+   "aliases": [
+    "EMCL",
+    "EMCL-Net"
+   ]
+  },
+  "builds_on": [
+   {
+    "name": "Expectation-Maximization (EM) algorithm",
+    "evidence": "we propose a novel method named Expectation-Maximization Contrastive Learning (EMCL), which uses the same parametric model to abstract and reconstruct both textual and visual representations.",
+    "cites": [
+     "16"
+    ],
+    "title": "Maximum likelihood from incomplete data via the em algorithm"
+   },
+   {
+    "name": "Gaussian Mixture Model",
+    "evidence": "Here we assume that x_{i,j} can be represented by K shared Gaussian distributions like GMM [54].",
+    "cites": [],
+    "title": null
+   },
+   {
+    "name": "CLIP",
+    "evidence": "In this paper, a positive pair is a matching text-video pair, and a negative pair contains non-matching text and video. However, due to the multi-modal nature and spatial-temporal evolution of video [12, 37], it is essential to capture the most important semantic concept for the video.",
+    "cites": [
+     "42"
+    ],
+    "title": "Clip4clip: An empirical study of clip for end to end video clip retrieval"
+   },
+   {
+    "name": "ViT",
+    "evidence": "Then we use ViT [18] to encode the frame sequence, by exploiting the transformer architecture to model the interactions between image patches;",
+    "cites": [
+     "18"
+    ],
+    "title": "An image is worth 16x16 words: Transformers for image recognition at scale"
+   }
+  ],
+  "compared_with": [
+   {
+    "name": "JSFusion",
+    "where": "Table 1",
+    "cites": [
+     "75"
+    ],
+    "title": "A joint sequence fusion model for video question answering and retrieval"
+   },
+   {
+    "name": "CE",
+    "where": "Table 1",
+    "cites": [
+     "41"
+    ],
+    "title": "Use what you have: Video retrieval using representations from collaborative experts"
+   },
+   {
+    "name": "MMT",
+    "where": "Table 1",
+    "cites": [
+     "21"
+    ],
+    "title": "Multi-modal transformer for video retrieval"
+   },
+   {
+    "name": "Support-Set",
+    "where": "Table 1",
+    "cites": [
+     "49"
+    ],
+    "title": "Support-set bottlenecks for video-text representation learning"
+   },
+   {
+    "name": "T2VLAD",
+    "where": "Table 1",
+    "cites": [
+     "64"
+    ],
+    "title": "T2VLAD: Global-local sequence alignment for text-video retrieval"
+   },
+   {
+    "name": "CLIP4Clip",
+    "where": "Table 1",
+    "cites": [
+     "42"
+    ],
+    "title": "Clip4clip: An empirical study of clip for end to end video clip retrieval"
+   },
+   {
+    "name": "MMT",
+    "where": "Table 2",
+    "cites": [
+     "21"
+    ],
+    "title": "Multi-modal transformer for video retrieval"
+   },
+   {
+    "name": "CLIP4Clip",
+    "where": "Table 2",
+    "cites": [
+     "42"
+    ],
+    "title": "Clip4clip: An empirical study of clip for end to end video clip retrieval"
+   },
+   {
+    "name": "DCR",
+    "where": "Table 2",
+    "cites": [
+     "62"
+    ],
+    "title": "Disentangled representation learning for text-video retrieval"
+   },
+   {
+    "name": "PCA",
+    "where": "Table 3",
+    "cites": [
+     "58"
+    ],
+    "title": "Probabilistic principal component analysis"
+   },
+   {
+    "name": "Transformer",
+    "where": "Table 3",
+    "cites": [
+     "42"
+    ],
+    "title": "Clip4clip: An empirical study of clip for end to end video clip retrieval"
+   },
+   {
+    "name": "Fully Connected Layers",
+    "where": "Table 3",
+    "cites": [],
+    "title": null
+   },
+   {
+    "name": "Sparse Autoencoders",
+    "where": "Table 3",
+    "cites": [],
+    "title": null
+   },
+   {
+    "name": "STG-KD",
+    "where": "Table 5",
+    "cites": [
+     "47"
+    ],
+    "title": "Spatio-temporal graph for video captioning with knowledge distillation"
+   },
+   {
+    "name": "ORG-TRL",
+    "where": "Table 5",
+    "cites": [
+     "79"
+    ],
+    "title": "Object relational graph with teacher-recommended learning for video captioning"
+   },
+   {
+    "name": "MGCMP",
+    "where": "Table 5",
+    "cites": [
+     "8"
+    ],
+    "title": "Motion guided region message passing for video captioning"
+   },
+   {
+    "name": "OpenBook",
+    "where": "Table 5",
+    "cites": [
+     "78"
+    ],
+    "title": "Open-book video captioning with retrieve-copy-generate network"
+   },
+   {
+    "name": "ARB-ACL",
+    "where": "Table 5",
+    "cites": [
+     "32"
+    ],
+    "title": "Adaptive curriculum learning for video captioning"
+   },
+   {
+    "name": "DCD",
+    "where": "Table 5",
+    "cites": [
+     "72"
+    ],
+    "title": "Clip meets video captioners: Attribute-aware representation learning promotes accurate captioning"
+   },
+   {
+    "name": "ClipBERT",
+    "where": "Table 6",
+    "cites": [
+     "28"
+    ],
+    "title": "Less is more: Clipbert for video-and-language learning via sparse sampling"
+   },
+   {
+    "name": "VGT",
+    "where": "Table 6",
+    "cites": [
+     "68"
+    ],
+    "title": "Video graph transformer for video question answering"
+   },
+   {
+    "name": "VQA-T",
+    "where": "Table 6",
+    "cites": [
+     "71"
+    ],
+    "title": "Just ask: Learning to answer questions from millions of narrated videos"
+   },
+   {
+    "name": "SiaSamRea",
+    "where": "Table 6",
+    "cites": [
+     "74"
+    ],
+    "title": "Learning from inside: Self-driven siamese sampling and reasoning for video question answering"
+   },
+   {
+    "name": "MERLOT",
+    "where": "Table 6",
+    "cites": [
+     "77"
+    ],
+    "title": "Merlot: Multimodal neural script knowledge models"
+   },
+   {
+    "name": "Co-Tokenization",
+    "where": "Table 6",
+    "cites": [
+     "51"
+    ],
+    "title": "Video question answering with iterative video-text co-tokenization"
+   }
+  ],
+  "components": [
+   {
+    "name": "CLIP (ViT-B/32)",
+    "evidence": "We utilize the CLIP (ViT-B/32) [53] equipped with Temporal Transformer [42] as pre-trained Bi-Encoder (Base Model)."
+   }
+  ],
+  "results": [
+   {
+    "where": "Table 1",
+    "dataset": "MSR-VTT",
+    "split": "",
+    "direction": "text-to-video",
+    "setting": "EMCL-Net (Ours)††",
+    "R@1": "51.6",
+    "R@5": "78.1",
+    "R@10": "85.3"
+   },
+   {
+    "where": "Table 1",
+    "dataset": "MSR-VTT",
+    "split": "",
+    "direction": "video-to-text",
+    "setting": "EMCL-Net (Ours)††",
+    "R@1": "25.9",
+    "R@5": "46.4",
+    "R@10": "53.7"
+   },
+   {
+    "where": "Table 1",
+    "dataset": "ActivityNet",
+    "split": "",
+    "direction": "text-to-video",
+    "setting": "EMCL-Net (Ours)††",
+    "R@1": "50.6",
+    "R@5": "78.7",
+    "R@10": "98.1"
+   },
+   {
+    "where": "Table 1",
+    "dataset": "ActivityNet",
+    "split": "",
+    "direction": "video-to-text",
+    "setting": "EMCL-Net (Ours)††",
+    "R@1": "50.6",
+    "R@5": "78.9",
+    "R@10": "98.4"
+   },
+   {
+    "where": "Table 1",
+    "dataset": "LSMDC",
+    "split": "",
+    "direction": "text-to-video",
+    "setting": "EMCL-Net (Ours)††",
+    "R@1": "23.9",
+    "R@5": "42.4",
+    "R@10": "50.9"
+   },
+   {
+    "where": "Table 1",
+    "dataset": "LSMDC",
+    "split": "",
+    "direction": "video-to-text",
+    "setting": "EMCL-Net (Ours)††",
+    "R@1": "25.9",
+    "R@5": "46.4",
+    "R@10": "53.7"
+   }
+  ]
+ },
+ "raw": {
+  "proposed_method": {
+   "name": "Expectation-Maximization Contrastive Learning",
+   "aliases": [
+    "EMCL",
+    "EMCL-Net"
+   ]
+  },
+  "builds_on": [
+   {
+    "name": "Expectation-Maximization (EM) algorithm",
+    "evidence": "we propose a novel method named Expectation-Maximization Contrastive Learning (EMCL), which uses the same parametric model to abstract and reconstruct both textual and visual representations."
+   },
+   {
+    "name": "Gaussian Mixture Model",
+    "evidence": "Here we assume that x_{i,j} can be represented by K shared Gaussian distributions like GMM [54]."
+   },
+   {
+    "name": "CLIP",
+    "evidence": "In this paper, a positive pair is a matching text-video pair, and a negative pair contains non-matching text and video. However, due to the multi-modal nature and spatial-temporal evolution of video [12, 37], it is essential to capture the most important semantic concept for the video."
+   },
+   {
+    "name": "ViT",
+    "evidence": "Then we use ViT [18] to encode the frame sequence, by exploiting the transformer architecture to model the interactions between image patches;"
+   }
+  ],
+  "compared_with": [
+   {
+    "name": "JSFusion",
+    "where": "Table 1"
+   },
+   {
+    "name": "CE",
+    "where": "Table 1"
+   },
+   {
+    "name": "MMT",
+    "where": "Table 1"
+   },
+   {
+    "name": "Support-Set",
+    "where": "Table 1"
+   },
+   {
+    "name": "T2VLAD",
+    "where": "Table 1"
+   },
+   {
+    "name": "CLIP4Clip",
+    "where": "Table 1"
+   },
+   {
+    "name": "MMT",
+    "where": "Table 2"
+   },
+   {
+    "name": "CLIP4Clip",
+    "where": "Table 2"
+   },
+   {
+    "name": "DCR",
+    "where": "Table 2"
+   },
+   {
+    "name": "PCA",
+    "where": "Table 3"
+   },
+   {
+    "name": "Transformer",
+    "where": "Table 3"
+   },
+   {
+    "name": "Fully Connected Layers",
+    "where": "Table 3"
+   },
+   {
+    "name": "Sparse Autoencoders",
+    "where": "Table 3"
+   },
+   {
+    "name": "STG-KD",
+    "where": "Table 5"
+   },
+   {
+    "name": "ORG-TRL",
+    "where": "Table 5"
+   },
+   {
+    "name": "MGCMP",
+    "where": "Table 5"
+   },
+   {
+    "name": "OpenBook",
+    "where": "Table 5"
+   },
+   {
+    "name": "ARB-ACL",
+    "where": "Table 5"
+   },
+   {
+    "name": "DCD",
+    "where": "Table 5"
+   },
+   {
+    "name": "ClipBERT",
+    "where": "Table 6"
+   },
+   {
+    "name": "VGT",
+    "where": "Table 6"
+   },
+   {
+    "name": "VQA-T",
+    "where": "Table 6"
+   },
+   {
+    "name": "SiaSamRea",
+    "where": "Table 6"
+   },
+   {
+    "name": "MERLOT",
+    "where": "Table 6"
+   },
+   {
+    "name": "Co-Tokenization",
+    "where": "Table 6"
+   }
+  ],
+  "components": [
+   {
+    "name": "CLIP (ViT-B/32)",
+    "evidence": "We utilize the CLIP (ViT-B/32) [53] equipped with Temporal Transformer [42] as pre-trained Bi-Encoder (Base Model)."
+   }
+  ],
+  "results": [
+   {
+    "where": "Table 1",
+    "dataset": "MSR-VTT",
+    "split": "",
+    "direction": "text-to-video",
+    "setting": "EMCL-Net (Ours)††",
+    "R@1": 51.6,
+    "R@5": 78.1,
+    "R@10": 85.3
+   },
+   {
+    "where": "Table 1",
+    "dataset": "MSR-VTT",
+    "split": "",
+    "direction": "video-to-text",
+    "setting": "EMCL-Net (Ours)††",
+    "R@1": 25.9,
+    "R@5": 46.4,
+    "R@10": 53.7
+   },
+   {
+    "where": "Table 1",
+    "dataset": "ActivityNet",
+    "split": "",
+    "direction": "text-to-video",
+    "setting": "EMCL-Net (Ours)††",
+    "R@1": 50.6,
+    "R@5": 78.7,
+    "R@10": 98.1
+   },
+   {
+    "where": "Table 1",
+    "dataset": "ActivityNet",
+    "split": "",
+    "direction": "video-to-text",
+    "setting": "EMCL-Net (Ours)††",
+    "R@1": 50.6,
+    "R@5": 78.9,
+    "R@10": 98.4
+   },
+   {
+    "where": "Table 1",
+    "dataset": "LSMDC",
+    "split": "",
+    "direction": "text-to-video",
+    "setting": "EMCL-Net (Ours)††",
+    "R@1": 23.9,
+    "R@5": 42.4,
+    "R@10": 50.9
+   },
+   {
+    "where": "Table 1",
+    "dataset": "LSMDC",
+    "split": "",
+    "direction": "video-to-text",
+    "setting": "EMCL-Net (Ours)††",
+    "R@1": 25.9,
+    "R@5": 46.4,
+    "R@10": 53.7
+   }
+  ]
+ },
+ "blanked": [],
+ "bib_entries": 79,
+ "retries": 0,
+ "output_tokens": 1176
+}

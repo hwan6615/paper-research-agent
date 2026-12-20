@@ -1,0 +1,67 @@
+@prefix pw:   <https://hwan6615.github.io/ontology-llm-wiki/ns#> .
+@prefix sh:   <http://www.w3.org/ns/shacl#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix xsd:  <http://www.w3.org/2001/XMLSchema#> .
+@prefix skos: <http://www.w3.org/2004/02/skos/core#> .
+@prefix owl:  <http://www.w3.org/2002/07/owl#> .
+
+<https://hwan6615.github.io/ontology-llm-wiki/ns/shapes> a owl:Ontology ;
+    sh:declare [ sh:prefix "pw" ; sh:namespace "https://hwan6615.github.io/ontology-llm-wiki/ns#"^^xsd:anyURI ] ,
+               [ sh:prefix "rdfs" ; sh:namespace "http://www.w3.org/2000/01/rdf-schema#"^^xsd:anyURI ] ,
+               [ sh:prefix "skos" ; sh:namespace "http://www.w3.org/2004/02/skos/core#"^^xsd:anyURI ] .
+
+pw:PaperShape a sh:NodeShape ;
+    sh:targetClass pw:Paper ;
+    sh:property [ sh:path rdfs:label ; sh:minCount 1 ; sh:datatype xsd:string ] ;
+    sh:property [ sh:path pw:year ; sh:minCount 1 ; sh:maxCount 1 ; sh:datatype xsd:integer ;
+                  sh:minInclusive 2000 ; sh:maxInclusive 2030 ] ;
+    sh:property [ sh:path pw:arxivId ; sh:maxCount 1 ;
+                  sh:pattern "^[0-9]{4}\\.[0-9]{4,5}$" ] ;
+    sh:property [ sh:path pw:proposes ; sh:class pw:Method ] ;
+    sh:property [ sh:path pw:reportsResult ; sh:class pw:Result ] .
+
+pw:MethodShape a sh:NodeShape ;
+    sh:targetClass pw:Method ;
+    sh:property [ sh:path rdfs:label ; sh:minCount 1 ; sh:datatype xsd:string ] ;
+    sh:property [ sh:path pw:extends ; sh:class pw:Method ] ;
+    sh:property [ sh:path pw:uses ; sh:class pw:Method ] ;
+    sh:property [ sh:path pw:addressesTask ; sh:class pw:Task ] ;
+    sh:property [ sh:path pw:trainedOn ; sh:class pw:Dataset ] ;
+    sh:sparql [
+        a sh:SPARQLConstraint ;
+        sh:message "Method가 자기 자신을 extends 합니다."@ko ;
+        sh:prefixes <https://hwan6615.github.io/ontology-llm-wiki/ns/shapes> ;
+        sh:select """SELECT $this WHERE { $this pw:extends $this . }""" ;
+    ] .
+
+# 엔티티 중복 후보 탐지용. 오류가 아니라 병합 검토 대상이라 Warning으로 분리.
+pw:MethodDuplicateShape a sh:NodeShape ;
+    sh:targetClass pw:Method ;
+    sh:severity sh:Warning ;
+    sh:sparql [
+        a sh:SPARQLConstraint ;
+        sh:message "다른 Method와 라벨/별칭이 겹칩니다. 같은 엔티티가 중복 생성됐을 가능성이 있습니다."@ko ;
+        sh:prefixes <https://hwan6615.github.io/ontology-llm-wiki/ns/shapes> ;
+        sh:select """SELECT $this ?other ?name WHERE {
+            $this (rdfs:label|skos:altLabel) ?name .
+            ?other a pw:Method ; (rdfs:label|skos:altLabel) ?name .
+            FILTER ($this != ?other)
+        }""" ;
+    ] .
+
+pw:TaskShape    a sh:NodeShape ; sh:targetClass pw:Task ;
+    sh:property [ sh:path rdfs:label ; sh:minCount 1 ] .
+pw:DatasetShape a sh:NodeShape ; sh:targetClass pw:Dataset ;
+    sh:property [ sh:path rdfs:label ; sh:minCount 1 ] .
+pw:MetricShape  a sh:NodeShape ; sh:targetClass pw:Metric ;
+    sh:property [ sh:path rdfs:label ; sh:minCount 1 ] ;
+    sh:property [ sh:path pw:higherIsBetter ; sh:maxCount 1 ; sh:datatype xsd:boolean ] .
+
+pw:ResultShape a sh:NodeShape ;
+    sh:targetClass pw:Result ;
+    sh:property [ sh:path pw:ofMethod  ; sh:minCount 1 ; sh:maxCount 1 ; sh:class pw:Method ] ;
+    sh:property [ sh:path pw:onDataset ; sh:minCount 1 ; sh:maxCount 1 ; sh:class pw:Dataset ] ;
+    sh:property [ sh:path pw:withMetric ; sh:minCount 1 ; sh:maxCount 1 ; sh:class pw:Metric ] ;
+    sh:property [ sh:path pw:value ; sh:minCount 1 ; sh:maxCount 1 ; sh:datatype xsd:decimal ; sh:minInclusive 0 ] ;
+    sh:property [ sh:path pw:evidence ; sh:minCount 1 ; sh:datatype xsd:string ;
+                  sh:message "Result에는 근거(evidence)가 반드시 있어야 합니다."@ko ] .

@@ -1,0 +1,280 @@
+{
+ "proposed_method": {
+  "name": "Prototype-based Aleatoric Uncertainty Quantification",
+  "aliases": [
+   "PAU"
+  ]
+ },
+ "entities": [
+  {
+   "name": "CLIP ViT-B/32",
+   "type": "Model",
+   "aliases": [
+    "Vision Transformer"
+   ],
+   "facts": [
+    {
+     "text": "Used as the backbone for all experiments on MSR-VTT, MSVD, DiDeMo, and MS-COCO.",
+     "evidence": "Table 1, Table 2, Table 3, Table 4"
+    },
+    {
+     "text": "The model is referred to as 'CLIP ViT-B/32' in the results tables.",
+     "evidence": "Table 1, Table 2, Table 3, Table 4"
+    }
+   ]
+  },
+  {
+   "name": "MSR-VTT",
+   "type": "Dataset",
+   "aliases": [],
+   "facts": [
+    {
+     "text": "Used for video-text retrieval experiments with a split of 9,000 training videos and 1,000 selected testing pairs.",
+     "evidence": "Table 1"
+    },
+    {
+     "text": "PAU achieves an R@1 of 48.5 on the Text-to-video direction.",
+     "evidence": "Table 1"
+    }
+   ]
+  },
+  {
+   "name": "MSVD",
+   "type": "Dataset",
+   "aliases": [
+    "MSVC"
+   ],
+   "facts": [
+    {
+     "text": "Used for video-text retrieval experiments with a split of 1,200 training videos, 100 validation videos, and 670 testing videos.",
+     "evidence": "Table 2"
+    },
+    {
+     "text": "PAU achieves an R@1 of 47.3 on the Text-to-video direction.",
+     "evidence": "Table 2"
+    }
+   ]
+  },
+  {
+   "name": "DiDeMo",
+   "type": "Dataset",
+   "aliases": [],
+   "facts": [
+    {
+     "text": "Used for video-text retrieval experiments with a split of 10,611 training videos (concatenated captions) and standard testing split.",
+     "evidence": "Table 3"
+    },
+    {
+     "text": "PAU achieves an R@1 of 48.6 on the Text-to-video direction.",
+     "evidence": "Table 3"
+    }
+   ]
+  },
+  {
+   "name": "MS-COCO",
+   "type": "Dataset",
+   "aliases": [
+    "MSCoCo"
+   ],
+   "facts": [
+    {
+     "text": "Used for image-text retrieval experiments with splits of 113,287 training images and 5,000 validation/testing images (MS-COCO 1K).",
+     "evidence": "Table 4"
+    },
+    {
+     "text": "PAU achieves an R@1 of 67.7 on the Image-to-text direction.",
+     "evidence": "Table 4"
+    }
+   ]
+  },
+  {
+   "name": "Dempster-Shafer Theory",
+   "type": "Method",
+   "aliases": [
+    "DST"
+   ],
+   "facts": [
+    {
+     "text": "Utilized to quantify aleatoric uncertainty based on evidence derived from cosine similarities.",
+     "evidence": "Summary"
+    },
+    {
+     "text": "Variations of cosine similarities between instances and prototypes are used as belief masses in DST.",
+     "evidence": "Proposed method"
+    }
+   ]
+  },
+  {
+   "name": "Subjective Logic",
+   "type": "Method",
+   "aliases": [
+    "SL"
+   ],
+   "facts": [
+    {
+     "text": "Associated belief masses with Dirichlet Distribution parameters ($\\alpha_k$).",
+     "evidence": "Proposed method"
+    },
+    {
+     "text": "The aleatoric uncertainty $u$ is defined as the sum of belief masses, corresponding to $1 - \\psi$.",
+     "evidence": "Proposed method"
+    }
+   ]
+  },
+  {
+   "name": "Cosine Similarity",
+   "type": "Method",
+   "aliases": [
+    "Cosine"
+   ],
+   "facts": [
+    {
+     "text": "Used to derive evidence for uncertainty quantification via variations between instances and prototypes.",
+     "evidence": "Proposed method"
+    },
+    {
+     "text": "The exponential function is utilized to generate evidence from similarity scores.",
+     "evidence": "Notes"
+    }
+   ]
+  },
+  {
+   "name": "Dirichlet Distribution",
+   "type": "Method",
+   "aliases": [],
+   "facts": [
+    {
+     "text": "Subjective Logic associates belief masses with Dirichlet Distribution parameters ($\\alpha_k$).",
+     "evidence": "Proposed method"
+    }
+   ]
+  },
+  {
+   "name": "Mean-Squared Error",
+   "type": "Method",
+   "aliases": [],
+   "facts": [
+    {
+     "text": "Used as an objective function to force prototypes to learn rich semantic knowledge.",
+     "evidence": "Proposed method"
+    }
+   ]
+  },
+  {
+   "name": "Xavier initialization",
+   "type": "Method",
+   "aliases": [],
+   "facts": [
+    {
+     "text": "Used for all prototypes as it achieves the best R@1 performance compared to other methods.",
+     "evidence": "Notes"
+    }
+   ]
+  },
+  {
+   "name": "Kaiming initialization",
+   "type": "Method",
+   "aliases": [],
+   "facts": [
+    {
+     "text": "Mentioned as a comparison method for prototype initialization that yielded lower R@1 performance.",
+     "evidence": "Notes"
+    }
+   ]
+  },
+  {
+   "name": "Orthogonal initialization",
+   "type": "Method",
+   "aliases": [],
+   "facts": [
+    {
+     "text": "Mentioned as a comparison method for prototype initialization that yielded lower R@1 performance.",
+     "evidence": "Notes"
+    }
+   ]
+  },
+  {
+   "name": "ReLU",
+   "type": "Method",
+   "aliases": [],
+   "facts": [
+    {
+     "text": "Mentioned as a function for generating evidence from similarity scores that was outperformed by the exponential function.",
+     "evidence": "Notes"
+    }
+   ]
+  },
+  {
+   "name": "Softplus",
+   "type": "Method",
+   "aliases": [],
+   "facts": [
+    {
+     "text": "Mentioned as a function for generating evidence from similarity scores that was outperformed by the exponential function.",
+     "evidence": "Notes"
+    }
+   ]
+  },
+  {
+   "name": "VATT",
+   "type": "Model",
+   "aliases": [],
+   "facts": [
+    {
+     "text": "Mentioned as a method with which PAU has significantly fewer parameters and FLOPs.",
+     "evidence": "Notes"
+    }
+   ]
+  },
+  {
+   "name": "Frozen CLIP",
+   "type": "Model",
+   "aliases": [],
+   "facts": [
+    {
+     "text": "Mentioned as a method with which PAU has significantly fewer parameters and FLOPs.",
+     "evidence": "Notes"
+    }
+   ]
+  },
+  {
+   "name": "R@1",
+   "type": "Metric",
+   "aliases": [
+    "Recall at rank 1"
+   ],
+   "facts": [
+    {
+     "text": "PAU achieves an R@1 of 48.5 on MSR-VTT Text-to-video direction.",
+     "evidence": "Table 1"
+    }
+   ]
+  },
+  {
+   "name": "R@5",
+   "type": "Metric",
+   "aliases": [
+    "Recall at rank 5"
+   ],
+   "facts": [
+    {
+     "text": "PAU achieves an R@5 of 72.7 on MSR-VTT Text-to-video direction.",
+     "evidence": "Table 1"
+    }
+   ]
+  },
+  {
+   "name": "R@10",
+   "type": "Metric",
+   "aliases": [
+    "Recall at rank 10"
+   ],
+   "facts": [
+    {
+     "text": "PAU achieves an R@10 of 82.5 on MSR-VTT Text-to-video direction.",
+     "evidence": "Table 1"
+    }
+   ]
+  }
+ ]
+}

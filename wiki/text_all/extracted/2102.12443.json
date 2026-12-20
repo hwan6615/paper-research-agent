@@ -1,0 +1,206 @@
+{
+ "proposed_method": {
+  "name": "A Straightforward Framework For Video Retrieval Using CLIP",
+  "aliases": [
+   "CLIP (Proposed)",
+   "Zero-Shot Video Retrieval using CLIP"
+  ]
+ },
+ "entities": [
+  {
+   "name": "CLIP",
+   "type": "Model",
+   "aliases": [
+    "Contrastive Language-Image Pretraining",
+    "WIT-trained CLIP"
+   ],
+   "facts": [
+    {
+     "text": "The method encodes individual frames of a video using CLIP's visual encoder function $ω(u)$ to obtain image embeddings $w_i ∈ ℝ^{d}$ (where $d=512$).",
+     "evidence": "Section: Proposed method, Step 2"
+    },
+    {
+     "text": "The final model uses CLIP trained on WIT (WebImageText) without finetuning.",
+     "evidence": "Section: Proposed method, last paragraph"
+    },
+    {
+     "text": "The framework leverages the pre-trained language-image model CLIP to obtain video representations without requiring user annotations or parameter finetuning (Zero-Shot).",
+     "evidence": "Section: Summary"
+    }
+   ]
+  },
+  {
+   "name": "MSR-VTT",
+   "type": "Dataset",
+   "aliases": [],
+   "facts": [
+    {
+     "text": "The framework evaluates on MSR-VTT, using test set splits 'Full' (all 2,990 videos) and '1k-A' (1,000 videos).",
+     "evidence": "Section: Notes, Datasets"
+    },
+    {
+     "text": "For datasets with multiple sentences per video (Full MSR-VTT), the minimum rank among all associated sentences to a given video query is used for metrics.",
+     "evidence": "Section: Notes, Metrics"
+    },
+    {
+     "text": "Performance on MSR-VTT Full is affected by sentences describing audio content, unlike MSVD which lacks audio tracks.",
+     "evidence": "Section: Notes, Audio Limitation"
+    }
+   ]
+  },
+  {
+   "name": "MSVD",
+   "type": "Dataset",
+   "aliases": [],
+   "facts": [
+    {
+     "text": "The test set for MSVD contains 670 videos.",
+     "evidence": "Section: Notes, Datasets"
+    },
+    {
+     "text": "The model performs well on MSVD because that dataset lacks audio tracks.",
+     "evidence": "Section: Notes, Audio Limitation"
+    },
+    {
+     "text": "On MSVD, the proposed method obtains state-of-the-art results on most retrieval metrics.",
+     "evidence": "Section: Notes, Performance Context"
+    }
+   ]
+  },
+  {
+   "name": "LSMDC",
+   "type": "Dataset",
+   "aliases": [],
+   "facts": [
+    {
+     "text": "For LSMDC, the test set contains 1,000 videos from movies independent of training/validation splits.",
+     "evidence": "Section: Notes, Datasets"
+    },
+    {
+     "text": "On LSMDC, the proposed method positions second-best.",
+     "evidence": "Section: Notes, Performance Context"
+    }
+   ]
+  },
+  {
+   "name": "WIT",
+   "type": "Dataset",
+   "aliases": [
+    "WebImageText"
+   ],
+   "facts": [
+    {
+     "text": "The proposed CLIP method uses weights trained on WIT (WebImageText) for all experiments.",
+     "evidence": "Section: Notes, Training Data"
+    },
+    {
+     "text": "The tables denote the training data as 'WIT' or 'W'.",
+     "evidence": "Table 2, Table 3, Table 4 headers"
+    }
+   ]
+  },
+  {
+   "name": "SSB",
+   "type": "Model",
+   "aliases": [],
+   "facts": [
+    {
+     "text": "On MSR-VTT 1k-A, the proposed method surpasses the previous best model (SSB) for the Text-to-Video task in R@1.",
+     "evidence": "Section: Notes, Performance Context"
+    }
+   ]
+  },
+  {
+   "name": "Δ_avg",
+   "type": "Method",
+   "aliases": [
+    "Δ_{avg}",
+    "Average aggregation"
+   ],
+   "facts": [
+    {
+     "text": "Δ_{avg} calculates the average value of the matrix columns (average of frame-level features).",
+     "evidence": "Section: Proposed method, Δ_{avg}"
+    },
+    {
+     "text": "The paper selects Δ_{avg} for further experiments based on exploratory results showing it achieves performance similar to k-means methods but with lower calculation complexity.",
+     "evidence": "Section: Proposed method, last paragraph"
+    }
+   ]
+  },
+  {
+   "name": "Δ_s",
+   "type": "Method",
+   "aliases": [
+    "Δ_{s}",
+    "Single frame sampling"
+   ],
+   "facts": [
+    {
+     "text": "Δ_{s} returns the features of the 30th frame (sampling one frame).",
+     "evidence": "Section: Proposed method, Δ_{s}"
+    }
+   ]
+  },
+  {
+   "name": "Δ_k",
+   "type": "Method",
+   "aliases": [
+    "Δ_{k}",
+    "K-means aggregation"
+   ],
+   "facts": [
+    {
+     "text": "Δ_{k} uses k-means clustering to return k independent video embeddings, with retrieval metrics calculated using the minimum rank among these representations.",
+     "evidence": "Section: Proposed method, Δ_{k}"
+    }
+   ]
+  },
+  {
+   "name": "R@1",
+   "type": "Metric",
+   "aliases": [],
+   "facts": [
+    {
+     "text": "The paper reports Recall at Rank (R@k) for k ∈ {1, 5, 10}.",
+     "evidence": "Section: Notes, Metrics"
+    }
+   ]
+  },
+  {
+   "name": "R@5",
+   "type": "Metric",
+   "aliases": [],
+   "facts": [
+    {
+     "text": "The paper reports Recall at Rank (R@k) for k ∈ {1, 5, 10}.",
+     "evidence": "Section: Notes, Metrics"
+    }
+   ]
+  },
+  {
+   "name": "R@10",
+   "type": "Metric",
+   "aliases": [],
+   "facts": [
+    {
+     "text": "The paper reports Recall at Rank (R@k) for k ∈ {1, 5, 10}.",
+     "evidence": "Section: Notes, Metrics"
+    }
+   ]
+  },
+  {
+   "name": "MdR",
+   "type": "Metric",
+   "aliases": [
+    "Median Rank"
+   ],
+   "facts": [
+    {
+     "text": "The paper reports Recall at Rank (R@k) for k ∈ {1, 5, 10} and Median Rank (MdR).",
+     "evidence": "Section: Notes, Metrics"
+    }
+   ]
+  }
+ ]
+}

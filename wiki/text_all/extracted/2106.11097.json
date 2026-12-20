@@ -1,0 +1,205 @@
+{
+ "proposed_method": {
+  "name": "CLIP2Video",
+  "aliases": []
+ },
+ "entities": [
+  {
+   "name": "Contrastive Language-Image Pretraining",
+   "type": "Model",
+   "aliases": [
+    "CLIP",
+    "WIT-trained CLIP"
+   ],
+   "facts": [
+    {
+     "text": "The method utilizes the pretrained Contrastive Language-Image Pretraining (CLIP) model as initialization.",
+     "evidence": "Section: Proposed method"
+    },
+    {
+     "text": "The model initializes text and spatial transformers (ViT) with CLIP (ViT-B/32).",
+     "evidence": "Section: Notes - Implementation Details"
+    }
+   ]
+  },
+  {
+   "name": "Vision Transformer",
+   "type": "Model",
+   "aliases": [
+    "ViT"
+   ],
+   "facts": [
+    {
+     "text": "The Temporal Difference Block processes video frames encoded by a Vision Transformer (ViT).",
+     "evidence": "Section: Proposed method"
+    },
+    {
+     "text": "The model initializes text and spatial transformers (ViT) with CLIP (ViT-B/32).",
+     "evidence": "Section: Notes - Implementation Details"
+    }
+   ]
+  },
+  {
+   "name": "MSR-VTT",
+   "type": "Dataset",
+   "aliases": [],
+   "facts": [
+    {
+     "text": "The paper evaluates on MSR-VTT using two protocols: 1k-A and Full.",
+     "evidence": "Section: Notes - Datasets"
+    },
+    {
+     "text": "For the 1k-A split, CLIP2Video achieves an R@1 of 45.6 for Text to Video retrieval.",
+     "evidence": "Table: MSR-VTT"
+    }
+   ]
+  },
+  {
+   "name": "MSVD",
+   "type": "Dataset",
+   "aliases": [
+    "MSVC"
+   ],
+   "facts": [
+    {
+     "text": "The paper evaluates on MSVD where the test split includes multiple captions per video.",
+     "evidence": "Section: Notes - Datasets"
+    },
+    {
+     "text": "For MSVD, CLIP2Video achieves an R@1 of 47.0 for Text to Video retrieval.",
+     "evidence": "Table: MSVD"
+    }
+   ]
+  },
+  {
+   "name": "VATEX",
+   "type": "Dataset",
+   "aliases": [],
+   "facts": [
+    {
+     "text": "Since test annotations are inaccessible, the validation protocol from HGR is used for VATEX.",
+     "evidence": "Section: Notes - Datasets"
+    },
+    {
+     "text": "For VATEX, CLIP2Video achieves an R@1 of 57.3 for Text to Video retrieval under the validation protocol.",
+     "evidence": "Table: VATEX"
+    }
+   ]
+  },
+  {
+   "name": "Median Rank",
+   "type": "Metric",
+   "aliases": [
+    "MdR"
+   ],
+   "facts": [
+    {
+     "text": "The paper reports Median Rank (MdR) as an evaluation metric.",
+     "evidence": "Section: Notes - Evaluation Metrics"
+    },
+    {
+     "text": "For MSR-VTT 1k-A Text to Video, the MdR is reported as 2.0.",
+     "evidence": "Table: MSR-VTT"
+    }
+   ]
+  },
+  {
+   "name": "Mean Rank",
+   "type": "Metric",
+   "aliases": [
+    "MnR"
+   ],
+   "facts": [
+    {
+     "text": "The paper reports Mean Rank (MnR) as an evaluation metric.",
+     "evidence": "Section: Notes - Evaluation Metrics"
+    },
+    {
+     "text": "For MSR-VTT 1k-A Text to Video, the MnR is reported as 14.6.",
+     "evidence": "Table: MSR-VTT"
+    }
+   ]
+  },
+  {
+   "name": "Temporal Difference Block",
+   "type": "Method",
+   "aliases": [],
+   "facts": [
+    {
+     "text": "The method introduces a Temporal Difference Block to capture motion at fine temporal frames.",
+     "evidence": "Section: Summary"
+    },
+    {
+     "text": "This block uses a 1-layer transformer with a sigmoid transformation on the subtraction of successive frame embeddings.",
+     "evidence": "Section: Proposed method"
+    }
+   ]
+  },
+  {
+   "name": "Temporal Alignment Block",
+   "type": "Method",
+   "aliases": [],
+   "facts": [
+    {
+     "text": "The method introduces a Temporal Alignment Block to re-align video clip tokens with phrase tokens.",
+     "evidence": "Section: Summary"
+    },
+    {
+     "text": "This block learns shared centers to aggregate token embeddings of different modalities.",
+     "evidence": "Section: Proposed method"
+    }
+   ]
+  },
+  {
+   "name": "Recall at rank 1",
+   "type": "Metric",
+   "aliases": [
+    "R@1"
+   ],
+   "facts": [
+    {
+     "text": "The paper reports Recall at rank 1 (R@1) as an evaluation metric.",
+     "evidence": "Section: Notes - Evaluation Metrics"
+    },
+    {
+     "text": "For MSR-VTT Full split Video to Text, the R@1 is reported as 54.6.",
+     "evidence": "Table: MSR-VTT"
+    }
+   ]
+  },
+  {
+   "name": "Recall at rank 5",
+   "type": "Metric",
+   "aliases": [
+    "R@5"
+   ],
+   "facts": [
+    {
+     "text": "The paper reports Recall at rank 5 (R@5) as an evaluation metric.",
+     "evidence": "Section: Notes - Evaluation Metrics"
+    },
+    {
+     "text": "For MSR-VTT Full split Video to Text, the R@5 is reported as 82.1.",
+     "evidence": "Table: MSR-VTT"
+    }
+   ]
+  },
+  {
+   "name": "Recall at rank 10",
+   "type": "Metric",
+   "aliases": [
+    "R@10"
+   ],
+   "facts": [
+    {
+     "text": "The paper reports Recall at rank 10 (R@10) as an evaluation metric.",
+     "evidence": "Section: Notes - Evaluation Metrics"
+    },
+    {
+     "text": "For MSR-VTT Full split Video to Text, the R@10 is reported as 90.8.",
+     "evidence": "Table: MSR-VTT"
+    }
+   ]
+  }
+ ]
+}

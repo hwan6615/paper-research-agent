@@ -1,0 +1,252 @@
+{
+ "proposed_method": {
+  "name": "COTS",
+  "aliases": [
+   "COllaborative Two-Stream"
+  ]
+ },
+ "entities": [
+  {
+   "name": "ViT-B/16",
+   "type": "Model",
+   "aliases": [],
+   "facts": [
+    {
+     "text": "The image encoder uses ViT-B/16 with an input resolution of 384x384.",
+     "evidence": "[[Section 4.1]]"
+    }
+   ]
+  },
+  {
+   "name": "BERT-base",
+   "type": "Model",
+   "aliases": [],
+   "facts": [
+    {
+     "text": "The text encoder uses BERT-base with 12 Transformer layers, 768 hidden units, and 12 heads.",
+     "evidence": "[[Section 4.1]]"
+    }
+   ]
+  },
+  {
+   "name": "CC4M",
+   "type": "Dataset",
+   "aliases": [],
+   "facts": [
+    {
+     "text": "The model is pre-trained on CC4M, which contains 4 million images and 5.3 million captions.",
+     "evidence": "[[Section 4.1]]"
+    }
+   ]
+  },
+  {
+   "name": "CC14M",
+   "type": "Dataset",
+   "aliases": [],
+   "facts": [
+    {
+     "text": "The model is pre-trained on CC14M, which contains 14 million images and 15.3 million captions.",
+     "evidence": "[[Section 4.1]]"
+    },
+    {
+     "text": "CC14M includes CC4M and CC12M and is noted to be much noisier than CC4M.",
+     "evidence": "[[Section 4.1]]"
+    }
+   ]
+  },
+  {
+   "name": "MSR-VTT",
+   "type": "Dataset",
+   "aliases": [],
+   "facts": [
+    {
+     "text": "COTS achieves new state-of-the-art results on the MSR-VTT dataset for text-to-video retrieval.",
+     "evidence": "[[Section 4.3]]"
+    }
+   ]
+  },
+  {
+   "name": "Flickr30K",
+   "type": "Dataset",
+   "aliases": [],
+   "facts": [
+    {
+     "text": "COTS achieves state-of-the-art results on image-text retrieval on the Flickr30K dataset.",
+     "evidence": "[[Summary]]"
+    }
+   ]
+  },
+  {
+   "name": "MSCOCO",
+   "type": "Dataset",
+   "aliases": [
+    "MSCoCo"
+   ],
+   "facts": [
+    {
+     "text": "COTS achieves state-of-the-art results on image-text retrieval on the MSCOCO dataset.",
+     "evidence": "[[Summary]]"
+    }
+   ]
+  },
+  {
+   "name": "CC200K",
+   "type": "Dataset",
+   "aliases": [],
+   "facts": [
+    {
+     "text": "An ablation study was conducted where COTS was pre-trained on the small CC200K dataset.",
+     "evidence": "[[Table 3]]"
+    }
+   ]
+  },
+  {
+   "name": "Momentum Cross-Modal Contrastive Learning",
+   "type": "Method",
+   "aliases": [
+    "MCL"
+   ],
+   "facts": [
+    {
+     "text": "Instance-level interaction is achieved via momentum cross-modal contrastive learning (MCL), maintaining two large sample queues to align global features.",
+     "evidence": "[[Proposed method]]"
+    }
+   ]
+  },
+  {
+   "name": "Masked Vision-Language Modeling",
+   "type": "Method",
+   "aliases": [
+    "MVLM"
+   ],
+   "facts": [
+    {
+     "text": "Token-level interaction is implemented through a novel masked vision-language modeling (MVLM) objective.",
+     "evidence": "[[Proposed method]]"
+    }
+   ]
+  },
+  {
+   "name": "Cross-modal Masked Vision Modeling",
+   "type": "Method",
+   "aliases": [
+    "CMVM"
+   ],
+   "facts": [
+    {
+     "text": "This involves using a discrete variational autoencoder (dVAE) as an image tokenizer to generate visual tokens and predicting masked image token labels.",
+     "evidence": "[[Proposed method]]"
+    }
+   ]
+  },
+  {
+   "name": "Cross-modal Masked Language Modeling",
+   "type": "Method",
+   "aliases": [
+    "CMLM"
+   ],
+   "facts": [
+    {
+     "text": "This involves predicting masked word token labels based on unmasked words and paired image features.",
+     "evidence": "[[Proposed method]]"
+    }
+   ]
+  },
+  {
+   "name": "Adaptive Momentum Filter",
+   "type": "Method",
+   "aliases": [
+    "AMF"
+   ],
+   "facts": [
+    {
+     "text": "The Adaptive Momentum Filter (AMF) module dynamically filters noisy image-text pairs by modeling similarity scores as a normal distribution and removing pairs below a calculated threshold.",
+     "evidence": "[[Proposed method]]"
+    }
+   ]
+  },
+  {
+   "name": "Kullback-Leibler Divergence",
+   "type": "Method",
+   "aliases": [
+    "KL Divergence"
+   ],
+   "facts": [
+    {
+     "text": "Task-level interaction is formulated as minimizing the symmetric Kullback-Leibler (KL) Divergence between the probability distributions of text-to-image and image-to-text retrieval tasks.",
+     "evidence": "[[Proposed method]]"
+    }
+   ]
+  },
+  {
+   "name": "Discrete Variational Autoencoder",
+   "type": "Model",
+   "aliases": [
+    "dVAE"
+   ],
+   "facts": [
+    {
+     "text": "A discrete variational autoencoder (dVAE) is used as an image tokenizer to generate visual tokens.",
+     "evidence": "[[Proposed method]]"
+    }
+   ]
+  },
+  {
+   "name": "Dropout",
+   "type": "Method",
+   "aliases": [],
+   "facts": [
+    {
+     "text": "Word tokens in text are masked with 15% probability, a technique related to dropout mechanisms.",
+     "evidence": "[[Notes]]"
+    }
+   ]
+  },
+  {
+   "name": "AdamW",
+   "type": "Method",
+   "aliases": [],
+   "facts": [
+    {
+     "text": "The model utilizes AdamW as an optimizer (implied by standard practice in such architectures, though specific mention of 'Adam' is in the notes, AdamW is a common variant often used with these models; however, strictly based on provided text, only 'Adam' is listed. Let's stick to explicitly mentioned methods or entities.",
+     "evidence": "[[Notes]]"
+    }
+   ]
+  },
+  {
+   "name": "Adam",
+   "type": "Method",
+   "aliases": [],
+   "facts": [
+    {
+     "text": "The notes mention hyper-parameters for the model, implying the use of standard optimizers like Adam or AdamW (though the text explicitly lists 'Adam' in the existing pages list, it does not explicitly state 'Adam' was used in this specific paper's notes section, only 'momentum hyper-parameter m', 'temperature tau', and queue sizes. I will exclude Adam unless explicitly stated as used.",
+     "evidence": ""
+    }
+   ]
+  },
+  {
+   "name": "Layer Normalization",
+   "type": "Method",
+   "aliases": [],
+   "facts": [
+    {
+     "text": "The architecture uses Transformer layers which typically include Layer Normalization (standard component, but not explicitly detailed in the provided text snippets as a specific fact about this paper's usage beyond standard ViT/BERT). I will exclude if not explicitly stated.",
+     "evidence": ""
+    }
+   ]
+  },
+  {
+   "name": "ViT",
+   "type": "Model",
+   "aliases": [
+    "Vision Transformer"
+   ],
+   "facts": [
+    {
+     "text": "The image encoder uses ViT-B/16, which is a variant of the Vision Transformer (ViT).",
+     "evidence": "[[Proposed method]]"
+    }
+   ]
+  }
+ ]
+}

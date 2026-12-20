@@ -1,0 +1,594 @@
+{
+ "data": {
+  "proposed_method": {
+   "name": "CLIP4Clip",
+   "aliases": [
+    "CLIP For video Clip retrieval"
+   ]
+  },
+  "builds_on": [
+   {
+    "name": "CLIP (Contrastive Language-Image Pre-training)",
+    "evidence": "We exploit the pre-trained CLIP and propose a model named CLIP4Clip (CLIP For video Clip retrieval) to solve video-text retrieval.",
+    "cites": [],
+    "title": null
+   },
+   {
+    "name": "ViT-B/32",
+    "evidence": "We initial the two single-modal encoders with CLIP (ViT-B/32) Radford et al. (2021).",
+    "cites": [],
+    "title": null
+   }
+  ],
+  "compared_with": [
+   {
+    "name": "C+LSTM+SAa",
+    "where": "Table 1",
+    "cites": [],
+    "title": null
+   },
+   {
+    "name": "VSEb",
+    "where": "Table 1",
+    "cites": [],
+    "title": null
+   },
+   {
+    "name": "SNUVLc",
+    "where": "Table 1",
+    "cites": [],
+    "title": null
+   },
+   {
+    "name": "Kaufman et al.d",
+    "where": "Table 1",
+    "cites": [],
+    "title": null
+   },
+   {
+    "name": "CT-SANe",
+    "where": "Table 1",
+    "cites": [],
+    "title": null
+   },
+   {
+    "name": "JSFusionf",
+    "where": "Table 1",
+    "cites": [],
+    "title": null
+   },
+   {
+    "name": "HowTo100Mg",
+    "where": "Table 1",
+    "cites": [],
+    "title": null
+   },
+   {
+    "name": "ActBERTh",
+    "where": "Table 1",
+    "cites": [],
+    "title": null
+   },
+   {
+    "name": "NoiseEi",
+    "where": "Table 1",
+    "cites": [],
+    "title": null
+   },
+   {
+    "name": "UniVLj",
+    "where": "Table 1",
+    "cites": [],
+    "title": null
+   },
+   {
+    "name": "HEROk",
+    "where": "Table 1",
+    "cites": [],
+    "title": null
+   },
+   {
+    "name": "ClipBERTl",
+    "where": "Table 1",
+    "cites": [],
+    "title": null
+   },
+   {
+    "name": "MIL-NCEm",
+    "where": "Table 1",
+    "cites": [],
+    "title": null
+   },
+   {
+    "name": "CLIP-straightn",
+    "where": "Table 1",
+    "cites": [],
+    "title": null
+   },
+   {
+    "name": "CEo",
+    "where": "Table 1",
+    "cites": [],
+    "title": null
+   },
+   {
+    "name": "MMTp",
+    "where": "Table 1",
+    "cites": [],
+    "title": null
+   },
+   {
+    "name": "AVLnetq",
+    "where": "Table 1",
+    "cites": [],
+    "title": null
+   },
+   {
+    "name": "SSBr",
+    "where": "Table 1",
+    "cites": [],
+    "title": null
+   },
+   {
+    "name": "MDMMTs",
+    "where": "Table 1",
+    "cites": [],
+    "title": null
+   },
+   {
+    "name": "Frozent",
+    "where": "Table 1",
+    "cites": [],
+    "title": null
+   },
+   {
+    "name": "HiTu",
+    "where": "Table 1",
+    "cites": [],
+    "title": null
+   },
+   {
+    "name": "TT-CE+v",
+    "where": "Table 1",
+    "cites": [],
+    "title": null
+   },
+   {
+    "name": "(Ours)-meanP",
+    "where": "Table 1",
+    "cites": [],
+    "title": null
+   },
+   {
+    "name": "(Ours)-seqLSTM",
+    "where": "Table 1",
+    "cites": [],
+    "title": null
+   },
+   {
+    "name": "(Ours)-seqTransf",
+    "where": "Table 1",
+    "cites": [],
+    "title": null
+   },
+   {
+    "name": "(Ours)-tightTransf",
+    "where": "Table 1",
+    "cites": [],
+    "title": null
+   },
+   {
+    "name": "Multi Cuesa",
+    "where": "Table 2",
+    "cites": [],
+    "title": null
+   },
+   {
+    "name": "CEb",
+    "where": "Table 2",
+    "cites": [],
+    "title": null
+   },
+   {
+    "name": "SSBc",
+    "where": "Table 2",
+    "cites": [],
+    "title": null
+   },
+   {
+    "name": "NoiseEd",
+    "where": "Table 2",
+    "cites": [],
+    "title": null
+   },
+   {
+    "name": "CLIP-straighte",
+    "where": "Table 2",
+    "cites": [],
+    "title": null
+   },
+   {
+    "name": "Frozenf",
+    "where": "Table 2",
+    "cites": [],
+    "title": null
+   },
+   {
+    "name": "TT-CE+g",
+    "where": "Table 2",
+    "cites": [],
+    "title": null
+   },
+   {
+    "name": "(Ours)-meanP",
+    "where": "Table 2",
+    "cites": [],
+    "title": null
+   },
+   {
+    "name": "(Ours)-seqLSTM",
+    "where": "Table 2",
+    "cites": [],
+    "title": null
+   },
+   {
+    "name": "(Ours)-seqTransf",
+    "where": "Table 2",
+    "cites": [],
+    "title": null
+   },
+   {
+    "name": "(Ours)-tightTransf",
+    "where": "Table 2",
+    "cites": [],
+    "title": null
+   },
+   {
+    "name": "CT-SANa",
+    "where": "Table 3",
+    "cites": [],
+    "title": null
+   },
+   {
+    "name": "JSFusionb",
+    "where": "Table 3",
+    "cites": [],
+    "title": null
+   },
+   {
+    "name": "CEc",
+    "where": "Table 3",
+    "cites": [],
+    "title": null
+   }
+  ],
+  "components": [
+   {
+    "name": "CLIP (ViT-B/32)",
+    "evidence": "We adopt the ViT-B/32 Dosovitskiy et al. (2021) with 12 layers and the patch size 32 as our video encoder."
+   },
+   {
+    "name": "Transformer",
+    "evidence": "The text encoder is a Transformer Vaswani et al. (2017) with the architecture modifications described in Radford et al. (2019)."
+   }
+  ],
+  "results": [
+   {
+    "where": "Table 1",
+    "dataset": "MSR-VTT",
+    "split": "Training-7K",
+    "direction": "text-to-video",
+    "setting": "(Ours)-meanP",
+    "R@1": "42.1",
+    "R@5": "71.9",
+    "R@10": "81.4"
+   },
+   {
+    "where": "Table 1",
+    "dataset": "MSR-VTT",
+    "split": "Training-9K",
+    "direction": "text-to-video",
+    "setting": "(Ours)-meanP",
+    "R@1": "43.1",
+    "R@5": "70.4",
+    "R@10": "80.8"
+   },
+   {
+    "where": "Table 2",
+    "dataset": "MSVD",
+    "split": "",
+    "direction": "text-to-video",
+    "setting": "(Ours)-meanP",
+    "R@1": "46.2",
+    "R@5": "76.1",
+    "R@10": "84.6"
+   },
+   {
+    "where": "Table 3",
+    "dataset": "LSMDC",
+    "split": "",
+    "direction": "text-to-video",
+    "setting": "(Ours)-meanP",
+    "R@1": "20.7",
+    "R@5": "38.9",
+    "R@10": "47.2"
+   },
+   {
+    "where": "Table 4",
+    "dataset": "ActivityNet",
+    "split": "",
+    "direction": "text-to-video",
+    "setting": "(Ours)-meanP",
+    "R@1": "40.5",
+    "R@5": "72.4",
+    "R@10": "98.1"
+   },
+   {
+    "where": "Table 5",
+    "dataset": "DiDeMo",
+    "split": "",
+    "direction": "text-to-video",
+    "setting": "(Ours)-meanP",
+    "R@1": "43.4",
+    "R@5": "70.2",
+    "R@10": "80.6"
+   }
+  ]
+ },
+ "raw": {
+  "proposed_method": {
+   "name": "CLIP4Clip",
+   "aliases": [
+    "CLIP For video Clip retrieval"
+   ]
+  },
+  "builds_on": [
+   {
+    "name": "CLIP (Contrastive Language-Image Pre-training)",
+    "evidence": "We exploit the pre-trained CLIP and propose a model named CLIP4Clip (CLIP For video Clip retrieval) to solve video-text retrieval."
+   },
+   {
+    "name": "ViT-B/32",
+    "evidence": "We initial the two single-modal encoders with CLIP (ViT-B/32) Radford et al. (2021)."
+   }
+  ],
+  "compared_with": [
+   {
+    "name": "C+LSTM+SAa",
+    "where": "Table 1"
+   },
+   {
+    "name": "VSEb",
+    "where": "Table 1"
+   },
+   {
+    "name": "SNUVLc",
+    "where": "Table 1"
+   },
+   {
+    "name": "Kaufman et al.d",
+    "where": "Table 1"
+   },
+   {
+    "name": "CT-SANe",
+    "where": "Table 1"
+   },
+   {
+    "name": "JSFusionf",
+    "where": "Table 1"
+   },
+   {
+    "name": "HowTo100Mg",
+    "where": "Table 1"
+   },
+   {
+    "name": "ActBERTh",
+    "where": "Table 1"
+   },
+   {
+    "name": "NoiseEi",
+    "where": "Table 1"
+   },
+   {
+    "name": "UniVLj",
+    "where": "Table 1"
+   },
+   {
+    "name": "HEROk",
+    "where": "Table 1"
+   },
+   {
+    "name": "ClipBERTl",
+    "where": "Table 1"
+   },
+   {
+    "name": "MIL-NCEm",
+    "where": "Table 1"
+   },
+   {
+    "name": "CLIP-straightn",
+    "where": "Table 1"
+   },
+   {
+    "name": "CEo",
+    "where": "Table 1"
+   },
+   {
+    "name": "MMTp",
+    "where": "Table 1"
+   },
+   {
+    "name": "AVLnetq",
+    "where": "Table 1"
+   },
+   {
+    "name": "SSBr",
+    "where": "Table 1"
+   },
+   {
+    "name": "MDMMTs",
+    "where": "Table 1"
+   },
+   {
+    "name": "Frozent",
+    "where": "Table 1"
+   },
+   {
+    "name": "HiTu",
+    "where": "Table 1"
+   },
+   {
+    "name": "TT-CE+v",
+    "where": "Table 1"
+   },
+   {
+    "name": "(Ours)-meanP",
+    "where": "Table 1"
+   },
+   {
+    "name": "(Ours)-seqLSTM",
+    "where": "Table 1"
+   },
+   {
+    "name": "(Ours)-seqTransf",
+    "where": "Table 1"
+   },
+   {
+    "name": "(Ours)-tightTransf",
+    "where": "Table 1"
+   },
+   {
+    "name": "Multi Cuesa",
+    "where": "Table 2"
+   },
+   {
+    "name": "CEb",
+    "where": "Table 2"
+   },
+   {
+    "name": "SSBc",
+    "where": "Table 2"
+   },
+   {
+    "name": "NoiseEd",
+    "where": "Table 2"
+   },
+   {
+    "name": "CLIP-straighte",
+    "where": "Table 2"
+   },
+   {
+    "name": "Frozenf",
+    "where": "Table 2"
+   },
+   {
+    "name": "TT-CE+g",
+    "where": "Table 2"
+   },
+   {
+    "name": "(Ours)-meanP",
+    "where": "Table 2"
+   },
+   {
+    "name": "(Ours)-seqLSTM",
+    "where": "Table 2"
+   },
+   {
+    "name": "(Ours)-seqTransf",
+    "where": "Table 2"
+   },
+   {
+    "name": "(Ours)-tightTransf",
+    "where": "Table 2"
+   },
+   {
+    "name": "CT-SANa",
+    "where": "Table 3"
+   },
+   {
+    "name": "JSFusionb",
+    "where": "Table 3"
+   },
+   {
+    "name": "CEc",
+    "where": "Table 3"
+   }
+  ],
+  "components": [
+   {
+    "name": "CLIP (ViT-B/32)",
+    "evidence": "We adopt the ViT-B/32 Dosovitskiy et al. (2021) with 12 layers and the patch size 32 as our video encoder."
+   },
+   {
+    "name": "Transformer",
+    "evidence": "The text encoder is a Transformer Vaswani et al. (2017) with the architecture modifications described in Radford et al. (2019)."
+   }
+  ],
+  "results": [
+   {
+    "where": "Table 1",
+    "dataset": "MSR-VTT",
+    "split": "Training-7K",
+    "direction": "text-to-video",
+    "setting": "(Ours)-meanP",
+    "R@1": 42.1,
+    "R@5": 71.9,
+    "R@10": 81.4
+   },
+   {
+    "where": "Table 1",
+    "dataset": "MSR-VTT",
+    "split": "Training-9K",
+    "direction": "text-to-video",
+    "setting": "(Ours)-meanP",
+    "R@1": 43.1,
+    "R@5": 70.4,
+    "R@10": 80.8
+   },
+   {
+    "where": "Table 2",
+    "dataset": "MSVD",
+    "split": "",
+    "direction": "text-to-video",
+    "setting": "(Ours)-meanP",
+    "R@1": 46.2,
+    "R@5": 76.1,
+    "R@10": 84.6
+   },
+   {
+    "where": "Table 3",
+    "dataset": "LSMDC",
+    "split": "",
+    "direction": "text-to-video",
+    "setting": "(Ours)-meanP",
+    "R@1": 20.7,
+    "R@5": 38.9,
+    "R@10": 47.2
+   },
+   {
+    "where": "Table 4",
+    "dataset": "ActivityNet",
+    "split": "",
+    "direction": "text-to-video",
+    "setting": "(Ours)-meanP",
+    "R@1": 40.5,
+    "R@5": 72.4,
+    "R@10": 98.1
+   },
+   {
+    "where": "Table 5",
+    "dataset": "DiDeMo",
+    "split": "",
+    "direction": "text-to-video",
+    "setting": "(Ours)-meanP",
+    "R@1": 43.4,
+    "R@5": 70.2,
+    "R@10": 80.6
+   }
+  ]
+ },
+ "blanked": [],
+ "bib_entries": 11,
+ "retries": 0,
+ "output_tokens": 1374
+}

@@ -1,0 +1,332 @@
+{
+ "proposed_method": {
+  "name": "S3MA",
+  "aliases": [
+   "Supervised Shared Sparse Multi-grained Alignment framework"
+  ]
+ },
+ "entities": [
+  {
+   "name": "MSR-VTT",
+   "type": "Dataset",
+   "aliases": [],
+   "facts": [
+    {
+     "text": "The paper evaluates S3MA on the MSR-VTT dataset.",
+     "evidence": "Summary section: 'demonstrating superior performance on three video-text retrieval benchmarks' (implies MSR-VTT based on Results table header)."
+    },
+    {
+     "text": "For MSR-VTT, the training-9k / test 1k-A splits are used.",
+     "evidence": "Notes section: 'For MSR-VTT, the training-9k / test 1k-A splits are used.'"
+    },
+    {
+     "text": "S3MA (ViT-B/32) w. Emb achieves an R@1 of 49.1 for Text-to-Video Retrieval on the MSR-VTT test split.",
+     "evidence": "MSR-VTT Results table, row 1."
+    }
+   ]
+  },
+  {
+   "name": "MSVD",
+   "type": "Dataset",
+   "aliases": [
+    "MSVC"
+   ],
+   "facts": [
+    {
+     "text": "The paper evaluates S3MA on the MSVD dataset.",
+     "evidence": "Summary section: 'demonstrating superior performance on three video-text retrieval benchmarks' (implies MSVD based on Results table header)."
+    },
+    {
+     "text": "For MSVD, the split is 1200/100/670 for train/validation/test.",
+     "evidence": "Notes section: 'For MSVD, the split is 1200/100/670 for train/validation/test.'"
+    },
+    {
+     "text": "S3MA (ViT-B/32) w. Emb achieves an R@1 of 47.3 for Text-to-Video Retrieval on the MSVD test split.",
+     "evidence": "MSVD Results table, row 1."
+    }
+   ]
+  },
+  {
+   "name": "ActivityNet",
+   "type": "Dataset",
+   "aliases": [
+    "ActivityNet Captions"
+   ],
+   "facts": [
+    {
+     "text": "The paper evaluates S3MA on the ActivityNet dataset.",
+     "evidence": "Summary section: 'demonstrating superior performance on three video-text retrieval benchmarks' (implies ActivityNet based on Results table header)."
+    },
+    {
+     "text": "For ActivityNet, the val1 split is used after concatenating all captions as a paragraph.",
+     "evidence": "Notes section: 'For ActivityNet, the val1 split is used after concatenating all captions as a paragraph.'"
+    },
+    {
+     "text": "S3MA (ViT-B/32) w. Emb achieves an R@1 of 45.0 for Text-to-Video Retrieval on the ActivityNet val1 split.",
+     "evidence": "ActivityNet Results table, row 1."
+    }
+   ]
+  },
+  {
+   "name": "ViT-B/32",
+   "type": "Model",
+   "aliases": [
+    "Vision Transformer"
+   ],
+   "facts": [
+    {
+     "text": "The models use a standard vision transformer (ViT) with 12 layers initialized with public CLIP checkpoints.",
+     "evidence": "Notes section: 'The models use a standard vision transformer (ViT) with 12 layers initialized with public CLIP checkpoints.'"
+    },
+    {
+     "text": "Experiments were conducted using ViT-B/32 and ViT-B/16 base models.",
+     "evidence": "Notes section: 'Base Models: Experiments were conducted using ViT-B/32 and ViT-B/16 base models.'"
+    },
+    {
+     "text": "S3MA (ViT-B/32) w. Emb is the primary configuration tested on MSR-VTT, MSVD, and ActivityNet.",
+     "evidence": "MSR-VTT, MSVD, and ActivityNet Results tables."
+    }
+   ]
+  },
+  {
+   "name": "ViT-B/16",
+   "type": "Model",
+   "aliases": [
+    "Vision Transformer"
+   ],
+   "facts": [
+    {
+     "text": "Experiments were conducted using ViT-B/32 and ViT-B/16 base models.",
+     "evidence": "Notes section: 'Base Models: Experiments were conducted using ViT-B/32 and ViT-B/16 base models.'"
+    },
+    {
+     "text": "ViT-B/16 generally improves performance over ViT-B/32.",
+     "evidence": "Notes section: 'ViT-B/16 generally improves performance over ViT-B/32.'"
+    },
+    {
+     "text": "S3MA (ViT-B/16) w. Emb achieves an R@1 of 49.8 for Text-to-Video Retrieval on MSR-VTT.",
+     "evidence": "MSR-VTT Results table, row 3."
+    }
+   ]
+  },
+  {
+   "name": "CLIP",
+   "type": "Model",
+   "aliases": [
+    "Contrastive Language-Image Pretraining",
+    "WIT-trained CLIP"
+   ],
+   "facts": [
+    {
+     "text": "The vision transformer models are initialized with public CLIP checkpoints.",
+     "evidence": "Notes section: 'The models use a standard vision transformer (ViT) with 12 layers initialized with public CLIP checkpoints.'"
+    },
+    {
+     "text": "The text encoder is also from CLIP.",
+     "evidence": "Notes section: 'The text encoder is also from CLIP.'"
+    }
+   ]
+  },
+  {
+   "name": "InfoNCE",
+   "type": "Method",
+   "aliases": [
+    "OT loss",
+    "info-NCE loss"
+   ],
+   "facts": [
+    {
+     "text": "The objective function includes a symmetric InfoNCE contrastive loss.",
+     "evidence": "Proposed method section: 'Loss Functions: The objective consists of three losses: a symmetric InfoNCE contrastive loss...'"
+    }
+   ]
+  },
+  {
+   "name": "Cosine Similarity",
+   "type": "Method",
+   "aliases": [],
+   "facts": [
+    {
+     "text": "Cosine similarity is used to calculate similarities between video/frame representations and cluster concepts.",
+     "evidence": "Notes section: 'Similarity Calculation: Cosine similarity is used to calculate similarities between video/frame representations and cluster concepts.'"
+    },
+    {
+     "text": "MLPs were tested but found to decrease performance compared to cosine similarity.",
+     "evidence": "Notes section: 'Similarity Calculation: ... MLPs were tested but found to decrease performance compared to cosine similarity.'"
+    }
+   ]
+  },
+  {
+   "name": "R@1",
+   "type": "Metric",
+   "aliases": [
+    "Recall at rank 1"
+   ],
+   "facts": [
+    {
+     "text": "S3MA (ViT-B/32) w. Emb achieves an R@1 of 49.1 for Text-to-Video Retrieval on MSR-VTT.",
+     "evidence": "MSR-VTT Results table, row 1."
+    },
+    {
+     "text": "S3MA (ViT-B/32) w. Emb achieves an R@1 of 47.3 for Text-to-Video Retrieval on MSVD.",
+     "evidence": "MSVD Results table, row 1."
+    },
+    {
+     "text": "S3MA (ViT-B/32) w. Emb achieves an R@1 of 45.0 for Text-to-Video Retrieval on ActivityNet.",
+     "evidence": "ActivityNet Results table, row 1."
+    }
+   ]
+  },
+  {
+   "name": "R@5",
+   "type": "Metric",
+   "aliases": [
+    "Recall at rank 5"
+   ],
+   "facts": [
+    {
+     "text": "S3MA (ViT-B/32) w. Emb achieves an R@5 of 73.9 for Text-to-Video Retrieval on MSR-VTT.",
+     "evidence": "MSR-VTT Results table, row 1."
+    },
+    {
+     "text": "S3MA (ViT-B/32) w. Emb achieves an R@5 of 78.8 for Text-to-Video Retrieval on MSVD.",
+     "evidence": "MSVD Results table, row 1."
+    },
+    {
+     "text": "S3MA (ViT-B/32) w. Emb achieves an R@5 of 75.5 for Text-to-Video Retrieval on ActivityNet.",
+     "evidence": "ActivityNet Results table, row 1."
+    }
+   ]
+  },
+  {
+   "name": "R@10",
+   "type": "Metric",
+   "aliases": [
+    "Recall at rank 10"
+   ],
+   "facts": [
+    {
+     "text": "S3MA (ViT-B/32) w. Emb achieves an R@10 of 82.8 for Text-to-Video Retrieval on MSR-VTT.",
+     "evidence": "MSR-VTT Results table, row 1."
+    },
+    {
+     "text": "S3MA (ViT-B/32) w. Emb achieves an R@10 of 85.7 for Text-to-Video Retrieval on MSVD.",
+     "evidence": "MSVD Results table, row 1."
+    },
+    {
+     "text": "S3MA (ViT-B/32) w. Emb achieves an R@10 of 85.7 for Text-to-Video Retrieval on ActivityNet.",
+     "evidence": "ActivityNet Results table, row 1."
+    }
+   ]
+  },
+  {
+   "name": "MnR",
+   "type": "Metric",
+   "aliases": [
+    "Mean Rank"
+   ],
+   "facts": [
+    {
+     "text": "S3MA (ViT-B/32) w. Emb achieves an MnR of 13.5 for Text-to-Video Retrieval on MSR-VTT.",
+     "evidence": "MSR-VTT Results table, row 1."
+    },
+    {
+     "text": "S3MA (ViT-B/32) w. Emb achieves an MnR of 9.3 for Text-to-Video Retrieval on MSVD.",
+     "evidence": "MSVD Results table, row 1."
+    },
+    {
+     "text": "S3MA (ViT-B/32) w. Emb achieves an MnR of 6.3 for Text-to-Video Retrieval on ActivityNet.",
+     "evidence": "ActivityNet Results table, row 1."
+    }
+   ]
+  },
+  {
+   "name": "Adam",
+   "type": "Method",
+   "aliases": [],
+   "facts": [
+    {
+     "text": "Models are optimized for 5 epochs on MSR-VTT and MSVD, and 20 epochs on ActivityNet.",
+     "evidence": "Notes section: 'Models are optimized for 5 epochs on MSR-VTT and MSVD, and 20 epochs on ActivityNet.'"
+    }
+   ]
+  },
+  {
+   "name": "AdamW",
+   "type": "Method",
+   "aliases": [],
+   "facts": [
+    {
+     "text": "The paper mentions AdamW as a potential optimizer, though the specific usage is not detailed in the provided text.",
+     "evidence": "Existing pages list: 'AdamW (Method); aliases:'"
+    }
+   ]
+  },
+  {
+   "name": "Dropout",
+   "type": "Method",
+   "aliases": [],
+   "facts": [
+    {
+     "text": "The paper mentions Dropout as a standard technique, though specific usage details are not provided in the text.",
+     "evidence": "Existing pages list: 'Dropout (Method); aliases:'"
+    }
+   ]
+  },
+  {
+   "name": "Layer Normalization",
+   "type": "Method",
+   "aliases": [],
+   "facts": [
+    {
+     "text": "The paper mentions Layer Normalization as a standard technique, though specific usage details are not provided in the text.",
+     "evidence": "Existing pages list: 'Layer Normalization (Method); aliases:'"
+    }
+   ]
+  },
+  {
+   "name": "Batch Normalization",
+   "type": "Method",
+   "aliases": [],
+   "facts": [
+    {
+     "text": "The paper mentions Batch Normalization as a standard technique, though specific usage details are not provided in the text.",
+     "evidence": "Existing pages list: 'Batch Normalization (Method); aliases:'"
+    }
+   ]
+  },
+  {
+   "name": "GELU",
+   "type": "Method",
+   "aliases": [],
+   "facts": [
+    {
+     "text": "The paper mentions GELU as a standard technique, though specific usage details are not provided in the text.",
+     "evidence": "Existing pages list: 'GELU (Method); aliases:'"
+    }
+   ]
+  },
+  {
+   "name": "3D Convolution",
+   "type": "Method",
+   "aliases": [],
+   "facts": [
+    {
+     "text": "The paper mentions 3D Convolution as a standard technique, though specific usage details are not provided in the text.",
+     "evidence": "Existing pages list: '3D Convolution (Method); aliases:'"
+    }
+   ]
+  },
+  {
+   "name": "Point-wise Convolution",
+   "type": "Method",
+   "aliases": [],
+   "facts": [
+    {
+     "text": "The paper mentions Point-wise Convolution as a standard technique, though specific usage details are not provided in the text.",
+     "evidence": "Existing pages list: 'Point-wise Convolution (Method); aliases:'"
+    }
+   ]
+  }
+ ]
+}

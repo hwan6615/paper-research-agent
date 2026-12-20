@@ -1,0 +1,295 @@
+{
+ "proposed_method": {
+  "name": "VLAB",
+  "aliases": [
+   "Video Language pre-training by feature Adapting and Blending"
+  ]
+ },
+ "entities": [
+  {
+   "name": "CLIP",
+   "type": "Model",
+   "aliases": [
+    "Contrastive Language-Image Pretraining",
+    "WIT-trained CLIP"
+   ],
+   "facts": [
+    {
+     "text": "VLAB evolves from vanilla CLIP and transforms its features to the video domain.",
+     "evidence": "Section: Proposed method, paragraph 1"
+    },
+    {
+     "text": "The final model blends features learned in the adapted model with CLIP's image features.",
+     "evidence": "Section: Proposed method, paragraph 2"
+    },
+    {
+     "text": "VLAB_G replaces CLIP-large with EVA-CLIP-g while employing the same adapter model derived from CLIP.",
+     "evidence": "Section: Notes, bullet point 'Model Sizes'"
+    }
+   ]
+  },
+  {
+   "name": "MSRVTT",
+   "type": "Dataset",
+   "aliases": [],
+   "facts": [
+    {
+     "text": "VLAB achieves 49.0% accuracy on MSRVTT for video question answering.",
+     "evidence": "Table 1 in Section 4.3"
+    },
+    {
+     "text": "VLAB achieves 54.3 BLEU@4, 32.7 METEOR, 67.9 ROUGE-L, and 68.0 CIDEr on MSRVTT for captioning.",
+     "evidence": "Table 2 in Section 4.3"
+    },
+    {
+     "text": "VLAB achieves 87.0 (R1+R5+R10) on MSRVTT for text-to-video retrieval.",
+     "evidence": "Table 3 in Section 4.3"
+    }
+   ]
+  },
+  {
+   "name": "MSVD",
+   "type": "Dataset",
+   "aliases": [
+    "MSVC"
+   ],
+   "facts": [
+    {
+     "text": "VLAB achieves 59.2% accuracy on MSVD for video question answering.",
+     "evidence": "Table 1 in Section 4.3"
+    },
+    {
+     "text": "VLAB achieves 72.5 BLEU@4, 78.7 METEOR, 50.3 ROUGE-L, and 86.9 CIDEr on MSVD for captioning.",
+     "evidence": "Table 2 in Section 4.3"
+    },
+    {
+     "text": "VLAB achieves 227.1 (R1+R5+R10) on MSVD for text-to-video retrieval.",
+     "evidence": "Table 3 in Section 4.3"
+    }
+   ]
+  },
+  {
+   "name": "DiDeMo",
+   "type": "Dataset",
+   "aliases": [],
+   "facts": [
+    {
+     "text": "VLAB achieves 78.2% accuracy on DiDeMo for video question answering.",
+     "evidence": "Table 1 in Section 4.3"
+    },
+    {
+     "text": "VLAB achieves 224.6 (R1+R5+R10) on DiDeMo for text-to-video retrieval.",
+     "evidence": "Table 3 in Section 4.3"
+    }
+   ]
+  },
+  {
+   "name": "CC4M",
+   "type": "Dataset",
+   "aliases": [],
+   "facts": [
+    {
+     "text": "The models were trained on CC4M as part of the 26M data points combined with CC12M and Webvid10M.",
+     "evidence": "Section: Notes, bullet point 'Training Data Composition'"
+    },
+    {
+     "text": "Default training involved 20 epochs on CC4M.",
+     "evidence": "Section: Notes, bullet point 'Training Epochs'"
+    }
+   ]
+  },
+  {
+   "name": "CC12M",
+   "type": "Dataset",
+   "aliases": [],
+   "facts": [
+    {
+     "text": "The models were trained on CC12M as part of the 26M data points combined with CC4M and Webvid10M.",
+     "evidence": "Section: Notes, bullet point 'Training Data Composition'"
+    },
+    {
+     "text": "Default training involved 20 epochs on CC12M.",
+     "evidence": "Section: Notes, bullet point 'Training Epochs'"
+    }
+   ]
+  },
+  {
+   "name": "WebVid-10M",
+   "type": "Dataset",
+   "aliases": [
+    "Webvid10M"
+   ],
+   "facts": [
+    {
+     "text": "The models were trained on Webvid10M as part of the 26M data points combined with CC4M and CC12M.",
+     "evidence": "Section: Notes, bullet point 'Training Data Composition'"
+    },
+    {
+     "text": "Default training involved 10 epochs on Webvid10M.",
+     "evidence": "Section: Notes, bullet point 'Training Epochs'"
+    }
+   ]
+  },
+  {
+   "name": "EVA-CLIP-g",
+   "type": "Model",
+   "aliases": [],
+   "facts": [
+    {
+     "text": "VLAB_G replaces CLIP-large with EVA-CLIP-g, resulting in a model with 1.6B parameters.",
+     "evidence": "Section: Notes, bullet point 'Model Sizes'"
+    }
+   ]
+  },
+  {
+   "name": "Cross-Attention",
+   "type": "Method",
+   "aliases": [],
+   "facts": [
+    {
+     "text": "Two cross-attention structures (Stack and Parallel) are used for fusion in the Feature Blending strategy.",
+     "evidence": "Section: Proposed method, paragraph 2"
+    },
+    {
+     "text": "The Parallel structure uses learnable weights to adaptively adjust the importance of each feature source.",
+     "evidence": "Section: Proposed method, bullet point 'Parallel'"
+    }
+   ]
+  },
+  {
+   "name": "Temporal Transformer",
+   "type": "Method",
+   "aliases": [],
+   "facts": [
+    {
+     "text": "The video adapter module uses a temporal transformer to process global frame features.",
+     "evidence": "Section: Proposed method, bullet point 'Feature Adapting'"
+    }
+   ]
+  },
+  {
+   "name": "Dynamic Convolution",
+   "type": "Method",
+   "aliases": [],
+   "facts": [
+    {
+     "text": "The video adapter module uses dynamic convolution to process spatial patch features.",
+     "evidence": "Section: Proposed method, bullet point 'Feature Adapting'"
+    }
+   ]
+  },
+  {
+   "name": "Dual Softmax",
+   "type": "Method",
+   "aliases": [],
+   "facts": [
+    {
+     "text": "The method uses offline extraction of video and text embeddings via a dual softmax approach for retrieval.",
+     "evidence": "Section: Results, Text-to-Video Retrieval table note"
+    }
+   ]
+  },
+  {
+   "name": "BLEU@4",
+   "type": "Metric",
+   "aliases": [
+    "B@4"
+   ],
+   "facts": [
+    {
+     "text": "VLAB achieves 54.3 BLEU@4 on MSRVTT and 54.6 on MSVD for captioning.",
+     "evidence": "Table 2 in Section 4.3"
+    }
+   ]
+  },
+  {
+   "name": "METEOR",
+   "type": "Metric",
+   "aliases": [],
+   "facts": [
+    {
+     "text": "VLAB achieves 32.7 METEOR on MSRVTT and 33.4 on MSVD for captioning.",
+     "evidence": "Table 2 in Section 4.3"
+    }
+   ]
+  },
+  {
+   "name": "ROUGE-L",
+   "type": "Metric",
+   "aliases": [],
+   "facts": [
+    {
+     "text": "VLAB achieves 67.9 ROUGE-L on MSRVTT and 50.3 on MSVD for captioning.",
+     "evidence": "Table 2 in Section 4.3"
+    }
+   ]
+  },
+  {
+   "name": "CIDEr",
+   "type": "Metric",
+   "aliases": [],
+   "facts": [
+    {
+     "text": "VLAB achieves 68.0 CIDEr on MSRVTT and 86.9 on MSVD for captioning.",
+     "evidence": "Table 2 in Section 4.3"
+    }
+   ]
+  },
+  {
+   "name": "Recall at rank 1",
+   "type": "Metric",
+   "aliases": [
+    "R@1"
+   ],
+   "facts": [
+    {
+     "text": "Retrieval results are reported as the summation of R@1, R@5, and R@10.",
+     "evidence": "Section: Results, Text-to-Video Retrieval table note"
+    }
+   ]
+  },
+  {
+   "name": "Recall at rank 5",
+   "type": "Metric",
+   "aliases": [
+    "R@5"
+   ],
+   "facts": [
+    {
+     "text": "Retrieval results are reported as the summation of R@1, R@5, and R@10.",
+     "evidence": "Section: Results, Text-to-Video Retrieval table note"
+    }
+   ]
+  },
+  {
+   "name": "Recall at rank 10",
+   "type": "Metric",
+   "aliases": [
+    "R@10"
+   ],
+   "facts": [
+    {
+     "text": "Retrieval results are reported as the summation of R@1, R@5, and R@10.",
+     "evidence": "Section: Results, Text-to-Video Retrieval table note"
+    }
+   ]
+  },
+  {
+   "name": "Vision Transformer",
+   "type": "Model",
+   "aliases": [
+    "ViT"
+   ],
+   "facts": [
+    {
+     "text": "The video adapter is inserted into the transformer blocks of the CLIP visual encoder.",
+     "evidence": "Section: Proposed method, bullet point 'Feature Adapting'"
+    },
+    {
+     "text": "The adapter is inserted into the last four layers of the CLIP vision transformer with 512 channels.",
+     "evidence": "Section: Notes, bullet point 'Adapter Configuration'"
+    }
+   ]
+  }
+ ]
+}

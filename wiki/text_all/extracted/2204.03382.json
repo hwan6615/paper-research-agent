@@ -1,0 +1,154 @@
+{
+ "proposed_method": {
+  "name": "Hierarchical Cross-Modal Interaction",
+  "aliases": [
+   "HCMI"
+  ]
+ },
+ "entities": [
+  {
+   "name": "CLIP",
+   "type": "Model",
+   "aliases": [
+    "Contrastive Language-Image Pretraining",
+    "WIT-trained CLIP"
+   ],
+   "facts": [
+    {
+     "text": "The method leverages pre-trained CLIP encoders for both visual and text modalities.",
+     "evidence": "Summary section: 'The method leverages pre-trained CLIP encoders...'"
+    },
+    {
+     "text": "The basic visual and text encoders adopt pre-trained weights from CLIP (ViT-B/16 and ViT-L/14).",
+     "evidence": "Notes section: 'The basic visual and text encoders adopt pre-trained weights from CLIP (ViT-B/16 and ViT-L/14).'"
+    }
+   ]
+  },
+  {
+   "name": "ViT",
+   "type": "Model",
+   "aliases": [
+    "Vision Transformer"
+   ],
+   "facts": [
+    {
+     "text": "The model uses ViT-B/16 and ViT-L/14 as backbone sizes.",
+     "evidence": "Notes section: 'Model Variants: The paper reports results for two backbone sizes: ViT-B/16 (denoted as B/16) and ViT-L/14 (denoted as L/14).'"
+    }
+   ]
+  },
+  {
+   "name": "MSR-VTT",
+   "type": "Dataset",
+   "aliases": [],
+   "facts": [
+    {
+     "text": "The method is evaluated on MSR-VTT using the standard full split.",
+     "evidence": "Notes section: 'Training Data: The method is evaluated on five public benchmarks: MSR-VTT (standard full split)...'"
+    },
+    {
+     "text": "Achieves 55.0% Rank@1 for Text-to-Video and 55.5% for Video-to-Text.",
+     "evidence": "Results table: Rows for MSR-VTT."
+    }
+   ]
+  },
+  {
+   "name": "MSVD",
+   "type": "Dataset",
+   "aliases": [
+    "MSVC"
+   ],
+   "facts": [
+    {
+     "text": "The method is evaluated on MSVD using the standard split.",
+     "evidence": "Notes section: '...MSVD (standard split)...'"
+    },
+    {
+     "text": "Achieves 58.2% Rank@1 for Text-to-Video and 69.1% for Video-to-Text.",
+     "evidence": "Results table: Rows for MSVD."
+    }
+   ]
+  },
+  {
+   "name": "LSMDC",
+   "type": "Dataset",
+   "aliases": [
+    "MSVC"
+   ],
+   "facts": [
+    {
+     "text": "The method is evaluated on LSMDC using the standard split for training and testing.",
+     "evidence": "Notes section: '...LSMDC (standard split for training and testing)...'"
+    },
+    {
+     "text": "Achieves 29.7% Rank@1 for Text-to-Video and 30.1% for Video-to-Text.",
+     "evidence": "Results table: Rows for LSMDC."
+    }
+   ]
+  },
+  {
+   "name": "DiDeMo",
+   "type": "Dataset",
+   "aliases": [],
+   "facts": [
+    {
+     "text": "For DiDeMo, all captions are concatenated into a single query.",
+     "evidence": "Notes section: '...DiDemo (all captions concatenated into a single query)...'"
+    },
+    {
+     "text": "Achieves 52.1% Rank@1 for Text-to-Video and 54.8% for Video-to-Text.",
+     "evidence": "Results table: Rows for DiDemo."
+    }
+   ]
+  },
+  {
+   "name": "ActivityNet",
+   "type": "Dataset",
+   "aliases": [],
+   "facts": [
+    {
+     "text": "For ActivityNet, all captions of a video are concatenated as a single query.",
+     "evidence": "Notes section: '...ActivityNet (all captions of a video concatenated as a single query).'"
+    },
+    {
+     "text": "Achieves 57.3% Rank@1 for Text-to-Video and 57.7% for Video-to-Text.",
+     "evidence": "Results table: Rows for ActivityNet."
+    }
+   ]
+  },
+  {
+   "name": "Temporal Transformer",
+   "type": "Method",
+   "aliases": [],
+   "facts": [
+    {
+     "text": "A 4-layer temporal transformer is added to the visual encoder.",
+     "evidence": "Notes section: 'A 4-layer temporal transformer is added to the visual encoder.'"
+    }
+   ]
+  },
+  {
+   "name": "Dual Softmax",
+   "type": "Method",
+   "aliases": [],
+   "facts": [
+    {
+     "text": "The DSL strategy (Dual Softmax Loss) is used during inference as a post-processing operation.",
+     "evidence": "Notes section: 'Post-processing: The DSL strategy (Dual Softmax Loss) is used during inference...'"
+    }
+   ]
+  },
+  {
+   "name": "Adam",
+   "type": "Method",
+   "aliases": [],
+   "facts": []
+  },
+  {
+   "name": "Dropout",
+   "type": "Method",
+   "aliases": [],
+   "facts": []
+  }
+ ]
+}

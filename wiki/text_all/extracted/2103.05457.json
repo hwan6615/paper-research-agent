@@ -1,0 +1,270 @@
+{
+ "proposed_method": {
+  "name": "Partial Order Contrastive Loss",
+  "aliases": [
+   "PO loss",
+   "quadruplet-based partial order loss"
+  ]
+ },
+ "entities": [
+  {
+   "name": "Rudder",
+   "type": "Dataset",
+   "aliases": [],
+   "facts": [
+    {
+     "text": "It is a multilingual video-text retrieval dataset containing instructional videos with audio narrations and textual captions in six Indian languages.",
+     "evidence": "Summary"
+    },
+    {
+     "text": "The dataset consists of 3272 videos with audio narrations in Marathi, Hindi, English, Tamil, Kannada, Malayalam, and Telugu.",
+     "evidence": "Notes - Dataset Composition"
+    },
+    {
+     "text": "Approximately 75% of videos share the same visual content but have aligned audio tracks across languages.",
+     "evidence": "Notes - Dataset Composition"
+    }
+   ]
+  },
+  {
+   "name": "MSR-VTT",
+   "type": "Dataset",
+   "aliases": [],
+   "facts": [
+    {
+     "text": "The paper evaluates the proposed method on this existing benchmark using 1 caption per video.",
+     "evidence": "MSR-VTT Dataset (1 Caption per Video) table header"
+    },
+    {
+     "text": "It is used as a benchmark to show that the proposed method consistently outperforms standard losses.",
+     "evidence": "Summary"
+    }
+   ]
+  },
+  {
+   "name": "DiDeMo",
+   "type": "Dataset",
+   "aliases": [],
+   "facts": [
+    {
+     "text": "The paper evaluates the proposed method on this existing benchmark.",
+     "evidence": "DiDeMo Dataset table header"
+    },
+    {
+     "text": "It is used as a benchmark to show that the proposed method consistently outperforms standard losses.",
+     "evidence": "Summary"
+    }
+   ]
+  },
+  {
+   "name": "Charades-STA",
+   "type": "Dataset",
+   "aliases": [],
+   "facts": [
+    {
+     "text": "The paper evaluates the proposed method on this existing benchmark.",
+     "evidence": "Charades-STA Dataset table header"
+    },
+    {
+     "text": "It is used as a benchmark to show that the proposed method consistently outperforms standard losses.",
+     "evidence": "Summary"
+    }
+   ]
+  },
+  {
+   "name": "SSB",
+   "type": "Model",
+   "aliases": [],
+   "facts": [
+    {
+     "text": "The paper compares the proposed method against baselines like S2VT and FSE, though SSB is listed in existing pages as a model to be linked.",
+     "evidence": "Notes - Baseline Comparison"
+    }
+   ]
+  },
+  {
+   "name": "CLIP",
+   "type": "Model",
+   "aliases": [
+    "Contrastive Language-Image Pretraining",
+    "WIT-trained CLIP"
+   ],
+   "facts": [
+    {
+     "text": "The paper compares the proposed method against baselines like S2VT and FSE, though CLIP is listed in existing pages as a model to be linked.",
+     "evidence": "Notes - Baseline Comparison"
+    }
+   ]
+  },
+  {
+   "name": "WIT",
+   "type": "Dataset",
+   "aliases": [
+    "WebImageText"
+   ],
+   "facts": [
+    {
+     "text": "The paper compares the proposed method against baselines like S2VT and FSE, though WIT is listed in existing pages as a dataset to be linked.",
+     "evidence": "Notes - Baseline Comparison"
+    }
+   ]
+  },
+  {
+   "name": "LSMDC",
+   "type": "Dataset",
+   "aliases": [],
+   "facts": [
+    {
+     "text": "The paper compares the proposed method against baselines like S2VT and FSE, though LSMDC is listed in existing pages as a dataset to be linked.",
+     "evidence": "Notes - Baseline Comparison"
+    }
+   ]
+  },
+  {
+   "name": "R@1",
+   "type": "Metric",
+   "aliases": [],
+   "facts": [
+    {
+     "text": "Used to measure retrieval performance on Rudder, MSR-VTT, DiDeMo, and Charades-STA.",
+     "evidence": "Multiple result tables"
+    }
+   ]
+  },
+  {
+   "name": "R@5",
+   "type": "Metric",
+   "aliases": [],
+   "facts": [
+    {
+     "text": "Used to measure retrieval performance on Rudder, MSR-VTT, DiDeMo, and Charades-STA.",
+     "evidence": "Multiple result tables"
+    }
+   ]
+  },
+  {
+   "name": "R@10",
+   "type": "Metric",
+   "aliases": [],
+   "facts": [
+    {
+     "text": "Used to measure retrieval performance on Rudder, MSR-VTT, DiDeMo, and Charades-STA.",
+     "evidence": "Multiple result tables"
+    }
+   ]
+  },
+  {
+   "name": "MdR",
+   "type": "Metric",
+   "aliases": [
+    "Median Rank"
+   ],
+   "facts": [
+    {
+     "text": "Used to measure retrieval performance on Rudder, MSR-VTT, DiDeMo, and Charades-STA.",
+     "evidence": "Multiple result tables"
+    }
+   ]
+  },
+  {
+   "name": "MnR",
+   "type": "Metric",
+   "aliases": [],
+   "facts": [
+    {
+     "text": "Used to measure retrieval performance on Rudder, MSR-VTT, DiDeMo, and Charades-STA.",
+     "evidence": "Multiple result tables"
+    }
+   ]
+  },
+  {
+   "name": "Δ_avg",
+   "type": "Method",
+   "aliases": [
+    "Average aggregation"
+   ],
+   "facts": [
+    {
+     "text": "Listed as an existing method entity in the wiki.",
+     "evidence": "Existing pages list"
+    }
+   ]
+  },
+  {
+   "name": "Δ_s",
+   "type": "Method",
+   "aliases": [
+    "Single frame sampling"
+   ],
+   "facts": [
+    {
+     "text": "Listed as an existing method entity in the wiki.",
+     "evidence": "Existing pages list"
+    }
+   ]
+  },
+  {
+   "name": "Δ_k",
+   "type": "Method",
+   "aliases": [
+    "K-means aggregation"
+   ],
+   "facts": [
+    {
+     "text": "Listed as an existing method entity in the wiki.",
+     "evidence": "Existing pages list"
+    }
+   ]
+  },
+  {
+   "name": "Optimal Transport",
+   "type": "Method",
+   "aliases": [
+    "OT loss"
+   ],
+   "facts": [
+    {
+     "text": "The paper evaluates an Optimal Transport (OT) loss variant using the same augmented supervision.",
+     "evidence": "Proposed method section"
+    }
+   ]
+  },
+  {
+   "name": "Max-Margin",
+   "type": "Method",
+   "aliases": [
+    "MM"
+   ],
+   "facts": [
+    {
+     "text": "Wilcoxon's signed-rank tests show statistical significance for PO over Max-Margin (MM) across experiments.",
+     "evidence": "Notes - Significance Testing"
+    }
+   ]
+  },
+  {
+   "name": "Triplet",
+   "type": "Method",
+   "aliases": [],
+   "facts": [
+    {
+     "text": "The proposed method consistently outperforms standard triplet and max-margin losses on Rudder and existing benchmarks.",
+     "evidence": "Summary"
+    }
+   ]
+  },
+  {
+   "name": "Distance-Weighted",
+   "type": "Method",
+   "aliases": [
+    "DW"
+   ],
+   "facts": [
+    {
+     "text": "The paper compares the proposed method against baselines like Distance-Weighted (DW).",
+     "evidence": "Notes - Baseline Comparison"
+    }
+   ]
+  }
+ ]
+}

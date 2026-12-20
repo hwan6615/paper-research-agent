@@ -1,0 +1,624 @@
+{
+ "data": {
+  "proposed_method": {
+   "name": "CLIP-ViP",
+   "aliases": [
+    "Omnisource Cross-modal Learning (OCL) method equipped with a Video Proxy mechanism"
+   ]
+  },
+  "builds_on": [
+   {
+    "name": "CLIP",
+    "evidence": "we propose an Omnisource Cross-modal Learning method equipped with a Video Proxy mechanism on the basis of CLIP, namely CLIP-ViP.",
+    "cites": [],
+    "title": null
+   }
+  ],
+  "compared_with": [
+   {
+    "name": "MeanPool",
+    "where": "Table 4",
+    "cites": [],
+    "title": null
+   },
+   {
+    "name": "SeqTransformer",
+    "where": "Table 4",
+    "cites": [],
+    "title": null
+   },
+   {
+    "name": "Full Attention",
+    "where": "Table 4",
+    "cites": [],
+    "title": null
+   },
+   {
+    "name": "2 Video Proxy Tokens",
+    "where": "Table 4",
+    "cites": [],
+    "title": null
+   },
+   {
+    "name": "4 Video Proxy Tokens",
+    "where": "Table 4",
+    "cites": [],
+    "title": null
+   },
+   {
+    "name": "8 Video Proxy Tokens",
+    "where": "Table 4",
+    "cites": [],
+    "title": null
+   },
+   {
+    "name": "CLIP-MeanPool",
+    "where": "Table 5",
+    "cites": [],
+    "title": null
+   },
+   {
+    "name": "CLIP-ViP",
+    "where": "Table 5",
+    "cites": [],
+    "title": null
+   },
+   {
+    "name": "+L_V<->S",
+    "where": "Table 5",
+    "cites": [],
+    "title": null
+   },
+   {
+    "name": "+L_V<->S+L_F<->C",
+    "where": "Table 5",
+    "cites": [],
+    "title": null
+   },
+   {
+    "name": "+L_V<->S+L_V<->C",
+    "where": "Table 5",
+    "cites": [],
+    "title": null
+   },
+   {
+    "name": "+L_V<->S+L_V<->C+L_F<->C",
+    "where": "Table 5",
+    "cites": [],
+    "title": null
+   },
+   {
+    "name": "+L_V<->S,C+L_F<->C",
+    "where": "Table 5",
+    "cites": [],
+    "title": null
+   },
+   {
+    "name": "w/o Post-pretrain",
+    "where": "Table 6",
+    "cites": [],
+    "title": null
+   },
+   {
+    "name": "HD-VILAsub",
+    "where": "Table 6",
+    "cites": [],
+    "title": null
+   },
+   {
+    "name": "HD-VILAcap",
+    "where": "Table 6",
+    "cites": [],
+    "title": null
+   },
+   {
+    "name": "HD-VILAsub+cap",
+    "where": "Table 6",
+    "cites": [],
+    "title": null
+   },
+   {
+    "name": "ImageCaption",
+    "where": "Table 6",
+    "cites": [],
+    "title": null
+   },
+   {
+    "name": "HD-VILAsub + ImageCaption",
+    "where": "Table 6",
+    "cites": [],
+    "title": null
+   },
+   {
+    "name": "ClipBERT (Lei et al., 2021)",
+    "where": "Table 7",
+    "cites": [],
+    "title": null
+   },
+   {
+    "name": "VLM (Xu et al., 2021a)",
+    "where": "Table 7",
+    "cites": [],
+    "title": null
+   },
+   {
+    "name": "MMT (Gabeur et al., 2020)",
+    "where": "Table 7",
+    "cites": [],
+    "title": null
+   },
+   {
+    "name": "Support Set (Patrick et al., 2021)",
+    "where": "Table 7",
+    "cites": [],
+    "title": null
+   },
+   {
+    "name": "Frozen (Bain et al., 2021)",
+    "where": "Table 7",
+    "cites": [],
+    "title": null
+   },
+   {
+    "name": "VideoCLIP (Xu et al., 2021b)",
+    "where": "Table 7",
+    "cites": [],
+    "title": null
+   },
+   {
+    "name": "HD-VILA (Xue et al., 2022)",
+    "where": "Table 7",
+    "cites": [],
+    "title": null
+   },
+   {
+    "name": "Florence (Yuan et al., 2021)",
+    "where": "Table 7",
+    "cites": [],
+    "title": null
+   },
+   {
+    "name": "All-in-One (Wang et al., 2022a)",
+    "where": "Table 7",
+    "cites": [],
+    "title": null
+   },
+   {
+    "name": "BridgeFormer (Ge et al., 2022)",
+    "where": "Table 7",
+    "cites": [],
+    "title": null
+   },
+   {
+    "name": "CLIP4Clip (Luo et al., 2021)",
+    "where": "Table 7",
+    "cites": [],
+    "title": null
+   },
+   {
+    "name": "CenterCLIP (Zhao et al., 2022)",
+    "where": "Table 7",
+    "cites": [],
+    "title": null
+   },
+   {
+    "name": "XPool (Gorti et al., 2022)",
+    "where": "Table 7",
+    "cites": [],
+    "title": null
+   },
+   {
+    "name": "CLIP2Video (Fang et al., 2021)",
+    "where": "Table 7",
+    "cites": [],
+    "title": null
+   },
+   {
+    "name": "CLIP2Video†(Bogolin et al., 2022)",
+    "where": "Table 7",
+    "cites": [],
+    "title": null
+   },
+   {
+    "name": "CLIP2TV (Gao et al., 2021)",
+    "where": "Table 7",
+    "cites": [],
+    "title": null
+   },
+   {
+    "name": "DRL (Wang et al., 2022c)",
+    "where": "Table 7",
+    "cites": [],
+    "title": null
+   },
+   {
+    "name": "CAMoE* (Cheng et al., 2021)",
+    "where": "Table 7",
+    "cites": [],
+    "title": null
+   },
+   {
+    "name": "Ours",
+    "where": "Table 7",
+    "cites": [],
+    "title": null
+   },
+   {
+    "name": "Ours*",
+    "where": "Table 7",
+    "cites": [],
+    "title": null
+   },
+   {
+    "name": "CenterCLIP (Zhao et al., 2022)",
+    "where": "Table 7",
+    "cites": [],
+    "title": null
+   }
+  ],
+  "components": [
+   {
+    "name": "CLIP-ViT-B/32",
+    "evidence": "All results are based on CLIP-ViT-B/32."
+   },
+   {
+    "name": "CLIP-ViT-B/16",
+    "evidence": "CLIP-ViT-B/16:"
+   }
+  ],
+  "results": [
+   {
+    "where": "Table 7",
+    "dataset": "MSR-VTT Retrieval",
+    "split": "",
+    "direction": "text-to-video",
+    "setting": "Ours*",
+    "R@1": "57.7",
+    "R@5": "80.5",
+    "R@10": "88.2"
+   },
+   {
+    "where": "Table 7",
+    "dataset": "MSR-VTT Retrieval",
+    "split": "",
+    "direction": "text-to-video",
+    "setting": "Ours",
+    "R@1": "50.1",
+    "R@5": "74.8",
+    "R@10": "84.6"
+   },
+   {
+    "where": "Table 7",
+    "dataset": "ActivityNet Captions Retrieval",
+    "split": "",
+    "direction": "text-to-video",
+    "setting": "Ours*",
+    "R@1": "61.4",
+    "R@5": "85.7",
+    "R@10": "92.6"
+   },
+   {
+    "where": "Table 7",
+    "dataset": "ActivityNet Captions Retrieval",
+    "split": "",
+    "direction": "text-to-video",
+    "setting": "Ours",
+    "R@1": "53.4",
+    "R@5": "81.4",
+    "R@10": "90"
+   },
+   {
+    "where": "Table 8",
+    "dataset": "DiDeMo Retrieval",
+    "split": "",
+    "direction": "text-to-video",
+    "setting": "Ours*",
+    "R@1": "53.8",
+    "R@5": "79.6",
+    "R@10": "86.5"
+   },
+   {
+    "where": "Table 8",
+    "dataset": "DiDeMo Retrieval",
+    "split": "",
+    "direction": "text-to-video",
+    "setting": "Ours",
+    "R@1": "48.6",
+    "R@5": "77.1",
+    "R@10": "84.4"
+   },
+   {
+    "where": "Table 8",
+    "dataset": "LSMDC Retrieval",
+    "split": "",
+    "direction": "text-to-video",
+    "setting": "Ours*",
+    "R@1": "26",
+    "R@5": "46.4",
+    "R@10": "54.9"
+   },
+   {
+    "where": "Table 8",
+    "dataset": "LSMDC Retrieval",
+    "split": "",
+    "direction": "text-to-video",
+    "setting": "Ours",
+    "R@1": "25.6",
+    "R@5": "45.3",
+    "R@10": "54.4"
+   }
+  ]
+ },
+ "raw": {
+  "proposed_method": {
+   "name": "CLIP-ViP",
+   "aliases": [
+    "Omnisource Cross-modal Learning (OCL) method equipped with a Video Proxy mechanism"
+   ]
+  },
+  "builds_on": [
+   {
+    "name": "CLIP",
+    "evidence": "we propose an Omnisource Cross-modal Learning method equipped with a Video Proxy mechanism on the basis of CLIP, namely CLIP-ViP."
+   }
+  ],
+  "compared_with": [
+   {
+    "name": "MeanPool",
+    "where": "Table 4"
+   },
+   {
+    "name": "SeqTransformer",
+    "where": "Table 4"
+   },
+   {
+    "name": "Full Attention",
+    "where": "Table 4"
+   },
+   {
+    "name": "2 Video Proxy Tokens",
+    "where": "Table 4"
+   },
+   {
+    "name": "4 Video Proxy Tokens",
+    "where": "Table 4"
+   },
+   {
+    "name": "8 Video Proxy Tokens",
+    "where": "Table 4"
+   },
+   {
+    "name": "CLIP-MeanPool",
+    "where": "Table 5"
+   },
+   {
+    "name": "CLIP-ViP",
+    "where": "Table 5"
+   },
+   {
+    "name": "+L_V<->S",
+    "where": "Table 5"
+   },
+   {
+    "name": "+L_V<->S+L_F<->C",
+    "where": "Table 5"
+   },
+   {
+    "name": "+L_V<->S+L_V<->C",
+    "where": "Table 5"
+   },
+   {
+    "name": "+L_V<->S+L_V<->C+L_F<->C",
+    "where": "Table 5"
+   },
+   {
+    "name": "+L_V<->S,C+L_F<->C",
+    "where": "Table 5"
+   },
+   {
+    "name": "w/o Post-pretrain",
+    "where": "Table 6"
+   },
+   {
+    "name": "HD-VILAsub",
+    "where": "Table 6"
+   },
+   {
+    "name": "HD-VILAcap",
+    "where": "Table 6"
+   },
+   {
+    "name": "HD-VILAsub+cap",
+    "where": "Table 6"
+   },
+   {
+    "name": "ImageCaption",
+    "where": "Table 6"
+   },
+   {
+    "name": "HD-VILAsub + ImageCaption",
+    "where": "Table 6"
+   },
+   {
+    "name": "ClipBERT (Lei et al., 2021)",
+    "where": "Table 7"
+   },
+   {
+    "name": "VLM (Xu et al., 2021a)",
+    "where": "Table 7"
+   },
+   {
+    "name": "MMT (Gabeur et al., 2020)",
+    "where": "Table 7"
+   },
+   {
+    "name": "Support Set (Patrick et al., 2021)",
+    "where": "Table 7"
+   },
+   {
+    "name": "Frozen (Bain et al., 2021)",
+    "where": "Table 7"
+   },
+   {
+    "name": "VideoCLIP (Xu et al., 2021b)",
+    "where": "Table 7"
+   },
+   {
+    "name": "HD-VILA (Xue et al., 2022)",
+    "where": "Table 7"
+   },
+   {
+    "name": "Florence (Yuan et al., 2021)",
+    "where": "Table 7"
+   },
+   {
+    "name": "All-in-One (Wang et al., 2022a)",
+    "where": "Table 7"
+   },
+   {
+    "name": "BridgeFormer (Ge et al., 2022)",
+    "where": "Table 7"
+   },
+   {
+    "name": "CLIP4Clip (Luo et al., 2021)",
+    "where": "Table 7"
+   },
+   {
+    "name": "CenterCLIP (Zhao et al., 2022)",
+    "where": "Table 7"
+   },
+   {
+    "name": "XPool (Gorti et al., 2022)",
+    "where": "Table 7"
+   },
+   {
+    "name": "CLIP2Video (Fang et al., 2021)",
+    "where": "Table 7"
+   },
+   {
+    "name": "CLIP2Video†(Bogolin et al., 2022)",
+    "where": "Table 7"
+   },
+   {
+    "name": "CLIP2TV (Gao et al., 2021)",
+    "where": "Table 7"
+   },
+   {
+    "name": "DRL (Wang et al., 2022c)",
+    "where": "Table 7"
+   },
+   {
+    "name": "CAMoE* (Cheng et al., 2021)",
+    "where": "Table 7"
+   },
+   {
+    "name": "Ours",
+    "where": "Table 7"
+   },
+   {
+    "name": "Ours*",
+    "where": "Table 7"
+   },
+   {
+    "name": "CenterCLIP (Zhao et al., 2022)",
+    "where": "Table 7"
+   }
+  ],
+  "components": [
+   {
+    "name": "CLIP-ViT-B/32",
+    "evidence": "All results are based on CLIP-ViT-B/32."
+   },
+   {
+    "name": "CLIP-ViT-B/16",
+    "evidence": "CLIP-ViT-B/16:"
+   }
+  ],
+  "results": [
+   {
+    "where": "Table 7",
+    "dataset": "MSR-VTT Retrieval",
+    "split": "",
+    "direction": "text-to-video",
+    "setting": "Ours*",
+    "R@1": 57.7,
+    "R@5": 80.5,
+    "R@10": 88.2
+   },
+   {
+    "where": "Table 7",
+    "dataset": "MSR-VTT Retrieval",
+    "split": "",
+    "direction": "text-to-video",
+    "setting": "Ours",
+    "R@1": 50.1,
+    "R@5": 74.8,
+    "R@10": 84.6
+   },
+   {
+    "where": "Table 7",
+    "dataset": "ActivityNet Captions Retrieval",
+    "split": "",
+    "direction": "text-to-video",
+    "setting": "Ours*",
+    "R@1": 61.4,
+    "R@5": 85.7,
+    "R@10": 92.6
+   },
+   {
+    "where": "Table 7",
+    "dataset": "ActivityNet Captions Retrieval",
+    "split": "",
+    "direction": "text-to-video",
+    "setting": "Ours",
+    "R@1": 53.4,
+    "R@5": 81.4,
+    "R@10": 90.0
+   },
+   {
+    "where": "Table 8",
+    "dataset": "DiDeMo Retrieval",
+    "split": "",
+    "direction": "text-to-video",
+    "setting": "Ours*",
+    "R@1": 53.8,
+    "R@5": 79.6,
+    "R@10": 86.5
+   },
+   {
+    "where": "Table 8",
+    "dataset": "DiDeMo Retrieval",
+    "split": "",
+    "direction": "text-to-video",
+    "setting": "Ours",
+    "R@1": 48.6,
+    "R@5": 77.1,
+    "R@10": 84.4
+   },
+   {
+    "where": "Table 8",
+    "dataset": "LSMDC Retrieval",
+    "split": "",
+    "direction": "text-to-video",
+    "setting": "Ours*",
+    "R@1": 26.0,
+    "R@5": 46.4,
+    "R@10": 54.9
+   },
+   {
+    "where": "Table 8",
+    "dataset": "LSMDC Retrieval",
+    "split": "",
+    "direction": "text-to-video",
+    "setting": "Ours",
+    "R@1": 25.6,
+    "R@5": 45.3,
+    "R@10": 54.4
+   }
+  ]
+ },
+ "blanked": [],
+ "bib_entries": 9,
+ "retries": 0,
+ "output_tokens": 2262
+}

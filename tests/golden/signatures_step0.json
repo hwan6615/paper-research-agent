@@ -1,0 +1,555 @@
+{
+ "설명": "0단계 기준: 2026-12-20 이 레포(원본 HEAD 1906a95의 코드와 지식 베이스, qwen3.5:9b, temperature 0, seed 0)가 낸 답의 서명. 실행 2회가 19/19 같아 고정했습니다. 서명은 근거 번호 집합, 수치 집합, 근거 번호별 근거 내용입니다(문장은 비교하지 않음).",
+ "answers": {
+  "m01": {
+   "set": "main",
+   "type": "relation",
+   "question": "Which papers compare against TeachText?",
+   "signature": {
+    "ids": [
+     "1",
+     "2",
+     "3",
+     "4",
+     "5",
+     "6",
+     "7",
+     "8",
+     "W1",
+     "W2",
+     "W3"
+    ],
+    "numbers": [],
+    "sources": {
+     "1": "RoME (2206.12845) compared with TT-CE+v: 2206.12845 Table II (written as TeachText-CE, 2021)",
+     "2": "Hierarchical Banzhaf Interaction (2303.14369) compared with TT-CE+v: 2303.14369 Table 2 (written as TT-CE)",
+     "3": "DiffusionRet (2303.09867) compared with TT-CE+v: 2303.09867 Table 1 (written as TT-CE)",
+     "4": "X-Pool (2203.15086) compared with TT-CE+v: 2203.15086 Table 1 (written as TeachText-CE+)",
+     "5": "X-CLIP (2207.07285) compared with TT-CE+v: 2207.07285 Table 1 (written as TT-CE+)",
+     "6": "CenterCLIP (2205.00823) compared with TT-CE+v: 2205.00823 Table 1 (written as TT-CE+ (Croitoru et al., 2021))",
+     "7": "CLIP4Clip (2104.08860) compared with TT-CE+v: 2104.08860 Table 1 (written as TT-CE+v); 2104.08860 Table 2 (written as TT-CE+g)",
+     "8": "Querybank Normalisation (2112.12777) compared with TT-CE+v: 2112.12777 Table 4 (written as TT-CE+[27]); 2112.12777 Table 6 (written as TT-CE)",
+     "W1": "wiki page of 2206.12845",
+     "W2": "wiki page of 2303.14369",
+     "W3": "wiki page of 2303.09867"
+    }
+   }
+  },
+  "m04": {
+   "set": "main",
+   "type": "relation",
+   "question": "Which papers compare against X-Pool?",
+   "signature": {
+    "ids": [
+     "1",
+     "2",
+     "3",
+     "4",
+     "5",
+     "6",
+     "7",
+     "8",
+     "W1",
+     "W2",
+     "W3"
+    ],
+    "numbers": [],
+    "sources": {
+     "1": "Cap4Video (2301.00184) compared with X-Pool (2203.15086): 2301.00184 Table 2 (written as X-Pool)",
+     "2": "Dual-Modal Attention-Enhanced Text-Video Retrieval with Triplet Partial Margin Contrastive Learning (2309.11082) compared with X-Pool (2203.15086): 2309.11082 Table 1 (written as XPool (Gorti et al., 2022))",
+     "3": "S3MA (2302.09473) compared with X-Pool (2203.15086): 2302.09473 Table 1 (written as X-Pool)",
+     "4": "Hierarchical Banzhaf Interaction (2303.14369) compared with X-Pool (2203.15086): 2303.14369 Table 2 (written as X-Pool)",
+     "5": "UCoFiA (2309.10091) compared with X-Pool (2203.15086): 2309.10091 Table 1 (written as X-Pool)",
+     "6": "CLIP-ViP (2209.06430) compared with X-Pool (2203.15086): 2209.06430 Table 7 (written as XPool (Gorti et al., 2022))",
+     "7": "DiffusionRet (2303.09867) compared with X-Pool (2203.15086): 2303.09867 Table 1 (written as X-Pool)",
+     "8": "Prototype-based Aleatoric Uncertainty Quantification (2309.17093) compared with X-Pool (2203.15086): 2309.17093 Table 1 (written as XPool)",
+     "W1": "wiki page of 2203.15086",
+     "W2": "wiki page of 2301.00184",
+     "W3": "wiki page of 2309.11082"
+    }
+   }
+  },
+  "m07": {
+   "set": "main",
+   "type": "relation",
+   "question": "Which papers compare against TACo?",
+   "signature": {
+    "ids": [
+     "1",
+     "2",
+     "3",
+     "4",
+     "5",
+     "6",
+     "7"
+    ],
+    "numbers": [],
+    "sources": {
+     "1": "VLAB (2305.13167) compared with TACo: 2305.13167 Table 3 (written as TACo)",
+     "2": "RoME (2206.12845) compared with TACo: 2206.12845 Table I (written as TACo, 2021)",
+     "3": "MDMMT-2 (2203.07086) compared with TACo: 2203.07086 Table 12 (written as TACo)",
+     "4": "Masked Contrastive Pre-Training (2212.00986) compared with TACo: 2212.00986 Table 1 (written as TACo)",
+     "5": "CLIP2TV (2111.05610) compared with TACo: 2111.05610 Table 1 (written as TACo)",
+     "6": "COTS (2204.07441) compared with TACo: 2204.07441 Table 4 (written as TACo)",
+     "7": "Multiple Choice Questions (2201.04850) compared with TACo: 2201.04850 Table 1 (written as TACo)"
+    }
+   }
+  },
+  "m10": {
+   "set": "main",
+   "type": "relation",
+   "question": "What does DiffusionRet build on?",
+   "signature": {
+    "ids": [
+     "1",
+     "2",
+     "3",
+     "W1"
+    ],
+    "numbers": [],
+    "sources": {
+     "1": "DiffusionRet (2303.09867) builds on diffusion model: 2303.09867 sentence: \"Inspired by the great success of diffusion models [65, 29, 19], we adopt the diffusion model as the generator.\" (written as diffusion model)",
+     "2": "DiffusionRet (2303.09867) builds on Vit: 2303.09867 sentence: \"Then we use ViT [20] to encode the frame sequence and adapt the output from the [CLS] token as the frame embedding.\" (written as ViT)",
+     "3": "DiffusionRet (2303.09867) builds on CLIP: 2303.09867 sentence: \"Specifically, for text representation, we adopt the text encoder of CLIP (ViT-B/32) [60] and take the output from the [CLS] token as the text representation C_{t}\\in\\mathbb{R}^{D}\" (written as CLIP (ViT-B/32))",
+     "W1": "wiki page of 2303.09867"
+    }
+   }
+  },
+  "m13": {
+   "set": "main",
+   "type": "comparison",
+   "question": "Which methods report a higher text-to-video R@1 than CLIP4Clip on DiDeMo?",
+   "signature": {
+    "ids": [
+     "2",
+     "3",
+     "4",
+     "5",
+     "6",
+     "7",
+     "8",
+     "9",
+     "10",
+     "11",
+     "12",
+     "13"
+    ],
+    "numbers": [
+     43.4,
+     46.5,
+     46.7,
+     46.9,
+     47.8,
+     48.6,
+     49.0,
+     52.0,
+     52.1,
+     53.8,
+     56.8,
+     61.2
+    ],
+    "sources": {
+     "2": "VindLU (2212.05051) didemo VindLU: 25M, 82 (merged cells: these values belong to some of the columns #Data, #Frames, Time; which value belongs to which column is unknown): 2212.05051 Table 4 (read by code)",
+     "3": "VLAB (2305.13167) didemo {VLAB}_{{G}}: 2305.13167 Table 3",
+     "4": "CLIP-ViP (2209.06430) didemo Ours*: 2209.06430 Table 8",
+     "5": "Hierarchical Cross-Modal Interaction (2204.03382) didemo standard split Ours+B/16+DSL: 2204.03382 Table 5",
+     "6": "Cap4Video (2301.00184) didemo: 2301.00184 Table 1",
+     "7": "disentangled representation (2203.07111) didemo validation set Ours +ViT-B/16: 2203.07111 Table 5",
+     "8": "Prototype-based Aleatoric Uncertainty Quantification (2309.17093) didemo: 2309.17093 Table 3",
+     "9": "X-CLIP (2207.07285) didemo ViT-B/16: 2207.07285 Table 4",
+     "10": "Hierarchical Banzhaf Interaction (2303.14369) didemo: 2303.14369 Table 2",
+     "11": "DiffusionRet (2303.09867) didemo: 2303.09867 Table 2",
+     "12": "Dual-Modal Attention-Enhanced Text-Video Retrieval with Triplet Partial Margin Contrastive Learning (2309.11082) didemo Ourswti: 2309.11082 Table 3",
+     "13": "UCoFiA (2309.10091) didemo test set: 2309.10091 Table 1"
+    }
+   }
+  },
+  "m16": {
+   "set": "main",
+   "type": "comparison",
+   "question": "Which method reports the best text-to-video R@1 on ActivityNet?",
+   "signature": {
+    "ids": [
+     "1",
+     "2",
+     "3",
+     "4",
+     "5",
+     "6",
+     "7"
+    ],
+    "numbers": [
+     51.1,
+     53.4,
+     55.9,
+     57.3,
+     61.4
+    ],
+    "sources": {
+     "1": "CLIP-ViP (2209.06430) activitynet Ours*: 2209.06430 Table 7",
+     "2": "Hierarchical Cross-Modal Interaction (2204.03382) activitynet standard split Ours+B/16+DSL: 2204.03382 Table 6",
+     "3": "VindLU (2212.05051) activitynet VindLU-L: #Data 25M, #Frames 4, Time 178: 2212.05051 Table 4 (read by code)",
+     "4": "VindLU (2212.05051) activitynet VindLU: 25M, 82 (merged cells: these values belong to some of the columns #Data, #Frames, Time; which value belongs to which column is unknown): 2212.05051 Table 4 (read by code)",
+     "5": "VindLU (2212.05051) activitynet VindLU: 17M, 38 (merged cells: these values belong to some of the columns #Data, #Frames, Time; which value belongs to which column is unknown): 2212.05051 Table 4 (read by code)",
+     "6": "CLIP-ViP (2209.06430) activitynet Ours: 2209.06430 Table 7",
+     "7": "VindLU (2212.05051) activitynet VindLU: #Data 5M, #Frames 4, Time 15: 2212.05051 Table 4 (read by code)"
+    }
+   }
+  },
+  "m19": {
+   "set": "main",
+   "type": "comparison",
+   "question": "Does CLIP2TV or X-Pool report a higher text-to-video R@1 on MSR-VTT?",
+   "signature": {
+    "ids": [
+     "1",
+     "2",
+     "3"
+    ],
+    "numbers": [
+     33.1,
+     46.9,
+     52.9
+    ],
+    "sources": {
+     "1": "CLIP2TV (2111.05610) msrvtt 1k split: 2111.05610 Table 1",
+     "2": "CLIP2TV (2111.05610) msrvtt full split: 2111.05610 Table 2",
+     "3": "X-Pool (2203.15086) msrvtt 9k-Train: 2203.15086 Table 1"
+    }
+   }
+  },
+  "m22": {
+   "set": "main",
+   "type": "comparison",
+   "question": "Which methods report a higher text-to-video R@1 than CenterCLIP on ActivityNet?",
+   "signature": {
+    "ids": [
+     "6",
+     "7",
+     "8",
+     "9"
+    ],
+    "numbers": [
+     43.5,
+     43.9,
+     46.2,
+     50.6,
+     55.9,
+     57.3,
+     61.4
+    ],
+    "sources": {
+     "6": "CLIP-ViP (2209.06430) activitynet Ours*: 2209.06430 Table 7",
+     "7": "Hierarchical Cross-Modal Interaction (2204.03382) activitynet standard split Ours+B/16+DSL: 2204.03382 Table 6",
+     "8": "VindLU (2212.05051) activitynet VindLU-L: #Data 25M, #Frames 4, Time 178: 2212.05051 Table 4 (read by code)",
+     "9": "Expectation-Maximization Contrastive Learning (2211.11427) activitynet EMCL-Net (Ours)††: 2211.11427 Table 1 (warning: R@10 removed: the table has no R@10 column there (the model read 98.1))"
+    }
+   }
+  },
+  "m25": {
+   "set": "main",
+   "type": "explanation",
+   "question": "How does DiffusionRet use a diffusion model for retrieval?",
+   "signature": {
+    "ids": [
+     "W1"
+    ],
+    "numbers": [],
+    "sources": {
+     "W1": "wiki page of 2303.09867"
+    }
+   }
+  },
+  "m28": {
+   "set": "main",
+   "type": "explanation",
+   "question": "What is the main idea of Expectation-Maximization Contrastive Learning?",
+   "signature": {
+    "ids": [
+     "W1"
+    ],
+    "numbers": [],
+    "sources": {
+     "W1": "wiki page of 2211.11427"
+    }
+   }
+  },
+  "m02": {
+   "set": "round2",
+   "type": "relation",
+   "question": "Which papers compare against HERO?",
+   "signature": {
+    "ids": [
+     "1",
+     "2",
+     "3",
+     "4",
+     "5",
+     "6",
+     "7",
+     "8"
+    ],
+    "numbers": [],
+    "sources": {
+     "1": "S3MA (2302.09473) compared with HERO: 2302.09473 Table 1 (written as HERO)",
+     "2": "Masked Contrastive Pre-Training (2212.00986) compared with HERO: 2212.00986 Table 1 (written as HERO)",
+     "3": "Hierarchical Cross-Modal Interaction (2204.03382) compared with HERO: 2204.03382 Table 2 (written as HERO)",
+     "4": "COTS (2204.07441) compared with HERO: 2204.07441 Table 4 (written as HERO)",
+     "5": "Multiple Choice Questions (2201.04850) compared with HERO: 2201.04850 Table 1 (written as HERO)",
+     "6": "CLIP4Clip (2104.08860) compared with HERO: 2104.08860 Table 1 (written as HEROk)",
+     "7": "disentangled representation (2203.07111) compared with HERO: 2203.07111 Table 4 (written as HERO)",
+     "8": "Frozen in Time (2104.00650) compared with HERO: 2104.00650 Table 4 (written as HERO)"
+    }
+   }
+  },
+  "m05": {
+   "set": "round2",
+   "type": "relation",
+   "question": "Which papers compare against JSFusion?",
+   "signature": {
+    "ids": [
+     "1",
+     "2",
+     "3",
+     "4",
+     "5",
+     "6",
+     "7",
+     "8",
+     "9",
+     "10",
+     "11"
+    ],
+    "numbers": [],
+    "sources": {
+     "1": "MDMMT-2 (2203.07086) compared with JSFusion: 2203.07086 Table 11 (written as JSFusion)",
+     "2": "Expectation-Maximization Contrastive Learning (2211.11427) compared with JSFusion: 2211.11427 Table 1 (written as JSFusion)",
+     "3": "CLIP2TV (2111.05610) compared with JSFusion: 2111.05610 Table 1 (written as JSFusion)",
+     "4": "COTS (2204.07441) compared with JSFusion: 2204.07441 Table 4 (written as JSFusion)",
+     "5": "CLIP (2102.12443) compared with JSFusion: 2102.12443 Table 2 (written as JSFusion)",
+     "6": "CLIP2Video (2106.11097) compared with JSFusion: 2106.11097 Table 3 (written as JSFusion)",
+     "7": "MDMMT (2103.10699) compared with JSFusion: 2103.10699 Table 8 (written as JSFusion)",
+     "8": "X-CLIP (2207.07285) compared with JSFusion: 2207.07285 Table 3 (written as JSFusion)",
+     "9": "CenterCLIP (2205.00823) compared with JSFusion: 2205.00823 Table 3 (written as JSFusion (Yu et al., 2018))",
+     "10": "CLIP4Clip (2104.08860) compared with JSFusion: 2104.08860 Table 1 (written as JSFusionf); 2104.08860 Table 3 (written as JSFusionb)",
+     "11": "Frozen in Time (2104.00650) compared with JSFusion: 2104.00650 Table 4 (written as JSFusion)"
+    }
+   }
+  },
+  "m11": {
+   "set": "round2",
+   "type": "relation",
+   "question": "Which methods build on CLIP?",
+   "signature": {
+    "ids": [
+     "1",
+     "2",
+     "3",
+     "4",
+     "5",
+     "6",
+     "7",
+     "8",
+     "9",
+     "10",
+     "11",
+     "12",
+     "13",
+     "14",
+     "15",
+     "16",
+     "17",
+     "18",
+     "19",
+     "20",
+     "W1",
+     "W2",
+     "W3"
+    ],
+    "numbers": [],
+    "sources": {
+     "1": "VLAB (2305.13167) builds on CLIP: 2305.13167 sentence: \"VLAB evolves from vanilla CLIP through feature adapting and blending.\" (written as CLIP)",
+     "2": "Cap4Video (2301.00184) builds on CLIP: 2301.00184 sentence: \"All experiments use the visual encoder in CLIP [30] as the video encoder, and the textual encoder in CLIP as both the caption encoder and query encoder.\" (written as CLIP)",
+     "3": "Dual-Modal Attention-Enhanced Text-Video Retrieval with Triplet Partial Margin Contrastive Learning (2309.11082) builds on CLIP: 2309.11082 sentence: \"Following the typical text-video retrieval framework (Luo et al., 2022; Gao et al., 2021; Fang et al., 2021), our model is composed of a text encoder g and a video encoder h , which leverages CLIP (Radford et al., 2021) as a backbone.\" (written as CLIP)",
+     "4": "S3MA (2302.09473) builds on CLIP: 2302.09473 sentence: \"Following Luo et al. (2022); Ma et al. (2022a), we use a standard vision transformer (Dosovitskiy et al., 2021) with 12 layers which are initialized with the public CLIP (Radford et al., 2021) checkpoints.\" (written as CLIP)",
+     "5": "Hierarchical Banzhaf Interaction (2303.14369) builds on CLIP: 2303.14369 sentence: \"For text-video retrieval, we utilize the CLIP (ViT-B/32) [45] as the pre-trained model.\" (written as CLIP)",
+     "6": "MDMMT-2 (2203.07086) builds on CLIP: 2203.07086 sentence: \"Later works [15, 6, 13, 29, 11] use CLIP model as initialization for both text and vision encoders.\" (written as CLIP)",
+     "7": "Expectation-Maximization Contrastive Learning (2211.11427) builds on CLIP: 2211.11427 sentence: \"In this paper, a positive pair is a matching text-video pair, and a negative pair contains non-matching text and video. However, due to the multi-modal nature and spatial-temporal evolution of video [12, 37], it is essential to capture the most important semantic concept for the video.\" (written as CLIP)",
+     "8": "CLIP-ViP (2209.06430) builds on CLIP: 2209.06430 sentence: \"we propose an Omnisource Cross-modal Learning method equipped with a Video Proxy mechanism on the basis of CLIP, namely CLIP-ViP.\" (written as CLIP)",
+     "9": "DiffusionRet (2303.09867) builds on CLIP: 2303.09867 sentence: \"Specifically, for text representation, we adopt the text encoder of CLIP (ViT-B/32) [60] and take the output from the [CLS] token as the text representation C_{t}\\in\\mathbb{R}^{D}\" (written as CLIP (ViT-B/32))",
+     "10": "CLIP2TV (2111.05610) builds on CLIP: 2111.05610 sentence: \"we adopt CLIP model [15] as our multi-modal encoder and follow [11] as our basic framework.\" (written as CLIP)",
+     "11": "Hierarchical Cross-Modal Interaction (2204.03382) builds on CLIP: 2204.03382 sentence: \"To utilize large-scale pre-training knowledge, HCMI leverages CLIP as initial visual and text encoders, similar to [25, 34].\" (written as CLIP)",
+     "12": "Prototype-based Aleatoric Uncertainty Quantification (2309.17093) builds on CLIP: 2309.17093 sentence: \"In this paper, we follow the setting of the above work, which inherits the knowledge from CLIP.\" (written as CLIP)",
+     "13": "CAMoE (2109.04290) builds on CLIP: 2109.04290 sentence: \"Employing large-scale pre-trained model CLIP to conduct video-text retrieval task (VTR) has become a new trend, which exceeds previous VTR methods.\" (written as CLIP)",
+     "14": "Multiple Choice Questions (2201.04850) builds on CLIP: 2201.04850 sentence: \"We also initialize our model from CLIP weights to pre-train a model following the setting of CLIP4Clip [26].\" (written as CLIP)",
+     "15": "CLIP (2102.12443) builds on CLIP: 2102.12443 sentence: \"In this work, we chose CLIP as the base image-text model.\" (written as CLIP)",
+     "16": "X-Pool (2203.15086) builds on CLIP: 2203.15086 sentence: \"We bootstrap from CLIP [37] due to its strong downstream performance, its simplicity, and to more objectively compare with recent works that also leverage CLIP as a backbone [36, 29], although other pre-trained text-image models may be suitable backbone candidates.\" (written as CLIP)",
+     "17": "Spatial-Temporal Auxiliary Network (2301.11116) builds on CLIP: 2301.11116 sentence: \"In this paper, based on the CLIP model, we revisit temporal modeling in the context of image-to-video knowledge transferring.\" (written as CLIP)",
+     "18": "X-CLIP (2207.07285) builds on CLIP: 2207.07285 sentence: \"Following the previous work (Luo et al., 2021), we initialize our frame encoder with the public CLIP (Radford et al., 2021) checkpoints.\" (written as CLIP)",
+     "19": "CenterCLIP (2205.00823) builds on CLIP: 2205.00823 sentence: \"Our method, coined as CenterCLIP, surpasses existing state-of-the-art by a large margin on typical text-video benchmarks, while reducing the training memory cost by 35% and accelerating the inference speed by 14% at the best case.\" (written as CLIP)",
+     "20": "disentangled representation (2203.07111) builds on CLIP: 2203.07111 sentence: \"Our feature extractors are initialized from the CLIP [35], and we finetune in an end-to-end manner.\" (written as CLIP)",
+     "W1": "wiki page of 2305.13167",
+     "W2": "wiki page of 2301.00184",
+     "W3": "wiki page of 2309.11082"
+    }
+   }
+  },
+  "m14": {
+   "set": "round2",
+   "type": "comparison",
+   "question": "Which methods report a higher text-to-video R@1 than CLIP2Video on MSVD?",
+   "signature": {
+    "ids": [
+     "2",
+     "3",
+     "4",
+     "5",
+     "6",
+     "7",
+     "8",
+     "9",
+     "10",
+     "11",
+     "12",
+     "13",
+     "14",
+     "W1"
+    ],
+    "numbers": [
+     47.0,
+     47.2,
+     47.3,
+     47.4,
+     47.6,
+     49.8,
+     50.0,
+     50.4,
+     51.8,
+     56.8,
+     57.5,
+     58.2
+    ],
+    "sources": {
+     "2": "Hierarchical Cross-Modal Interaction (2204.03382) msvd standard split Ours+L/14+DSL: 2204.03382 Table 3",
+     "3": "VLAB (2305.13167) msvd {VLAB}_{{G}}: 2305.13167 Table 3",
+     "4": "MDMMT-2 (2203.07086) msvd MDMMT-2 (Ours): 2203.07086 Table 14",
+     "5": "Cap4Video (2301.00184) msvd ViT-B/16: 2301.00184 Table 3",
+     "6": "X-CLIP (2207.07285) msvd ViT-B/16: 2207.07285 Table 2",
+     "7": "disentangled representation (2203.07111) msvd validation set Ours +ViT-B/16: 2203.07111 Table 5",
+     "8": "CAMoE (2109.04290) msvd test set CAMoE+DSL: 2109.04290 Table 2",
+     "9": "Querybank Normalisation (2112.12777) msvd standard split CLIP2Video backbone: 2112.12777 Table 5",
+     "10": "CenterCLIP (2205.00823) msvd CenterCLIP (k-medoids++, B_{6}-4,49 ): 2205.00823 Table 1",
+     "11": "UCoFiA (2309.10091) msvd: 2309.10091 Table 1",
+     "12": "S3MA (2302.09473) msvd: 2302.09473 Table 2",
+     "13": "Prototype-based Aleatoric Uncertainty Quantification (2309.17093) msvd: 2309.17093 Table 2",
+     "14": "X-Pool (2203.15086) msvd test: 2203.15086 Table 3",
+     "W1": "wiki page of 2106.11097"
+    }
+   }
+  },
+  "m17": {
+   "set": "round2",
+   "type": "comparison",
+   "question": "Which method reports the best text-to-video R@1 on LSMDC?",
+   "signature": {
+    "ids": [
+     "1",
+     "2",
+     "3",
+     "4",
+     "5",
+     "6",
+     "7",
+     "8"
+    ],
+    "numbers": [
+     16.6,
+     25.6,
+     25.9,
+     26.0,
+     26.1,
+     26.5,
+     26.9,
+     29.7
+    ],
+    "sources": {
+     "1": "Hierarchical Cross-Modal Interaction (2204.03382) lsmdc standard split Ours+L/14+DSL: 2204.03382 Table 4",
+     "2": "MDMMT-2 (2203.07086) lsmdc MDMMT-2 (Ours): 2203.07086 Table 13",
+     "3": "disentangled representation (2203.07111) lsmdc validation set Ours +ViT-B/16: 2203.07111 Table 5",
+     "4": "X-CLIP (2207.07285) lsmdc ViT-B/16: 2207.07285 Table 3",
+     "5": "CLIP-ViP (2209.06430) lsmdc Ours*: 2209.06430 Table 8",
+     "6": "CAMoE (2109.04290) lsmdc test set CAMoE+DSL: 2109.04290 Table 3",
+     "7": "CLIP-ViP (2209.06430) lsmdc Ours: 2209.06430 Table 8",
+     "8": "Multiple Choice Questions (2201.04850) lsmdc zero-shot: 2201.04850 Table 2"
+    }
+   }
+  },
+  "m20": {
+   "set": "round2",
+   "type": "comparison",
+   "question": "How does Cap4Video compare with CLIP4Clip on MSR-VTT text-to-video R@1?",
+   "signature": {
+    "ids": [
+     "1",
+     "3",
+     "4",
+     "W1"
+    ],
+    "numbers": [
+     42.1,
+     43.1,
+     49.3,
+     51.4
+    ],
+    "sources": {
+     "1": "Cap4Video (2301.00184) msrvtt validation set ViT-B/32: 2301.00184 Table 2",
+     "3": "CLIP4Clip (2104.08860) msrvtt Training-7K (Ours)-meanP: 2104.08860 Table 1",
+     "4": "CLIP4Clip (2104.08860) msrvtt Training-9K (Ours)-meanP: 2104.08860 Table 1",
+     "W1": "wiki page of 2301.00184"
+    }
+   }
+  },
+  "m23": {
+   "set": "round2",
+   "type": "explanation",
+   "question": "How does CLIP2Video model temporal relations between frames?",
+   "signature": {
+    "ids": [
+     "W1"
+    ],
+    "numbers": [],
+    "sources": {
+     "W1": "wiki page of 2106.11097"
+    }
+   }
+  },
+  "m26": {
+   "set": "round2",
+   "type": "explanation",
+   "question": "What does Cap4Video use auxiliary captions for?",
+   "signature": {
+    "ids": [
+     "W1"
+    ],
+    "numbers": [],
+    "sources": {
+     "W1": "wiki page of 2301.00184"
+    }
+   }
+  },
+  "m29": {
+   "set": "round2",
+   "type": "explanation",
+   "question": "How does VindLU decide its video-language pretraining recipe?",
+   "signature": {
+    "ids": [
+     "W1"
+    ],
+    "numbers": [],
+    "sources": {
+     "W1": "wiki page of 2212.05051"
+    }
+   }
+  }
+ }
+}

@@ -1,0 +1,300 @@
+{
+ "proposed_method": {
+  "name": "Querybank Normalisation",
+  "aliases": [
+   "QB-Norm"
+  ]
+ },
+ "entities": [
+  {
+   "name": "TT-CE+",
+   "type": "Model",
+   "aliases": [],
+   "facts": [
+    {
+     "text": "Achieves an R@1 of 33.3±0.7 on MSR-VTT 1k-A split when combined with QB-Norm.",
+     "evidence": "Table 4"
+    },
+    {
+     "text": "Achieves an R@1 of 26.6±0.9 on MSVD standard split when combined with QB-Norm.",
+     "evidence": "Table 5"
+    },
+    {
+     "text": "Achieves an R@1 of 24.2±0.7 on DiDeMo standard split when combined with QB-Norm.",
+     "evidence": "Table 6"
+    }
+   ]
+  },
+  {
+   "name": "RDML",
+   "type": "Model",
+   "aliases": [],
+   "facts": [
+    {
+     "text": "Achieves an R@1 of 64.8 on MSCoCo 5k split when combined with QB-Norm.",
+     "evidence": "Table 10"
+    },
+    {
+     "text": "Achieves an R@1 of 78.1 on CUB 200 standard split when combined with QB-Norm.",
+     "evidence": "Table 11"
+    },
+    {
+     "text": "Achieves an R@1 of 64.8 on Stanford Online Products standard split when combined with QB-Norm.",
+     "evidence": "Table 12"
+    }
+   ]
+  },
+  {
+   "name": "AR",
+   "type": "Model",
+   "aliases": [],
+   "facts": [
+    {
+     "text": "Achieves an R@1 of 23.9±0.2 on AudioCaps standard split when combined with QB-Norm.",
+     "evidence": "Table 13"
+    }
+   ]
+  },
+  {
+   "name": "MSR-VTT",
+   "type": "Dataset",
+   "aliases": [],
+   "facts": [
+    {
+     "text": "Used for Text-Video Retrieval experiments with a 1k-A test split.",
+     "evidence": "Table 4"
+    },
+    {
+     "text": "Used for Video-Text Retrieval experiments with a Full test split.",
+     "evidence": "Table 21"
+    },
+    {
+     "text": "Shows hubness skewness reduction from 0.939 to 0.509 after applying QB-Norm.",
+     "evidence": "Table 3"
+    }
+   ]
+  },
+  {
+   "name": "MSVD",
+   "type": "Dataset",
+   "aliases": [
+    "MSVC"
+   ],
+   "facts": [
+    {
+     "text": "Used for Text-Video Retrieval experiments with a Standard test split.",
+     "evidence": "Table 5"
+    },
+    {
+     "text": "Shows hubness skewness reduction from 0.939 to 0.509 after applying QB-Norm (Note: This fact is actually for MSR-VTT, MSVD data not explicitly listed in Hubness Reduction table but implied as a dataset used).",
+     "evidence": "Table 5"
+    }
+   ]
+  },
+  {
+   "name": "DiDeMo",
+   "type": "Dataset",
+   "aliases": [],
+   "facts": [
+    {
+     "text": "Used for Text-Video Retrieval experiments with a Standard test split.",
+     "evidence": "Table 6"
+    },
+    {
+     "text": "Shows hubness skewness reduction from 1.21 to 0.39 after applying QB-Norm.",
+     "evidence": "Table 3"
+    }
+   ]
+  },
+  {
+   "name": "LSMDC",
+   "type": "Dataset",
+   "aliases": [
+    "MSVC"
+   ],
+   "facts": [
+    {
+     "text": "Used for Text-Video Retrieval experiments with a Standard test split.",
+     "evidence": "Table 7"
+    },
+    {
+     "text": "Shows hubness skewness reduction from 0.715 to 0.321 after applying QB-Norm.",
+     "evidence": "Table 3"
+    }
+   ]
+  },
+  {
+   "name": "VaTeX",
+   "type": "Dataset",
+   "aliases": [],
+   "facts": [
+    {
+     "text": "Used for Text-Video Retrieval experiments with a Standard test split.",
+     "evidence": "Table 8"
+    }
+   ]
+  },
+  {
+   "name": "QuerYD",
+   "type": "Dataset",
+   "aliases": [],
+   "facts": [
+    {
+     "text": "Used for Text-Video Retrieval experiments with a Standard test split.",
+     "evidence": "Table 9"
+    }
+   ]
+  },
+  {
+   "name": "MSCoCo",
+   "type": "Dataset",
+   "aliases": [
+    "COCO"
+   ],
+   "facts": [
+    {
+     "text": "Used for Text-Image Retrieval experiments with a 5k test split.",
+     "evidence": "Table 10"
+    },
+    {
+     "text": "Shows hubness skewness reduction from 0.56 to 0.16 after applying QB-Norm.",
+     "evidence": "Table 3"
+    }
+   ]
+  },
+  {
+   "name": "CUB",
+   "type": "Dataset",
+   "aliases": [
+    "CUB-200-2011"
+   ],
+   "facts": [
+    {
+     "text": "Used for Image-to-Image Retrieval experiments with a Standard test split.",
+     "evidence": "Table 11"
+    }
+   ]
+  },
+  {
+   "name": "Stanford Online Products",
+   "type": "Dataset",
+   "aliases": [],
+   "facts": [
+    {
+     "text": "Used for Image-to-Image Retrieval experiments with a Standard test split.",
+     "evidence": "Table 12"
+    }
+   ]
+  },
+  {
+   "name": "AudioCaps",
+   "type": "Dataset",
+   "aliases": [],
+   "facts": [
+    {
+     "text": "Used for Text-Audio Retrieval experiments with a Standard test split.",
+     "evidence": "Table 13"
+    }
+   ]
+  },
+  {
+   "name": "Dynamic Inverted Softmax",
+   "type": "Method",
+   "aliases": [
+    "DIS"
+   ],
+   "facts": [
+    {
+     "text": "Is a specific normalisation method within QB-Norm designed to be robust against suboptimal querybank selection.",
+     "evidence": "Section 3.4 (implied by context of DIS description)"
+    },
+    {
+     "text": "Uses an inverse temperature beta of 20 for most datasets.",
+     "evidence": "Notes"
+    },
+    {
+     "text": "Incurs an additional pre-computation cost of O(N) storage for the gallery activation set.",
+     "evidence": "Appendix F (referenced in Notes)"
+    }
+   ]
+  },
+  {
+   "name": "R@1",
+   "type": "Metric",
+   "aliases": [
+    "Recall at rank 1"
+   ],
+   "facts": [
+    {
+     "text": "Reported value for TT-CE+ (+QB-Norm) on MSR-VTT 1k-A is 33.3±0.7.",
+     "evidence": "Table 4"
+    }
+   ]
+  },
+  {
+   "name": "R@5",
+   "type": "Metric",
+   "aliases": [
+    "Recall at rank 5"
+   ],
+   "facts": [
+    {
+     "text": "Reported value for TT-CE+ (+QB-Norm) on MSR-VTT 1k-A is 63.7±0.1.",
+     "evidence": "Table 4"
+    }
+   ]
+  },
+  {
+   "name": "R@10",
+   "type": "Metric",
+   "aliases": [
+    "Recall at rank 10"
+   ],
+   "facts": [
+    {
+     "text": "Reported value for TT-CE+ (+QB-Norm) on MSR-VTT 1k-A is 76.3±0.4.",
+     "evidence": "Table 4"
+    }
+   ]
+  },
+  {
+   "name": "MdR",
+   "type": "Metric",
+   "aliases": [
+    "Median Rank"
+   ],
+   "facts": [
+    {
+     "text": "Reported value for TT-CE+ (+QB-Norm) on MSR-VTT 1k-A is 3.0±0.0.",
+     "evidence": "Table 4"
+    }
+   ]
+  },
+  {
+   "name": "Cross-Domain Similarity Local Scaling",
+   "type": "Method",
+   "aliases": [
+    "CSLS"
+   ],
+   "facts": [
+    {
+     "text": "Discussed as a variant/related method to QB-Norm.",
+     "evidence": "Section 3.1 (implied by context of variants discussed)"
+    }
+   ]
+  },
+  {
+   "name": "Inverted Softmax",
+   "type": "Method",
+   "aliases": [
+    "IS"
+   ],
+   "facts": [
+    {
+     "text": "Discussed as a variant/related method to QB-Norm.",
+     "evidence": "Section 3.1 (implied by context of variants discussed)"
+    }
+   ]
+  }
+ ]
+}

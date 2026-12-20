@@ -1,0 +1,698 @@
+{
+ "data": {
+  "proposed_method": {
+   "name": "X-Pool",
+   "aliases": [
+    "cross-modal attention model"
+   ]
+  },
+  "builds_on": [
+   {
+    "name": "CLIP",
+    "evidence": "We bootstrap from CLIP [37] due to its strong downstream performance, its simplicity, and to more objectively compare with recent works that also leverage CLIP as a backbone [36, 29], although other pre-trained text-image models may be suitable backbone candidates.",
+    "cites": [
+     "29"
+    ],
+    "title": "Clip4clip: An empirical study of clip for end to end video clip retrieval"
+   },
+   {
+    "name": "scaled dot product attention",
+    "evidence": "The core mechanism is our adaptation of a scaled dot product attention [43] between a text and the frames of a video.",
+    "cites": [
+     "43"
+    ],
+    "title": "Attention is all you need"
+   }
+  ],
+  "compared_with": [
+   {
+    "name": "CE",
+    "where": "Table 1",
+    "cites": [
+     "25"
+    ],
+    "title": "Use what you have: Video retrieval using representations from collaborative experts"
+   },
+   {
+    "name": "MMT",
+    "where": "Table 1",
+    "cites": [
+     "13"
+    ],
+    "title": "Multi-modal transformer for video retrieval"
+   },
+   {
+    "name": "Straight-CLIP",
+    "where": "Table 1",
+    "cites": [
+     "36"
+    ],
+    "title": "A straightforward framework for video retrieval using clip"
+   },
+   {
+    "name": "Support Set",
+    "where": "Table 1",
+    "cites": [
+     "35"
+    ],
+    "title": "Support-set bottlenecks for video-text representation learning"
+   },
+   {
+    "name": "MDMMT",
+    "where": "Table 1",
+    "cites": [
+     "12"
+    ],
+    "title": "Mdmmt: Multidomain multimodal transformer for video retrieval"
+   },
+   {
+    "name": "Frozen",
+    "where": "Table 1",
+    "cites": [
+     "5"
+    ],
+    "title": "Frozen in time: A joint video and image encoder for end-to-end retrieval"
+   },
+   {
+    "name": "TeachText-CE+",
+    "where": "Table 1",
+    "cites": [
+     "11"
+    ],
+    "title": "Teachtext: Crossmodal generalized distillation for text-video retrieval"
+   },
+   {
+    "name": "CLIP4Clip-meanP",
+    "where": "Table 1",
+    "cites": [
+     "29"
+    ],
+    "title": "Clip4clip: An empirical study of clip for end to end video clip retrieval"
+   },
+   {
+    "name": "CLIP4Clip-seqTransf",
+    "where": "Table 1",
+    "cites": [
+     "29"
+    ],
+    "title": "Clip4clip: An empirical study of clip for end to end video clip retrieval"
+   },
+   {
+    "name": "HowTo100M",
+    "where": "Table 2",
+    "cites": [
+     "34"
+    ],
+    "title": "Howto100m: Learning a text-video embedding by watching hundred million narrated video clips"
+   },
+   {
+    "name": "ActBERT",
+    "where": "Table 2",
+    "cites": [
+     "50"
+    ],
+    "title": "Actbert: Learning global-local video-text representations"
+   },
+   {
+    "name": "NoiseE",
+    "where": "Table 2",
+    "cites": [
+     "2"
+    ],
+    "title": "Noise estimation using density estimation for self-supervised multimodal learning"
+   },
+   {
+    "name": "ClipBERT",
+    "where": "Table 2",
+    "cites": [
+     "17"
+    ],
+    "title": "Less is more: Clipbert for video-and-language learning via sparse sampling"
+   },
+   {
+    "name": "CLIP4Clip-meanP",
+    "where": "Table 2",
+    "cites": [
+     "29"
+    ],
+    "title": "Clip4clip: An empirical study of clip for end to end video clip retrieval"
+   },
+   {
+    "name": "CLIP4Clip-seqTransf",
+    "where": "Table 2",
+    "cites": [
+     "29"
+    ],
+    "title": "Clip4clip: An empirical study of clip for end to end video clip retrieval"
+   },
+   {
+    "name": "CE",
+    "where": "Table 3",
+    "cites": [
+     "25"
+    ],
+    "title": "Use what you have: Video retrieval using representations from collaborative experts"
+   },
+   {
+    "name": "Support Set",
+    "where": "Table 3",
+    "cites": [
+     "35"
+    ],
+    "title": "Support-set bottlenecks for video-text representation learning"
+   },
+   {
+    "name": "NoiseE",
+    "where": "Table 3",
+    "cites": [
+     "2"
+    ],
+    "title": "Noise estimation using density estimation for self-supervised multimodal learning"
+   },
+   {
+    "name": "Straight-CLIP",
+    "where": "Table 3",
+    "cites": [
+     "36"
+    ],
+    "title": "A straightforward framework for video retrieval using clip"
+   },
+   {
+    "name": "Frozen",
+    "where": "Table 3",
+    "cites": [
+     "5"
+    ],
+    "title": "Frozen in time: A joint video and image encoder for end-to-end retrieval"
+   },
+   {
+    "name": "TeachText-CE+",
+    "where": "Table 3",
+    "cites": [
+     "11"
+    ],
+    "title": "Teachtext: Crossmodal generalized distillation for text-video retrieval"
+   },
+   {
+    "name": "CLIP4Clip-meanP",
+    "where": "Table 3",
+    "cites": [
+     "29"
+    ],
+    "title": "Clip4clip: An empirical study of clip for end to end video clip retrieval"
+   },
+   {
+    "name": "CLIP4Clip-seqTransf",
+    "where": "Table 3",
+    "cites": [
+     "29"
+    ],
+    "title": "Clip4clip: An empirical study of clip for end to end video clip retrieval"
+   },
+   {
+    "name": "CE",
+    "where": "Table 4",
+    "cites": [
+     "25"
+    ],
+    "title": "Use what you have: Video retrieval using representations from collaborative experts"
+   },
+   {
+    "name": "MMT",
+    "where": "Table 4",
+    "cites": [
+     "13"
+    ],
+    "title": "Multi-modal transformer for video retrieval"
+   },
+   {
+    "name": "NoiseE",
+    "where": "Table 4",
+    "cites": [
+     "2"
+    ],
+    "title": "Noise estimation using density estimation for self-supervised multimodal learning"
+   },
+   {
+    "name": "Straight-CLIP",
+    "where": "Table 4",
+    "cites": [
+     "36"
+    ],
+    "title": "A straightforward framework for video retrieval using clip"
+   },
+   {
+    "name": "MDMMT",
+    "where": "Table 4",
+    "cites": [
+     "12"
+    ],
+    "title": "Mdmmt: Multidomain multimodal transformer for video retrieval"
+   },
+   {
+    "name": "Frozen",
+    "where": "Table 4",
+    "cites": [
+     "5"
+    ],
+    "title": "Frozen in time: A joint video and image encoder for end-to-end retrieval"
+   },
+   {
+    "name": "TeachText-CE+",
+    "where": "Table 4",
+    "cites": [
+     "11"
+    ],
+    "title": "Teachtext: Crossmodal generalized distillation for text-video retrieval"
+   },
+   {
+    "name": "CLIP4Clip-meanP",
+    "where": "Table 4",
+    "cites": [
+     "29"
+    ],
+    "title": "Clip4clip: An empirical study of clip for end to end video clip retrieval"
+   },
+   {
+    "name": "CLIP4Clip-seqTransf",
+    "where": "Table 4",
+    "cites": [
+     "29"
+    ],
+    "title": "Clip4clip: An empirical study of clip for end to end video clip retrieval"
+   },
+   {
+    "name": "CE",
+    "where": "Table A1",
+    "cites": [
+     "25"
+    ],
+    "title": "Use what you have: Video retrieval using representations from collaborative experts"
+   },
+   {
+    "name": "MMT",
+    "where": "Table A1",
+    "cites": [
+     "13"
+    ],
+    "title": "Multi-modal transformer for video retrieval"
+   },
+   {
+    "name": "Straight-CLIP",
+    "where": "Table A1",
+    "cites": [
+     "36"
+    ],
+    "title": "A straightforward framework for video retrieval using clip"
+   },
+   {
+    "name": "Support Set",
+    "where": "Table A1",
+    "cites": [
+     "35"
+    ],
+    "title": "Support-set bottlenecks for video-text representation learning"
+   },
+   {
+    "name": "TeachText-CE+",
+    "where": "Table A1",
+    "cites": [
+     "11"
+    ],
+    "title": "Teachtext: Crossmodal generalized distillation for text-video retrieval"
+   },
+   {
+    "name": "CLIP4Clip-meanP",
+    "where": "Table A1",
+    "cites": [
+     "29"
+    ],
+    "title": "Clip4clip: An empirical study of clip for end to end video clip retrieval"
+   },
+   {
+    "name": "CLIP4Clip-seqTransf",
+    "where": "Table A1",
+    "cites": [
+     "29"
+    ],
+    "title": "Clip4clip: An empirical study of clip for end to end video clip retrieval"
+   },
+   {
+    "name": "Straight-CLIP",
+    "where": "Table A2",
+    "cites": [
+     "36"
+    ],
+    "title": "A straightforward framework for video retrieval using clip"
+   }
+  ],
+  "components": [
+   {
+    "name": "CLIP's ViT-B/32 image encoder",
+    "evidence": "We use CLIP's ViT-B/32 image encoder as \\phi and CLIP's transformer base text encoder as \\psi , and initialize all encoder parameters from CLIP's pre-trained weights."
+   },
+   {
+    "name": "CLIP's transformer base text encoder",
+    "evidence": "We use CLIP's ViT-B/32 image encoder as \\phi and CLIP's transformer base text encoder as \\psi , and initialize all encoder parameters from CLIP's pre-trained weights."
+   }
+  ],
+  "results": [
+   {
+    "where": "Table 1",
+    "dataset": "MSR-VTT",
+    "split": "9k-Train",
+    "direction": "text-to-video",
+    "setting": "",
+    "R@1": "46.9",
+    "R@5": "72.8",
+    "R@10": "82.2"
+   },
+   {
+    "where": "Table 2",
+    "dataset": "MSR-VTT",
+    "split": "7k-Train",
+    "direction": "text-to-video",
+    "setting": "",
+    "R@1": "43.9",
+    "R@5": "72.5",
+    "R@10": "82.3"
+   },
+   {
+    "where": "Table 3",
+    "dataset": "MSVD",
+    "split": "test",
+    "direction": "text-to-video",
+    "setting": "",
+    "R@1": "47.2",
+    "R@5": "77.4",
+    "R@10": "86"
+   },
+   {
+    "where": "Table 4",
+    "dataset": "LSMDC",
+    "split": "test",
+    "direction": "text-to-video",
+    "setting": "",
+    "R@1": "25.2",
+    "R@5": "43.7",
+    "R@10": "53.5"
+   },
+   {
+    "where": "Table A1",
+    "dataset": "MSR-VTT",
+    "split": "9k-Train",
+    "direction": "video-to-text",
+    "setting": "",
+    "R@1": "44.4",
+    "R@5": "73.3",
+    "R@10": "84"
+   },
+   {
+    "where": "Table A2",
+    "dataset": "MSVD",
+    "split": "test",
+    "direction": "video-to-text",
+    "setting": "",
+    "R@1": "66.4",
+    "R@5": "90",
+    "R@10": "94.2"
+   },
+   {
+    "where": "Table A3",
+    "dataset": "LSMDC",
+    "split": "test",
+    "direction": "video-to-text",
+    "setting": "",
+    "R@1": "22.7",
+    "R@5": "42.6",
+    "R@10": "51.2"
+   }
+  ]
+ },
+ "raw": {
+  "proposed_method": {
+   "name": "X-Pool",
+   "aliases": [
+    "cross-modal attention model"
+   ]
+  },
+  "builds_on": [
+   {
+    "name": "CLIP",
+    "evidence": "We bootstrap from CLIP [37] due to its strong downstream performance, its simplicity, and to more objectively compare with recent works that also leverage CLIP as a backbone [36, 29], although other pre-trained text-image models may be suitable backbone candidates."
+   },
+   {
+    "name": "scaled dot product attention",
+    "evidence": "The core mechanism is our adaptation of a scaled dot product attention [43] between a text and the frames of a video."
+   }
+  ],
+  "compared_with": [
+   {
+    "name": "CE",
+    "where": "Table 1"
+   },
+   {
+    "name": "MMT",
+    "where": "Table 1"
+   },
+   {
+    "name": "Straight-CLIP",
+    "where": "Table 1"
+   },
+   {
+    "name": "Support Set",
+    "where": "Table 1"
+   },
+   {
+    "name": "MDMMT",
+    "where": "Table 1"
+   },
+   {
+    "name": "Frozen",
+    "where": "Table 1"
+   },
+   {
+    "name": "TeachText-CE+",
+    "where": "Table 1"
+   },
+   {
+    "name": "CLIP4Clip-meanP",
+    "where": "Table 1"
+   },
+   {
+    "name": "CLIP4Clip-seqTransf",
+    "where": "Table 1"
+   },
+   {
+    "name": "HowTo100M",
+    "where": "Table 2"
+   },
+   {
+    "name": "ActBERT",
+    "where": "Table 2"
+   },
+   {
+    "name": "NoiseE",
+    "where": "Table 2"
+   },
+   {
+    "name": "ClipBERT",
+    "where": "Table 2"
+   },
+   {
+    "name": "CLIP4Clip-meanP",
+    "where": "Table 2"
+   },
+   {
+    "name": "CLIP4Clip-seqTransf",
+    "where": "Table 2"
+   },
+   {
+    "name": "CE",
+    "where": "Table 3"
+   },
+   {
+    "name": "Support Set",
+    "where": "Table 3"
+   },
+   {
+    "name": "NoiseE",
+    "where": "Table 3"
+   },
+   {
+    "name": "Straight-CLIP",
+    "where": "Table 3"
+   },
+   {
+    "name": "Frozen",
+    "where": "Table 3"
+   },
+   {
+    "name": "TeachText-CE+",
+    "where": "Table 3"
+   },
+   {
+    "name": "CLIP4Clip-meanP",
+    "where": "Table 3"
+   },
+   {
+    "name": "CLIP4Clip-seqTransf",
+    "where": "Table 3"
+   },
+   {
+    "name": "CE",
+    "where": "Table 4"
+   },
+   {
+    "name": "MMT",
+    "where": "Table 4"
+   },
+   {
+    "name": "NoiseE",
+    "where": "Table 4"
+   },
+   {
+    "name": "Straight-CLIP",
+    "where": "Table 4"
+   },
+   {
+    "name": "MDMMT",
+    "where": "Table 4"
+   },
+   {
+    "name": "Frozen",
+    "where": "Table 4"
+   },
+   {
+    "name": "TeachText-CE+",
+    "where": "Table 4"
+   },
+   {
+    "name": "CLIP4Clip-meanP",
+    "where": "Table 4"
+   },
+   {
+    "name": "CLIP4Clip-seqTransf",
+    "where": "Table 4"
+   },
+   {
+    "name": "CE",
+    "where": "Table A1"
+   },
+   {
+    "name": "MMT",
+    "where": "Table A1"
+   },
+   {
+    "name": "Straight-CLIP",
+    "where": "Table A1"
+   },
+   {
+    "name": "Support Set",
+    "where": "Table A1"
+   },
+   {
+    "name": "TeachText-CE+",
+    "where": "Table A1"
+   },
+   {
+    "name": "CLIP4Clip-meanP",
+    "where": "Table A1"
+   },
+   {
+    "name": "CLIP4Clip-seqTransf",
+    "where": "Table A1"
+   },
+   {
+    "name": "Straight-CLIP",
+    "where": "Table A2"
+   }
+  ],
+  "components": [
+   {
+    "name": "CLIP's ViT-B/32 image encoder",
+    "evidence": "We use CLIP's ViT-B/32 image encoder as \\phi and CLIP's transformer base text encoder as \\psi , and initialize all encoder parameters from CLIP's pre-trained weights."
+   },
+   {
+    "name": "CLIP's transformer base text encoder",
+    "evidence": "We use CLIP's ViT-B/32 image encoder as \\phi and CLIP's transformer base text encoder as \\psi , and initialize all encoder parameters from CLIP's pre-trained weights."
+   }
+  ],
+  "results": [
+   {
+    "where": "Table 1",
+    "dataset": "MSR-VTT",
+    "split": "9k-Train",
+    "direction": "text-to-video",
+    "setting": "",
+    "R@1": 46.9,
+    "R@5": 72.8,
+    "R@10": 82.2
+   },
+   {
+    "where": "Table 2",
+    "dataset": "MSR-VTT",
+    "split": "7k-Train",
+    "direction": "text-to-video",
+    "setting": "",
+    "R@1": 43.9,
+    "R@5": 72.5,
+    "R@10": 82.3
+   },
+   {
+    "where": "Table 3",
+    "dataset": "MSVD",
+    "split": "test",
+    "direction": "text-to-video",
+    "setting": "",
+    "R@1": 47.2,
+    "R@5": 77.4,
+    "R@10": 86.0
+   },
+   {
+    "where": "Table 4",
+    "dataset": "LSMDC",
+    "split": "test",
+    "direction": "text-to-video",
+    "setting": "",
+    "R@1": 25.2,
+    "R@5": 43.7,
+    "R@10": 53.5
+   },
+   {
+    "where": "Table A1",
+    "dataset": "MSR-VTT",
+    "split": "9k-Train",
+    "direction": "video-to-text",
+    "setting": "",
+    "R@1": 44.4,
+    "R@5": 73.3,
+    "R@10": 84.0
+   },
+   {
+    "where": "Table A2",
+    "dataset": "MSVD",
+    "split": "test",
+    "direction": "video-to-text",
+    "setting": "",
+    "R@1": 66.4,
+    "R@5": 90.0,
+    "R@10": 94.2
+   },
+   {
+    "where": "Table A3",
+    "dataset": "LSMDC",
+    "split": "test",
+    "direction": "video-to-text",
+    "setting": "",
+    "R@1": 22.7,
+    "R@5": 42.6,
+    "R@10": 51.2
+   }
+  ]
+ },
+ "blanked": [],
+ "bib_entries": 50,
+ "retries": 0,
+ "output_tokens": 1431
+}

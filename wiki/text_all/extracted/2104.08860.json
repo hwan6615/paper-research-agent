@@ -1,0 +1,262 @@
+{
+ "proposed_method": {
+  "name": "CLIP4Clip",
+  "aliases": [
+   "(Ours)"
+  ]
+ },
+ "entities": [
+  {
+   "name": "CLIP",
+   "type": "Model",
+   "aliases": [
+    "Contrastive Language-Image Pretraining",
+    "WIT-trained CLIP"
+   ],
+   "facts": [
+    {
+     "text": "The model is constructed on top of the pre-trained CLIP (ViT-B/32) backbone.",
+     "evidence": "Section: Proposed method -> Video Encoder"
+    },
+    {
+     "text": "The text encoder directly applies the text encoder from CLIP, which is a 12-layer Transformer with 512-wide model and 8 attention heads.",
+     "evidence": "Section: Proposed method -> Text Encoder"
+    }
+   ]
+  },
+  {
+   "name": "ViT",
+   "type": "Model",
+   "aliases": [],
+   "facts": [
+    {
+     "text": "The video encoder uses a ViT-B/32 backbone initialized with CLIP's image encoder.",
+     "evidence": "Section: Proposed method -> Video Encoder"
+    },
+    {
+     "text": "The model extracts frames and encodes them using a ViT-B/32 backbone.",
+     "evidence": "Section: Proposed method -> Video Encoder"
+    }
+   ]
+  },
+  {
+   "name": "MSR-VTT",
+   "type": "Dataset",
+   "aliases": [],
+   "facts": [
+    {
+     "text": "The paper evaluates CLIP4Clip on the MSR-VTT dataset for text-to-video and video-to-text retrieval.",
+     "evidence": "Section: Summary"
+    },
+    {
+     "text": "Experiments on MSR-VTT use two splits: 'Training-7K' and 'Training-9K', both sharing the same test set ('test 1k-A').",
+     "evidence": "Section: Notes -> Datasets"
+    }
+   ]
+  },
+  {
+   "name": "MSVD",
+   "type": "Dataset",
+   "aliases": [
+    "MSVC"
+   ],
+   "facts": [
+    {
+     "text": "The paper refers to the dataset as MSVC in the text but uses MSVD in tables.",
+     "evidence": "Section: Summary"
+    },
+    {
+     "text": "CLIP4Clip achieves state-of-the-art results on MSVD for both retrieval directions.",
+     "evidence": "Section: Summary"
+    }
+   ]
+  },
+  {
+   "name": "LSMDC",
+   "type": "Dataset",
+   "aliases": [],
+   "facts": [
+    {
+     "text": "The paper evaluates CLIP4Clip on the LSMDC dataset.",
+     "evidence": "Section: Summary"
+    },
+    {
+     "text": "Training data codes for LSMDC experiments include 'W+L' and 'W+A'.",
+     "evidence": "Tables: Text-to-Video Retrieval on LSMDC / Video-to-Text Retrieval on LSMDC"
+    }
+   ]
+  },
+  {
+   "name": "ActivityNet",
+   "type": "Dataset",
+   "aliases": [],
+   "facts": [
+    {
+     "text": "The paper evaluates CLIP4Clip on the ActivityNet dataset.",
+     "evidence": "Section: Summary"
+    },
+    {
+     "text": "ActivityNet experiments use 64 tokens/frames for frame sampling.",
+     "evidence": "Section: Notes -> Training Strategy"
+    }
+   ]
+  },
+  {
+   "name": "DiDeMo",
+   "type": "Dataset",
+   "aliases": [],
+   "facts": [
+    {
+     "text": "The paper evaluates CLIP4Clip on the DiDeMo dataset.",
+     "evidence": "Section: Summary"
+    },
+    {
+     "text": "DiDeMo experiments use 64 tokens/frames for frame sampling.",
+     "evidence": "Section: Notes -> Training Strategy"
+    }
+   ]
+  },
+  {
+   "name": "WIT",
+   "type": "Dataset",
+   "aliases": [
+    "WebImageText"
+   ],
+   "facts": [
+    {
+     "text": "The training data code 'W' denotes the WIT dataset used for pre-training.",
+     "evidence": "Section: Notes -> Training Data"
+    },
+    {
+     "text": "The model is trained in an end-to-end manner using datasets including WIT.",
+     "evidence": "Section: Proposed method -> Similarity Calculator"
+    }
+   ]
+  },
+  {
+   "name": "COCO",
+   "type": "Dataset",
+   "aliases": [],
+   "facts": [
+    {
+     "text": "The training data code 'C' denotes COCO Captions used for pre-training.",
+     "evidence": "Section: Notes -> Training Data"
+    }
+   ]
+  },
+  {
+   "name": "CC3M",
+   "type": "Dataset",
+   "aliases": [],
+   "facts": [
+    {
+     "text": "The training data code 'CW' denotes CC3M plus WebVid-2M.",
+     "evidence": "Section: Notes -> Training Data"
+    }
+   ]
+  },
+  {
+   "name": "WebVid-2M",
+   "type": "Dataset",
+   "aliases": [],
+   "facts": [
+    {
+     "text": "The training data code 'CW' denotes CC3M plus WebVid-2M.",
+     "evidence": "Section: Notes -> Training Data"
+    }
+   ]
+  },
+  {
+   "name": "HowTo100M",
+   "type": "Dataset",
+   "aliases": [],
+   "facts": [
+    {
+     "text": "The training data code 'H' denotes HowTo100M.",
+     "evidence": "Section: Notes -> Training Data"
+    },
+    {
+     "text": "The model can be post-pretrained on HowTo100M-380k using MIL-NCE loss.",
+     "evidence": "Section: Notes -> Post-pretraining"
+    }
+   ]
+  },
+  {
+   "name": "R@1",
+   "type": "Metric",
+   "aliases": [],
+   "facts": [
+    {
+     "text": "Performance is measured using Recall at 1 (R@1).",
+     "evidence": "Section: Notes -> Metrics"
+    },
+    {
+     "text": "Higher R@1 values indicate better performance.",
+     "evidence": "Section: Notes -> Metrics"
+    }
+   ]
+  },
+  {
+   "name": "R@5",
+   "type": "Metric",
+   "aliases": [],
+   "facts": [
+    {
+     "text": "Performance is measured using Recall at 5 (R@5).",
+     "evidence": "Section: Notes -> Metrics"
+    },
+    {
+     "text": "Higher R@5 values indicate better performance.",
+     "evidence": "Section: Notes -> Metrics"
+    }
+   ]
+  },
+  {
+   "name": "R@10",
+   "type": "Metric",
+   "aliases": [],
+   "facts": [
+    {
+     "text": "Performance is measured using Recall at 10 (R@10).",
+     "evidence": "Section: Notes -> Metrics"
+    },
+    {
+     "text": "Higher R@10 values indicate better performance.",
+     "evidence": "Section: Notes -> Metrics"
+    }
+   ]
+  },
+  {
+   "name": "MdR",
+   "type": "Metric",
+   "aliases": [
+    "Median Rank"
+   ],
+   "facts": [
+    {
+     "text": "Performance is measured using Median Rank (MdR).",
+     "evidence": "Section: Notes -> Metrics"
+    },
+    {
+     "text": "Lower MdR values indicate better performance.",
+     "evidence": "Section: Notes -> Metrics"
+    }
+   ]
+  },
+  {
+   "name": "MnR",
+   "type": "Metric",
+   "aliases": [],
+   "facts": [
+    {
+     "text": "Performance is measured using Mean Rank (MnR).",
+     "evidence": "Section: Notes -> Metrics"
+    },
+    {
+     "text": "Lower MnR values indicate better performance.",
+     "evidence": "Section: Notes -> Metrics"
+    }
+   ]
+  }
+ ]
+}

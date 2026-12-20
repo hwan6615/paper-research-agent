@@ -1,0 +1,300 @@
+{
+ "data": {
+  "proposed_method": {
+   "name": "Dual-Modal Attention-Enhanced Text-Video Retrieval with Triplet Partial Margin Contrastive Learning",
+   "aliases": [
+    "DMAE",
+    "NegNCE",
+    "TPM-CL"
+   ]
+  },
+  "builds_on": [
+   {
+    "name": "CLIP",
+    "evidence": "Following the typical text-video retrieval framework (Luo et al., 2022; Gao et al., 2021; Fang et al., 2021), our model is composed of a text encoder g and a video encoder h , which leverages CLIP (Radford et al., 2021) as a backbone.",
+    "cites": [],
+    "title": null
+   },
+   {
+    "name": "InfoNCE",
+    "evidence": "Most prior works (Radford et al., 2021; Liu et al., 2022; Ma et al., 2022; Wang et al., 2022b) adopt the symmetric InfoNCE loss to optimize the retrieval model, which only considers the positive pairs ( {t_{i},v_{i}} ) with little attention to the hard negative pairs ( {t_{i},v_{j}})(i\\neq j) .",
+    "cites": [],
+    "title": null
+   }
+  ],
+  "compared_with": [
+   {
+    "name": "CLIP-ViT-B/32",
+    "where": "Table 1",
+    "cites": [],
+    "title": null
+   },
+   {
+    "name": "CLIP4Clip (Luo et al., 2022)",
+    "where": "Table 1",
+    "cites": [],
+    "title": null
+   },
+   {
+    "name": "CenterCLIP (Zhao et al., 2022)",
+    "where": "Table 1",
+    "cites": [],
+    "title": null
+   },
+   {
+    "name": "CLIP2TV (Gao et al., 2021)",
+    "where": "Table 1",
+    "cites": [],
+    "title": null
+   },
+   {
+    "name": "XPool (Gorti et al., 2022)",
+    "where": "Table 1",
+    "cites": [],
+    "title": null
+   },
+   {
+    "name": "XCLIP† (Ma et al., 2022)",
+    "where": "Table 1",
+    "cites": [],
+    "title": null
+   },
+   {
+    "name": "DRL† (Wang et al., 2022b)",
+    "where": "Table 1",
+    "cites": [],
+    "title": null
+   },
+   {
+    "name": "TS2-Net† (Liu et al., 2022)",
+    "where": "Table 1",
+    "cites": [],
+    "title": null
+   },
+   {
+    "name": "Baseline",
+    "where": "Table 1",
+    "cites": [],
+    "title": null
+   },
+   {
+    "name": "CLIP-ViT-B/16",
+    "where": "Table 1",
+    "cites": [],
+    "title": null
+   },
+   {
+    "name": "MSVD",
+    "where": "Table 2",
+    "cites": [],
+    "title": null
+   },
+   {
+    "name": "DiDeMo",
+    "where": "Table 3",
+    "cites": [],
+    "title": null
+   },
+   {
+    "name": "ActivityNet",
+    "where": "Table 4",
+    "cites": [],
+    "title": null
+   }
+  ],
+  "components": [
+   {
+    "name": "CLIP",
+    "evidence": "We initialize the text and video encoder with pre-trained weights from CLIP (Radford et al., 2021), while other modules are initialized randomly."
+   }
+  ],
+  "results": [
+   {
+    "where": "Table 1",
+    "dataset": "MSR-VTT-1kA",
+    "split": "",
+    "direction": "text-to-video",
+    "setting": "Ourswti",
+    "R@1": "49.9",
+    "R@5": "75.8",
+    "R@10": "85.5"
+   },
+   {
+    "where": "Table 1",
+    "dataset": "MSR-VTT-1kA",
+    "split": "",
+    "direction": "video-to-text",
+    "setting": "Ourswti",
+    "R@1": "49.6",
+    "R@5": "76.3",
+    "R@10": "85"
+   },
+   {
+    "where": "Table 2",
+    "dataset": "MSVD",
+    "split": "",
+    "direction": "text-to-video",
+    "setting": "Ourswti",
+    "R@1": "46.9",
+    "R@5": "76.8",
+    "R@10": "85.6"
+   },
+   {
+    "where": "Table 3",
+    "dataset": "DiDeMo",
+    "split": "",
+    "direction": "text-to-video",
+    "setting": "Ourswti",
+    "R@1": "46.7",
+    "R@5": "75.6",
+    "R@10": "84"
+   },
+   {
+    "where": "Table 4",
+    "dataset": "ActivityNet",
+    "split": "",
+    "direction": "text-to-video",
+    "setting": "Ourswti",
+    "R@1": "44.9",
+    "R@5": "76.1",
+    "R@10": "86.5"
+   }
+  ]
+ },
+ "raw": {
+  "proposed_method": {
+   "name": "Dual-Modal Attention-Enhanced Text-Video Retrieval with Triplet Partial Margin Contrastive Learning",
+   "aliases": [
+    "DMAE",
+    "NegNCE",
+    "TPM-CL"
+   ]
+  },
+  "builds_on": [
+   {
+    "name": "CLIP",
+    "evidence": "Following the typical text-video retrieval framework (Luo et al., 2022; Gao et al., 2021; Fang et al., 2021), our model is composed of a text encoder g and a video encoder h , which leverages CLIP (Radford et al., 2021) as a backbone."
+   },
+   {
+    "name": "InfoNCE",
+    "evidence": "Most prior works (Radford et al., 2021; Liu et al., 2022; Ma et al., 2022; Wang et al., 2022b) adopt the symmetric InfoNCE loss to optimize the retrieval model, which only considers the positive pairs ( {t_{i},v_{i}} ) with little attention to the hard negative pairs ( {t_{i},v_{j}})(i\\neq j) ."
+   }
+  ],
+  "compared_with": [
+   {
+    "name": "CLIP-ViT-B/32",
+    "where": "Table 1"
+   },
+   {
+    "name": "CLIP4Clip (Luo et al., 2022)",
+    "where": "Table 1"
+   },
+   {
+    "name": "CenterCLIP (Zhao et al., 2022)",
+    "where": "Table 1"
+   },
+   {
+    "name": "CLIP2TV (Gao et al., 2021)",
+    "where": "Table 1"
+   },
+   {
+    "name": "XPool (Gorti et al., 2022)",
+    "where": "Table 1"
+   },
+   {
+    "name": "XCLIP† (Ma et al., 2022)",
+    "where": "Table 1"
+   },
+   {
+    "name": "DRL† (Wang et al., 2022b)",
+    "where": "Table 1"
+   },
+   {
+    "name": "TS2-Net† (Liu et al., 2022)",
+    "where": "Table 1"
+   },
+   {
+    "name": "Baseline",
+    "where": "Table 1"
+   },
+   {
+    "name": "CLIP-ViT-B/16",
+    "where": "Table 1"
+   },
+   {
+    "name": "MSVD",
+    "where": "Table 2"
+   },
+   {
+    "name": "DiDeMo",
+    "where": "Table 3"
+   },
+   {
+    "name": "ActivityNet",
+    "where": "Table 4"
+   }
+  ],
+  "components": [
+   {
+    "name": "CLIP",
+    "evidence": "We initialize the text and video encoder with pre-trained weights from CLIP (Radford et al., 2021), while other modules are initialized randomly."
+   }
+  ],
+  "results": [
+   {
+    "where": "Table 1",
+    "dataset": "MSR-VTT-1kA",
+    "split": "",
+    "direction": "text-to-video",
+    "setting": "Ourswti",
+    "R@1": 49.9,
+    "R@5": 75.8,
+    "R@10": 85.5
+   },
+   {
+    "where": "Table 1",
+    "dataset": "MSR-VTT-1kA",
+    "split": "",
+    "direction": "video-to-text",
+    "setting": "Ourswti",
+    "R@1": 49.6,
+    "R@5": 76.3,
+    "R@10": 85.0
+   },
+   {
+    "where": "Table 2",
+    "dataset": "MSVD",
+    "split": "",
+    "direction": "text-to-video",
+    "setting": "Ourswti",
+    "R@1": 46.9,
+    "R@5": 76.8,
+    "R@10": 85.6
+   },
+   {
+    "where": "Table 3",
+    "dataset": "DiDeMo",
+    "split": "",
+    "direction": "text-to-video",
+    "setting": "Ourswti",
+    "R@1": 46.7,
+    "R@5": 75.6,
+    "R@10": 84.0
+   },
+   {
+    "where": "Table 4",
+    "dataset": "ActivityNet",
+    "split": "",
+    "direction": "text-to-video",
+    "setting": "Ourswti",
+    "R@1": 44.9,
+    "R@5": 76.1,
+    "R@10": 86.5
+   }
+  ]
+ },
+ "blanked": [],
+ "bib_entries": 13,
+ "retries": 0,
+ "output_tokens": 978
+}

@@ -1,0 +1,466 @@
+{
+ "data": {
+  "proposed_method": {
+   "name": "Partial Order Contrastive Loss",
+   "aliases": [
+    "partial-order loss",
+    "PO"
+   ]
+  },
+  "builds_on": [
+   {
+    "name": "triplet ranking losses",
+    "evidence": "A typical approach to learning joint video-text embeddings involves projecting the video and text inputs onto a common latent space such that semantically similar video-text pairs are in the same neighbourhood whereas dissimilar video-text pairs are pushed far apart. This projection is achieved by training video and text encoders using triplet ranking losses which operate on triplets of < anchor, positive, negative > samples (Chechik et al., 2010).",
+    "cites": [],
+    "title": null
+   },
+   {
+    "name": "bidirectional max-margin ranking loss",
+    "evidence": "The standard bidirectional max-margin ranking loss (Socher et al., 2014) can be written as:",
+    "cites": [],
+    "title": null
+   },
+   {
+    "name": "Optimal Transport based loss function",
+    "evidence": "In addition to subjecting the pairs of positive, negatives and partials to margin based ranking losses, we also test the efficacy of heuristic-based augmented supervision on Optimal Transport based loss function as proposed by (Xu et al., 2019).",
+    "cites": [],
+    "title": null
+   },
+   {
+    "name": "collaborative experts framework",
+    "evidence": "We adopt the state-of-the art collaborative experts (CE) framework from (Liu et al., 2019) as our base model.",
+    "cites": [],
+    "title": null
+   }
+  ],
+  "compared_with": [
+   {
+    "name": "Triplet",
+    "where": "Table 2",
+    "cites": [],
+    "title": null
+   },
+   {
+    "name": "DW",
+    "where": "Table 2",
+    "cites": [],
+    "title": null
+   },
+   {
+    "name": "MM",
+    "where": "Table 2",
+    "cites": [],
+    "title": null
+   },
+   {
+    "name": "OT",
+    "where": "Table 2",
+    "cites": [],
+    "title": null
+   },
+   {
+    "name": "PO(M)",
+    "where": "Table 2",
+    "cites": [],
+    "title": null
+   },
+   {
+    "name": "S2VT",
+    "where": "Table 9",
+    "cites": [],
+    "title": null
+   },
+   {
+    "name": "FSE",
+    "where": "Table 9",
+    "cites": [],
+    "title": null
+   },
+   {
+    "name": "MM (Liu et al., 2019)",
+    "where": "Table 8",
+    "cites": [],
+    "title": null
+   },
+   {
+    "name": "HN",
+    "where": "Table 9",
+    "cites": [],
+    "title": null
+   }
+  ],
+  "components": [
+   {
+    "name": "pretrained word-level embeddings like GloVE and FastText",
+    "evidence": "In order to construct textual embeddings (denoted by g(t) ), the query sentences are converted into sequences of feature vectors using pretrained word-level embeddings like GloVE and FastText."
+   },
+   {
+    "name": "NetVLAD",
+    "evidence": "These word-level embeddings are aggregated using NetVLAD (Arandjelovic et al., 2016)."
+   },
+   {
+    "name": "text encoding architecture proposed in (Miech et al., 2019)",
+    "evidence": "We subject the output of the aggregation step to the text encoding architecture proposed in (Miech et al., 2019), which projects text features to different subspaces, one for each expert."
+   },
+   {
+    "name": "scene encoder",
+    "evidence": "We choose four pretrained models to serve as experts and derived features from the scene (Jaderberg et al., 2014; Carreira and Zisserman, 2017)..."
+   },
+   {
+    "name": "audio encoder",
+    "evidence": "...audio (VGG (Hershey et al., 2017))..."
+   },
+   {
+    "name": "objects encoder",
+    "evidence": "...objects (Xie et al., 2017; Hu et al., 2020)..."
+   },
+   {
+    "name": "action encoder",
+    "evidence": "...and action (Tran et al., 2018), that are subsequently fed into the video encoder as inputs."
+   }
+  ],
+  "results": [
+   {
+    "where": "Table 2",
+    "dataset": "Rudder",
+    "split": "",
+    "direction": "text-to-video",
+    "setting": "human annotated",
+    "R@1": "3.01",
+    "R@5": "10.7",
+    "R@10": "15.91"
+   },
+   {
+    "where": "Table 2",
+    "dataset": "Rudder",
+    "split": "",
+    "direction": "text-to-video",
+    "setting": "heuristically annotated",
+    "R@1": "3.01",
+    "R@5": "10.7",
+    "R@10": "15.91"
+   },
+   {
+    "where": "Table 2",
+    "dataset": "Rudder",
+    "split": "",
+    "direction": "video-to-text",
+    "setting": "human annotated",
+    "R@1": "3.13",
+    "R@5": "10.5",
+    "R@10": "16.32"
+   },
+   {
+    "where": "Table 2",
+    "dataset": "Rudder",
+    "split": "",
+    "direction": "video-to-text",
+    "setting": "heuristically annotated",
+    "R@1": "3.13",
+    "R@5": "10.5",
+    "R@10": "16.32"
+   },
+   {
+    "where": "Table 4",
+    "dataset": "Rudder",
+    "split": "",
+    "direction": "text-to-video",
+    "setting": "multi-lingual trained using audio from all the 4 languages",
+    "R@1": "4.12",
+    "R@5": "17.49",
+    "R@10": "29.42"
+   },
+   {
+    "where": "Table 4",
+    "dataset": "Rudder",
+    "split": "",
+    "direction": "video-to-text",
+    "setting": "multi-lingual trained using audio from all the 4 languages",
+    "R@1": "5.97",
+    "R@5": "16.46",
+    "R@10": "26.95"
+   },
+   {
+    "where": "Table 8",
+    "dataset": "MSRVTT",
+    "split": "",
+    "direction": "text-to-video",
+    "setting": "using 1 caption",
+    "R@1": "6.2",
+    "R@5": "",
+    "R@10": "28.8"
+   },
+   {
+    "where": "Table 8",
+    "dataset": "MSRVTT",
+    "split": "",
+    "direction": "video-to-text",
+    "setting": "using 1 caption",
+    "R@1": "11.2",
+    "R@5": "",
+    "R@10": "43.4"
+   },
+   {
+    "where": "Table 9",
+    "dataset": "DiDeMo",
+    "split": "",
+    "direction": "text-to-video",
+    "setting": "",
+    "R@1": "3.6",
+    "R@5": "",
+    "R@10": "15.9"
+   },
+   {
+    "where": "Table 9",
+    "dataset": "DiDeMo",
+    "split": "",
+    "direction": "video-to-text",
+    "setting": "",
+    "R@1": "3.2",
+    "R@5": "",
+    "R@10": "14.9"
+   },
+   {
+    "where": "Table 10",
+    "dataset": "Charades-STA",
+    "split": "",
+    "direction": "text-to-video",
+    "setting": "",
+    "R@1": "",
+    "R@5": "",
+    "R@10": ""
+   },
+   {
+    "where": "Table 10",
+    "dataset": "Charades-STA",
+    "split": "",
+    "direction": "video-to-text",
+    "setting": "",
+    "R@1": "",
+    "R@5": "",
+    "R@10": ""
+   }
+  ]
+ },
+ "raw": {
+  "proposed_method": {
+   "name": "Partial Order Contrastive Loss",
+   "aliases": [
+    "partial-order loss",
+    "PO"
+   ]
+  },
+  "builds_on": [
+   {
+    "name": "triplet ranking losses",
+    "evidence": "A typical approach to learning joint video-text embeddings involves projecting the video and text inputs onto a common latent space such that semantically similar video-text pairs are in the same neighbourhood whereas dissimilar video-text pairs are pushed far apart. This projection is achieved by training video and text encoders using triplet ranking losses which operate on triplets of < anchor, positive, negative > samples (Chechik et al., 2010)."
+   },
+   {
+    "name": "bidirectional max-margin ranking loss",
+    "evidence": "The standard bidirectional max-margin ranking loss (Socher et al., 2014) can be written as:"
+   },
+   {
+    "name": "Optimal Transport based loss function",
+    "evidence": "In addition to subjecting the pairs of positive, negatives and partials to margin based ranking losses, we also test the efficacy of heuristic-based augmented supervision on Optimal Transport based loss function as proposed by (Xu et al., 2019)."
+   },
+   {
+    "name": "collaborative experts framework",
+    "evidence": "We adopt the state-of-the art collaborative experts (CE) framework from (Liu et al., 2019) as our base model."
+   }
+  ],
+  "compared_with": [
+   {
+    "name": "Triplet",
+    "where": "Table 2"
+   },
+   {
+    "name": "DW",
+    "where": "Table 2"
+   },
+   {
+    "name": "MM",
+    "where": "Table 2"
+   },
+   {
+    "name": "OT",
+    "where": "Table 2"
+   },
+   {
+    "name": "PO(M)",
+    "where": "Table 2"
+   },
+   {
+    "name": "S2VT",
+    "where": "Table 9"
+   },
+   {
+    "name": "FSE",
+    "where": "Table 9"
+   },
+   {
+    "name": "MM (Liu et al., 2019)",
+    "where": "Table 8"
+   },
+   {
+    "name": "HN",
+    "where": "Table 9"
+   }
+  ],
+  "components": [
+   {
+    "name": "pretrained word-level embeddings like GloVE and FastText",
+    "evidence": "In order to construct textual embeddings (denoted by g(t) ), the query sentences are converted into sequences of feature vectors using pretrained word-level embeddings like GloVE and FastText."
+   },
+   {
+    "name": "NetVLAD",
+    "evidence": "These word-level embeddings are aggregated using NetVLAD (Arandjelovic et al., 2016)."
+   },
+   {
+    "name": "text encoding architecture proposed in (Miech et al., 2019)",
+    "evidence": "We subject the output of the aggregation step to the text encoding architecture proposed in (Miech et al., 2019), which projects text features to different subspaces, one for each expert."
+   },
+   {
+    "name": "scene encoder",
+    "evidence": "We choose four pretrained models to serve as experts and derived features from the scene (Jaderberg et al., 2014; Carreira and Zisserman, 2017)..."
+   },
+   {
+    "name": "audio encoder",
+    "evidence": "...audio (VGG (Hershey et al., 2017))..."
+   },
+   {
+    "name": "objects encoder",
+    "evidence": "...objects (Xie et al., 2017; Hu et al., 2020)..."
+   },
+   {
+    "name": "action encoder",
+    "evidence": "...and action (Tran et al., 2018), that are subsequently fed into the video encoder as inputs."
+   }
+  ],
+  "results": [
+   {
+    "where": "Table 2",
+    "dataset": "Rudder",
+    "split": "",
+    "direction": "text-to-video",
+    "setting": "human annotated",
+    "R@1": 3.01,
+    "R@5": 10.7,
+    "R@10": 15.91
+   },
+   {
+    "where": "Table 2",
+    "dataset": "Rudder",
+    "split": "",
+    "direction": "text-to-video",
+    "setting": "heuristically annotated",
+    "R@1": 3.01,
+    "R@5": 10.7,
+    "R@10": 15.91
+   },
+   {
+    "where": "Table 2",
+    "dataset": "Rudder",
+    "split": "",
+    "direction": "video-to-text",
+    "setting": "human annotated",
+    "R@1": 3.13,
+    "R@5": 10.5,
+    "R@10": 16.32
+   },
+   {
+    "where": "Table 2",
+    "dataset": "Rudder",
+    "split": "",
+    "direction": "video-to-text",
+    "setting": "heuristically annotated",
+    "R@1": 3.13,
+    "R@5": 10.5,
+    "R@10": 16.32
+   },
+   {
+    "where": "Table 4",
+    "dataset": "Rudder",
+    "split": "",
+    "direction": "text-to-video",
+    "setting": "multi-lingual trained using audio from all the 4 languages",
+    "R@1": 4.12,
+    "R@5": 17.49,
+    "R@10": 29.42
+   },
+   {
+    "where": "Table 4",
+    "dataset": "Rudder",
+    "split": "",
+    "direction": "video-to-text",
+    "setting": "multi-lingual trained using audio from all the 4 languages",
+    "R@1": 5.97,
+    "R@5": 16.46,
+    "R@10": 26.95
+   },
+   {
+    "where": "Table 8",
+    "dataset": "MSRVTT",
+    "split": "",
+    "direction": "text-to-video",
+    "setting": "using 1 caption",
+    "R@1": 6.2,
+    "R@5": null,
+    "R@10": 28.8
+   },
+   {
+    "where": "Table 8",
+    "dataset": "MSRVTT",
+    "split": "",
+    "direction": "video-to-text",
+    "setting": "using 1 caption",
+    "R@1": 11.2,
+    "R@5": null,
+    "R@10": 43.4
+   },
+   {
+    "where": "Table 9",
+    "dataset": "DiDeMo",
+    "split": "",
+    "direction": "text-to-video",
+    "setting": "",
+    "R@1": 3.6,
+    "R@5": null,
+    "R@10": 15.9
+   },
+   {
+    "where": "Table 9",
+    "dataset": "DiDeMo",
+    "split": "",
+    "direction": "video-to-text",
+    "setting": "",
+    "R@1": 3.2,
+    "R@5": null,
+    "R@10": 14.9
+   },
+   {
+    "where": "Table 10",
+    "dataset": "Charades-STA",
+    "split": "",
+    "direction": "text-to-video",
+    "setting": "",
+    "R@1": null,
+    "R@5": null,
+    "R@10": null
+   },
+   {
+    "where": "Table 10",
+    "dataset": "Charades-STA",
+    "split": "",
+    "direction": "video-to-text",
+    "setting": "",
+    "R@1": null,
+    "R@5": null,
+    "R@10": null
+   }
+  ]
+ },
+ "blanked": [],
+ "bib_entries": 13,
+ "retries": 0,
+ "output_tokens": 2060
+}

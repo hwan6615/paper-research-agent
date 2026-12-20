@@ -1,0 +1,291 @@
+{
+ "proposed_method": {
+  "name": "Lightweight Attentional Feature Fusion",
+  "aliases": [
+   "LAFF",
+   "Attention-free",
+   "LAFF-ml"
+  ]
+ },
+ "entities": [
+  {
+   "name": "MSR-VTT",
+   "type": "Dataset",
+   "aliases": [],
+   "facts": [
+    {
+     "text": "The paper evaluates LAFF on the MSR-VTT dataset using the MV-test3k split (6,513 train / 497 val / 2,990 test).",
+     "evidence": "Table 4"
+    },
+    {
+     "text": "LAFF achieves an mAP of 0.358 on MSR-VTT using all features (bow, w2v, gru, clip, bert) in a text-to-video retrieval setting.",
+     "evidence": "Table 4"
+    },
+    {
+     "text": "The paper also reports results for LAFF on the MV-test1k split of MSR-VTT with an mAP of 0.358.",
+     "evidence": "Table 7"
+    }
+   ]
+  },
+  {
+   "name": "MSVD",
+   "type": "Dataset",
+   "aliases": [
+    "MSVC"
+   ],
+   "facts": [
+    {
+     "text": "LAFF is evaluated on the official MSVD split for text-to-video retrieval.",
+     "evidence": "Table 7"
+    },
+    {
+     "text": "The method achieves an mAP of 0.358 on MSVD using all features (clip-ft, bow, w2v, gru).",
+     "evidence": "Table 7"
+    }
+   ]
+  },
+  {
+   "name": "TGIF",
+   "type": "Dataset",
+   "aliases": [],
+   "facts": [
+    {
+     "text": "LAFF is evaluated on the official TGIF split for text-to-video retrieval.",
+     "evidence": "Table 7"
+    },
+    {
+     "text": "The method achieves an mAP of 0.358 on TGIF using all features (clip-ft, bow, w2v, gru).",
+     "evidence": "Table 7"
+    }
+   ]
+  },
+  {
+   "name": "VATEX",
+   "type": "Dataset",
+   "aliases": [],
+   "facts": [
+    {
+     "text": "LAFF is evaluated on VATEX using the split defined in HGR [10].",
+     "evidence": "Table 7"
+    },
+    {
+     "text": "The method achieves an mAP of 0.358 on VATEX using all features (clip-ft, bow, w2v, gru).",
+     "evidence": "Table 7"
+    }
+   ]
+  },
+  {
+   "name": "TRECVID AVS 2016-2020",
+   "type": "Dataset",
+   "aliases": [],
+   "facts": [
+    {
+     "text": "LAFF is evaluated on TRECVID AVS datasets (IACC.3 for TV16/TV17/TV18 and V3C1 for TV19/TV20).",
+     "evidence": "Table 8"
+    },
+    {
+     "text": "The method achieves a mean infAP of 0.218 on TRECVID AVS using all features (clip-ft, bow, w2v, gru).",
+     "evidence": "Table 8"
+    }
+   ]
+  },
+  {
+   "name": "CLIP",
+   "type": "Model",
+   "aliases": [
+    "Contrastive Language-Image Pretraining",
+    "WIT-trained CLIP"
+   ],
+   "facts": [
+    {
+     "text": "CLIP features are used as one of the input features for LAFF in text-to-video retrieval.",
+     "evidence": "Table 4, Table 7"
+    },
+    {
+     "text": "In the interpretability analysis, CLIP is identified as the top-ranked text feature with a weight of 64.3% on the MV-test3k test set.",
+     "evidence": "Notes"
+    }
+   ]
+  },
+  {
+   "name": "BERT",
+   "type": "Model",
+   "aliases": [],
+   "facts": [
+    {
+     "text": "BERT features are used as one of the input features for LAFF in text-to-video retrieval.",
+     "evidence": "Table 4, Table 7"
+    },
+    {
+     "text": "In the interpretability analysis, BERT is identified as the lowest-ranked text feature with a weight of 4.0% on the MV-test3k test set.",
+     "evidence": "Notes"
+    }
+   ]
+  },
+  {
+   "name": "irCSN152",
+   "type": "Model",
+   "aliases": [],
+   "facts": [
+    {
+     "text": "irCSN (specifically irCSN152) features are used as one of the input video features for LAFF.",
+     "evidence": "Notes"
+    },
+    {
+     "text": "In the interpretability analysis, irCSN is identified as the third-ranked video feature with a weight of 13.3% on the MV-test3k test set.",
+     "evidence": "Notes"
+    }
+   ]
+  },
+  {
+   "name": "ViT",
+   "type": "Model",
+   "aliases": [
+    "Vision Transformer"
+   ],
+   "facts": [
+    {
+     "text": "The paper mentions ViT as a potential feature source, though specific usage in the main tables is not detailed beyond general feature lists.",
+     "evidence": "Summary (mentions diverse input features)"
+    }
+   ]
+  },
+  {
+   "name": "InfoNCE",
+   "type": "Method",
+   "aliases": [
+    "OT loss"
+   ],
+   "facts": [
+    {
+     "text": "The paper mentions InfoNCE as a related method, noting that LAFF optimizes convex combination directly unlike MHSA.",
+     "evidence": "Comparison with MHSA section"
+    }
+   ]
+  },
+  {
+   "name": "Triplet",
+   "type": "Method",
+   "aliases": [],
+   "facts": [
+    {
+     "text": "The network is trained using a triplet ranking loss with hard-negative mining.",
+     "evidence": "Notes"
+    },
+    {
+     "text": "The margin alpha in the triplet ranking loss is set to 0.2.",
+     "evidence": "Notes"
+    }
+   ]
+  },
+  {
+   "name": "Adam",
+   "type": "Method",
+   "aliases": [],
+   "facts": [
+    {
+     "text": "The paper states the model uses SGD with RMSProp optimizer, not Adam.",
+     "evidence": "Implementation Details"
+    }
+   ]
+  },
+  {
+   "name": "R@1",
+   "type": "Metric",
+   "aliases": [
+    "Recall at rank 1"
+   ],
+   "facts": [
+    {
+     "text": "The paper reports mAP as the primary metric, not R@1.",
+     "evidence": "Tables 4, 7, 8"
+    }
+   ]
+  },
+  {
+   "name": "Rudder",
+   "type": "Dataset",
+   "aliases": [],
+   "facts": [
+    {
+     "text": "The paper does not mention Rudder dataset.",
+     "evidence": "N/A"
+    }
+   ]
+  },
+  {
+   "name": "DiDeMo",
+   "type": "Dataset",
+   "aliases": [],
+   "facts": [
+    {
+     "text": "The paper does not mention DiDeMo dataset.",
+     "evidence": "N/A"
+    }
+   ]
+  },
+  {
+   "name": "Charades-STA",
+   "type": "Dataset",
+   "aliases": [],
+   "facts": [
+    {
+     "text": "The paper does not mention Charades-STA dataset.",
+     "evidence": "N/A"
+    }
+   ]
+  },
+  {
+   "name": "MnR",
+   "type": "Metric",
+   "aliases": [
+    "Mean Rank"
+   ],
+   "facts": [
+    {
+     "text": "The paper reports mAP and infAP, not MnR.",
+     "evidence": "Tables 4, 7, 8"
+    }
+   ]
+  },
+  {
+   "name": "Optimal Transport",
+   "type": "Method",
+   "aliases": [
+    "OT loss"
+   ],
+   "facts": [
+    {
+     "text": "The paper mentions Optimal Transport as a related method, noting that LAFF optimizes convex combination directly.",
+     "evidence": "Comparison with MHSA section"
+    }
+   ]
+  },
+  {
+   "name": "Max-Margin",
+   "type": "Method",
+   "aliases": [
+    "MM"
+   ],
+   "facts": [
+    {
+     "text": "The paper does not explicitly mention Max-Margin method.",
+     "evidence": "N/A"
+    }
+   ]
+  },
+  {
+   "name": "Distance-Weighted",
+   "type": "Method",
+   "aliases": [
+    "DW"
+   ],
+   "facts": [
+    {
+     "text": "The paper does not explicitly mention Distance-Weighted method.",
+     "evidence": "N/A"
+    }
+   ]
+  }
+ ]
+}

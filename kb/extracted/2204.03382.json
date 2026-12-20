@@ -1,0 +1,732 @@
+{
+ "data": {
+  "proposed_method": {
+   "name": "Hierarchical Cross-Modal Interaction",
+   "aliases": [
+    "HCMI"
+   ]
+  },
+  "builds_on": [
+   {
+    "name": "CLIP",
+    "evidence": "To utilize large-scale pre-training knowledge, HCMI leverages CLIP as initial visual and text encoders, similar to [25, 34].",
+    "cites": [
+     "25"
+    ],
+    "title": null
+   },
+   {
+    "name": "CLIP4Clip",
+    "evidence": "Also based on the pre-trained CLIP model, CAMoE [6] proposes a multi-stream Corpus Alignment network with single gate Mixture-of-Experts (CAMoE) and a novel Dual Softmax Loss (DSL) to further improve the retrieval performance.",
+    "cites": [
+     "25"
+    ],
+    "title": null
+   },
+   {
+    "name": "DCR",
+    "evidence": "Different from learning global video representations and sentence embeddings, DCR [34] proves that the token-wise interaction between frames and words reveals more fine-grained cross-modal knowledge.",
+    "cites": [
+     "34"
+    ],
+    "title": null
+   }
+  ],
+  "compared_with": [
+   {
+    "name": "HERO",
+    "where": "Table 2",
+    "cites": [
+     "20"
+    ],
+    "title": null
+   },
+   {
+    "name": "UniVL",
+    "where": "Table 2",
+    "cites": [
+     "24"
+    ],
+    "title": null
+   },
+   {
+    "name": "ClipBERT",
+    "where": "Table 2",
+    "cites": [
+     "18"
+    ],
+    "title": null
+   },
+   {
+    "name": "MDMMT",
+    "where": "Table 2",
+    "cites": [
+     "9"
+    ],
+    "title": null
+   },
+   {
+    "name": "SUPPORT",
+    "where": "Table 2",
+    "cites": [
+     "28"
+    ],
+    "title": null
+   },
+   {
+    "name": "FROZEN",
+    "where": "Table 2",
+    "cites": [
+     "3"
+    ],
+    "title": null
+   },
+   {
+    "name": "CLIP4Clip",
+    "where": "Table 2",
+    "cites": [
+     "25"
+    ],
+    "title": null
+   },
+   {
+    "name": "CLIP2Video",
+    "where": "Table 2",
+    "cites": [
+     "10"
+    ],
+    "title": null
+   },
+   {
+    "name": "CAMoE",
+    "where": "Table 2",
+    "cites": [
+     "6"
+    ],
+    "title": null
+   },
+   {
+    "name": "CLIP2TV",
+    "where": "Table 2",
+    "cites": [],
+    "title": null
+   },
+   {
+    "name": "MDMMT-2",
+    "where": "Table 2",
+    "cites": [
+     "17"
+    ],
+    "title": null
+   },
+   {
+    "name": "DCR",
+    "where": "Table 2",
+    "cites": [
+     "34"
+    ],
+    "title": null
+   },
+   {
+    "name": "CE",
+    "where": "Table 3",
+    "cites": [
+     "23"
+    ],
+    "title": null
+   },
+   {
+    "name": "HERO",
+    "where": "Table 3",
+    "cites": [
+     "20"
+    ],
+    "title": null
+   },
+   {
+    "name": "UniVL",
+    "where": "Table 3",
+    "cites": [
+     "24"
+    ],
+    "title": null
+   },
+   {
+    "name": "ClipBERT",
+    "where": "Table 3",
+    "cites": [
+     "18"
+    ],
+    "title": null
+   },
+   {
+    "name": "MDMMT",
+    "where": "Table 3",
+    "cites": [
+     "9"
+    ],
+    "title": null
+   },
+   {
+    "name": "SUPPORT",
+    "where": "Table 3",
+    "cites": [
+     "28"
+    ],
+    "title": null
+   },
+   {
+    "name": "FROZEN",
+    "where": "Table 3",
+    "cites": [
+     "3"
+    ],
+    "title": null
+   },
+   {
+    "name": "CLIP4Clip",
+    "where": "Table 3",
+    "cites": [
+     "25"
+    ],
+    "title": null
+   },
+   {
+    "name": "CAMoE",
+    "where": "Table 3",
+    "cites": [
+     "6"
+    ],
+    "title": null
+   },
+   {
+    "name": "MDMMT-2",
+    "where": "Table 3",
+    "cites": [
+     "17"
+    ],
+    "title": null
+   },
+   {
+    "name": "DCR",
+    "where": "Table 3",
+    "cites": [
+     "34"
+    ],
+    "title": null
+   },
+   {
+    "name": "CE",
+    "where": "Table 4",
+    "cites": [
+     "23"
+    ],
+    "title": null
+   },
+   {
+    "name": "CLIP4Clip",
+    "where": "Table 4",
+    "cites": [
+     "25"
+    ],
+    "title": null
+   },
+   {
+    "name": "CAMoE",
+    "where": "Table 4",
+    "cites": [
+     "6"
+    ],
+    "title": null
+   },
+   {
+    "name": "MDMMT-2",
+    "where": "Table 4",
+    "cites": [
+     "17"
+    ],
+    "title": null
+   },
+   {
+    "name": "DCR",
+    "where": "Table 4",
+    "cites": [
+     "34"
+    ],
+    "title": null
+   },
+   {
+    "name": "CE",
+    "where": "Table 5",
+    "cites": [
+     "23"
+    ],
+    "title": null
+   },
+   {
+    "name": "ClipBERT",
+    "where": "Table 5",
+    "cites": [
+     "18"
+    ],
+    "title": null
+   },
+   {
+    "name": "FROZEN",
+    "where": "Table 5",
+    "cites": [
+     "3"
+    ],
+    "title": null
+   },
+   {
+    "name": "CLIP4Clip",
+    "where": "Table 5",
+    "cites": [
+     "25"
+    ],
+    "title": null
+   },
+   {
+    "name": "DCR",
+    "where": "Table 5",
+    "cites": [
+     "34"
+    ],
+    "title": null
+   },
+   {
+    "name": "CE",
+    "where": "Table 6",
+    "cites": [
+     "23"
+    ],
+    "title": null
+   },
+   {
+    "name": "SUPPORT",
+    "where": "Table 6",
+    "cites": [
+     "28"
+    ],
+    "title": null
+   },
+   {
+    "name": "CLIP4Clip",
+    "where": "Table 6",
+    "cites": [
+     "25"
+    ],
+    "title": null
+   },
+   {
+    "name": "DCR",
+    "where": "Table 6",
+    "cites": [
+     "34"
+    ],
+    "title": null
+   }
+  ],
+  "components": [
+   {
+    "name": "CLIP (ViT-B/16)",
+    "evidence": "The basic visual and text encoders adopt the pre-trained weights in CLIP [30], which include ViT-B/16 and ViT-L/14 architectures [8]."
+   },
+   {
+    "name": "CLIP (ViT-L/14)",
+    "evidence": "The basic visual and text encoders adopt the pre-trained weights in CLIP [30], which include ViT-B/16 and ViT-L/14 architectures [8]."
+   }
+  ],
+  "results": [
+   {
+    "where": "Table 2",
+    "dataset": "MSR-VTT",
+    "split": "standard full split",
+    "direction": "text-to-video",
+    "setting": "Ours+B/16+DSL",
+    "R@1": "55",
+    "R@5": "80.4",
+    "R@10": "86.8"
+   },
+   {
+    "where": "Table 2",
+    "dataset": "MSR-VTT",
+    "split": "standard full split",
+    "direction": "video-to-text",
+    "setting": "Ours+B/16+DSL",
+    "R@1": "55.5",
+    "R@5": "78.4",
+    "R@10": "85.8"
+   },
+   {
+    "where": "Table 3",
+    "dataset": "MSVD",
+    "split": "standard split",
+    "direction": "text-to-video",
+    "setting": "Ours+L/14+DSL",
+    "R@1": "58.2",
+    "R@5": "83.5",
+    "R@10": "90.1"
+   },
+   {
+    "where": "Table 3",
+    "dataset": "MSVD",
+    "split": "standard split",
+    "direction": "video-to-text",
+    "setting": "Ours+L/14+DSL",
+    "R@1": "69.1",
+    "R@5": "91.5",
+    "R@10": "95"
+   },
+   {
+    "where": "Table 4",
+    "dataset": "LSMDC",
+    "split": "standard split",
+    "direction": "text-to-video",
+    "setting": "Ours+L/14+DSL",
+    "R@1": "29.7",
+    "R@5": "46.4",
+    "R@10": "55.4"
+   },
+   {
+    "where": "Table 4",
+    "dataset": "LSMDC",
+    "split": "standard split",
+    "direction": "video-to-text",
+    "setting": "Ours+L/14+DSL",
+    "R@1": "30.1",
+    "R@5": "47.5",
+    "R@10": "55.7"
+   },
+   {
+    "where": "Table 5",
+    "dataset": "DiDemo",
+    "split": "standard split",
+    "direction": "text-to-video",
+    "setting": "Ours+B/16+DSL",
+    "R@1": "52.1",
+    "R@5": "78.2",
+    "R@10": "85.7"
+   },
+   {
+    "where": "Table 5",
+    "dataset": "DiDemo",
+    "split": "standard split",
+    "direction": "video-to-text",
+    "setting": "Ours+B/16+DSL",
+    "R@1": "54.8",
+    "R@5": "79.9",
+    "R@10": "87.2"
+   },
+   {
+    "where": "Table 6",
+    "dataset": "ActivityNet",
+    "split": "standard split",
+    "direction": "text-to-video",
+    "setting": "Ours+B/16+DSL",
+    "R@1": "57.3",
+    "R@5": "84.8",
+    "R@10": "93.1"
+   },
+   {
+    "where": "Table 6",
+    "dataset": "ActivityNet",
+    "split": "standard split",
+    "direction": "video-to-text",
+    "setting": "Ours+B/16+DSL",
+    "R@1": "57.7",
+    "R@5": "85.7",
+    "R@10": "93.9"
+   }
+  ]
+ },
+ "raw": {
+  "proposed_method": {
+   "name": "Hierarchical Cross-Modal Interaction",
+   "aliases": [
+    "HCMI"
+   ]
+  },
+  "builds_on": [
+   {
+    "name": "CLIP",
+    "evidence": "To utilize large-scale pre-training knowledge, HCMI leverages CLIP as initial visual and text encoders, similar to [25, 34]."
+   },
+   {
+    "name": "CLIP4Clip",
+    "evidence": "Also based on the pre-trained CLIP model, CAMoE [6] proposes a multi-stream Corpus Alignment network with single gate Mixture-of-Experts (CAMoE) and a novel Dual Softmax Loss (DSL) to further improve the retrieval performance."
+   },
+   {
+    "name": "DCR",
+    "evidence": "Different from learning global video representations and sentence embeddings, DCR [34] proves that the token-wise interaction between frames and words reveals more fine-grained cross-modal knowledge."
+   }
+  ],
+  "compared_with": [
+   {
+    "name": "HERO",
+    "where": "Table 2"
+   },
+   {
+    "name": "UniVL",
+    "where": "Table 2"
+   },
+   {
+    "name": "ClipBERT",
+    "where": "Table 2"
+   },
+   {
+    "name": "MDMMT",
+    "where": "Table 2"
+   },
+   {
+    "name": "SUPPORT",
+    "where": "Table 2"
+   },
+   {
+    "name": "FROZEN",
+    "where": "Table 2"
+   },
+   {
+    "name": "CLIP4Clip",
+    "where": "Table 2"
+   },
+   {
+    "name": "CLIP2Video",
+    "where": "Table 2"
+   },
+   {
+    "name": "CAMoE",
+    "where": "Table 2"
+   },
+   {
+    "name": "CLIP2TV",
+    "where": "Table 2"
+   },
+   {
+    "name": "MDMMT-2",
+    "where": "Table 2"
+   },
+   {
+    "name": "DCR",
+    "where": "Table 2"
+   },
+   {
+    "name": "CE",
+    "where": "Table 3"
+   },
+   {
+    "name": "HERO",
+    "where": "Table 3"
+   },
+   {
+    "name": "UniVL",
+    "where": "Table 3"
+   },
+   {
+    "name": "ClipBERT",
+    "where": "Table 3"
+   },
+   {
+    "name": "MDMMT",
+    "where": "Table 3"
+   },
+   {
+    "name": "SUPPORT",
+    "where": "Table 3"
+   },
+   {
+    "name": "FROZEN",
+    "where": "Table 3"
+   },
+   {
+    "name": "CLIP4Clip",
+    "where": "Table 3"
+   },
+   {
+    "name": "CAMoE",
+    "where": "Table 3"
+   },
+   {
+    "name": "MDMMT-2",
+    "where": "Table 3"
+   },
+   {
+    "name": "DCR",
+    "where": "Table 3"
+   },
+   {
+    "name": "CE",
+    "where": "Table 4"
+   },
+   {
+    "name": "CLIP4Clip",
+    "where": "Table 4"
+   },
+   {
+    "name": "CAMoE",
+    "where": "Table 4"
+   },
+   {
+    "name": "MDMMT-2",
+    "where": "Table 4"
+   },
+   {
+    "name": "DCR",
+    "where": "Table 4"
+   },
+   {
+    "name": "CE",
+    "where": "Table 5"
+   },
+   {
+    "name": "ClipBERT",
+    "where": "Table 5"
+   },
+   {
+    "name": "FROZEN",
+    "where": "Table 5"
+   },
+   {
+    "name": "CLIP4Clip",
+    "where": "Table 5"
+   },
+   {
+    "name": "DCR",
+    "where": "Table 5"
+   },
+   {
+    "name": "CE",
+    "where": "Table 6"
+   },
+   {
+    "name": "SUPPORT",
+    "where": "Table 6"
+   },
+   {
+    "name": "CLIP4Clip",
+    "where": "Table 6"
+   },
+   {
+    "name": "DCR",
+    "where": "Table 6"
+   }
+  ],
+  "components": [
+   {
+    "name": "CLIP (ViT-B/16)",
+    "evidence": "The basic visual and text encoders adopt the pre-trained weights in CLIP [30], which include ViT-B/16 and ViT-L/14 architectures [8]."
+   },
+   {
+    "name": "CLIP (ViT-L/14)",
+    "evidence": "The basic visual and text encoders adopt the pre-trained weights in CLIP [30], which include ViT-B/16 and ViT-L/14 architectures [8]."
+   }
+  ],
+  "results": [
+   {
+    "where": "Table 2",
+    "dataset": "MSR-VTT",
+    "split": "standard full split",
+    "direction": "text-to-video",
+    "setting": "Ours+B/16+DSL",
+    "R@1": 55.0,
+    "R@5": 80.4,
+    "R@10": 86.8
+   },
+   {
+    "where": "Table 2",
+    "dataset": "MSR-VTT",
+    "split": "standard full split",
+    "direction": "video-to-text",
+    "setting": "Ours+B/16+DSL",
+    "R@1": 55.5,
+    "R@5": 78.4,
+    "R@10": 85.8
+   },
+   {
+    "where": "Table 3",
+    "dataset": "MSVD",
+    "split": "standard split",
+    "direction": "text-to-video",
+    "setting": "Ours+L/14+DSL",
+    "R@1": 58.2,
+    "R@5": 83.5,
+    "R@10": 90.1
+   },
+   {
+    "where": "Table 3",
+    "dataset": "MSVD",
+    "split": "standard split",
+    "direction": "video-to-text",
+    "setting": "Ours+L/14+DSL",
+    "R@1": 69.1,
+    "R@5": 91.5,
+    "R@10": 95.0
+   },
+   {
+    "where": "Table 4",
+    "dataset": "LSMDC",
+    "split": "standard split",
+    "direction": "text-to-video",
+    "setting": "Ours+L/14+DSL",
+    "R@1": 29.7,
+    "R@5": 46.4,
+    "R@10": 55.4
+   },
+   {
+    "where": "Table 4",
+    "dataset": "LSMDC",
+    "split": "standard split",
+    "direction": "video-to-text",
+    "setting": "Ours+L/14+DSL",
+    "R@1": 30.1,
+    "R@5": 47.5,
+    "R@10": 55.7
+   },
+   {
+    "where": "Table 5",
+    "dataset": "DiDemo",
+    "split": "standard split",
+    "direction": "text-to-video",
+    "setting": "Ours+B/16+DSL",
+    "R@1": 52.1,
+    "R@5": 78.2,
+    "R@10": 85.7
+   },
+   {
+    "where": "Table 5",
+    "dataset": "DiDemo",
+    "split": "standard split",
+    "direction": "video-to-text",
+    "setting": "Ours+B/16+DSL",
+    "R@1": 54.8,
+    "R@5": 79.9,
+    "R@10": 87.2
+   },
+   {
+    "where": "Table 6",
+    "dataset": "ActivityNet",
+    "split": "standard split",
+    "direction": "text-to-video",
+    "setting": "Ours+B/16+DSL",
+    "R@1": 57.3,
+    "R@5": 84.8,
+    "R@10": 93.1
+   },
+   {
+    "where": "Table 6",
+    "dataset": "ActivityNet",
+    "split": "standard split",
+    "direction": "video-to-text",
+    "setting": "Ours+B/16+DSL",
+    "R@1": 57.7,
+    "R@5": 85.7,
+    "R@10": 93.9
+   }
+  ]
+ },
+ "blanked": [],
+ "bib_entries": 0,
+ "retries": 0,
+ "output_tokens": 1685
+}

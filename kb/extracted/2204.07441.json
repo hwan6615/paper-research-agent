@@ -1,0 +1,690 @@
+{
+ "data": {
+  "proposed_method": {
+   "name": "COTS",
+   "aliases": [
+    "COllaborative Two-Stream vision-language pre-training model"
+   ]
+  },
+  "builds_on": [
+   {
+    "name": "MoCo",
+    "evidence": "which is inspired by the single-modal MoCo [15]",
+    "cites": [
+     "15"
+    ],
+    "title": "Momentum contrast for unsupervised visual representation learning"
+   },
+   {
+    "name": "BEIT",
+    "evidence": "inspired by the vision Transformer BEIT [4]",
+    "cites": [
+     "4"
+    ],
+    "title": "BEiT: BERT pre-training of image transformers"
+   },
+   {
+    "name": "BERT",
+    "evidence": "BERT [10] is adopted for the text encoder.",
+    "cites": [
+     "10"
+    ],
+    "title": "BERT: Pre-training of deep bidirectional transformers for language understanding"
+   },
+   {
+    "name": "ViT",
+    "evidence": "variational autoencoder [21] is imposed on the visual encoder (e.g., ViT [11])",
+    "cites": [
+     "11"
+    ],
+    "title": "An image is worth 16x16 words: Transformers for image recognition at scale"
+   }
+  ],
+  "compared_with": [
+   {
+    "name": "ViLBERT-Base",
+    "where": "Table 1",
+    "cites": [
+     "31"
+    ],
+    "title": "ViLBERT: Pretraining task-agnostic visiolinguistic representations for vision-and-language tasks"
+   },
+   {
+    "name": "Pixel-BERT-R50",
+    "where": "Table 1",
+    "cites": [
+     "16"
+    ],
+    "title": "Pixel-BERT: Aligning image pixels with text by deep multi-modal transformers"
+   },
+   {
+    "name": "Pixel-BERT-X152",
+    "where": "Table 1",
+    "cites": [
+     "16"
+    ],
+    "title": "Pixel-BERT: Aligning image pixels with text by deep multi-modal transformers"
+   },
+   {
+    "name": "Unicoder-VL",
+    "where": "Table 1",
+    "cites": [
+     "26"
+    ],
+    "title": "Unicoder-VL: A universal encoder for vision and language by cross-modal pre-training"
+   },
+   {
+    "name": "UNITER-Base",
+    "where": "Table 1",
+    "cites": [
+     "9"
+    ],
+    "title": "UNITER: Universal image-text representation learning"
+   },
+   {
+    "name": "ERNIE-ViL-base",
+    "where": "Table 1",
+    "cites": [
+     "50"
+    ],
+    "title": "Ernie-vil: Knowledge enhanced vision-language representations through scene graphs"
+   },
+   {
+    "name": "VILLA-Base",
+    "where": "Table 1",
+    "cites": [
+     "14"
+    ],
+    "title": "Large-scale adversarial training for vision-and-language representation learning"
+   },
+   {
+    "name": "OSCAR-Base",
+    "where": "Table 1",
+    "cites": [
+     "28"
+    ],
+    "title": "Oscar: Object-semantics aligned pre-training for vision-language tasks"
+   },
+   {
+    "name": "ViLT",
+    "where": "Table 1",
+    "cites": [
+     "19"
+    ],
+    "title": "ViLT: Vision-and-language transformer without convolution or region supervision"
+   },
+   {
+    "name": "VinVL-Base",
+    "where": "Table 1",
+    "cites": [
+     "52"
+    ],
+    "title": "VinVL: Revisiting visual representations in vision-language models"
+   },
+   {
+    "name": "VSE",
+    "where": "Table 1",
+    "cites": [
+     "8"
+    ],
+    "title": "Learning the best pooling strategy for visual semantic embedding"
+   },
+   {
+    "name": "COOKIE",
+    "where": "Table 1",
+    "cites": [
+     "45"
+    ],
+    "title": "COOKIE: Contrastive cross-modal knowledge sharing pre-training for vision-language representation"
+   },
+   {
+    "name": "Frozen in time",
+    "where": "Table 1",
+    "cites": [
+     "3"
+    ],
+    "title": "Frozen in time: A joint video and image encoder for end-to-end retrieval"
+   },
+   {
+    "name": "LightningDOT",
+    "where": "Table 1",
+    "cites": [
+     "42"
+    ],
+    "title": "LightningDOT: Pre-training visual-semantic embeddings for real-time image-text retrieval"
+   },
+   {
+    "name": "ViLT",
+    "where": "Table 2",
+    "cites": [
+     "19"
+    ],
+    "title": "ViLT: Vision-and-language transformer without convolution or region supervision"
+   },
+   {
+    "name": "CLIP",
+    "where": "Table 2",
+    "cites": [
+     "37"
+    ],
+    "title": "Learning transferable visual models from natural language supervision"
+   },
+   {
+    "name": "ALIGN",
+    "where": "Table 2",
+    "cites": [
+     "18"
+    ],
+    "title": "Scaling up visual and vision-language representation learning with noisy text supervision"
+   },
+   {
+    "name": "JSFusion",
+    "where": "Table 4",
+    "cites": [
+     "51"
+    ],
+    "title": "A joint sequence fusion model for video question answering and retrieval"
+   },
+   {
+    "name": "HT MIL-NCE",
+    "where": "Table 4",
+    "cites": [
+     "33"
+    ],
+    "title": "HowTo100M: Learning a text-video embedding by watching hundred million narrated video clips"
+   },
+   {
+    "name": "ActBERT",
+    "where": "Table 4",
+    "cites": [
+     "53"
+    ],
+    "title": "ActBERT: Learning global-local video-text representations"
+   },
+   {
+    "name": "HERO",
+    "where": "Table 4",
+    "cites": [
+     "27"
+    ],
+    "title": "HERO: Hierarchical encoder for video+ language omni-representation pre-training"
+   },
+   {
+    "name": "VidTranslate",
+    "where": "Table 4",
+    "cites": [
+     "23"
+    ],
+    "title": "Video understanding as machine translation"
+   },
+   {
+    "name": "NoiseEstimation",
+    "where": "Table 4",
+    "cites": [],
+    "title": null
+   },
+   {
+    "name": "UniVL",
+    "where": "Table 4",
+    "cites": [],
+    "title": null
+   },
+   {
+    "name": "ClipBERT",
+    "where": "Table 4",
+    "cites": [
+     "25"
+    ],
+    "title": "Less is more: ClipBERT for video-and-language learning via sparse sampling"
+   },
+   {
+    "name": "TACo",
+    "where": "Table 4",
+    "cites": [],
+    "title": null
+   },
+   {
+    "name": "AVLnet",
+    "where": "Table 4",
+    "cites": [],
+    "title": null
+   },
+   {
+    "name": "MMT",
+    "where": "Table 4",
+    "cites": [],
+    "title": null
+   },
+   {
+    "name": "Support Set",
+    "where": "Table 4",
+    "cites": [],
+    "title": null
+   },
+   {
+    "name": "Frozen in Time",
+    "where": "Table 4",
+    "cites": [
+     "3"
+    ],
+    "title": "Frozen in time: A joint video and image encoder for end-to-end retrieval"
+   }
+  ],
+  "components": [
+   {
+    "name": "BERT-base",
+    "evidence": "we follow [42] and adopt a BERT-base [10] model as our text encoder"
+   },
+   {
+    "name": "ViT-B/16",
+    "evidence": "we use ViT-B/16 [11] as our image encoder"
+   }
+  ],
+  "results": [
+   {
+    "where": "Table 1",
+    "dataset": "Flickr30K (1K)",
+    "split": "",
+    "direction": "image-to-text retrieval",
+    "setting": "COTS (ours) with 5.3M PT Pairs",
+    "R@1": "66.9",
+    "R@5": "88.8",
+    "R@10": "94"
+   },
+   {
+    "where": "Table 1",
+    "dataset": "Flickr30K (1K)",
+    "split": "",
+    "direction": "text-to-image retrieval",
+    "setting": "COTS (ours) with 5.3M PT Pairs",
+    "R@1": "50.5",
+    "R@5": "77.6",
+    "R@10": "86.1"
+   },
+   {
+    "where": "Table 1",
+    "dataset": "MSCOCO (5K)",
+    "split": "",
+    "direction": "image-to-text retrieval",
+    "setting": "COTS (ours) with 5.3M PT Pairs",
+    "R@1": "75.2",
+    "R@5": "93.6",
+    "R@10": "96.5"
+   },
+   {
+    "where": "Table 1",
+    "dataset": "MSCOCO (5K)",
+    "split": "",
+    "direction": "text-to-image retrieval",
+    "setting": "COTS (ours) with 5.3M PT Pairs",
+    "R@1": "66.9",
+    "R@5": "88.8",
+    "R@10": "94"
+   },
+   {
+    "where": "Table 1",
+    "dataset": "MSCOCO (5K)",
+    "split": "",
+    "direction": "image-to-text retrieval",
+    "setting": "COTS (ours) with 15.3M PT Pairs",
+    "R@1": "76.5",
+    "R@5": "93.9",
+    "R@10": "96.6"
+   },
+   {
+    "where": "Table 1",
+    "dataset": "MSCOCO (5K)",
+    "split": "",
+    "direction": "text-to-image retrieval",
+    "setting": "COTS (ours) with 15.3M PT Pairs",
+    "R@1": "69",
+    "R@5": "90.4",
+    "R@10": "94.9"
+   },
+   {
+    "where": "Table 1",
+    "dataset": "MSCOCO (5K)",
+    "split": "",
+    "direction": "image-to-text retrieval",
+    "setting": "COTS† (ours) with 15.3M PT Pairs (Ensemble)",
+    "R@1": "78.3",
+    "R@5": "94.9",
+    "R@10": "97.2"
+   },
+   {
+    "where": "Table 1",
+    "dataset": "MSCOCO (5K)",
+    "split": "",
+    "direction": "text-to-image retrieval",
+    "setting": "COTS† (ours) with 15.3M PT Pairs (Ensemble)",
+    "R@1": "70.6",
+    "R@5": "91",
+    "R@10": "95.3"
+   },
+   {
+    "where": "Table 4",
+    "dataset": "MSR-VTT",
+    "split": "7K split",
+    "direction": "text-to-video retrieval",
+    "setting": "COTS (ours) with 5.3M PT Pairs",
+    "R@1": "29",
+    "R@5": "57",
+    "R@10": "67.7"
+   },
+   {
+    "where": "Table 4",
+    "dataset": "MSR-VTT",
+    "split": "7K split",
+    "direction": "text-to-video retrieval",
+    "setting": "COTS (ours) with 15.3M PT Pairs",
+    "R@1": "32.1",
+    "R@5": "60.8",
+    "R@10": "70.2"
+   },
+   {
+    "where": "Table 4",
+    "dataset": "MSR-VTT",
+    "split": "1KA split",
+    "direction": "text-to-video retrieval",
+    "setting": "COTS (ours) with 5.3M PT Pairs",
+    "R@1": "33.1",
+    "R@5": "61.3",
+    "R@10": "72.8"
+   },
+   {
+    "where": "Table 4",
+    "dataset": "MSR-VTT",
+    "split": "1KA split",
+    "direction": "text-to-video retrieval",
+    "setting": "COTS (ours) with 15.3M PT Pairs",
+    "R@1": "36.8",
+    "R@5": "63.8",
+    "R@10": "73.2"
+   }
+  ]
+ },
+ "raw": {
+  "proposed_method": {
+   "name": "COTS",
+   "aliases": [
+    "COllaborative Two-Stream vision-language pre-training model"
+   ]
+  },
+  "builds_on": [
+   {
+    "name": "MoCo",
+    "evidence": "which is inspired by the single-modal MoCo [15]"
+   },
+   {
+    "name": "BEIT",
+    "evidence": "inspired by the vision Transformer BEIT [4]"
+   },
+   {
+    "name": "BERT",
+    "evidence": "BERT [10] is adopted for the text encoder."
+   },
+   {
+    "name": "ViT",
+    "evidence": "variational autoencoder [21] is imposed on the visual encoder (e.g., ViT [11])"
+   }
+  ],
+  "compared_with": [
+   {
+    "name": "ViLBERT-Base",
+    "where": "Table 1"
+   },
+   {
+    "name": "Pixel-BERT-R50",
+    "where": "Table 1"
+   },
+   {
+    "name": "Pixel-BERT-X152",
+    "where": "Table 1"
+   },
+   {
+    "name": "Unicoder-VL",
+    "where": "Table 1"
+   },
+   {
+    "name": "UNITER-Base",
+    "where": "Table 1"
+   },
+   {
+    "name": "ERNIE-ViL-base",
+    "where": "Table 1"
+   },
+   {
+    "name": "VILLA-Base",
+    "where": "Table 1"
+   },
+   {
+    "name": "OSCAR-Base",
+    "where": "Table 1"
+   },
+   {
+    "name": "ViLT",
+    "where": "Table 1"
+   },
+   {
+    "name": "VinVL-Base",
+    "where": "Table 1"
+   },
+   {
+    "name": "VSE",
+    "where": "Table 1"
+   },
+   {
+    "name": "COOKIE",
+    "where": "Table 1"
+   },
+   {
+    "name": "Frozen in time",
+    "where": "Table 1"
+   },
+   {
+    "name": "LightningDOT",
+    "where": "Table 1"
+   },
+   {
+    "name": "ViLT",
+    "where": "Table 2"
+   },
+   {
+    "name": "CLIP",
+    "where": "Table 2"
+   },
+   {
+    "name": "ALIGN",
+    "where": "Table 2"
+   },
+   {
+    "name": "JSFusion",
+    "where": "Table 4"
+   },
+   {
+    "name": "HT MIL-NCE",
+    "where": "Table 4"
+   },
+   {
+    "name": "ActBERT",
+    "where": "Table 4"
+   },
+   {
+    "name": "HERO",
+    "where": "Table 4"
+   },
+   {
+    "name": "VidTranslate",
+    "where": "Table 4"
+   },
+   {
+    "name": "NoiseEstimation",
+    "where": "Table 4"
+   },
+   {
+    "name": "UniVL",
+    "where": "Table 4"
+   },
+   {
+    "name": "ClipBERT",
+    "where": "Table 4"
+   },
+   {
+    "name": "TACo",
+    "where": "Table 4"
+   },
+   {
+    "name": "AVLnet",
+    "where": "Table 4"
+   },
+   {
+    "name": "MMT",
+    "where": "Table 4"
+   },
+   {
+    "name": "Support Set",
+    "where": "Table 4"
+   },
+   {
+    "name": "Frozen in Time",
+    "where": "Table 4"
+   }
+  ],
+  "components": [
+   {
+    "name": "BERT-base",
+    "evidence": "we follow [42] and adopt a BERT-base [10] model as our text encoder"
+   },
+   {
+    "name": "ViT-B/16",
+    "evidence": "we use ViT-B/16 [11] as our image encoder"
+   }
+  ],
+  "results": [
+   {
+    "where": "Table 1",
+    "dataset": "Flickr30K (1K)",
+    "split": "",
+    "direction": "image-to-text retrieval",
+    "setting": "COTS (ours) with 5.3M PT Pairs",
+    "R@1": 66.9,
+    "R@5": 88.8,
+    "R@10": 94.0
+   },
+   {
+    "where": "Table 1",
+    "dataset": "Flickr30K (1K)",
+    "split": "",
+    "direction": "text-to-image retrieval",
+    "setting": "COTS (ours) with 5.3M PT Pairs",
+    "R@1": 50.5,
+    "R@5": 77.6,
+    "R@10": 86.1
+   },
+   {
+    "where": "Table 1",
+    "dataset": "MSCOCO (5K)",
+    "split": "",
+    "direction": "image-to-text retrieval",
+    "setting": "COTS (ours) with 5.3M PT Pairs",
+    "R@1": 75.2,
+    "R@5": 93.6,
+    "R@10": 96.5
+   },
+   {
+    "where": "Table 1",
+    "dataset": "MSCOCO (5K)",
+    "split": "",
+    "direction": "text-to-image retrieval",
+    "setting": "COTS (ours) with 5.3M PT Pairs",
+    "R@1": 66.9,
+    "R@5": 88.8,
+    "R@10": 94.0
+   },
+   {
+    "where": "Table 1",
+    "dataset": "MSCOCO (5K)",
+    "split": "",
+    "direction": "image-to-text retrieval",
+    "setting": "COTS (ours) with 15.3M PT Pairs",
+    "R@1": 76.5,
+    "R@5": 93.9,
+    "R@10": 96.6
+   },
+   {
+    "where": "Table 1",
+    "dataset": "MSCOCO (5K)",
+    "split": "",
+    "direction": "text-to-image retrieval",
+    "setting": "COTS (ours) with 15.3M PT Pairs",
+    "R@1": 69.0,
+    "R@5": 90.4,
+    "R@10": 94.9
+   },
+   {
+    "where": "Table 1",
+    "dataset": "MSCOCO (5K)",
+    "split": "",
+    "direction": "image-to-text retrieval",
+    "setting": "COTS† (ours) with 15.3M PT Pairs (Ensemble)",
+    "R@1": 78.3,
+    "R@5": 94.9,
+    "R@10": 97.2
+   },
+   {
+    "where": "Table 1",
+    "dataset": "MSCOCO (5K)",
+    "split": "",
+    "direction": "text-to-image retrieval",
+    "setting": "COTS† (ours) with 15.3M PT Pairs (Ensemble)",
+    "R@1": 70.6,
+    "R@5": 91.0,
+    "R@10": 95.3
+   },
+   {
+    "where": "Table 4",
+    "dataset": "MSR-VTT",
+    "split": "7K split",
+    "direction": "text-to-video retrieval",
+    "setting": "COTS (ours) with 5.3M PT Pairs",
+    "R@1": 29.0,
+    "R@5": 57.0,
+    "R@10": 67.7
+   },
+   {
+    "where": "Table 4",
+    "dataset": "MSR-VTT",
+    "split": "7K split",
+    "direction": "text-to-video retrieval",
+    "setting": "COTS (ours) with 15.3M PT Pairs",
+    "R@1": 32.1,
+    "R@5": 60.8,
+    "R@10": 70.2
+   },
+   {
+    "where": "Table 4",
+    "dataset": "MSR-VTT",
+    "split": "1KA split",
+    "direction": "text-to-video retrieval",
+    "setting": "COTS (ours) with 5.3M PT Pairs",
+    "R@1": 33.1,
+    "R@5": 61.3,
+    "R@10": 72.8
+   },
+   {
+    "where": "Table 4",
+    "dataset": "MSR-VTT",
+    "split": "1KA split",
+    "direction": "text-to-video retrieval",
+    "setting": "COTS (ours) with 15.3M PT Pairs",
+    "R@1": 36.8,
+    "R@5": 63.8,
+    "R@10": 73.2
+   }
+  ]
+ },
+ "blanked": [],
+ "bib_entries": 53,
+ "retries": 0,
+ "output_tokens": 1754
+}

@@ -1,0 +1,392 @@
+{
+ "data": {
+  "proposed_method": {
+   "name": "UCoFiA",
+   "aliases": [
+    "Unified Coarse-to-fine Alignment model"
+   ]
+  },
+  "builds_on": [
+   {
+    "name": "CLIP",
+    "evidence": "Following [40, 36], we utilize the pretrained CLIP visual encoder [16] ( \\mathcal{F}_{v} ) to extract the visual features of each video.",
+    "cites": [
+     "40"
+    ],
+    "title": "Clip4clip: An empirical study of clip for end to end video clip retrieval and captioning"
+   },
+   {
+    "name": "Token shift module",
+    "evidence": "To enable the model to learn temporal information with minimal cost, inspired by [36], we adopt a token shift module, which shifts the whole spatial token features back and forth across adjacent frames, in the last two transformer blocks of the ViT model.",
+    "cites": [],
+    "title": null
+   },
+   {
+    "name": "Sinkhorn-Knopp algorithm",
+    "evidence": "Finally, we apply the Sinkhorn-Knopp algorithm to normalize the similarities of each level before summing them, alleviating over- and under-representation issues at different levels.",
+    "cites": [
+     "15"
+    ],
+    "title": "Sinkhorn distances: Lightspeed computation of optimal transport"
+   }
+  ],
+  "compared_with": [
+   {
+    "name": "CE",
+    "where": "Table 1",
+    "cites": [
+     "35"
+    ],
+    "title": "Use what you have: Video retrieval using representations from collaborative experts"
+   },
+   {
+    "name": "MMT",
+    "where": "Table 1",
+    "cites": [
+     "20"
+    ],
+    "title": "Multi-modal transformer for video retrieval"
+   },
+   {
+    "name": "Support Set",
+    "where": "Table 1",
+    "cites": [
+     "44"
+    ],
+    "title": "Support-set bottlenecks for video-text representation learning"
+   },
+   {
+    "name": "Frozen",
+    "where": "Table 1",
+    "cites": [
+     "3"
+    ],
+    "title": "Frozen in time: A joint video and image encoder for end-to-end retrieval"
+   },
+   {
+    "name": "All-in-one",
+    "where": "Table 1",
+    "cites": [
+     "53"
+    ],
+    "title": "All in one: Exploring unified video-language pre-training"
+   },
+   {
+    "name": "Singularity",
+    "where": "Table 1",
+    "cites": [
+     "28"
+    ],
+    "title": "Revealing single frame bias for video-and-language learning"
+   },
+   {
+    "name": "VindLU",
+    "where": "Table 1",
+    "cites": [
+     "11"
+    ],
+    "title": "Vindlu: A recipe for effective video-and-language pretraining"
+   },
+   {
+    "name": "CLIP4Clip",
+    "where": "Table 1",
+    "cites": [
+     "40"
+    ],
+    "title": "Clip4clip: An empirical study of clip for end to end video clip retrieval and captioning"
+   },
+   {
+    "name": "CAMoE",
+    "where": "Table 1",
+    "cites": [
+     "12"
+    ],
+    "title": "Improving video-text retrieval by multi-stream corpus alignment and dual softmax loss"
+   },
+   {
+    "name": "X-Pool",
+    "where": "Table 1",
+    "cites": [
+     "21"
+    ],
+    "title": "X-pool: Cross-modal language-video attention for text-video retrieval"
+   },
+   {
+    "name": "TS2-Net",
+    "where": "Table 1",
+    "cites": [
+     "36"
+    ],
+    "title": "Ts2-net: Token shift and selection transformer for text-video retrieval"
+   },
+   {
+    "name": "X-CLIP",
+    "where": "Table 1",
+    "cites": [
+     "41"
+    ],
+    "title": "X-clip: End-to-end multi-grained contrastive learning for video-text retrieval"
+   }
+  ],
+  "components": [
+   {
+    "name": "CLIP text encoder",
+    "evidence": "Given a text query {T} (we prepend a [EOS] token to T ), we leverage the CLIP [46] text encoder \\mathcal{F}_{t} to output the word feature w"
+   },
+   {
+    "name": "CLIP visual encoder",
+    "evidence": "Following [40, 36], we utilize the pretrained CLIP visual encoder [16] ( \\mathcal{F}_{v} ) to extract the visual features of each video."
+   }
+  ],
+  "results": [
+   {
+    "where": "Table 1",
+    "dataset": "MSR-VTT",
+    "split": "1kA test set",
+    "direction": "text-to-video",
+    "setting": "",
+    "R@1": "49.4",
+    "R@5": "72.1",
+    "R@10": ""
+   },
+   {
+    "where": "Table 1",
+    "dataset": "ActivityNet",
+    "split": "val1 split",
+    "direction": "text-to-video",
+    "setting": "",
+    "R@1": "45.7",
+    "R@5": "76",
+    "R@10": ""
+   },
+   {
+    "where": "Table 1",
+    "dataset": "DiDeMo",
+    "split": "test set",
+    "direction": "text-to-video",
+    "setting": "",
+    "R@1": "46.5",
+    "R@5": "74.8",
+    "R@10": ""
+   },
+   {
+    "where": "Table 1",
+    "dataset": "MSVD",
+    "split": "",
+    "direction": "text-to-video",
+    "setting": "",
+    "R@1": "47.4",
+    "R@5": "77.6",
+    "R@10": ""
+   },
+   {
+    "where": "Table 1",
+    "dataset": "VATEX",
+    "split": "",
+    "direction": "text-to-video",
+    "setting": "",
+    "R@1": "61.1",
+    "R@5": "90.5",
+    "R@10": ""
+   },
+   {
+    "where": "Table 2",
+    "dataset": "MSR-VTT",
+    "split": "",
+    "direction": "video-to-text",
+    "setting": "",
+    "R@1": "47.1",
+    "R@5": "74.3",
+    "R@10": ""
+   },
+   {
+    "where": "Table 2",
+    "dataset": "ActivityNet",
+    "split": "",
+    "direction": "video-to-text",
+    "setting": "",
+    "R@1": "46.3",
+    "R@5": "76.5",
+    "R@10": ""
+   },
+   {
+    "where": "Table 2",
+    "dataset": "DiDeMo",
+    "split": "",
+    "direction": "video-to-text",
+    "setting": "",
+    "R@1": "46",
+    "R@5": "71.9",
+    "R@10": ""
+   }
+  ]
+ },
+ "raw": {
+  "proposed_method": {
+   "name": "UCoFiA",
+   "aliases": [
+    "Unified Coarse-to-fine Alignment model"
+   ]
+  },
+  "builds_on": [
+   {
+    "name": "CLIP",
+    "evidence": "Following [40, 36], we utilize the pretrained CLIP visual encoder [16] ( \\mathcal{F}_{v} ) to extract the visual features of each video."
+   },
+   {
+    "name": "Token shift module",
+    "evidence": "To enable the model to learn temporal information with minimal cost, inspired by [36], we adopt a token shift module, which shifts the whole spatial token features back and forth across adjacent frames, in the last two transformer blocks of the ViT model."
+   },
+   {
+    "name": "Sinkhorn-Knopp algorithm",
+    "evidence": "Finally, we apply the Sinkhorn-Knopp algorithm to normalize the similarities of each level before summing them, alleviating over- and under-representation issues at different levels."
+   }
+  ],
+  "compared_with": [
+   {
+    "name": "CE",
+    "where": "Table 1"
+   },
+   {
+    "name": "MMT",
+    "where": "Table 1"
+   },
+   {
+    "name": "Support Set",
+    "where": "Table 1"
+   },
+   {
+    "name": "Frozen",
+    "where": "Table 1"
+   },
+   {
+    "name": "All-in-one",
+    "where": "Table 1"
+   },
+   {
+    "name": "Singularity",
+    "where": "Table 1"
+   },
+   {
+    "name": "VindLU",
+    "where": "Table 1"
+   },
+   {
+    "name": "CLIP4Clip",
+    "where": "Table 1"
+   },
+   {
+    "name": "CAMoE",
+    "where": "Table 1"
+   },
+   {
+    "name": "X-Pool",
+    "where": "Table 1"
+   },
+   {
+    "name": "TS2-Net",
+    "where": "Table 1"
+   },
+   {
+    "name": "X-CLIP",
+    "where": "Table 1"
+   }
+  ],
+  "components": [
+   {
+    "name": "CLIP text encoder",
+    "evidence": "Given a text query {T} (we prepend a [EOS] token to T ), we leverage the CLIP [46] text encoder \\mathcal{F}_{t} to output the word feature w"
+   },
+   {
+    "name": "CLIP visual encoder",
+    "evidence": "Following [40, 36], we utilize the pretrained CLIP visual encoder [16] ( \\mathcal{F}_{v} ) to extract the visual features of each video."
+   }
+  ],
+  "results": [
+   {
+    "where": "Table 1",
+    "dataset": "MSR-VTT",
+    "split": "1kA test set",
+    "direction": "text-to-video",
+    "setting": "",
+    "R@1": 49.4,
+    "R@5": 72.1,
+    "R@10": null
+   },
+   {
+    "where": "Table 1",
+    "dataset": "ActivityNet",
+    "split": "val1 split",
+    "direction": "text-to-video",
+    "setting": "",
+    "R@1": 45.7,
+    "R@5": 76.0,
+    "R@10": null
+   },
+   {
+    "where": "Table 1",
+    "dataset": "DiDeMo",
+    "split": "test set",
+    "direction": "text-to-video",
+    "setting": "",
+    "R@1": 46.5,
+    "R@5": 74.8,
+    "R@10": null
+   },
+   {
+    "where": "Table 1",
+    "dataset": "MSVD",
+    "split": "",
+    "direction": "text-to-video",
+    "setting": "",
+    "R@1": 47.4,
+    "R@5": 77.6,
+    "R@10": null
+   },
+   {
+    "where": "Table 1",
+    "dataset": "VATEX",
+    "split": "",
+    "direction": "text-to-video",
+    "setting": "",
+    "R@1": 61.1,
+    "R@5": 90.5,
+    "R@10": null
+   },
+   {
+    "where": "Table 2",
+    "dataset": "MSR-VTT",
+    "split": "",
+    "direction": "video-to-text",
+    "setting": "",
+    "R@1": 47.1,
+    "R@5": 74.3,
+    "R@10": null
+   },
+   {
+    "where": "Table 2",
+    "dataset": "ActivityNet",
+    "split": "",
+    "direction": "video-to-text",
+    "setting": "",
+    "R@1": 46.3,
+    "R@5": 76.5,
+    "R@10": null
+   },
+   {
+    "where": "Table 2",
+    "dataset": "DiDeMo",
+    "split": "",
+    "direction": "video-to-text",
+    "setting": "",
+    "R@1": 46.0,
+    "R@5": 71.9,
+    "R@10": null
+   }
+  ]
+ },
+ "blanked": [],
+ "bib_entries": 68,
+ "retries": 0,
+ "output_tokens": 1395
+}

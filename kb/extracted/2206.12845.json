@@ -1,0 +1,532 @@
+{
+ "data": {
+  "proposed_method": {
+   "name": "RoME",
+   "aliases": [
+    "Role-aware Mixture-of-Expert transformer"
+   ]
+  },
+  "builds_on": [
+   {
+    "name": "Chen et al. [3]",
+    "evidence": "We follow Chen et al. [3] to utilize factorised weights in two steps.",
+    "cites": [],
+    "title": null
+   },
+   {
+    "name": "Vaswani et al. [38]",
+    "evidence": "We follow Vaswani et al. [38]'s multi-headed attention layers as formulated in Eq. 4.",
+    "cites": [],
+    "title": null
+   },
+   {
+    "name": "Miech et al. [6]",
+    "evidence": "We extract our own features from the raw videos of YouCook2 by following Miech et al. [6].",
+    "cites": [],
+    "title": null
+   }
+  ],
+  "compared_with": [
+   {
+    "name": "Random",
+    "where": "Table I",
+    "cites": [],
+    "title": null
+   },
+   {
+    "name": "UniVL (v2-FT-Joint), 2020",
+    "where": "Table I",
+    "cites": [
+     "18"
+    ],
+    "title": "A unified video and language pre-training model for multimodal understanding and generation, arXiv preprint arXiv:2002.06353"
+   },
+   {
+    "name": "Satar et al., 2021",
+    "where": "Table I",
+    "cites": [
+     "11"
+    ],
+    "title": "Satar, Z"
+   },
+   {
+    "name": "Miech et al., 2019",
+    "where": "Table I",
+    "cites": [
+     "6"
+    ],
+    "title": "Learning a text-video embedding by watching hundred million narrated video clips, in ICCV"
+   },
+   {
+    "name": "HGR*, 2020",
+    "where": "Table I",
+    "cites": [
+     "3"
+    ],
+    "title": "Chen, Y"
+   },
+   {
+    "name": "HGLMM, 2015",
+    "where": "Table I",
+    "cites": [
+     "47"
+    ],
+    "title": "Klein, G"
+   },
+   {
+    "name": "SwAMP, 2021",
+    "where": "Table I",
+    "cites": [
+     "19"
+    ],
+    "title": "Swapped assignment of multi-modal pairs for cross-modal retrieval, arXiv preprint arXiv:2111.05814, 11"
+   },
+   {
+    "name": "TACo, 2021",
+    "where": "Table I",
+    "cites": [
+     "20"
+    ],
+    "title": "Token-aware cascade contrastive learning for video-text alignment, ICCV 2021, 08"
+   },
+   {
+    "name": "COOT, 2020",
+    "where": "Table I",
+    "cites": [
+     "31"
+    ],
+    "title": "Cooperative hierarchical transformer for video-text representation learning, in Advances in Neural Information Processing Systems, H"
+   },
+   {
+    "name": "RoME",
+    "where": "Table I",
+    "cites": [],
+    "title": null
+   },
+   {
+    "name": "UniVL (FT-Joint), 2020",
+    "where": "Table I",
+    "cites": [
+     "18"
+    ],
+    "title": "A unified video and language pre-training model for multimodal understanding and generation, arXiv preprint arXiv:2002.06353"
+   },
+   {
+    "name": "MMCV, 2022",
+    "where": "Table I",
+    "cites": [
+     "33"
+    ],
+    "title": "Gabeur, A"
+   },
+   {
+    "name": "MoEE, 2018",
+    "where": "Table II",
+    "cites": [
+     "5"
+    ],
+    "title": "Miech, I"
+   },
+   {
+    "name": "JPoSE, 2019",
+    "where": "Table II",
+    "cites": [
+     "49"
+    ],
+    "title": "Wray, D"
+   },
+   {
+    "name": "UniVL (v1*), 2020",
+    "where": "Table II",
+    "cites": [
+     "18"
+    ],
+    "title": "A unified video and language pre-training model for multimodal understanding and generation, arXiv preprint arXiv:2002.06353"
+   },
+   {
+    "name": "SwAMP, 2021",
+    "where": "Table II",
+    "cites": [
+     "19"
+    ],
+    "title": "Swapped assignment of multi-modal pairs for cross-modal retrieval, arXiv preprint arXiv:2111.05814, 11"
+   },
+   {
+    "name": "CE, 2019",
+    "where": "Table II",
+    "cites": [
+     "8"
+    ],
+    "title": "Video retrieval using representations from collaborative experts, in arXiv"
+   },
+   {
+    "name": "TACo, 2021",
+    "where": "Table II",
+    "cites": [
+     "20"
+    ],
+    "title": "Token-aware cascade contrastive learning for video-text alignment, ICCV 2021, 08"
+   },
+   {
+    "name": "RoME",
+    "where": "Table II",
+    "cites": [],
+    "title": null
+   },
+   {
+    "name": "Dual Encoding, 2019",
+    "where": "Table II",
+    "cites": [
+     "9"
+    ],
+    "title": "Dong, X"
+   },
+   {
+    "name": "Alayrac et al., 2020",
+    "where": "Table II",
+    "cites": [
+     "7"
+    ],
+    "title": "Miech, J"
+   },
+   {
+    "name": "HGR, 2020",
+    "where": "Table II",
+    "cites": [
+     "3"
+    ],
+    "title": "Chen, Y"
+   },
+   {
+    "name": "CE, 2019",
+    "where": "Table II",
+    "cites": [
+     "8"
+    ],
+    "title": "Video retrieval using representations from collaborative experts, in arXiv"
+   },
+   {
+    "name": "RoME",
+    "where": "Table II",
+    "cites": [],
+    "title": null
+   },
+   {
+    "name": "TeachText-CE, 2021",
+    "where": "Table II",
+    "cites": [
+     "48"
+    ],
+    "title": "Crossmodal generalized distillation for text-video retrieval, IEEE"
+   },
+   {
+    "name": "HGR*, 2020",
+    "where": "Table III",
+    "cites": [
+     "3"
+    ],
+    "title": "Chen, Y"
+   },
+   {
+    "name": "RoME",
+    "where": "Table III",
+    "cites": [],
+    "title": null
+   },
+   {
+    "name": "JPoSE, 2019",
+    "where": "Table III",
+    "cites": [
+     "49"
+    ],
+    "title": "Wray, D"
+   },
+   {
+    "name": "CE, 2019",
+    "where": "Table III",
+    "cites": [
+     "8"
+    ],
+    "title": "Video retrieval using representations from collaborative experts, in arXiv"
+   },
+   {
+    "name": "RoME",
+    "where": "Table III",
+    "cites": [],
+    "title": null
+   }
+  ],
+  "components": [
+   {
+    "name": "ResNet-152 (ImageNet)",
+    "evidence": "To extract appearance features we use two dimensional Convolutional Neural Networks of ResNet-152 [42] model, pre-trained on Imagenet [43]."
+   },
+   {
+    "name": "ResNeXt-101 (Kinetics)",
+    "evidence": "To extract action level features we utilize three dimensional Convolutional Neural Networks of ResNeXt-101 [44] model, pre-trained on Kinetics [45]."
+   }
+  ],
+  "results": [
+   {
+    "where": "Table I",
+    "dataset": "YouCook2",
+    "split": "Validation Set",
+    "direction": "text-to-video",
+    "setting": "Resnet-152 (ImageNet) + ResNeXt-101 (Kinetics)",
+    "R@1": "6.3",
+    "R@5": "16.9",
+    "R@10": "25.2"
+   },
+   {
+    "where": "Table II",
+    "dataset": "MSR-VTT",
+    "split": "1k-B Split",
+    "direction": "text-to-video",
+    "setting": "Resnet-152 (ImageNet) + ResNeXt-101 (Kinetics)",
+    "R@1": "21.1",
+    "R@5": "50",
+    "R@10": "63.1"
+   },
+   {
+    "where": "Table II",
+    "dataset": "MSR-VTT",
+    "split": "Full Split",
+    "direction": "text-to-video",
+    "setting": "Resnet-152 (ImageNet) + ResNeXt-101 (Kinetics)",
+    "R@1": "10.7",
+    "R@5": "29.6",
+    "R@10": "41.2"
+   },
+   {
+    "where": "Table III",
+    "dataset": "YouCook2",
+    "split": "Validation Set",
+    "direction": "video-to-text",
+    "setting": "Resnet-152 (ImageNet) + ResNeXt-101 (Kinetics)",
+    "R@1": "4.9",
+    "R@5": "15.9",
+    "R@10": "24.1"
+   },
+   {
+    "where": "Table III",
+    "dataset": "MSR-VTT",
+    "split": "1k-B Split",
+    "direction": "video-to-text",
+    "setting": "Resnet-152 (ImageNet) + ResNeXt-101 (Kinetics)",
+    "R@1": "27.9",
+    "R@5": "58.5",
+    "R@10": "73.1"
+   }
+  ]
+ },
+ "raw": {
+  "proposed_method": {
+   "name": "RoME",
+   "aliases": [
+    "Role-aware Mixture-of-Expert transformer"
+   ]
+  },
+  "builds_on": [
+   {
+    "name": "Chen et al. [3]",
+    "evidence": "We follow Chen et al. [3] to utilize factorised weights in two steps."
+   },
+   {
+    "name": "Vaswani et al. [38]",
+    "evidence": "We follow Vaswani et al. [38]'s multi-headed attention layers as formulated in Eq. 4."
+   },
+   {
+    "name": "Miech et al. [6]",
+    "evidence": "We extract our own features from the raw videos of YouCook2 by following Miech et al. [6]."
+   }
+  ],
+  "compared_with": [
+   {
+    "name": "Random",
+    "where": "Table I"
+   },
+   {
+    "name": "UniVL (v2-FT-Joint), 2020",
+    "where": "Table I"
+   },
+   {
+    "name": "Satar et al., 2021",
+    "where": "Table I"
+   },
+   {
+    "name": "Miech et al., 2019",
+    "where": "Table I"
+   },
+   {
+    "name": "HGR*, 2020",
+    "where": "Table I"
+   },
+   {
+    "name": "HGLMM, 2015",
+    "where": "Table I"
+   },
+   {
+    "name": "SwAMP, 2021",
+    "where": "Table I"
+   },
+   {
+    "name": "TACo, 2021",
+    "where": "Table I"
+   },
+   {
+    "name": "COOT, 2020",
+    "where": "Table I"
+   },
+   {
+    "name": "RoME",
+    "where": "Table I"
+   },
+   {
+    "name": "UniVL (FT-Joint), 2020",
+    "where": "Table I"
+   },
+   {
+    "name": "MMCV, 2022",
+    "where": "Table I"
+   },
+   {
+    "name": "MoEE, 2018",
+    "where": "Table II"
+   },
+   {
+    "name": "JPoSE, 2019",
+    "where": "Table II"
+   },
+   {
+    "name": "UniVL (v1*), 2020",
+    "where": "Table II"
+   },
+   {
+    "name": "SwAMP, 2021",
+    "where": "Table II"
+   },
+   {
+    "name": "CE, 2019",
+    "where": "Table II"
+   },
+   {
+    "name": "TACo, 2021",
+    "where": "Table II"
+   },
+   {
+    "name": "RoME",
+    "where": "Table II"
+   },
+   {
+    "name": "Dual Encoding, 2019",
+    "where": "Table II"
+   },
+   {
+    "name": "Alayrac et al., 2020",
+    "where": "Table II"
+   },
+   {
+    "name": "HGR, 2020",
+    "where": "Table II"
+   },
+   {
+    "name": "CE, 2019",
+    "where": "Table II"
+   },
+   {
+    "name": "RoME",
+    "where": "Table II"
+   },
+   {
+    "name": "TeachText-CE, 2021",
+    "where": "Table II"
+   },
+   {
+    "name": "HGR*, 2020",
+    "where": "Table III"
+   },
+   {
+    "name": "RoME",
+    "where": "Table III"
+   },
+   {
+    "name": "JPoSE, 2019",
+    "where": "Table III"
+   },
+   {
+    "name": "CE, 2019",
+    "where": "Table III"
+   },
+   {
+    "name": "RoME",
+    "where": "Table III"
+   }
+  ],
+  "components": [
+   {
+    "name": "ResNet-152 (ImageNet)",
+    "evidence": "To extract appearance features we use two dimensional Convolutional Neural Networks of ResNet-152 [42] model, pre-trained on Imagenet [43]."
+   },
+   {
+    "name": "ResNeXt-101 (Kinetics)",
+    "evidence": "To extract action level features we utilize three dimensional Convolutional Neural Networks of ResNeXt-101 [44] model, pre-trained on Kinetics [45]."
+   }
+  ],
+  "results": [
+   {
+    "where": "Table I",
+    "dataset": "YouCook2",
+    "split": "Validation Set",
+    "direction": "text-to-video",
+    "setting": "Resnet-152 (ImageNet) + ResNeXt-101 (Kinetics)",
+    "R@1": 6.3,
+    "R@5": 16.9,
+    "R@10": 25.2
+   },
+   {
+    "where": "Table II",
+    "dataset": "MSR-VTT",
+    "split": "1k-B Split",
+    "direction": "text-to-video",
+    "setting": "Resnet-152 (ImageNet) + ResNeXt-101 (Kinetics)",
+    "R@1": 21.1,
+    "R@5": 50.0,
+    "R@10": 63.1
+   },
+   {
+    "where": "Table II",
+    "dataset": "MSR-VTT",
+    "split": "Full Split",
+    "direction": "text-to-video",
+    "setting": "Resnet-152 (ImageNet) + ResNeXt-101 (Kinetics)",
+    "R@1": 10.7,
+    "R@5": 29.6,
+    "R@10": 41.2
+   },
+   {
+    "where": "Table III",
+    "dataset": "YouCook2",
+    "split": "Validation Set",
+    "direction": "video-to-text",
+    "setting": "Resnet-152 (ImageNet) + ResNeXt-101 (Kinetics)",
+    "R@1": 4.9,
+    "R@5": 15.9,
+    "R@10": 24.1
+   },
+   {
+    "where": "Table III",
+    "dataset": "MSR-VTT",
+    "split": "1k-B Split",
+    "direction": "video-to-text",
+    "setting": "Resnet-152 (ImageNet) + ResNeXt-101 (Kinetics)",
+    "R@1": 27.9,
+    "R@5": 58.5,
+    "R@10": 73.1
+   }
+  ]
+ },
+ "blanked": [],
+ "bib_entries": 49,
+ "retries": 0,
+ "output_tokens": 1819
+}

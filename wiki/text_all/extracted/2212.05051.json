@@ -1,0 +1,267 @@
+{
+ "proposed_method": {
+  "name": "VindLU",
+  "aliases": [
+   "VIdeo aND Language Understanding"
+  ]
+ },
+ "entities": [
+  {
+   "name": "ViT",
+   "type": "Model",
+   "aliases": [
+    "Vision Transformer"
+   ],
+   "facts": [
+    {
+     "text": "The vision encoder is based on ViT-B/16 initialized with BEiT-base weights.",
+     "evidence": "Notes - Model Architecture"
+    },
+    {
+     "text": "An isotropic ViT encoder scaled from base to large sizes is used for scaling.",
+     "evidence": "Proposed method - Scaling"
+    }
+   ]
+  },
+  {
+   "name": "BERT",
+   "type": "Model",
+   "aliases": [],
+   "facts": [
+    {
+     "text": "The text encoder uses the first 9 layers of BERT-base.",
+     "evidence": "Notes - Model Architecture"
+    },
+    {
+     "text": "Multimodal fusion module uses the last 3 layers of BERT-base.",
+     "evidence": "Notes - Model Architecture"
+    }
+   ]
+  },
+  {
+   "name": "ViT-B/16",
+   "type": "Model",
+   "aliases": [
+    "Vision Transformer"
+   ],
+   "facts": [
+    {
+     "text": "The vision encoder is based on ViT-B/16 initialized with BEiT-base weights.",
+     "evidence": "Notes - Model Architecture"
+    }
+   ]
+  },
+  {
+   "name": "BERT-base",
+   "type": "Model",
+   "aliases": [],
+   "facts": [
+    {
+     "text": "The text encoder uses the first 9 layers of BERT-base.",
+     "evidence": "Notes - Model Architecture"
+    },
+    {
+     "text": "Multimodal fusion module uses the last 3 layers of BERT-base.",
+     "evidence": "Notes - Model Architecture"
+    }
+   ]
+  },
+  {
+   "name": "Temporal Attention",
+   "type": "Method",
+   "aliases": [],
+   "facts": [
+    {
+     "text": "Uses Temporal Attention (TA) inserted before spatial attention in each Transformer layer.",
+     "evidence": "Proposed method - Temporal Modeling"
+    }
+   ]
+  },
+  {
+   "name": "Video-to-Text Multimodal Fusion",
+   "type": "Method",
+   "aliases": [
+    "V2T-MF"
+   ],
+   "facts": [
+    {
+     "text": "Employs Video-to-Text Multimodal Fusion (V2T-MF), where video cues are injected into textual features using Cross-Attention in the last layers of the text encoder.",
+     "evidence": "Proposed method - Multimodal Fusion"
+    }
+   ]
+  },
+  {
+   "name": "Video-text Contrastive",
+   "type": "Method",
+   "aliases": [
+    "VTC"
+   ],
+   "facts": [
+    {
+     "text": "Combines Video-text Contrastive (VTC) as one of the pretraining objectives.",
+     "evidence": "Proposed method - Pretraining Objectives"
+    },
+    {
+     "text": "The method is trained end-to-end using VTC and VTM losses during pretraining.",
+     "evidence": "Proposed method - Proposed method"
+    }
+   ]
+  },
+  {
+   "name": "Video-text Matching",
+   "type": "Method",
+   "aliases": [
+    "VTM"
+   ],
+   "facts": [
+    {
+     "text": "Combines Video-text Matching (VTM) as one of the pretraining objectives.",
+     "evidence": "Proposed method - Pretraining Objectives"
+    },
+    {
+     "text": "The method is trained end-to-end using VTC and VTM losses during pretraining.",
+     "evidence": "Proposed method - Proposed method"
+    }
+   ]
+  },
+  {
+   "name": "Masked Language Modeling",
+   "type": "Method",
+   "aliases": [
+    "MLM"
+   ],
+   "facts": [
+    {
+     "text": "Combines Masked Language Modeling (MLM) as one of the pretraining objectives.",
+     "evidence": "Proposed method - Pretraining Objectives"
+    }
+   ]
+  },
+  {
+   "name": "WebVid-2M",
+   "type": "Dataset",
+   "aliases": [
+    "WV2M",
+    "WebImageText"
+   ],
+   "facts": [
+    {
+     "text": "The 5M corpus consists of WebVid-2M and CC3M.",
+     "evidence": "Notes - Pretraining Data Composition"
+    }
+   ]
+  },
+  {
+   "name": "CC3M",
+   "type": "Dataset",
+   "aliases": [],
+   "facts": [
+    {
+     "text": "The 5M corpus consists of WebVid-2M and CC3M.",
+     "evidence": "Notes - Pretraining Data Composition"
+    }
+   ]
+  },
+  {
+   "name": "COCO",
+   "type": "Dataset",
+   "aliases": [
+    "MSCoCo"
+   ],
+   "facts": [
+    {
+     "text": "The 17M corpus adds COCO, Visual Genome, SBU Captions, and CC12M to the 5M corpus.",
+     "evidence": "Notes - Pretraining Data Composition"
+    }
+   ]
+  },
+  {
+   "name": "Visual Genome",
+   "type": "Dataset",
+   "aliases": [],
+   "facts": [
+    {
+     "text": "The 17M corpus adds COCO, Visual Genome, SBU Captions, and CC12M to the 5M corpus.",
+     "evidence": "Notes - Pretraining Data Composition"
+    }
+   ]
+  },
+  {
+   "name": "SBU Captions",
+   "type": "Dataset",
+   "aliases": [],
+   "facts": [
+    {
+     "text": "The 17M corpus adds COCO, Visual Genome, SBU Captions, and CC12M to the 5M corpus.",
+     "evidence": "Notes - Pretraining Data Composition"
+    }
+   ]
+  },
+  {
+   "name": "CC12M",
+   "type": "Dataset",
+   "aliases": [],
+   "facts": [
+    {
+     "text": "The 17M corpus adds COCO, Visual Genome, SBU Captions, and CC12M to the 5M corpus.",
+     "evidence": "Notes - Pretraining Data Composition"
+    }
+   ]
+  },
+  {
+   "name": "WebVid-10M",
+   "type": "Dataset",
+   "aliases": [],
+   "facts": [
+    {
+     "text": "The 25M corpus adds WebVid-10M (excluding the 2M from WebVid-2M) to the 17M corpus.",
+     "evidence": "Notes - Pretraining Data Composition"
+    }
+   ]
+  },
+  {
+   "name": "MSR-VTT",
+   "type": "Dataset",
+   "aliases": [],
+   "facts": [
+    {
+     "text": "VindLU achieves R@1 results on MSR-VTT with 5M, 17M, and 25M pretrain data.",
+     "evidence": "Results - Text-to-Video Retrieval"
+    }
+   ]
+  },
+  {
+   "name": "DiDeMo",
+   "type": "Dataset",
+   "aliases": [],
+   "facts": [
+    {
+     "text": "VindLU achieves R@1 results on DiDeMo with 5M, 17M, and 25M pretrain data.",
+     "evidence": "Results - Text-to-Video Retrieval"
+    }
+   ]
+  },
+  {
+   "name": "ActivityNet-Captions",
+   "type": "Dataset",
+   "aliases": [],
+   "facts": [
+    {
+     "text": "VindLU achieves R@1 results on ActivityNet-Captions with 5M, 17M, and 25M pretrain data.",
+     "evidence": "Results - Text-to-Video Retrieval"
+    }
+   ]
+  },
+  {
+   "name": "SSv2-Label",
+   "type": "Dataset",
+   "aliases": [],
+   "facts": [
+    {
+     "text": "VindLU achieves R@1 results on SSv2-Label with 5M, 17M, and 25M pretrain data.",
+     "evidence": "Results - Text-to-Video Retrieval (Temporally-heavy datasets)"
+    }
+   ]
+  }
+ ]
+}

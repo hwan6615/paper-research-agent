@@ -1,0 +1,331 @@
+{
+ "proposed_method": {
+  "name": "CLIP-ViP",
+  "aliases": [
+   "Adapting Pre-trained Image-Text Model to Video-Language Representation Alignment",
+   "Adapting Pre-trained Image-Text Model to Video-Language Alignment"
+  ]
+ },
+ "entities": [
+  {
+   "name": "CLIP-ViP",
+   "type": "Model",
+   "aliases": [],
+   "facts": [
+    {
+     "text": "The model achieves state-of-the-art results on MSR-VTT, DiDeMo, LSMDC, and ActivityNet benchmarks.",
+     "evidence": "Summary"
+    },
+    {
+     "text": "It introduces auxiliary image-generated captions to reduce the language domain gap between pre-training data and downstream tasks.",
+     "evidence": "Summary"
+    },
+    {
+     "text": "The model is trained with 32 NVIDIA Tesla V100 GPUs, a batch size of 1024 for pre-training, and an initial learning rate of 5e-6 with cosine decay.",
+     "evidence": "Notes - Training Configuration"
+    }
+   ]
+  },
+  {
+   "name": "HD-VILA-100M",
+   "type": "Dataset",
+   "aliases": [],
+   "facts": [
+    {
+     "text": "Used as the primary training data source for CLIP-ViP to address data scale issues.",
+     "evidence": "Summary"
+    },
+    {
+     "text": "Contains subtitles which have a large language domain gap compared to descriptive captions in downstream tasks.",
+     "evidence": "Summary"
+    },
+    {
+     "text": "Auxiliary captions are generated for the middle frame of each video in this dataset using an image captioning model.",
+     "evidence": "Proposed method - In-domain Auxiliary Data Generation"
+    }
+   ]
+  },
+  {
+   "name": "OFA-Caption",
+   "type": "Model",
+   "aliases": [],
+   "facts": [
+    {
+     "text": "Used to generate auxiliary captions for the middle frame of each video in large-scale datasets.",
+     "evidence": "Proposed method - In-domain Auxiliary Data Generation"
+    },
+    {
+     "text": "Chosen specifically to avoid data leakage associated with training on video-text datasets.",
+     "evidence": "Proposed method - In-domain Auxiliary Data Generation"
+    },
+    {
+     "text": "Operates using default settings for the auxiliary caption generation task.",
+     "evidence": "Notes - Auxiliary Data Generation"
+    }
+   ]
+  },
+  {
+   "name": "Video Proxy",
+   "type": "Method",
+   "aliases": [
+    "Video Proxy Mechanism"
+   ],
+   "facts": [
+    {
+     "text": "Enables Vision Transformers to process videos with minimal modification.",
+     "evidence": "Summary"
+    },
+    {
+     "text": "Introduces learnable video proxy tokens that attend to all tokens while patch tokens attend only to tokens within the same frame plus the video proxy tokens.",
+     "evidence": "Proposed method - Video Proxy Mechanism"
+    },
+    {
+     "text": "Reduces the number of parameters by only 3K compared to the 86M in the ViT backbone.",
+     "evidence": "Notes - Video Proxy Tokens"
+    }
+   ]
+  },
+  {
+   "name": "Omnisource Cross-modal Learning",
+   "type": "Method",
+   "aliases": [
+    "OCL"
+   ],
+   "facts": [
+    {
+     "text": "Facilitates cross-modal representation learning from both caption-frame and video-subtitle data types simultaneously.",
+     "evidence": "Proposed method - Omnisource Cross-modal Learning (OCL)"
+    },
+    {
+     "text": "Uses info-NCE loss to perform contrastive learning on various input combinations including video sequences, single frames, subtitles, and captions.",
+     "evidence": "Proposed method - Omnisource Cross-modal Learning (OCL)"
+    },
+    {
+     "text": "Selects a combination of losses for video-subtitle pairs, frame-caption pairs, and optionally video-caption pairs.",
+     "evidence": "Proposed method - Omnisource Cross-modal Learning (OCL)"
+    }
+   ]
+  },
+  {
+   "name": "ViT-B/32",
+   "type": "Model",
+   "aliases": [
+    "Vision Transformer"
+   ],
+   "facts": [
+    {
+     "text": "Serves as the base model for CLIP-ViP when post-pretraining is not applied.",
+     "evidence": "Results - MSR-VTT Text-to-Video Retrieval (CLIP-ViP w/o Post-pretrain)"
+    },
+    {
+     "text": "Used as the backbone for CLIP-ViP in all experimental settings.",
+     "evidence": "Summary"
+    }
+   ]
+  },
+  {
+   "name": "info-NCE loss",
+   "type": "Method",
+   "aliases": [
+    "InfoNCE"
+   ],
+   "facts": [
+    {
+     "text": "Used by the OCL method to perform contrastive learning on various input combinations.",
+     "evidence": "Proposed method - Omnisource Cross-modal Learning (OCL)"
+    }
+   ]
+  },
+  {
+   "name": "MSR-VTT",
+   "type": "Dataset",
+   "aliases": [],
+   "facts": [
+    {
+     "text": "One of the benchmarks where CLIP-ViP achieves state-of-the-art results.",
+     "evidence": "Summary"
+    },
+    {
+     "text": "Evaluated using 1K-A test set for text-to-video retrieval tasks.",
+     "evidence": "Results - MSR-VTT Text-to-Video Retrieval"
+    }
+   ]
+  },
+  {
+   "name": "DiDeMo",
+   "type": "Dataset",
+   "aliases": [],
+   "facts": [
+    {
+     "text": "One of the benchmarks where CLIP-ViP achieves state-of-the-art results.",
+     "evidence": "Summary"
+    },
+    {
+     "text": "Evaluated using paragraph-to-video retrieval tasks.",
+     "evidence": "Results - DiDeMo Text-to-Video Retrieval"
+    }
+   ]
+  },
+  {
+   "name": "LSMDC",
+   "type": "Dataset",
+   "aliases": [
+    "MSVC"
+   ],
+   "facts": [
+    {
+     "text": "One of the benchmarks where CLIP-ViP achieves state-of-the-art results.",
+     "evidence": "Summary"
+    },
+    {
+     "text": "Evaluated using a test set of 1,000 videos disjoint from train/val sets.",
+     "evidence": "Results - LSMDC Text-to-Video Retrieval"
+    }
+   ]
+  },
+  {
+   "name": "ActivityNet",
+   "type": "Dataset",
+   "aliases": [],
+   "facts": [
+    {
+     "text": "One of the benchmarks where CLIP-ViP achieves state-of-the-art results.",
+     "evidence": "Summary"
+    },
+    {
+     "text": "Evaluated using val1 set for captions text-to-video retrieval tasks.",
+     "evidence": "Results - ActivityNet Captions Text-to-Video Retrieval"
+    }
+   ]
+  },
+  {
+   "name": "HMDB51",
+   "type": "Dataset",
+   "aliases": [],
+   "facts": [
+    {
+     "text": "Used for zero-shot downstream task evaluation of CLIP-ViP.",
+     "evidence": "Results - Zero-Shot Downstream Tasks"
+    }
+   ]
+  },
+  {
+   "name": "Something-something V2",
+   "type": "Dataset",
+   "aliases": [],
+   "facts": [
+    {
+     "text": "Used for zero-shot downstream task evaluation of CLIP-ViP.",
+     "evidence": "Results - Zero-Shot Downstream Tasks"
+    }
+   ]
+  },
+  {
+   "name": "R@1",
+   "type": "Metric",
+   "aliases": [
+    "Recall at rank 1"
+   ],
+   "facts": [
+    {
+     "text": "Reported as 49.6 for CLIP-ViP (Full Setting) on MSR-VTT.",
+     "evidence": "Results - MSR-VTT Text-to-Video Retrieval"
+    },
+    {
+     "text": "Reported as 48.2 for CLIP-ViP (Full Setting) on DiDeMo.",
+     "evidence": "Results - DiDeMo Text-to-Video Retrieval"
+    }
+   ]
+  },
+  {
+   "name": "R@5",
+   "type": "Metric",
+   "aliases": [
+    "Recall at rank 5"
+   ],
+   "facts": [
+    {
+     "text": "Reported as 74.5 for CLIP-ViP (Full Setting) on MSR-VTT.",
+     "evidence": "Results - MSR-VTT Text-to-Video Retrieval"
+    },
+    {
+     "text": "Reported as 76.7 for CLIP-ViP (Full Setting) on DiDeMo.",
+     "evidence": "Results - DiDeMo Text-to-Video Retrieval"
+    }
+   ]
+  },
+  {
+   "name": "R@10",
+   "type": "Metric",
+   "aliases": [
+    "Recall at rank 10"
+   ],
+   "facts": [
+    {
+     "text": "Reported as 84.8 for CLIP-ViP (Full Setting) on MSR-VTT.",
+     "evidence": "Results - MSR-VTT Text-to-Video Retrieval"
+    },
+    {
+     "text": "Reported as 84.4 for CLIP-ViP (Full Setting) on DiDeMo.",
+     "evidence": "Results - DiDeMo Text-to-Video Retrieval"
+    }
+   ]
+  },
+  {
+   "name": "Mean",
+   "type": "Metric",
+   "aliases": [],
+   "facts": [
+    {
+     "text": "Reported as 69.6 for CLIP-ViP (Full Setting) on MSR-VTT.",
+     "evidence": "Results - MSR-VTT Text-to-Video Retrieval"
+    },
+    {
+     "text": "The paper notes that the 'Mean' column in Table 7 for ActivityNet represents a different metric than standard Recall mean, though labeled as such.",
+     "evidence": "Results - ActivityNet Captions Text-to-Video Retrieval (Note)"
+    }
+   ]
+  },
+  {
+   "name": "MC Acc",
+   "type": "Metric",
+   "aliases": [],
+   "facts": [
+    {
+     "text": "Reported as 90.3 for CLIP-ViP (Full Setting) on MSR-VTT zero-shot task.",
+     "evidence": "Results - Zero-Shot Downstream Tasks"
+    },
+    {
+     "text": "Reported as 67.6 for CLIP-ViP (Full Setting) on LSMDC zero-shot task.",
+     "evidence": "Results - Zero-Shot Downstream Tasks"
+    }
+   ]
+  },
+  {
+   "name": "Acc",
+   "type": "Metric",
+   "aliases": [],
+   "facts": [
+    {
+     "text": "Reported as 44.8 for CLIP-ViP (Full Setting) on HMDB51 zero-shot task.",
+     "evidence": "Results - Zero-Shot Downstream Tasks"
+    },
+    {
+     "text": "Reported as 33.0 for CLIP-ViP (Full Setting) on SSv2 zero-shot task.",
+     "evidence": "Results - Zero-Shot Downstream Tasks"
+    }
+   ]
+  },
+  {
+   "name": "NVIDIA Tesla V100",
+   "type": "Model",
+   "aliases": [],
+   "facts": [
+    {
+     "text": "32 units are used for training the model.",
+     "evidence": "Notes - Training Configuration"
+    }
+   ]
+  }
+ ]
+}

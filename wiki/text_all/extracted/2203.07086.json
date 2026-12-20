@@ -1,0 +1,246 @@
+{
+ "proposed_method": {
+  "name": "MDMMT-2",
+  "aliases": [
+   "Multidomain Multimodal Transformer"
+  ]
+ },
+ "entities": [
+  {
+   "name": "MSR-VTT",
+   "type": "Dataset",
+   "aliases": [],
+   "facts": [
+    {
+     "text": "The model achieves R@1 of 46.5±0.8 on the full(7k) split.",
+     "evidence": "Table 11"
+    },
+    {
+     "text": "The model achieves R@1 of 33.4±0.1 on the full clean split.",
+     "evidence": "Table 12"
+    }
+   ]
+  },
+  {
+   "name": "LSMDC",
+   "type": "Dataset",
+   "aliases": [
+    "MSVC"
+   ],
+   "facts": [
+    {
+     "text": "The model achieves R@1 of 26.9±0.6.",
+     "evidence": "Table 13"
+    }
+   ]
+  },
+  {
+   "name": "MSVD",
+   "type": "Dataset",
+   "aliases": [
+    "MSVC"
+   ],
+   "facts": [
+    {
+     "text": "The model achieves R@1 of 56.8±0.2.",
+     "evidence": "Table 14"
+    }
+   ]
+  },
+  {
+   "name": "YouCook2",
+   "type": "Dataset",
+   "aliases": [],
+   "facts": [
+    {
+     "text": "The model achieves R@1 of 32.0±0.7.",
+     "evidence": "Table 15"
+    }
+   ]
+  },
+  {
+   "name": "TGIF",
+   "type": "Dataset",
+   "aliases": [],
+   "facts": [
+    {
+     "text": "The model achieves R@1 of 25.5±0.1.",
+     "evidence": "Table 16"
+    }
+   ]
+  },
+  {
+   "name": "CLIP",
+   "type": "Model",
+   "aliases": [
+    "Contrastive Language-Image Pretraining",
+    "WIT-trained CLIP"
+   ],
+   "facts": [
+    {
+     "text": "Used as the RGB modality backbone (ViT-L/14).",
+     "evidence": "Section 4.1, Table 3"
+    },
+    {
+     "text": "Used as the text encoder backbone.",
+     "evidence": "Section 4.1, Table 3"
+    }
+   ]
+  },
+  {
+   "name": "irCSN152",
+   "type": "Model",
+   "aliases": [],
+   "facts": [
+    {
+     "text": "Used as the motion modality backbone (specifically irCSN152-IG65M).",
+     "evidence": "Section 4.1, Table 3"
+    }
+   ]
+  },
+  {
+   "name": "IG65M",
+   "type": "Dataset",
+   "aliases": [],
+   "facts": [
+    {
+     "text": "Used in combination with irCSN152 for the motion modality.",
+     "evidence": "Section 4.1, Table 3"
+    }
+   ]
+  },
+  {
+   "name": "Slow-Fast",
+   "type": "Model",
+   "aliases": [],
+   "facts": [
+    {
+     "text": "Used as the audio modality backbone trained on VGG-Sound.",
+     "evidence": "Section 4.1, Table 3"
+    }
+   ]
+  },
+  {
+   "name": "VGG-Sound",
+   "type": "Dataset",
+   "aliases": [],
+   "facts": [
+    {
+     "text": "Used to train the Slow-Fast model for audio processing.",
+     "evidence": "Section 4.1, Table 3"
+    }
+   ]
+  },
+  {
+   "name": "HT100M",
+   "type": "Dataset",
+   "aliases": [],
+   "facts": [
+    {
+     "text": "Used in Stage S0 training with a frozen text backbone.",
+     "evidence": "Section 3.2"
+    }
+   ]
+  },
+  {
+   "name": "10V+3I",
+   "type": "Dataset",
+   "aliases": [],
+   "facts": [
+    {
+     "text": "Represents the combined training data of text-video (10V) and text-image (3I) datasets used in Stages S1 and S2.",
+     "evidence": "Section 3.2, Table 7"
+    }
+   ]
+  },
+  {
+   "name": "Max-Margin",
+   "type": "Method",
+   "aliases": [
+    "MM"
+   ],
+   "facts": [
+    {
+     "text": "The model is trained with bi-directional max-margin ranking loss.",
+     "evidence": "Section 3.4, Equation (1)"
+    }
+   ]
+  },
+  {
+   "name": "Gated Embedding Units",
+   "type": "Method",
+   "aliases": [],
+   "facts": [
+    {
+     "text": "Used in the text embedding projection to map embeddings to distinct spaces for each modality.",
+     "evidence": "Section 3.1"
+    }
+   ]
+  },
+  {
+   "name": "R@1",
+   "type": "Metric",
+   "aliases": [
+    "Recall at rank 1"
+   ],
+   "facts": [
+    {
+     "text": "Achieved value of 46.5±0.8 on MSR-VTT full(7k).",
+     "evidence": "Table 11"
+    }
+   ]
+  },
+  {
+   "name": "R@5",
+   "type": "Metric",
+   "aliases": [
+    "Recall at rank 5"
+   ],
+   "facts": [
+    {
+     "text": "Achieved value of 74.3±0.6 on MSR-VTT full(7k).",
+     "evidence": "Table 11"
+    }
+   ]
+  },
+  {
+   "name": "R@10",
+   "type": "Metric",
+   "aliases": [
+    "Recall at rank 10"
+   ],
+   "facts": [
+    {
+     "text": "Achieved value of 83.3±0.2 on MSR-VTT full(7k).",
+     "evidence": "Table 11"
+    }
+   ]
+  },
+  {
+   "name": "MnR",
+   "type": "Metric",
+   "aliases": [
+    "Mean Rank"
+   ],
+   "facts": [
+    {
+     "text": "Achieved value of 14.1±0.1 on MSR-VTT full(7k).",
+     "evidence": "Table 11"
+    }
+   ]
+  },
+  {
+   "name": "MdR",
+   "type": "Metric",
+   "aliases": [
+    "Median Rank"
+   ],
+   "facts": [
+    {
+     "text": "Achieved value of 2.0±0.0 on MSR-VTT full(7k).",
+     "evidence": "Table 11"
+    }
+   ]
+  }
+ ]
+}

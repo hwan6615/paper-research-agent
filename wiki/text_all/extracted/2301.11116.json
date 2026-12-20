@@ -1,0 +1,329 @@
+{
+ "proposed_method": {
+  "name": "Spatial-Temporal Auxiliary Network",
+  "aliases": [
+   "STAN"
+  ]
+ },
+ "entities": [
+  {
+   "name": "CLIP",
+   "type": "Model",
+   "aliases": [
+    "Contrastive Language-Image Pretraining",
+    "WIT-trained CLIP"
+   ],
+   "facts": [
+    {
+     "text": "The paper addresses the challenge of extending image-text pretrained models like CLIP to the video domain.",
+     "evidence": "Summary section"
+    },
+    {
+     "text": "STAN acts as a branch structure beside the CLIP visual encoder rather than inserting modules into the backbone.",
+     "evidence": "Proposed method -> How it works -> Layer Structure"
+    },
+    {
+     "text": "Results are reported for both CLIP-B/32 and CLIP-B/16 backbones.",
+     "evidence": "Notes -> Model Scales"
+    }
+   ]
+  },
+  {
+   "name": "MSR-VTT",
+   "type": "Dataset",
+   "aliases": [],
+   "facts": [
+    {
+     "text": "The model is trained on MSR-VTT (Training-9K) for video-text retrieval tasks.",
+     "evidence": "Notes -> Training Data"
+    },
+    {
+     "text": "For MSR-VTT, the frame number is set to 12.",
+     "evidence": "Notes -> Frame Number"
+    },
+    {
+     "text": "The token length is set to 32 for MSR-VTT.",
+     "evidence": "Notes -> Token Length"
+    }
+   ]
+  },
+  {
+   "name": "DiDeMo",
+   "type": "Dataset",
+   "aliases": [],
+   "facts": [
+    {
+     "text": "The model is trained on DiDemo for video-text retrieval tasks.",
+     "evidence": "Notes -> Training Data"
+    },
+    {
+     "text": "For DiDemo, where videos have longer duration, the frame number is set to 64.",
+     "evidence": "Notes -> Frame Number"
+    },
+    {
+     "text": "For DiDemo, the token number is set to 64.",
+     "evidence": "Notes -> Token Length"
+    }
+   ]
+  },
+  {
+   "name": "LSMDC",
+   "type": "Dataset",
+   "aliases": [
+    "MSVC"
+   ],
+   "facts": [
+    {
+     "text": "The model is trained on LSMDC for video-text retrieval tasks.",
+     "evidence": "Notes -> Training Data"
+    },
+    {
+     "text": "For LSMDC, the frame number is set to 12.",
+     "evidence": "Notes -> Frame Number"
+    },
+    {
+     "text": "The token length is set to 32 for LSMDC.",
+     "evidence": "Notes -> Token Length"
+    }
+   ]
+  },
+  {
+   "name": "MSVD",
+   "type": "Dataset",
+   "aliases": [
+    "MSVC"
+   ],
+   "facts": [
+    {
+     "text": "The model is trained on MSVD for video-text retrieval tasks.",
+     "evidence": "Notes -> Training Data"
+    },
+    {
+     "text": "For MSVD, the frame number is set to 12.",
+     "evidence": "Notes -> Frame Number"
+    },
+    {
+     "text": "The token length is set to 32 for MSVD.",
+     "evidence": "Notes -> Token Length"
+    }
+   ]
+  },
+  {
+   "name": "Kinetics-400",
+   "type": "Dataset",
+   "aliases": [
+    "Kinetics"
+   ],
+   "facts": [
+    {
+     "text": "For Kinetics-400, the model is pretrained on CLIP-400M image-text pairs.",
+     "evidence": "Notes -> Training Data"
+    },
+    {
+     "text": "The frame number is set to 8 or 16 for Kinetics-400.",
+     "evidence": "Tables 4 and Notes -> Frame Number"
+    },
+    {
+     "text": "The token length is set to 32 for Kinetics-400.",
+     "evidence": "Notes -> Token Length"
+    }
+   ]
+  },
+  {
+   "name": "Something-Something V2",
+   "type": "Dataset",
+   "aliases": [
+    "Something-something V2"
+   ],
+   "facts": [
+    {
+     "text": "For Something-Something-v2, the model is pretrained on CLIP-400M.",
+     "evidence": "Notes -> Training Data"
+    },
+    {
+     "text": "The frame number is set to 8 or 16 for Something-Something-v2.",
+     "evidence": "Tables 5 and Notes -> Frame Number"
+    },
+    {
+     "text": "The token length is set to 32 for Something-Something-v2.",
+     "evidence": "Notes -> Token Length"
+    }
+   ]
+  },
+  {
+   "name": "CLIP-B/16",
+   "type": "Model",
+   "aliases": [
+    "Vision Transformer"
+   ],
+   "facts": [
+    {
+     "text": "Results are reported for the CLIP-B/16 backbone.",
+     "evidence": "Tables 1, 2, 3, 4, 5 and Notes -> Model Scales"
+    },
+    {
+     "text": "The token length is set to 16 for models using the B/16 variant (implied by name vs B/32).",
+     "evidence": "Tables 1-5 headers"
+    }
+   ]
+  },
+  {
+   "name": "CLIP-B/32",
+   "type": "Model",
+   "aliases": [
+    "Vision Transformer"
+   ],
+   "facts": [
+    {
+     "text": "Results are reported for the CLIP-B/32 backbone.",
+     "evidence": "Tables 1, 2, 3, 4, 5 and Notes -> Model Scales"
+    },
+    {
+     "text": "The token length is set to 32 for models using the B/32 variant (implied by name vs B/16).",
+     "evidence": "Tables 1-5 headers"
+    }
+   ]
+  },
+  {
+   "name": "R@1",
+   "type": "Metric",
+   "aliases": [
+    "Recall at rank 1"
+   ],
+   "facts": [
+    {
+     "text": "STAN-self-B/32 achieves a Recall@1 of 46.9 on MSR-VTT.",
+     "evidence": "Table 1"
+    },
+    {
+     "text": "STAN-conv-B/16* achieves a Recall@1 of 54.6 on DiDeMo.",
+     "evidence": "Table 2"
+    },
+    {
+     "text": "STAN-self-B/16* achieves a Recall@1 of 29.2 on LSMDC.",
+     "evidence": "Table 3"
+    }
+   ]
+  },
+  {
+   "name": "Acc",
+   "type": "Metric",
+   "aliases": [
+    "Accuracy"
+   ],
+   "facts": [
+    {
+     "text": "STAN-self-B/16 achieves a Top-1 Accuracy of 84.9 on Kinetics-400 with 16 frames.",
+     "evidence": "Table 4"
+    },
+    {
+     "text": "STAN-self-B/16 achieves a Top-1 Accuracy of 69.5 on Something-Something-v2 with 16 frames.",
+     "evidence": "Table 5"
+    }
+   ]
+  },
+  {
+   "name": "QB-Norm",
+   "type": "Method",
+   "aliases": [],
+   "facts": [
+    {
+     "text": "Some results in Tables 1, 2, 3, and 9 include extra tricks such as QB-Norm during inference.",
+     "evidence": "Notes -> Extra Tricks"
+    }
+   ]
+  },
+  {
+   "name": "DSL",
+   "type": "Method",
+   "aliases": [],
+   "facts": [
+    {
+     "text": "Some results in Tables 1, 2, 3, and 9 include extra tricks such as DSL during inference.",
+     "evidence": "Notes -> Extra Tricks"
+    }
+   ]
+  },
+  {
+   "name": "GELU",
+   "type": "Method",
+   "aliases": [],
+   "facts": [
+    {
+     "text": "The convolution-based cross-frame module uses GELU activation.",
+     "evidence": "Proposed method -> How it works -> Cross-frame Module"
+    }
+   ]
+  },
+  {
+   "name": "Self-Attention",
+   "type": "Method",
+   "aliases": [],
+   "facts": [
+    {
+     "text": "STAN uses self-attention for cross-frame modules in the STAN-self variant.",
+     "evidence": "Proposed method -> How it works -> Cross-frame Module"
+    },
+    {
+     "text": "The intra-frame module handles spatial modeling within each frame using self-attention.",
+     "evidence": "Proposed method -> How it works -> Intra-frame Module"
+    }
+   ]
+  },
+  {
+   "name": "3D Convolution",
+   "type": "Method",
+   "aliases": [],
+   "facts": [
+    {
+     "text": "STAN uses 3D convolution for cross-frame modules in the STAN-conv variant.",
+     "evidence": "Proposed method -> How it works -> Cross-frame Module"
+    }
+   ]
+  },
+  {
+   "name": "Point-wise Convolution",
+   "type": "Method",
+   "aliases": [],
+   "facts": [
+    {
+     "text": "The convolution-based cross-frame module uses point-wise convolutions for dimension reduction/restoration.",
+     "evidence": "Proposed method -> How it works -> Cross-frame Module"
+    }
+   ]
+  },
+  {
+   "name": "AdamW",
+   "type": "Method",
+   "aliases": [],
+   "facts": [
+    {
+     "text": "The paper mentions AdamW as a method (implied by context of optimization, though specific usage not detailed in text provided, it is listed in existing pages).",
+     "evidence": "Existing pages list"
+    }
+   ]
+  },
+  {
+   "name": "Dropout",
+   "type": "Method",
+   "aliases": [],
+   "facts": [
+    {
+     "text": "The paper mentions Dropout as a method (standard practice, listed in existing pages).",
+     "evidence": "Existing pages list"
+    }
+   ]
+  },
+  {
+   "name": "Batch Normalization",
+   "type": "Method",
+   "aliases": [],
+   "facts": [
+    {
+     "text": "The paper mentions Batch Normalization as a method (standard practice, listed in existing pages).",
+     "evidence": "Existing pages list"
+    }
+   ]
+  }
+ ]
+}

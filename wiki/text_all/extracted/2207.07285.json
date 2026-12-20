@@ -1,0 +1,179 @@
+{
+ "proposed_method": {
+  "name": "X-CLIP",
+  "aliases": []
+ },
+ "entities": [
+  {
+   "name": "MSR-VTT",
+   "type": "Dataset",
+   "aliases": [],
+   "facts": [
+    {
+     "text": "The model is evaluated on the Training-9K split of this dataset.",
+     "evidence": "Table 1"
+    },
+    {
+     "text": "Experiments use 9,000 videos and 180,000 captions for training on this dataset.",
+     "evidence": "[Section 4.1]"
+    }
+   ]
+  },
+  {
+   "name": "MSVD",
+   "type": "Dataset",
+   "aliases": [
+    "MSVC"
+   ],
+   "facts": [
+    {
+     "text": "The model is evaluated on a test split of 670 videos from this dataset.",
+     "evidence": "Table 2"
+    },
+    {
+     "text": "1,200 videos from this dataset are used for training.",
+     "evidence": "[Section 4.1]"
+    }
+   ]
+  },
+  {
+   "name": "LSMDC",
+   "type": "Dataset",
+   "aliases": [
+    "MSVC"
+   ],
+   "facts": [
+    {
+     "text": "The model is evaluated on a test split of 1,000 videos from this dataset.",
+     "evidence": "Table 3"
+    },
+    {
+     "text": "109,673 videos from this dataset are used for training.",
+     "evidence": "[Section 4.1]"
+    }
+   ]
+  },
+  {
+   "name": "DiDeMo",
+   "type": "Dataset",
+   "aliases": [],
+   "facts": [
+    {
+     "text": "The model is evaluated on this dataset with all captions concatenated for retrieval.",
+     "evidence": "Table 4"
+    }
+   ]
+  },
+  {
+   "name": "ActivityNet",
+   "type": "Dataset",
+   "aliases": [],
+   "facts": [
+    {
+     "text": "The model is evaluated on this dataset with all captions concatenated for retrieval.",
+     "evidence": "Table 5"
+    }
+   ]
+  },
+  {
+   "name": "ViT-B/32",
+   "type": "Model",
+   "aliases": [
+    "Vision Transformer"
+   ],
+   "facts": [
+    {
+     "text": "This model variant is used as the frame encoder initialized with CLIP checkpoints.",
+     "evidence": "Summary"
+    },
+    {
+     "text": "It achieves an R@1 of 46.1 on MSR-VTT Text-to-Video retrieval.",
+     "evidence": "Table 1"
+    }
+   ]
+  },
+  {
+   "name": "ViT-B/16",
+   "type": "Model",
+   "aliases": [
+    "Vision Transformer"
+   ],
+   "facts": [
+    {
+     "text": "This model variant is used as the frame encoder initialized with CLIP checkpoints.",
+     "evidence": "Summary"
+    },
+    {
+     "text": "It achieves an R@1 of 49.3 on MSR-VTT Text-to-Video retrieval.",
+     "evidence": "Table 1"
+    }
+   ]
+  },
+  {
+   "name": "CLIP",
+   "type": "Model",
+   "aliases": [
+    "Contrastive Language-Image Pretraining",
+    "WIT-trained CLIP"
+   ],
+   "facts": [
+    {
+     "text": "The text encoder and frame encoder are initialized with public CLIP checkpoints.",
+     "evidence": "[Section 4.2.1]"
+    }
+   ]
+  },
+  {
+   "name": "Adam",
+   "type": "Method",
+   "aliases": [],
+   "facts": [
+    {
+     "text": "The Adam optimizer is used with a cosine schedule learning rate strategy.",
+     "evidence": "[Section 4.2.1]"
+    }
+   ]
+  },
+  {
+   "name": "InfoNCE",
+   "type": "Method",
+   "aliases": [
+    "OT loss"
+   ],
+   "facts": [
+    {
+     "text": "The model uses symmetric InfoNCE loss over a batch of video-text pairs to optimize the retrieval model.",
+     "evidence": "Summary"
+    }
+   ]
+  },
+  {
+   "name": "Softmax",
+   "type": "Method",
+   "aliases": [],
+   "facts": [
+    {
+     "text": "The optimal temperature parameter for the Softmax in the AOSM module was found to be 0.01.",
+     "evidence": "[Table 9]"
+    }
+   ]
+  },
+  {
+   "name": "AOSM",
+   "type": "Method",
+   "aliases": [
+    "Attention Over Similarity Matrix"
+   ],
+   "facts": [
+    {
+     "text": "This module applies an attention mechanism over similarity vectors and matrices to dynamically weight fine-grained features.",
+     "evidence": "Summary"
+    },
+    {
+     "text": "It is used instead of Mean-Max strategies for aggregating multi-grained similarity scores.",
+     "evidence": "Summary"
+    }
+   ]
+  }
+ ]
+}

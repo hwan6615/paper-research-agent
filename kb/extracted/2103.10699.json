@@ -1,0 +1,564 @@
+{
+ "data": {
+  "proposed_method": {
+   "name": "MDMMT",
+   "aliases": [
+    "Multidomain Multimodal Transformer"
+   ]
+  },
+  "builds_on": [
+   {
+    "name": "Multi Modal Transformer (MMT)",
+    "evidence": "Our work is mostly based on MMT.",
+    "cites": [
+     "8"
+    ],
+    "title": "Multi-modal Transformer for Video Retrieval"
+   },
+   {
+    "name": "BERT",
+    "evidence": "One of the most universal solution for video retrieval task is Multi Modal Transformer [8] architecture which uses BERT [4] backbone for a video network.",
+    "cites": [
+     "4"
+    ],
+    "title": "BERT: Pre-training of Deep Bidirectional Transformers for Language Understanding"
+   }
+  ],
+  "compared_with": [
+   {
+    "name": "Random baseline",
+    "where": "Table 7",
+    "cites": [],
+    "title": null
+   },
+   {
+    "name": "VSE",
+    "where": "Table 7",
+    "cites": [
+     "24"
+    ],
+    "title": "Learning joint embedding with multimodal cues for cross-modal video-text retrieval"
+   },
+   {
+    "name": "VSE++",
+    "where": "Table 7",
+    "cites": [
+     "24"
+    ],
+    "title": "Learning joint embedding with multimodal cues for cross-modal video-text retrieval"
+   },
+   {
+    "name": "Multi Cues",
+    "where": "Table 7",
+    "cites": [
+     "24"
+    ],
+    "title": "Learning joint embedding with multimodal cues for cross-modal video-text retrieval"
+   },
+   {
+    "name": "W2VV",
+    "where": "Table 7",
+    "cites": [
+     "5"
+    ],
+    "title": "Predicting Visual Features From Text for Image and Video Caption Retrieval"
+   },
+   {
+    "name": "Dual Enc.",
+    "where": "Table 7",
+    "cites": [
+     "6"
+    ],
+    "title": "Dual Encoding for Zero-Example Video Retrieval"
+   },
+   {
+    "name": "CE",
+    "where": "Table 7",
+    "cites": [
+     "19"
+    ],
+    "title": "Use What You Have: Video Retrieval Using Representations From Collaborative Experts"
+   },
+   {
+    "name": "MMT (M) 7mod",
+    "where": "Table 7",
+    "cites": [
+     "8"
+    ],
+    "title": "Multi-modal Transformer for Video Retrieval"
+   },
+   {
+    "name": "CLIP",
+    "where": "Table 7",
+    "cites": [
+     "27"
+    ],
+    "title": "Learning Transferable Visual Models From Natural Language Supervision"
+   },
+   {
+    "name": "CLIP agg",
+    "where": "Table 7",
+    "cites": [
+     "26"
+    ],
+    "title": "A Straightforward Framework For Video Retrieval Using CLIP"
+   },
+   {
+    "name": "MMT (Mc) 7mod",
+    "where": "Table 7",
+    "cites": [
+     "8"
+    ],
+    "title": "Multi-modal Transformer for Video Retrieval"
+   },
+   {
+    "name": "JSFusion",
+    "where": "Table 8",
+    "cites": [
+     "40"
+    ],
+    "title": "A Joint Sequence Fusion Model for Video Question Answering and Retrieval"
+   },
+   {
+    "name": "MEE",
+    "where": "Table 8",
+    "cites": [
+     "21"
+    ],
+    "title": "Learning a Text-Video Embedding from Incomplete and Heterogeneous Data"
+   },
+   {
+    "name": "MEE-COCO",
+    "where": "Table 8",
+    "cites": [
+     "21"
+    ],
+    "title": "Learning a Text-Video Embedding from Incomplete and Heterogeneous Data"
+   },
+   {
+    "name": "CT-SAN",
+    "where": "Table 8",
+    "cites": [
+     "41"
+    ],
+    "title": "End-to-end Concept Word Detection for Video Captioning, Retrieval, and Question Answering"
+   }
+  ],
+  "components": [
+   {
+    "name": "irCSN152",
+    "evidence": "For the video encoding we use CLIP ViT-B/32 (RGB modality) and irCSN152 (motion modality) pretrained on IG65M dataset."
+   },
+   {
+    "name": "CLIP ViT-B/32",
+    "evidence": "For the video encoding we use CLIP ViT-B/32 (RGB modality) and irCSN152 (motion modality) pretrained on IG65M dataset."
+   },
+   {
+    "name": "vggish",
+    "evidence": "As a feature extractor for the audio stream the vggish [12] network is used."
+   }
+  ],
+  "results": [
+   {
+    "where": "Table 7",
+    "dataset": "MSRVTT",
+    "split": "full clean",
+    "direction": "text-to-video",
+    "setting": "OursMDMMT(MALVYMTS) L9H8 CLIP+irCSN152+audio",
+    "R@1": "23.1",
+    "R@5": "49.8",
+    "R@10": "61.8"
+   },
+   {
+    "where": "Table 7",
+    "dataset": "MSRVTT",
+    "split": "full clean",
+    "direction": "text-to-video",
+    "setting": "OursMDMMT(MALVYMTS) L9H8 CLIP+audio",
+    "R@1": "21.7",
+    "R@5": "47.6",
+    "R@10": "59.8"
+   },
+   {
+    "where": "Table 7",
+    "dataset": "MSRVTT",
+    "split": "full clean",
+    "direction": "text-to-video",
+    "setting": "OursMDMMT(MALVYMTS) L9H8 irCSN152+audio",
+    "R@1": "15.7",
+    "R@5": "38.8",
+    "R@10": "51.1"
+   },
+   {
+    "where": "Table 7",
+    "dataset": "MSRVTT",
+    "split": "1k-A",
+    "direction": "text-to-video",
+    "setting": "OursMDMMT(M {}_{{1k-A}} ALVYMTS) L9H8 CLIP+irCSN152+audio",
+    "R@1": "38.9",
+    "R@5": "69",
+    "R@10": "79.7"
+   },
+   {
+    "where": "Table 7",
+    "dataset": "MSRVTT",
+    "split": "1k-A",
+    "direction": "text-to-video",
+    "setting": "OursMDMMT(M {}_{{1k-A}} ALVYMTS) L9H8 CLIP+audio",
+    "R@1": "38.9",
+    "R@5": "68.3",
+    "R@10": "78.8"
+   },
+   {
+    "where": "Table 7",
+    "dataset": "MSRVTT",
+    "split": "1k-A",
+    "direction": "text-to-video",
+    "setting": "OursMDMMT(M {}_{{1k-A}} ALVYMTS) L9H8 irCSN152+audio",
+    "R@1": "31.3",
+    "R@5": "60.4",
+    "R@10": "71.8"
+   },
+   {
+    "where": "Table 7",
+    "dataset": "MSRVTT",
+    "split": "1k-B",
+    "direction": "text-to-video",
+    "setting": "OursMDMMT(M {}_{{1k-B}} ALVYMTS) L9H8 CLIP+irCSN152+audio",
+    "R@1": "37.4",
+    "R@5": "68.8",
+    "R@10": "79.4"
+   },
+   {
+    "where": "Table 7",
+    "dataset": "MSRVTT",
+    "split": "1k-B",
+    "direction": "text-to-video",
+    "setting": "OursMDMMT(M {}_{{1k-B}} ALVYMTS) L9H8 CLIP+audio",
+    "R@1": "35.1",
+    "R@5": "66.5",
+    "R@10": "77.6"
+   },
+   {
+    "where": "Table 7",
+    "dataset": "MSRVTT",
+    "split": "1k-B",
+    "direction": "text-to-video",
+    "setting": "OursMDMMT(M {}_{{1k-B}} ALVYMTS) L9H8 irCSN152+audio",
+    "R@1": "28.8",
+    "R@5": "58.8",
+    "R@10": "71.2"
+   },
+   {
+    "where": "Table 8",
+    "dataset": "LSMDC",
+    "split": "public test",
+    "direction": "text-to-video",
+    "setting": "OursMDMMT(McALVYMTS) L9H8 CLIP+irCSN152+audio",
+    "R@1": "18.8",
+    "R@5": "38.5",
+    "R@10": "47.9"
+   },
+   {
+    "where": "Table 8",
+    "dataset": "LSMDC",
+    "split": "public test",
+    "direction": "text-to-video",
+    "setting": "OursMDMMT(McALVYMTS) L9H8 CLIP+audio",
+    "R@1": "17.2",
+    "R@5": "34.9",
+    "R@10": "45.3"
+   },
+   {
+    "where": "Table 8",
+    "dataset": "LSMDC",
+    "split": "public test",
+    "direction": "text-to-video",
+    "setting": "OursMDMMT(McALVYMTS) L9H8 irCSN152+audio",
+    "R@1": "13.1",
+    "R@5": "31.3",
+    "R@10": "40.1"
+   },
+   {
+    "where": "Table 4",
+    "dataset": "ActivityNet",
+    "split": "test (val1+val2 sampled)",
+    "direction": "text-to-video",
+    "setting": "OursMDMMT(McALVYMTS) L9H8 CLIP+irCSN152+audio",
+    "R@1": "20.1",
+    "R@5": "45.1",
+    "R@10": "58"
+   },
+   {
+    "where": "Table 4",
+    "dataset": "ActivityNet",
+    "split": "test (val1+val2 sampled)",
+    "direction": "text-to-video",
+    "setting": "OursMDMMT(McALVYMTS) L9H8 CLIP+audio",
+    "R@1": "17.7",
+    "R@5": "41.6",
+    "R@10": "54.3"
+   },
+   {
+    "where": "Table 4",
+    "dataset": "ActivityNet",
+    "split": "test (val1+val2 sampled)",
+    "direction": "text-to-video",
+    "setting": "OursMDMMT(McALVYMTS) L9H8 irCSN152+audio",
+    "R@1": "15.1",
+    "R@5": "38.3",
+    "R@10": "51.5"
+   }
+  ]
+ },
+ "raw": {
+  "proposed_method": {
+   "name": "MDMMT",
+   "aliases": [
+    "Multidomain Multimodal Transformer"
+   ]
+  },
+  "builds_on": [
+   {
+    "name": "Multi Modal Transformer (MMT)",
+    "evidence": "Our work is mostly based on MMT."
+   },
+   {
+    "name": "BERT",
+    "evidence": "One of the most universal solution for video retrieval task is Multi Modal Transformer [8] architecture which uses BERT [4] backbone for a video network."
+   }
+  ],
+  "compared_with": [
+   {
+    "name": "Random baseline",
+    "where": "Table 7"
+   },
+   {
+    "name": "VSE",
+    "where": "Table 7"
+   },
+   {
+    "name": "VSE++",
+    "where": "Table 7"
+   },
+   {
+    "name": "Multi Cues",
+    "where": "Table 7"
+   },
+   {
+    "name": "W2VV",
+    "where": "Table 7"
+   },
+   {
+    "name": "Dual Enc.",
+    "where": "Table 7"
+   },
+   {
+    "name": "CE",
+    "where": "Table 7"
+   },
+   {
+    "name": "MMT (M) 7mod",
+    "where": "Table 7"
+   },
+   {
+    "name": "CLIP",
+    "where": "Table 7"
+   },
+   {
+    "name": "CLIP agg",
+    "where": "Table 7"
+   },
+   {
+    "name": "MMT (Mc) 7mod",
+    "where": "Table 7"
+   },
+   {
+    "name": "JSFusion",
+    "where": "Table 8"
+   },
+   {
+    "name": "MEE",
+    "where": "Table 8"
+   },
+   {
+    "name": "MEE-COCO",
+    "where": "Table 8"
+   },
+   {
+    "name": "CT-SAN",
+    "where": "Table 8"
+   }
+  ],
+  "components": [
+   {
+    "name": "irCSN152",
+    "evidence": "For the video encoding we use CLIP ViT-B/32 (RGB modality) and irCSN152 (motion modality) pretrained on IG65M dataset."
+   },
+   {
+    "name": "CLIP ViT-B/32",
+    "evidence": "For the video encoding we use CLIP ViT-B/32 (RGB modality) and irCSN152 (motion modality) pretrained on IG65M dataset."
+   },
+   {
+    "name": "vggish",
+    "evidence": "As a feature extractor for the audio stream the vggish [12] network is used."
+   }
+  ],
+  "results": [
+   {
+    "where": "Table 7",
+    "dataset": "MSRVTT",
+    "split": "full clean",
+    "direction": "text-to-video",
+    "setting": "OursMDMMT(MALVYMTS) L9H8 CLIP+irCSN152+audio",
+    "R@1": 23.1,
+    "R@5": 49.8,
+    "R@10": 61.8
+   },
+   {
+    "where": "Table 7",
+    "dataset": "MSRVTT",
+    "split": "full clean",
+    "direction": "text-to-video",
+    "setting": "OursMDMMT(MALVYMTS) L9H8 CLIP+audio",
+    "R@1": 21.7,
+    "R@5": 47.6,
+    "R@10": 59.8
+   },
+   {
+    "where": "Table 7",
+    "dataset": "MSRVTT",
+    "split": "full clean",
+    "direction": "text-to-video",
+    "setting": "OursMDMMT(MALVYMTS) L9H8 irCSN152+audio",
+    "R@1": 15.7,
+    "R@5": 38.8,
+    "R@10": 51.1
+   },
+   {
+    "where": "Table 7",
+    "dataset": "MSRVTT",
+    "split": "1k-A",
+    "direction": "text-to-video",
+    "setting": "OursMDMMT(M {}_{{1k-A}} ALVYMTS) L9H8 CLIP+irCSN152+audio",
+    "R@1": 38.9,
+    "R@5": 69.0,
+    "R@10": 79.7
+   },
+   {
+    "where": "Table 7",
+    "dataset": "MSRVTT",
+    "split": "1k-A",
+    "direction": "text-to-video",
+    "setting": "OursMDMMT(M {}_{{1k-A}} ALVYMTS) L9H8 CLIP+audio",
+    "R@1": 38.9,
+    "R@5": 68.3,
+    "R@10": 78.8
+   },
+   {
+    "where": "Table 7",
+    "dataset": "MSRVTT",
+    "split": "1k-A",
+    "direction": "text-to-video",
+    "setting": "OursMDMMT(M {}_{{1k-A}} ALVYMTS) L9H8 irCSN152+audio",
+    "R@1": 31.3,
+    "R@5": 60.4,
+    "R@10": 71.8
+   },
+   {
+    "where": "Table 7",
+    "dataset": "MSRVTT",
+    "split": "1k-B",
+    "direction": "text-to-video",
+    "setting": "OursMDMMT(M {}_{{1k-B}} ALVYMTS) L9H8 CLIP+irCSN152+audio",
+    "R@1": 37.4,
+    "R@5": 68.8,
+    "R@10": 79.4
+   },
+   {
+    "where": "Table 7",
+    "dataset": "MSRVTT",
+    "split": "1k-B",
+    "direction": "text-to-video",
+    "setting": "OursMDMMT(M {}_{{1k-B}} ALVYMTS) L9H8 CLIP+audio",
+    "R@1": 35.1,
+    "R@5": 66.5,
+    "R@10": 77.6
+   },
+   {
+    "where": "Table 7",
+    "dataset": "MSRVTT",
+    "split": "1k-B",
+    "direction": "text-to-video",
+    "setting": "OursMDMMT(M {}_{{1k-B}} ALVYMTS) L9H8 irCSN152+audio",
+    "R@1": 28.8,
+    "R@5": 58.8,
+    "R@10": 71.2
+   },
+   {
+    "where": "Table 8",
+    "dataset": "LSMDC",
+    "split": "public test",
+    "direction": "text-to-video",
+    "setting": "OursMDMMT(McALVYMTS) L9H8 CLIP+irCSN152+audio",
+    "R@1": 18.8,
+    "R@5": 38.5,
+    "R@10": 47.9
+   },
+   {
+    "where": "Table 8",
+    "dataset": "LSMDC",
+    "split": "public test",
+    "direction": "text-to-video",
+    "setting": "OursMDMMT(McALVYMTS) L9H8 CLIP+audio",
+    "R@1": 17.2,
+    "R@5": 34.9,
+    "R@10": 45.3
+   },
+   {
+    "where": "Table 8",
+    "dataset": "LSMDC",
+    "split": "public test",
+    "direction": "text-to-video",
+    "setting": "OursMDMMT(McALVYMTS) L9H8 irCSN152+audio",
+    "R@1": 13.1,
+    "R@5": 31.3,
+    "R@10": 40.1
+   },
+   {
+    "where": "Table 4",
+    "dataset": "ActivityNet",
+    "split": "test (val1+val2 sampled)",
+    "direction": "text-to-video",
+    "setting": "OursMDMMT(McALVYMTS) L9H8 CLIP+irCSN152+audio",
+    "R@1": 20.1,
+    "R@5": 45.1,
+    "R@10": 58.0
+   },
+   {
+    "where": "Table 4",
+    "dataset": "ActivityNet",
+    "split": "test (val1+val2 sampled)",
+    "direction": "text-to-video",
+    "setting": "OursMDMMT(McALVYMTS) L9H8 CLIP+audio",
+    "R@1": 17.7,
+    "R@5": 41.6,
+    "R@10": 54.3
+   },
+   {
+    "where": "Table 4",
+    "dataset": "ActivityNet",
+    "split": "test (val1+val2 sampled)",
+    "direction": "text-to-video",
+    "setting": "OursMDMMT(McALVYMTS) L9H8 irCSN152+audio",
+    "R@1": 15.1,
+    "R@5": 38.3,
+    "R@10": 51.5
+   }
+  ]
+ },
+ "blanked": [],
+ "bib_entries": 43,
+ "retries": 0,
+ "output_tokens": 1979
+}

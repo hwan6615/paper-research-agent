@@ -1,0 +1,35 @@
+# Index
+
+- papers/2102.12443.md | A Straightforward Framework For Video Retrieval Using CLIP | proposes: A Straightforward Framework For Video Retrieval Using CLIP | other names: CLIP (Proposed), Zero-Shot Video Retrieval using CLIP
+- papers/2103.05457.md | Rudder: A Cross Lingual Video and Text Retrieval Dataset | proposes: Partial Order Contrastive Loss | other names: PO loss, quadruplet-based partial order loss
+- papers/2103.10699.md | MDMMT: Multidomain Multimodal Transformer for Video Retrieval | proposes: MDMMT | other names: Multidomain Multimodal Transformer
+- papers/2104.00650.md | Frozen in Time: A Joint Video and Image Encoder for End-to-End Retrieval | proposes: Frozen in Time | other names: end-to-end model, dual encoder architecture
+- papers/2104.08860.md | CLIP4Clip: An Empirical Study of CLIP for End to End Video Clip Retrieval | proposes: CLIP4Clip | other names: (none)
+- papers/2106.11097.md | CLIP2Video: Mastering Video-Text Retrieval via Image CLIP | proposes: CLIP2Video | other names: (none)
+- papers/2109.04290.md | Improving Video-Text Retrieval by Multi-Stream Corpus Alignment and Dual Softmax Loss | proposes: CAMoE | other names: Corpus Alignment network with single gate Mixture-of-Experts
+- papers/2111.05610.md | CLIP2TV: Align, Match and Distill for Video-Text Retrieval | proposes: CLIP2TV | other names: CLIP2TV w/o DS
+- papers/2112.01832.md | Lightweight Attentional Feature Fusion: A New Baseline for Text-to-Video Retrieval | proposes: Lightweight Attentional Feature Fusion | other names: LAFF, Attention-free, LAFF-ml
+- papers/2112.12777.md | Cross Modal Retrieval with Querybank Normalisation | proposes: Querybank Normalisation | other names: QB-Norm
+- papers/2201.04850.md | Bridging Video-text Retrieval with Multiple Choice Questions | proposes: Multiple Choice Questions (MCQ) with BridgeFormer | other names: MCQ
+- papers/2203.07086.md | MDMMT-2: Multidomain Multimodal Transformer for Video Retrieval, One More Step Towards Generalization | proposes: MDMMT-2 | other names: Multidomain Multimodal Transformer
+- papers/2203.07111.md | Disentangled Representation Learning for Text-Video Retrieval | proposes: Disentangled Representation | other names: WTI + CDCR
+- papers/2203.15086.md | X-Pool: Cross-Modal Language-Video Attention for Text-Video Retrieval | proposes: X-Pool | other names: Cross-Modal Language-Video Attention
+- papers/2204.03382.md | Tencent Text-Video Retrieval: Hierarchical Cross-Modal Interactions with Multi-Level Representations | proposes: Hierarchical Cross-Modal Interaction | other names: HCMI
+- papers/2204.07441.md | COTS: Collaborative Two-Stream Vision-Language Pre-Training Model for Cross-Modal Retrieval | proposes: COTS | other names: COllaborative Two-Stream
+- papers/2205.00823.md | CenterCLIP: Token Clustering for Efficient Text-Video Retrieval | proposes: CenterCLIP | other names: Token Clustering for Efficient Text-Video Retrieval
+- papers/2205.01917.md | CoCa: Contrastive Captioners are Image-Text Foundation Models | proposes: Contrastive Captioners | other names: CoCa
+- papers/2206.12845.md | RoME: Role-aware Mixture-of-Expert Transformer for Text-to-Video Retrieval | proposes: RoME | other names: Role-aware Mixture-of-Expert Transformer
+- papers/2207.07285.md | X-CLIP: End-to-End Multi-grained Contrastive Learning for Video-Text Retrieval | proposes: X-CLIP | other names: (none)
+- papers/2209.06430.md | CLIP-ViP: Adapting Pre-trained Image-Text Model to Video-Language Representation Alignment | proposes: CLIP-ViP | other names: Adapting Pre-trained Image-Text Model to Video-Language Representation Alignment, Adapting Pre-trained Image-Text Model to Video-Language Alignment
+- papers/2211.11427.md | Expectation-Maximization Contrastive Learning for Compact Video-and-Language Representations | proposes: Expectation-Maximization Contrastive Learning | other names: EMCL
+- papers/2212.00986.md | Masked Contrastive Pre-Training for Efficient Video-Text Retrieval | proposes: Masked Contrastive Pre-Training | other names: MAC
+- papers/2212.05051.md | VindLU: A Recipe for Effective Video-and-Language Pretraining | proposes: VindLU | other names: VIdeo aND Language Understanding
+- papers/2301.00184.md | Cap4Video: What Can Auxiliary Captions Do for Text-Video Retrieval? | proposes: Cap4Video | other names: (none)
+- papers/2301.11116.md | Revisiting Temporal Modeling for CLIP-based Image-to-Video Knowledge Transferring | proposes: Spatial-Temporal Auxiliary Network | other names: STAN
+- papers/2302.09473.md | Video-Text Retrieval by Supervised Sparse Multi-Grained Learning | proposes: S3MA | other names: Supervised Shared Sparse Multi-grained Alignment framework
+- papers/2303.09867.md | DiffusionRet: Generative Text-Video Retrieval with Diffusion Model | proposes: DiffusionRet | other names: (none)
+- papers/2303.14369.md | Video-Text as Game Players: Hierarchical Banzhaf Interaction for Cross-Modal Representation Learning | proposes: Hierarchical Banzhaf Interaction | other names: HBI
+- papers/2305.13167.md | VLAB: Enhancing Video Language Pre-training by Feature Adapting and Blending | proposes: VLAB | other names: Video Language pre-training by feature Adapting and Blending
+- papers/2309.10091.md | Unified Coarse-to-Fine Alignment for Video-Text Retrieval | proposes: UCoFiA | other names: Unified Coarse-to-Fine Alignment
+- papers/2309.11082.md | Dual-Modal Attention-Enhanced Text-Video Retrieval with Triplet Partial Margin Contrastive Learning | proposes: Dual-Modal Attention-Enhanced Text-Video Retrieval with Triplet Partial Margin Contrastive Learning | other names: DMAE, NegNCE, TPM-CL
+- papers/2309.17093.md | Prototype-based Aleatoric Uncertainty Quantification for Cross-modal Retrieval | proposes: Prototype-based Aleatoric Uncertainty Quantification | other names: PAU

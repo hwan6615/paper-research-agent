@@ -1,0 +1,862 @@
+{
+ "data": {
+  "proposed_method": {
+   "name": "X-CLIP",
+   "aliases": []
+  },
+  "builds_on": [
+   {
+    "name": "CLIP",
+    "evidence": "Following the previous work (Luo et al., 2021), we initialize our frame encoder with the public CLIP (Radford et al., 2021) checkpoints.",
+    "cites": [],
+    "title": null
+   },
+   {
+    "name": "CLIP4Clip",
+    "evidence": "In this work, we follow the line of CLIP4Clip (Luo et al., 2021), which enhances video-text retrieval by borrowing the ability of visual representation learning from contrastive image-text pre-training.",
+    "cites": [],
+    "title": null
+   }
+  ],
+  "compared_with": [
+   {
+    "name": "CE",
+    "where": "Table 1",
+    "cites": [],
+    "title": null
+   },
+   {
+    "name": "MMT",
+    "where": "Table 1",
+    "cites": [],
+    "title": null
+   },
+   {
+    "name": "AVLnet",
+    "where": "Table 1",
+    "cites": [],
+    "title": null
+   },
+   {
+    "name": "SSB",
+    "where": "Table 1",
+    "cites": [],
+    "title": null
+   },
+   {
+    "name": "MDMMT",
+    "where": "Table 1",
+    "cites": [],
+    "title": null
+   },
+   {
+    "name": "Frozen",
+    "where": "Table 1",
+    "cites": [],
+    "title": null
+   },
+   {
+    "name": "HiT",
+    "where": "Table 1",
+    "cites": [],
+    "title": null
+   },
+   {
+    "name": "TT-CE+",
+    "where": "Table 1",
+    "cites": [],
+    "title": null
+   },
+   {
+    "name": "CLIP-straight",
+    "where": "Table 1",
+    "cites": [],
+    "title": null
+   },
+   {
+    "name": "CLIP4Clip-MeanP (ViT-B/32)",
+    "where": "Table 1",
+    "cites": [],
+    "title": null
+   },
+   {
+    "name": "CLIP4Clip-seqLSTM (ViT-B/32)",
+    "where": "Table 1",
+    "cites": [],
+    "title": null
+   },
+   {
+    "name": "CLIP4Clip-seqTransf (ViT-B/32)",
+    "where": "Table 1",
+    "cites": [],
+    "title": null
+   },
+   {
+    "name": "CLIP4Clip-tightTransf (ViT-B/32)",
+    "where": "Table 1",
+    "cites": [],
+    "title": null
+   },
+   {
+    "name": "CLIP4Clip-MeanP (ViT-B/16)",
+    "where": "Table 1",
+    "cites": [],
+    "title": null
+   },
+   {
+    "name": "CLIP4Clip-seqLSTM (ViT-B/16)",
+    "where": "Table 1",
+    "cites": [],
+    "title": null
+   },
+   {
+    "name": "CLIP4Clip-seqTransf (ViT-B/16)",
+    "where": "Table 1",
+    "cites": [],
+    "title": null
+   },
+   {
+    "name": "CLIP4Clip-tightTransf (ViT-B/16)",
+    "where": "Table 1",
+    "cites": [],
+    "title": null
+   },
+   {
+    "name": "X-CLIP (ViT-B/32)",
+    "where": "Table 1",
+    "cites": [],
+    "title": null
+   },
+   {
+    "name": "X-CLIP (ViT-B/16)",
+    "where": "Table 1",
+    "cites": [],
+    "title": null
+   },
+   {
+    "name": "Multi Cues",
+    "where": "Table 2",
+    "cites": [],
+    "title": null
+   },
+   {
+    "name": "NoiseE",
+    "where": "Table 2",
+    "cites": [],
+    "title": null
+   },
+   {
+    "name": "CLIP-straight",
+    "where": "Table 2",
+    "cites": [],
+    "title": null
+   },
+   {
+    "name": "Frozen",
+    "where": "Table 2",
+    "cites": [],
+    "title": null
+   },
+   {
+    "name": "TT-CE+",
+    "where": "Table 2",
+    "cites": [],
+    "title": null
+   },
+   {
+    "name": "CLIP4Clip-MeanP (ViT-B/32)",
+    "where": "Table 2",
+    "cites": [],
+    "title": null
+   },
+   {
+    "name": "CLIP4Clip-seqTransf (ViT-B/32)",
+    "where": "Table 2",
+    "cites": [],
+    "title": null
+   },
+   {
+    "name": "CLIP4Clip-MeanP (ViT-B/16)",
+    "where": "Table 2",
+    "cites": [],
+    "title": null
+   },
+   {
+    "name": "CLIP4Clip-seqTransf (ViT-B/16)",
+    "where": "Table 2",
+    "cites": [],
+    "title": null
+   },
+   {
+    "name": "X-CLIP (ViT-B/32)",
+    "where": "Table 2",
+    "cites": [],
+    "title": null
+   },
+   {
+    "name": "X-CLIP (ViT-B/16)",
+    "where": "Table 2",
+    "cites": [],
+    "title": null
+   },
+   {
+    "name": "CT-SAN",
+    "where": "Table 3",
+    "cites": [],
+    "title": null
+   },
+   {
+    "name": "JSFusion",
+    "where": "Table 3",
+    "cites": [],
+    "title": null
+   },
+   {
+    "name": "CE",
+    "where": "Table 3",
+    "cites": [],
+    "title": null
+   },
+   {
+    "name": "MMT",
+    "where": "Table 3",
+    "cites": [],
+    "title": null
+   },
+   {
+    "name": "NoiseE",
+    "where": "Table 3",
+    "cites": [],
+    "title": null
+   },
+   {
+    "name": "CLIP-straight",
+    "where": "Table 3",
+    "cites": [],
+    "title": null
+   },
+   {
+    "name": "MDMMT",
+    "where": "Table 3",
+    "cites": [],
+    "title": null
+   },
+   {
+    "name": "Frozen",
+    "where": "Table 3",
+    "cites": [],
+    "title": null
+   },
+   {
+    "name": "HiT",
+    "where": "Table 3",
+    "cites": [],
+    "title": null
+   },
+   {
+    "name": "TT-CE+",
+    "where": "Table 3",
+    "cites": [],
+    "title": null
+   }
+  ],
+  "components": [
+   {
+    "name": "CLIP",
+    "evidence": "Following the previous work (Luo et al., 2021), we initialize our frame encoder with the public CLIP (Radford et al., 2021) checkpoints."
+   }
+  ],
+  "results": [
+   {
+    "where": "Table 1",
+    "dataset": "MSR-VTT",
+    "split": "",
+    "direction": "text-to-video",
+    "setting": "ViT-B/32",
+    "R@1": "46.1",
+    "R@5": "73",
+    "R@10": "83.1"
+   },
+   {
+    "where": "Table 1",
+    "dataset": "MSR-VTT",
+    "split": "",
+    "direction": "text-to-video",
+    "setting": "ViT-B/16",
+    "R@1": "49.3",
+    "R@5": "75.8",
+    "R@10": "84.8"
+   },
+   {
+    "where": "Table 1",
+    "dataset": "MSR-VTT",
+    "split": "",
+    "direction": "video-to-text",
+    "setting": "ViT-B/32",
+    "R@1": "46.8",
+    "R@5": "73.3",
+    "R@10": "84"
+   },
+   {
+    "where": "Table 1",
+    "dataset": "MSR-VTT",
+    "split": "",
+    "direction": "video-to-text",
+    "setting": "ViT-B/16",
+    "R@1": "48.9",
+    "R@5": "76.8",
+    "R@10": "84.5"
+   },
+   {
+    "where": "Table 2",
+    "dataset": "MSVD",
+    "split": "",
+    "direction": "text-to-video",
+    "setting": "ViT-B/32",
+    "R@1": "47.1",
+    "R@5": "77.8",
+    "R@10": ""
+   },
+   {
+    "where": "Table 2",
+    "dataset": "MSVD",
+    "split": "",
+    "direction": "text-to-video",
+    "setting": "ViT-B/16",
+    "R@1": "50.4",
+    "R@5": "80.6",
+    "R@10": ""
+   },
+   {
+    "where": "Table 2",
+    "dataset": "MSVD",
+    "split": "",
+    "direction": "video-to-text",
+    "setting": "ViT-B/32",
+    "R@1": "60.9",
+    "R@5": "87.8",
+    "R@10": ""
+   },
+   {
+    "where": "Table 2",
+    "dataset": "MSVD",
+    "split": "",
+    "direction": "video-to-text",
+    "setting": "ViT-B/16",
+    "R@1": "66.8",
+    "R@5": "90.4",
+    "R@10": ""
+   },
+   {
+    "where": "Table 3",
+    "dataset": "LSMDC",
+    "split": "",
+    "direction": "text-to-video",
+    "setting": "ViT-B/32",
+    "R@1": "23.3",
+    "R@5": "43",
+    "R@10": ""
+   },
+   {
+    "where": "Table 3",
+    "dataset": "LSMDC",
+    "split": "",
+    "direction": "text-to-video",
+    "setting": "ViT-B/16",
+    "R@1": "26.1",
+    "R@5": "48.4",
+    "R@10": ""
+   },
+   {
+    "where": "Table 3",
+    "dataset": "LSMDC",
+    "split": "",
+    "direction": "video-to-text",
+    "setting": "ViT-B/32",
+    "R@1": "22.5",
+    "R@5": "42.2",
+    "R@10": ""
+   },
+   {
+    "where": "Table 3",
+    "dataset": "LSMDC",
+    "split": "",
+    "direction": "video-to-text",
+    "setting": "ViT-B/16",
+    "R@1": "26.9",
+    "R@5": "46.2",
+    "R@10": ""
+   },
+   {
+    "where": "Table 4",
+    "dataset": "DiDeMo",
+    "split": "",
+    "direction": "text-to-video",
+    "setting": "ViT-B/32",
+    "R@1": "45.2",
+    "R@5": "74",
+    "R@10": ""
+   },
+   {
+    "where": "Table 4",
+    "dataset": "DiDeMo",
+    "split": "",
+    "direction": "text-to-video",
+    "setting": "ViT-B/16",
+    "R@1": "47.8",
+    "R@5": "79.3",
+    "R@10": ""
+   },
+   {
+    "where": "Table 4",
+    "dataset": "DiDeMo",
+    "split": "",
+    "direction": "video-to-text",
+    "setting": "ViT-B/32",
+    "R@1": "43.1",
+    "R@5": "72.2",
+    "R@10": ""
+   },
+   {
+    "where": "Table 4",
+    "dataset": "DiDeMo",
+    "split": "",
+    "direction": "video-to-text",
+    "setting": "ViT-B/16",
+    "R@1": "47.8",
+    "R@5": "76.8",
+    "R@10": ""
+   },
+   {
+    "where": "Table 5",
+    "dataset": "ActivityNet",
+    "split": "",
+    "direction": "text-to-video",
+    "setting": "ViT-B/32",
+    "R@1": "44.3",
+    "R@5": "74.1",
+    "R@10": ""
+   },
+   {
+    "where": "Table 5",
+    "dataset": "ActivityNet",
+    "split": "",
+    "direction": "text-to-video",
+    "setting": "ViT-B/16",
+    "R@1": "46.2",
+    "R@5": "75.5",
+    "R@10": ""
+   },
+   {
+    "where": "Table 5",
+    "dataset": "ActivityNet",
+    "split": "",
+    "direction": "video-to-text",
+    "setting": "ViT-B/32",
+    "R@1": "43.9",
+    "R@5": "73.9",
+    "R@10": ""
+   },
+   {
+    "where": "Table 5",
+    "dataset": "ActivityNet",
+    "split": "",
+    "direction": "video-to-text",
+    "setting": "ViT-B/16",
+    "R@1": "46.4",
+    "R@5": "75.9",
+    "R@10": ""
+   }
+  ]
+ },
+ "raw": {
+  "proposed_method": {
+   "name": "X-CLIP",
+   "aliases": []
+  },
+  "builds_on": [
+   {
+    "name": "CLIP",
+    "evidence": "Following the previous work (Luo et al., 2021), we initialize our frame encoder with the public CLIP (Radford et al., 2021) checkpoints."
+   },
+   {
+    "name": "CLIP4Clip",
+    "evidence": "In this work, we follow the line of CLIP4Clip (Luo et al., 2021), which enhances video-text retrieval by borrowing the ability of visual representation learning from contrastive image-text pre-training."
+   }
+  ],
+  "compared_with": [
+   {
+    "name": "CE",
+    "where": "Table 1"
+   },
+   {
+    "name": "MMT",
+    "where": "Table 1"
+   },
+   {
+    "name": "AVLnet",
+    "where": "Table 1"
+   },
+   {
+    "name": "SSB",
+    "where": "Table 1"
+   },
+   {
+    "name": "MDMMT",
+    "where": "Table 1"
+   },
+   {
+    "name": "Frozen",
+    "where": "Table 1"
+   },
+   {
+    "name": "HiT",
+    "where": "Table 1"
+   },
+   {
+    "name": "TT-CE+",
+    "where": "Table 1"
+   },
+   {
+    "name": "CLIP-straight",
+    "where": "Table 1"
+   },
+   {
+    "name": "CLIP4Clip-MeanP (ViT-B/32)",
+    "where": "Table 1"
+   },
+   {
+    "name": "CLIP4Clip-seqLSTM (ViT-B/32)",
+    "where": "Table 1"
+   },
+   {
+    "name": "CLIP4Clip-seqTransf (ViT-B/32)",
+    "where": "Table 1"
+   },
+   {
+    "name": "CLIP4Clip-tightTransf (ViT-B/32)",
+    "where": "Table 1"
+   },
+   {
+    "name": "CLIP4Clip-MeanP (ViT-B/16)",
+    "where": "Table 1"
+   },
+   {
+    "name": "CLIP4Clip-seqLSTM (ViT-B/16)",
+    "where": "Table 1"
+   },
+   {
+    "name": "CLIP4Clip-seqTransf (ViT-B/16)",
+    "where": "Table 1"
+   },
+   {
+    "name": "CLIP4Clip-tightTransf (ViT-B/16)",
+    "where": "Table 1"
+   },
+   {
+    "name": "X-CLIP (ViT-B/32)",
+    "where": "Table 1"
+   },
+   {
+    "name": "X-CLIP (ViT-B/16)",
+    "where": "Table 1"
+   },
+   {
+    "name": "Multi Cues",
+    "where": "Table 2"
+   },
+   {
+    "name": "NoiseE",
+    "where": "Table 2"
+   },
+   {
+    "name": "CLIP-straight",
+    "where": "Table 2"
+   },
+   {
+    "name": "Frozen",
+    "where": "Table 2"
+   },
+   {
+    "name": "TT-CE+",
+    "where": "Table 2"
+   },
+   {
+    "name": "CLIP4Clip-MeanP (ViT-B/32)",
+    "where": "Table 2"
+   },
+   {
+    "name": "CLIP4Clip-seqTransf (ViT-B/32)",
+    "where": "Table 2"
+   },
+   {
+    "name": "CLIP4Clip-MeanP (ViT-B/16)",
+    "where": "Table 2"
+   },
+   {
+    "name": "CLIP4Clip-seqTransf (ViT-B/16)",
+    "where": "Table 2"
+   },
+   {
+    "name": "X-CLIP (ViT-B/32)",
+    "where": "Table 2"
+   },
+   {
+    "name": "X-CLIP (ViT-B/16)",
+    "where": "Table 2"
+   },
+   {
+    "name": "CT-SAN",
+    "where": "Table 3"
+   },
+   {
+    "name": "JSFusion",
+    "where": "Table 3"
+   },
+   {
+    "name": "CE",
+    "where": "Table 3"
+   },
+   {
+    "name": "MMT",
+    "where": "Table 3"
+   },
+   {
+    "name": "NoiseE",
+    "where": "Table 3"
+   },
+   {
+    "name": "CLIP-straight",
+    "where": "Table 3"
+   },
+   {
+    "name": "MDMMT",
+    "where": "Table 3"
+   },
+   {
+    "name": "Frozen",
+    "where": "Table 3"
+   },
+   {
+    "name": "HiT",
+    "where": "Table 3"
+   },
+   {
+    "name": "TT-CE+",
+    "where": "Table 3"
+   }
+  ],
+  "components": [
+   {
+    "name": "CLIP",
+    "evidence": "Following the previous work (Luo et al., 2021), we initialize our frame encoder with the public CLIP (Radford et al., 2021) checkpoints."
+   }
+  ],
+  "results": [
+   {
+    "where": "Table 1",
+    "dataset": "MSR-VTT",
+    "split": "",
+    "direction": "text-to-video",
+    "setting": "ViT-B/32",
+    "R@1": 46.1,
+    "R@5": 73.0,
+    "R@10": 83.1
+   },
+   {
+    "where": "Table 1",
+    "dataset": "MSR-VTT",
+    "split": "",
+    "direction": "text-to-video",
+    "setting": "ViT-B/16",
+    "R@1": 49.3,
+    "R@5": 75.8,
+    "R@10": 84.8
+   },
+   {
+    "where": "Table 1",
+    "dataset": "MSR-VTT",
+    "split": "",
+    "direction": "video-to-text",
+    "setting": "ViT-B/32",
+    "R@1": 46.8,
+    "R@5": 73.3,
+    "R@10": 84.0
+   },
+   {
+    "where": "Table 1",
+    "dataset": "MSR-VTT",
+    "split": "",
+    "direction": "video-to-text",
+    "setting": "ViT-B/16",
+    "R@1": 48.9,
+    "R@5": 76.8,
+    "R@10": 84.5
+   },
+   {
+    "where": "Table 2",
+    "dataset": "MSVD",
+    "split": "",
+    "direction": "text-to-video",
+    "setting": "ViT-B/32",
+    "R@1": 47.1,
+    "R@5": 77.8,
+    "R@10": null
+   },
+   {
+    "where": "Table 2",
+    "dataset": "MSVD",
+    "split": "",
+    "direction": "text-to-video",
+    "setting": "ViT-B/16",
+    "R@1": 50.4,
+    "R@5": 80.6,
+    "R@10": null
+   },
+   {
+    "where": "Table 2",
+    "dataset": "MSVD",
+    "split": "",
+    "direction": "video-to-text",
+    "setting": "ViT-B/32",
+    "R@1": 60.9,
+    "R@5": 87.8,
+    "R@10": null
+   },
+   {
+    "where": "Table 2",
+    "dataset": "MSVD",
+    "split": "",
+    "direction": "video-to-text",
+    "setting": "ViT-B/16",
+    "R@1": 66.8,
+    "R@5": 90.4,
+    "R@10": null
+   },
+   {
+    "where": "Table 3",
+    "dataset": "LSMDC",
+    "split": "",
+    "direction": "text-to-video",
+    "setting": "ViT-B/32",
+    "R@1": 23.3,
+    "R@5": 43.0,
+    "R@10": null
+   },
+   {
+    "where": "Table 3",
+    "dataset": "LSMDC",
+    "split": "",
+    "direction": "text-to-video",
+    "setting": "ViT-B/16",
+    "R@1": 26.1,
+    "R@5": 48.4,
+    "R@10": null
+   },
+   {
+    "where": "Table 3",
+    "dataset": "LSMDC",
+    "split": "",
+    "direction": "video-to-text",
+    "setting": "ViT-B/32",
+    "R@1": 22.5,
+    "R@5": 42.2,
+    "R@10": null
+   },
+   {
+    "where": "Table 3",
+    "dataset": "LSMDC",
+    "split": "",
+    "direction": "video-to-text",
+    "setting": "ViT-B/16",
+    "R@1": 26.9,
+    "R@5": 46.2,
+    "R@10": null
+   },
+   {
+    "where": "Table 4",
+    "dataset": "DiDeMo",
+    "split": "",
+    "direction": "text-to-video",
+    "setting": "ViT-B/32",
+    "R@1": 45.2,
+    "R@5": 74.0,
+    "R@10": null
+   },
+   {
+    "where": "Table 4",
+    "dataset": "DiDeMo",
+    "split": "",
+    "direction": "text-to-video",
+    "setting": "ViT-B/16",
+    "R@1": 47.8,
+    "R@5": 79.3,
+    "R@10": null
+   },
+   {
+    "where": "Table 4",
+    "dataset": "DiDeMo",
+    "split": "",
+    "direction": "video-to-text",
+    "setting": "ViT-B/32",
+    "R@1": 43.1,
+    "R@5": 72.2,
+    "R@10": null
+   },
+   {
+    "where": "Table 4",
+    "dataset": "DiDeMo",
+    "split": "",
+    "direction": "video-to-text",
+    "setting": "ViT-B/16",
+    "R@1": 47.8,
+    "R@5": 76.8,
+    "R@10": null
+   },
+   {
+    "where": "Table 5",
+    "dataset": "ActivityNet",
+    "split": "",
+    "direction": "text-to-video",
+    "setting": "ViT-B/32",
+    "R@1": 44.3,
+    "R@5": 74.1,
+    "R@10": null
+   },
+   {
+    "where": "Table 5",
+    "dataset": "ActivityNet",
+    "split": "",
+    "direction": "text-to-video",
+    "setting": "ViT-B/16",
+    "R@1": 46.2,
+    "R@5": 75.5,
+    "R@10": null
+   },
+   {
+    "where": "Table 5",
+    "dataset": "ActivityNet",
+    "split": "",
+    "direction": "video-to-text",
+    "setting": "ViT-B/32",
+    "R@1": 43.9,
+    "R@5": 73.9,
+    "R@10": null
+   },
+   {
+    "where": "Table 5",
+    "dataset": "ActivityNet",
+    "split": "",
+    "direction": "video-to-text",
+    "setting": "ViT-B/16",
+    "R@1": 46.4,
+    "R@5": 75.9,
+    "R@10": null
+   }
+  ]
+ },
+ "blanked": [],
+ "bib_entries": 10,
+ "retries": 0,
+ "output_tokens": 3276
+}

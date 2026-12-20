@@ -1,0 +1,333 @@
+{
+ "proposed_method": {
+  "name": "X-Pool",
+  "aliases": [
+   "Cross-Modal Language-Video Attention"
+  ]
+ },
+ "entities": [
+  {
+   "name": "CLIP",
+   "type": "Model",
+   "aliases": [
+    "Contrastive Language-Image Pretraining",
+    "WIT-trained CLIP"
+   ],
+   "facts": [
+    {
+     "text": "X-Pool bootstraps from a pre-trained joint text-image model (specifically CLIP).",
+     "evidence": "Proposed method section: 'X-Pool bootstraps from a pre-trained joint text-image model (specifically CLIP).'"
+    },
+    {
+     "text": "The model uses CLIP's ViT-B/32 image encoder and CLIP's transformer base text encoder.",
+     "evidence": "Notes section: 'The model uses CLIP's ViT-B/32 image encoder and CLIP's transformer base text encoder...'"
+    },
+    {
+     "text": "X-Pool embeds a query text and individual video frames into a joint latent space using CLIP's encoders.",
+     "evidence": "Proposed method section: 'X-Pool bootstraps from a pre-trained joint text-image model (specifically CLIP). It embeds a query text $t$ and individual video frames $v^f$ into a joint latent space using CLIP's encoders.'"
+    }
+   ]
+  },
+  {
+   "name": "MSR-VTT",
+   "type": "Dataset",
+   "aliases": [],
+   "facts": [
+    {
+     "text": "X-Pool is evaluated on the MSR-VTT dataset.",
+     "evidence": "Summary section: 'The method is evaluated on MSR-VTT, MSVD, and LSMDC datasets...'"
+    },
+    {
+     "text": "On the 9k-Train split of MSR-VTT, X-Pool achieves an R@1 of 46.9.",
+     "evidence": "MSR-VTT Dataset table: 'X-Pool (ours) | 9k-Train split | text-to-video | 9k-Train | 46.9'"
+    },
+    {
+     "text": "On the 7k-Train split of MSR-VTT, X-Pool achieves an R@1 of 43.9.",
+     "evidence": "MSR-VTT Dataset table: 'X-Pool (ours) | 7k-Train split | text-to-video | 7k-Train | 43.9'"
+    }
+   ]
+  },
+  {
+   "name": "MSVD",
+   "type": "Dataset",
+   "aliases": [
+    "MSVC"
+   ],
+   "facts": [
+    {
+     "text": "X-Pool is evaluated on the MSVD dataset.",
+     "evidence": "Summary section: 'The method is evaluated on MSR-VTT, MSVD, and LSMDC datasets...'"
+    },
+    {
+     "text": "On the Test split of MSVD, X-Pool achieves an R@1 of 47.2.",
+     "evidence": "MSVD Dataset table: 'X-Pool (ours) | Test split (varying captions per video) | text-to-video | Training/Validation/Test splits defined in Section 5.1 | 47.2'"
+    },
+    {
+     "text": "On the MSVD dataset for video-to-text retrieval, X-Pool achieves an R@1 of 66.4.",
+     "evidence": "Video-to-Text Retrieval (v2t) Results table: 'X-Pool (ours) | MSVD dataset | video-to-text | Training/Validation/Test splits defined in Section 5.1 | 66.4'"
+    }
+   ]
+  },
+  {
+   "name": "LSMDC",
+   "type": "Dataset",
+   "aliases": [
+    "MSVC"
+   ],
+   "facts": [
+    {
+     "text": "X-Pool is evaluated on the LSMDC dataset.",
+     "evidence": "Summary section: 'The method is evaluated on MSR-VTT, MSVD, and LSMDC datasets...'"
+    },
+    {
+     "text": "On the Test set of LSMDC, X-Pool achieves an R@1 of 25.2.",
+     "evidence": "LSMDC Dataset table: 'X-Pool (ours) | Test set | text-to-video | 101,079 videos for training; 7,408 validation; 1,000 test | 25.2'"
+    },
+    {
+     "text": "On the LSMDC dataset for video-to-text retrieval, X-Pool achieves an R@1 of 22.7.",
+     "evidence": "Video-to-Text Retrieval (v2t) Results table: 'X-Pool (ours) | LSMDC dataset | video-to-text | 101,079 videos for training; 7,408 validation; 1,000 test | 22.7'"
+    }
+   ]
+  },
+  {
+   "name": "R@1",
+   "type": "Metric",
+   "aliases": [
+    "Recall at rank 1"
+   ],
+   "facts": [
+    {
+     "text": "X-Pool achieves an R@1 of 46.9 on MSR-VTT (9k-Train split).",
+     "evidence": "MSR-VTT Dataset table: 'R@1 ↑ | 46.9'"
+    },
+    {
+     "text": "X-Pool achieves an R@1 of 47.2 on MSVD (Test split).",
+     "evidence": "MSVD Dataset table: 'R@1 ↑ | 47.2'"
+    },
+    {
+     "text": "X-Pool achieves an R@1 of 25.2 on LSMDC (Test set).",
+     "evidence": "LSMDC Dataset table: 'R@1 ↑ | 25.2'"
+    }
+   ]
+  },
+  {
+   "name": "R@5",
+   "type": "Metric",
+   "aliases": [
+    "Recall at rank 5"
+   ],
+   "facts": [
+    {
+     "text": "X-Pool achieves an R@5 of 72.8 on MSR-VTT (9k-Train split).",
+     "evidence": "MSR-VTT Dataset table: 'R@5 ↑ | 72.8'"
+    },
+    {
+     "text": "X-Pool achieves an R@5 of 77.4 on MSVD (Test split).",
+     "evidence": "MSVD Dataset table: 'R@5 ↑ | 77.4'"
+    },
+    {
+     "text": "X-Pool achieves an R@5 of 43.7 on LSMDC (Test set).",
+     "evidence": "LSMDC Dataset table: 'R@5 ↑ | 43.7'"
+    }
+   ]
+  },
+  {
+   "name": "R@10",
+   "type": "Metric",
+   "aliases": [
+    "Recall at rank 10"
+   ],
+   "facts": [
+    {
+     "text": "X-Pool achieves an R@10 of 82.2 on MSR-VTT (9k-Train split).",
+     "evidence": "MSR-VTT Dataset table: 'R@10 ↑ | 82.2'"
+    },
+    {
+     "text": "X-Pool achieves an R@10 of 86.0 on MSVD (Test split).",
+     "evidence": "MSVD Dataset table: 'R@10 ↑ | 86.0'"
+    },
+    {
+     "text": "X-Pool achieves an R@10 of 53.5 on LSMDC (Test set).",
+     "evidence": "LSMDC Dataset table: 'R@10 ↑ | 53.5'"
+    }
+   ]
+  },
+  {
+   "name": "MdR",
+   "type": "Metric",
+   "aliases": [
+    "Median Rank"
+   ],
+   "facts": [
+    {
+     "text": "X-Pool achieves an MdR of 2.0 on MSR-VTT (9k-Train split).",
+     "evidence": "MSR-VTT Dataset table: 'MdR ↓ | 2.0'"
+    },
+    {
+     "text": "X-Pool achieves an MdR of 2.0 on MSVD (Test split).",
+     "evidence": "MSVD Dataset table: 'MdR ↓ | 2.0'"
+    },
+    {
+     "text": "X-Pool achieves an MdR of 8.0 on LSMDC (Test set).",
+     "evidence": "LSMDC Dataset table: 'MdR ↓ | 8.0'"
+    }
+   ]
+  },
+  {
+   "name": "MnR",
+   "type": "Metric",
+   "aliases": [
+    "Mean Rank"
+   ],
+   "facts": [
+    {
+     "text": "X-Pool achieves an MnR of 14.3 on MSR-VTT (9k-Train split).",
+     "evidence": "MSR-VTT Dataset table: 'MnR ↓ | 14.3'"
+    },
+    {
+     "text": "X-Pool achieves an MnR of 9.3 on MSVD (Test split).",
+     "evidence": "MSVD Dataset table: 'MnR ↓ | 9.3'"
+    },
+    {
+     "text": "X-Pool achieves an MnR of 53.2 on LSMDC (Test set).",
+     "evidence": "LSMDC Dataset table: 'MnR ↓ | 53.2'"
+    }
+   ]
+  },
+  {
+   "name": "Adam",
+   "type": "Method",
+   "aliases": [],
+   "facts": [
+    {
+     "text": "Models are fine-tuned using AdamW with weight decay 0.2.",
+     "evidence": "Notes section: '...optimized for 5 epochs using AdamW with weight decay 0.2.'"
+    },
+    {
+     "text": "The learning rate for other parameters is set to 1e-5 when optimized using AdamW.",
+     "evidence": "Notes section: 'Learning rates are 1e-6 for CLIP-initialized weights and 1e-5 for other parameters, optimized for 5 epochs using AdamW...'"
+    }
+   ]
+  },
+  {
+   "name": "ViT",
+   "type": "Model",
+   "aliases": [
+    "Vision Transformer"
+   ],
+   "facts": [
+    {
+     "text": "X-Pool uses CLIP's ViT-B/32 image encoder.",
+     "evidence": "Notes section: 'The model uses CLIP's ViT-B/32 image encoder...'"
+    }
+   ]
+  },
+  {
+   "name": "AdamW",
+   "type": "Method",
+   "aliases": [],
+   "facts": [
+    {
+     "text": "Models are fine-tuned end-to-end using AdamW with weight decay 0.2.",
+     "evidence": "Notes section: '...optimized for 5 epochs using AdamW with weight decay 0.2.'"
+    }
+   ]
+  },
+  {
+   "name": "Cosine Similarity",
+   "type": "Method",
+   "aliases": [],
+   "facts": [
+    {
+     "text": "The similarity score is computed as the cosine similarity between the text embedding and the conditioned video embedding.",
+     "evidence": "Proposed method section: 'Similarity: The similarity score is computed as the cosine similarity between the text embedding and the conditioned video embedding.'"
+    }
+   ]
+  },
+  {
+   "name": "Layer Normalization",
+   "type": "Method",
+   "aliases": [],
+   "facts": [
+    {
+     "text": "The aggregated representation is passed through a fully connected layer with a residual connection and Layer Normalization.",
+     "evidence": "Proposed method section: 'Refinement: This aggregated representation is passed through a fully connected layer with a residual connection and Layer Normalization...'"
+    }
+   ]
+  },
+  {
+   "name": "Dropout",
+   "type": "Method",
+   "aliases": [],
+   "facts": [
+    {
+     "text": "A linear layer with 0.3 dropout is used for the fully connected layer.",
+     "evidence": "Notes section: 'A linear layer with 512 output units and 0.3 dropout is used for the fully connected layer.'"
+    }
+   ]
+  },
+  {
+   "name": "AdamW",
+   "type": "Method",
+   "aliases": [],
+   "facts": [
+    {
+     "text": "Models are fine-tuned end-to-end with a batch size of 32.",
+     "evidence": "Notes section: 'Models are fine-tuned end-to-end with a batch size of 32.'"
+    }
+   ]
+  },
+  {
+   "name": "Top-k",
+   "type": "Method",
+   "aliases": [],
+   "facts": [
+    {
+     "text": "Experiments were conducted comparing mean-pooling with top-k text-conditioned pooling where k=3.",
+     "evidence": "Notes section: 'Top-k Analysis: Experiments were conducted comparing mean-pooling with top-k text-conditioned pooling where $k=3$.'"
+    },
+    {
+     "text": "Top-k pooling outperformed mean-pooling by up to 6% relative improvement in Recall@1 on MSR-VTT.",
+     "evidence": "Notes section: 'Top-k pooling outperformed mean-pooling by up to 6% relative improvement in Recall@1 on MSR-VTT.'"
+    }
+   ]
+  },
+  {
+   "name": "Mean-Pooling",
+   "type": "Method",
+   "aliases": [],
+   "facts": [
+    {
+     "text": "X-Pool bootstraps from a pre-trained joint text-image model, unlike text-agnostic pooling methods that aggregate all frames (mean-pooling).",
+     "evidence": "Proposed method section: 'Unlike text-agnostic pooling methods that aggregate all frames, X-Pool computes attention weights...'"
+    },
+    {
+     "text": "Top-k pooling outperformed mean-pooling by up to 6% relative improvement in Recall@1 on MSR-VTT.",
+     "evidence": "Notes section: 'Top-k pooling outperformed mean-pooling by up to 6% relative improvement in Recall@1 on MSR-VTT.'"
+    }
+   ]
+  },
+  {
+   "name": "Nearest-Neighbour Search",
+   "type": "Method",
+   "aliases": [],
+   "facts": [
+    {
+     "text": "For production systems, pre-computed frame embeddings are mean-pooled to find top candidates using nearest-neighbour search.",
+     "evidence": "Notes section: '...pre-computed frame embeddings are mean-pooled to find top $\\mathcal{P}$ candidates (e.g., top-100) using nearest-neighbour search;'"
+    }
+   ]
+  },
+  {
+   "name": "AdamW",
+   "type": "Method",
+   "aliases": [],
+   "facts": [
+    {
+     "text": "Models are fine-tuned end-to-end with a batch size of 32.",
+     "evidence": "Notes section: 'Models are fine-tuned end-to-end with a batch size of 32.'"
+    }
+   ]
+  }
+ ]
+}

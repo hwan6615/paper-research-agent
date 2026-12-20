@@ -1,0 +1,284 @@
+{
+ "proposed_method": {
+  "name": "Dual-Modal Attention-Enhanced Text-Video Retrieval with Triplet Partial Margin Contrastive Learning",
+  "aliases": [
+   "DMAE",
+   "NegNCE",
+   "TPM-CL"
+  ]
+ },
+ "entities": [
+  {
+   "name": "CLIP",
+   "type": "Model",
+   "aliases": [
+    "Contrastive Language-Image Pretraining"
+   ],
+   "facts": [
+    {
+     "text": "Used as a backbone to extract sentence-level and word-level textual features, and frame-level and patch-level visual features.",
+     "evidence": "Section 3.1 (Feature Representation)"
+    },
+    {
+     "text": "The paper reports results for variants using CLIP-B/16 and CLIP-B/32 backbones.",
+     "evidence": "Table 1, Table 2, Table 3, Table 4"
+    }
+   ]
+  },
+  {
+   "name": "ViT",
+   "type": "Model",
+   "aliases": [
+    "Vision Transformer"
+   ],
+   "facts": [
+    {
+     "text": "The proposed method uses ViT-B/32 and ViT-B/16 architectures as backbones for feature extraction.",
+     "evidence": "Table 1, Table 2, Table 3, Table 4"
+    }
+   ]
+  },
+  {
+   "name": "MSR-VTT",
+   "type": "Dataset",
+   "aliases": [],
+   "facts": [
+    {
+     "text": "Evaluated on the MSR-VTT-1kA split with 9K videos used for training.",
+     "evidence": "Table 1"
+    },
+    {
+     "text": "The paper cites Xu et al., 2016 as the source for this dataset.",
+     "evidence": "Notes section"
+    }
+   ]
+  },
+  {
+   "name": "MSVD",
+   "type": "Dataset",
+   "aliases": [
+    "MSVC"
+   ],
+   "facts": [
+    {
+     "text": "Evaluated on the Test split with 1,200 videos used for training.",
+     "evidence": "Table 2"
+    },
+    {
+     "text": "The paper cites Chen and Dolan, 2011 as the source for this dataset.",
+     "evidence": "Notes section"
+    }
+   ]
+  },
+  {
+   "name": "DiDeMo",
+   "type": "Dataset",
+   "aliases": [],
+   "facts": [
+    {
+     "text": "Evaluated on the Test split with 10k videos used for training.",
+     "evidence": "Table 3"
+    },
+    {
+     "text": "The paper cites Hendricks et al., 2017 as the source for this dataset.",
+     "evidence": "Notes section"
+    }
+   ]
+  },
+  {
+   "name": "ActivityNet",
+   "type": "Dataset",
+   "aliases": [
+    "ActivityNet Captions"
+   ],
+   "facts": [
+    {
+     "text": "Evaluated on the val1 split with 20k videos used for training.",
+     "evidence": "Table 4"
+    },
+    {
+     "text": "The paper cites Heilbron et al., 2015 as the source for this dataset.",
+     "evidence": "Notes section"
+    }
+   ]
+  },
+  {
+   "name": "InfoNCE",
+   "type": "Method",
+   "aliases": [
+    "OT loss",
+    "info-NCE loss"
+   ],
+   "facts": [
+    {
+     "text": "The paper introduces a Negative-aware InfoNCE (NegNCE) loss that identifies hard negative pairs by calculating marginal similarity scores.",
+     "evidence": "Section 3.1 (NegNCE Loss)"
+    },
+    {
+     "text": "The NegNCE loss penalizes hard negatives more heavily than standard InfoNCE if their similarity exceeds the positive pair by a margin ξ.",
+     "evidence": "Section 3.1 (NegNCE Loss)"
+    }
+   ]
+  },
+  {
+   "name": "R@1",
+   "type": "Metric",
+   "aliases": [
+    "Recall at rank 1"
+   ],
+   "facts": [
+    {
+     "text": "Used as a primary evaluation metric alongside R@5, R@10, MdR, MeanR, and rsum.",
+     "evidence": "Table 1, Table 2, Table 3, Table 4"
+    }
+   ]
+  },
+  {
+   "name": "R@5",
+   "type": "Metric",
+   "aliases": [
+    "Recall at rank 5"
+   ],
+   "facts": [
+    {
+     "text": "Used as a primary evaluation metric alongside R@1, R@10, MdR, MeanR, and rsum.",
+     "evidence": "Table 1, Table 2, Table 3, Table 4"
+    }
+   ]
+  },
+  {
+   "name": "R@10",
+   "type": "Metric",
+   "aliases": [
+    "Recall at rank 10"
+   ],
+   "facts": [
+    {
+     "text": "Used as a primary evaluation metric alongside R@1, R@5, MdR, MeanR, and rsum.",
+     "evidence": "Table 1, Table 2, Table 3, Table 4"
+    }
+   ]
+  },
+  {
+   "name": "MdR",
+   "type": "Metric",
+   "aliases": [
+    "Median Rank"
+   ],
+   "facts": [
+    {
+     "text": "Used as a primary evaluation metric alongside R@1, R@5, R@10, MeanR, and rsum.",
+     "evidence": "Table 1, Table 2, Table 3, Table 4"
+    }
+   ]
+  },
+  {
+   "name": "MeanR",
+   "type": "Metric",
+   "aliases": [
+    "MnR"
+   ],
+   "facts": [
+    {
+     "text": "Used as a primary evaluation metric alongside R@1, R@5, R@10, MdR, and rsum.",
+     "evidence": "Table 1, Table 2, Table 3, Table 4"
+    }
+   ]
+  },
+  {
+   "name": "Cosine Similarity",
+   "type": "Method",
+   "aliases": [
+    "Cosine"
+   ],
+   "facts": [
+    {
+     "text": "Used to compute self-frame similarity for selecting the top-2 most similar frames via a Visual Attention Matrix.",
+     "evidence": "Section 3.1 (Visual Attention)"
+    }
+   ]
+  },
+  {
+   "name": "Softmax",
+   "type": "Method",
+   "aliases": [],
+   "facts": [
+    {
+     "text": "Used in the Cross-Modal Token Weight Predictor to predict weights for textual tokens and visual patches via MLPs and Softmax layers.",
+     "evidence": "Section 3.2 (Cross-Modal Token Weight Predictor)"
+    }
+   ]
+  },
+  {
+   "name": "Adam",
+   "type": "Method",
+   "aliases": [],
+   "facts": [
+    {
+     "text": "Used as the optimizer for training with a cosine schedule learning rate decay.",
+     "evidence": "Notes section (Implementation Details)"
+    }
+   ]
+  },
+  {
+   "name": "NVIDIA Tesla V100",
+   "type": "Model",
+   "aliases": [
+    "RTX3090"
+   ],
+   "facts": [
+    {
+     "text": "Experiments were conducted on 8 NVIDIA Tesla V100 32GB GPUs.",
+     "evidence": "Notes section (Implementation Details)"
+    }
+   ]
+  },
+  {
+   "name": "Inverted Softmax",
+   "type": "Method",
+   "aliases": [
+    "IS"
+   ],
+   "facts": [
+    {
+     "text": "Appendix B.1 includes results with Inverted Softmax (DSL) post-processing, which further improves performance on all datasets.",
+     "evidence": "Notes section"
+    }
+   ]
+  },
+  {
+   "name": "Token-wise Interaction",
+   "type": "Method",
+   "aliases": [
+    "WTI"
+   ],
+   "facts": [
+    {
+     "text": "Applied to calculate the final similarity score after combining original cross-modal similarity with attention matrices.",
+     "evidence": "Section 3.1 (Attention-Enhanced Similarity)"
+    },
+    {
+     "text": "The paper reports results for variants using Token-wise Interaction (TI) denoted as Ours_ti.",
+     "evidence": "Notes section (Variants)"
+    }
+   ]
+  },
+  {
+   "name": "Weighted Token-wise Interaction",
+   "type": "Method",
+   "aliases": [
+    "WTI"
+   ],
+   "facts": [
+    {
+     "text": "Applied to calculate the final similarity score after combining original cross-modal similarity with attention matrices.",
+     "evidence": "Section 3.1 (Attention-Enhanced Similarity)"
+    },
+    {
+     "text": "The paper reports results for variants using Weighted Token-wise Interaction (WTI) denoted as Ours_wti.",
+     "evidence": "Notes section (Variants)"
+    }
+   ]
+  }
+ ]
+}

@@ -1,0 +1,926 @@
+{
+ "data": {
+  "proposed_method": {
+   "name": "Spatial-Temporal Auxiliary Network",
+   "aliases": [
+    "STAN"
+   ]
+  },
+  "builds_on": [
+   {
+    "name": "CLIP",
+    "evidence": "In this paper, based on the CLIP model, we revisit temporal modeling in the context of image-to-video knowledge transferring.",
+    "cites": [
+     "21"
+    ],
+    "title": "Less is more: Clipbert for video-and-language learning via sparse sampling"
+   }
+  ],
+  "compared_with": [
+   {
+    "name": "ClipBERT",
+    "where": "Table 1",
+    "cites": [
+     "21"
+    ],
+    "title": "Less is more: Clipbert for video-and-language learning via sparse sampling"
+   },
+   {
+    "name": "Frozen",
+    "where": "Table 1",
+    "cites": [
+     "3"
+    ],
+    "title": "Frozen in time: A joint video and image encoder for end-to-end retrieval"
+   },
+   {
+    "name": "HD-VILA",
+    "where": "Table 1",
+    "cites": [
+     "45"
+    ],
+    "title": "Advancing high-resolution video-language representation with large-scale video transcriptions"
+   },
+   {
+    "name": "All-in-one",
+    "where": "Table 1",
+    "cites": [
+     "40"
+    ],
+    "title": "All in one: Exploring unified video-language pre-training"
+   },
+   {
+    "name": "BridgeFormer",
+    "where": "Table 1",
+    "cites": [
+     "14"
+    ],
+    "title": "Bridging video-text retrieval with multiple choice questions"
+   },
+   {
+    "name": "Clover",
+    "where": "Table 1",
+    "cites": [
+     "17"
+    ],
+    "title": "Clover: Towards a unified video-language alignment and fusion model"
+   },
+   {
+    "name": "Clip4clip",
+    "where": "Table 1",
+    "cites": [
+     "26"
+    ],
+    "title": "Clip4clip: An empirical study of clip for end to end video clip retrieval"
+   },
+   {
+    "name": "CenterCLIP",
+    "where": "Table 1",
+    "cites": [
+     "48"
+    ],
+    "title": "Centerclip: Token clustering for efficient text-video retrieval"
+   },
+   {
+    "name": "CLIP2Video",
+    "where": "Table 1",
+    "cites": [
+     "12"
+    ],
+    "title": "Clip2video: Mastering video-text retrieval via image clip"
+   },
+   {
+    "name": "CAMoE",
+    "where": "Table 1",
+    "cites": [],
+    "title": null
+   },
+   {
+    "name": "CLIP2TV-B/16",
+    "where": "Table 1",
+    "cites": [
+     "13"
+    ],
+    "title": "Clip2tv: An empirical study on transformer-based methods for video-text retrieval"
+   },
+   {
+    "name": "DRL-B/16",
+    "where": "Table 1",
+    "cites": [
+     "42"
+    ],
+    "title": "Disentangled representation learning for text-video retrieval"
+   },
+   {
+    "name": "STAN-self-B/32",
+    "where": "Table 1",
+    "cites": [],
+    "title": null
+   },
+   {
+    "name": "STAN-conv-B/32",
+    "where": "Table 1",
+    "cites": [],
+    "title": null
+   },
+   {
+    "name": "STAN-self-B/32",
+    "where": "Table 2",
+    "cites": [],
+    "title": null
+   },
+   {
+    "name": "STAN-conv-B/32",
+    "where": "Table 2",
+    "cites": [],
+    "title": null
+   },
+   {
+    "name": "STAN-conv-B/32",
+    "where": "Table 2",
+    "cites": [],
+    "title": null
+   },
+   {
+    "name": "STAN-conv-B/16",
+    "where": "Table 2",
+    "cites": [],
+    "title": null
+   },
+   {
+    "name": "STAN-conv-B/16",
+    "where": "Table 2",
+    "cites": [],
+    "title": null
+   },
+   {
+    "name": "Frozen",
+    "where": "Table 3",
+    "cites": [
+     "3"
+    ],
+    "title": "Frozen in time: A joint video and image encoder for end-to-end retrieval"
+   },
+   {
+    "name": "HD-VILA",
+    "where": "Table 3",
+    "cites": [
+     "45"
+    ],
+    "title": "Advancing high-resolution video-language representation with large-scale video transcriptions"
+   },
+   {
+    "name": "BridgeFormer",
+    "where": "Table 3",
+    "cites": [
+     "14"
+    ],
+    "title": "Bridging video-text retrieval with multiple choice questions"
+   },
+   {
+    "name": "Clover",
+    "where": "Table 3",
+    "cites": [
+     "17"
+    ],
+    "title": "Clover: Towards a unified video-language alignment and fusion model"
+   },
+   {
+    "name": "Clip4Clip",
+    "where": "Table 3",
+    "cites": [
+     "26"
+    ],
+    "title": "Clip4clip: An empirical study of clip for end to end video clip retrieval"
+   },
+   {
+    "name": "CAMoE",
+    "where": "Table 3",
+    "cites": [],
+    "title": null
+   },
+   {
+    "name": "CCLIP-B/16",
+    "where": "Table 3",
+    "cites": [
+     "48"
+    ],
+    "title": "Centerclip: Token clustering for efficient text-video retrieval"
+   },
+   {
+    "name": "DRL-B/16",
+    "where": "Table 3",
+    "cites": [
+     "42"
+    ],
+    "title": "Disentangled representation learning for text-video retrieval"
+   },
+   {
+    "name": "STAN-self-B/32",
+    "where": "Table 3",
+    "cites": [],
+    "title": null
+   },
+   {
+    "name": "STAN-conv-B/32",
+    "where": "Table 3",
+    "cites": [],
+    "title": null
+   },
+   {
+    "name": "STAN-self-B/32",
+    "where": "Table 3",
+    "cites": [],
+    "title": null
+   },
+   {
+    "name": "STAN-self-B/16",
+    "where": "Table 3",
+    "cites": [],
+    "title": null
+   },
+   {
+    "name": "STAN-self-B/16",
+    "where": "Table 3",
+    "cites": [],
+    "title": null
+   },
+   {
+    "name": "TimeSformer-L",
+    "where": "Table 4",
+    "cites": [
+     "4"
+    ],
+    "title": "Is space-time attention all you need for video understanding?"
+   },
+   {
+    "name": "Video-Swin-L (384 ↑)",
+    "where": "Table 4",
+    "cites": [],
+    "title": null
+   },
+   {
+    "name": "MViTv2-L (312 ↑)",
+    "where": "Table 4",
+    "cites": [],
+    "title": null
+   },
+   {
+    "name": "ViViT-H",
+    "where": "Table 4",
+    "cites": [
+     "2"
+    ],
+    "title": "Vivit: A video vision transformer"
+   },
+   {
+    "name": "TokenLearner-L/10",
+    "where": "Table 4",
+    "cites": [
+     "34"
+    ],
+    "title": "Tokenlearner: Adaptive space-time tokenization for videos"
+   },
+   {
+    "name": "CLIP-B/16",
+    "where": "Table 4",
+    "cites": [
+     "10"
+    ],
+    "title": "An image is worth 16x16 words: Transformers for image recognition at scale"
+   },
+   {
+    "name": "Action-CLIP-B/16",
+    "where": "Table 4",
+    "cites": [
+     "41"
+    ],
+    "title": "Actionclip: A new paradigm for video action recognition"
+   },
+   {
+    "name": "A6",
+    "where": "Table 4",
+    "cites": [
+     "19"
+    ],
+    "title": "Prompting visual-language models for efficient video understanding"
+   }
+  ],
+  "components": [
+   {
+    "name": "CLIP visual backbone",
+    "evidence": "Given a video with T frames, the frames are fed into the CLIP visual backbone to obtain intermediate outputs at last K+1 level of CLIP layers."
+   }
+  ],
+  "results": [
+   {
+    "where": "Table 1",
+    "dataset": "MSR-VTT",
+    "split": "Test-1k-A",
+    "direction": "video-to-text",
+    "setting": "STAN-self-B/32",
+    "R@1": "46.9",
+    "R@5": "72.8",
+    "R@10": "82.8"
+   },
+   {
+    "where": "Table 1",
+    "dataset": "MSR-VTT",
+    "split": "Test-1k-A",
+    "direction": "video-to-text",
+    "setting": "STAN-conv-B/32",
+    "R@1": "46.6",
+    "R@5": "72.8",
+    "R@10": "82.2"
+   },
+   {
+    "where": "Table 1",
+    "dataset": "MSR-VTT",
+    "split": "Test-1k-A",
+    "direction": "video-to-text",
+    "setting": "STAN-self-B/32*",
+    "R@1": "49",
+    "R@5": "74.8",
+    "R@10": "83.5"
+   },
+   {
+    "where": "Table 1",
+    "dataset": "MSR-VTT",
+    "split": "Test-1k-A",
+    "direction": "video-to-text",
+    "setting": "STAN-self-B/16",
+    "R@1": "50",
+    "R@5": "75.2",
+    "R@10": "84.1"
+   },
+   {
+    "where": "Table 1",
+    "dataset": "MSR-VTT",
+    "split": "Test-1k-A",
+    "direction": "video-to-text",
+    "setting": "STAN-self-B/16*",
+    "R@1": "54.1",
+    "R@5": "79.5",
+    "R@10": "87.8"
+   },
+   {
+    "where": "Table 2",
+    "dataset": "DiDemo",
+    "split": "",
+    "direction": "video-to-text",
+    "setting": "STAN-self-B/32",
+    "R@1": "46.2",
+    "R@5": "70.4",
+    "R@10": "80"
+   },
+   {
+    "where": "Table 2",
+    "dataset": "DiDemo",
+    "split": "",
+    "direction": "video-to-text",
+    "setting": "STAN-conv-B/32",
+    "R@1": "46.5",
+    "R@5": "71.5",
+    "R@10": "80.9"
+   },
+   {
+    "where": "Table 2",
+    "dataset": "DiDemo",
+    "split": "",
+    "direction": "video-to-text",
+    "setting": "STAN-conv-B/32*",
+    "R@1": "51.3",
+    "R@5": "75.1",
+    "R@10": "83.4"
+   },
+   {
+    "where": "Table 2",
+    "dataset": "DiDemo",
+    "split": "",
+    "direction": "video-to-text",
+    "setting": "STAN-conv-B/16",
+    "R@1": "49.4",
+    "R@5": "74.9",
+    "R@10": "84.5"
+   },
+   {
+    "where": "Table 2",
+    "dataset": "DiDemo",
+    "split": "",
+    "direction": "video-to-text",
+    "setting": "STAN-conv-B/16*",
+    "R@1": "54.6",
+    "R@5": "78.4",
+    "R@10": "85.1"
+   },
+   {
+    "where": "Table 3",
+    "dataset": "LSMDC",
+    "split": "",
+    "direction": "video-to-text",
+    "setting": "STAN-self-B/32",
+    "R@1": "23.7",
+    "R@5": "42.7",
+    "R@10": "51.8"
+   },
+   {
+    "where": "Table 3",
+    "dataset": "LSMDC",
+    "split": "",
+    "direction": "video-to-text",
+    "setting": "STAN-conv-B/32",
+    "R@1": "23.1",
+    "R@5": "42.2",
+    "R@10": "51"
+   },
+   {
+    "where": "Table 3",
+    "dataset": "LSMDC",
+    "split": "",
+    "direction": "video-to-text",
+    "setting": "STAN-self-B/32*",
+    "R@1": "26.2",
+    "R@5": "46",
+    "R@10": "53.9"
+   },
+   {
+    "where": "Table 3",
+    "dataset": "LSMDC",
+    "split": "",
+    "direction": "video-to-text",
+    "setting": "STAN-self-B/16",
+    "R@1": "27.1",
+    "R@5": "49.3",
+    "R@10": "58.7"
+   },
+   {
+    "where": "Table 3",
+    "dataset": "LSMDC",
+    "split": "",
+    "direction": "video-to-text",
+    "setting": "STAN-self-B/16*",
+    "R@1": "29.2",
+    "R@5": "49.5",
+    "R@10": "58.8"
+   },
+   {
+    "where": "Table 4",
+    "dataset": "Kinetics-400",
+    "split": "validation set",
+    "direction": "video-to-text",
+    "setting": "STAN-conv-B/16",
+    "R@1": "",
+    "R@5": "",
+    "R@10": ""
+   },
+   {
+    "where": "Table 4",
+    "dataset": "Kinetics-400",
+    "split": "validation set",
+    "direction": "video-to-text",
+    "setting": "STAN-self-B/16",
+    "R@1": "",
+    "R@5": "",
+    "R@10": ""
+   },
+   {
+    "where": "Table 4",
+    "dataset": "Kinetics-400",
+    "split": "validation set",
+    "direction": "video-to-text",
+    "setting": "STAN-self-B/16",
+    "R@1": "",
+    "R@5": "",
+    "R@10": ""
+   },
+   {
+    "where": "Table 5",
+    "dataset": "Something-Something-v2",
+    "split": "validation set",
+    "direction": "video-to-text",
+    "setting": "STAN-conv-B/16",
+    "R@1": "",
+    "R@5": "",
+    "R@10": ""
+   },
+   {
+    "where": "Table 5",
+    "dataset": "Something-Something-v2",
+    "split": "validation set",
+    "direction": "video-to-text",
+    "setting": "STAN-self-B/16",
+    "R@1": "",
+    "R@5": "",
+    "R@10": ""
+   },
+   {
+    "where": "Table 5",
+    "dataset": "Something-Something-v2",
+    "split": "validation set",
+    "direction": "video-to-text",
+    "setting": "STAN-self-B/16",
+    "R@1": "",
+    "R@5": "",
+    "R@10": ""
+   }
+  ]
+ },
+ "raw": {
+  "proposed_method": {
+   "name": "Spatial-Temporal Auxiliary Network",
+   "aliases": [
+    "STAN"
+   ]
+  },
+  "builds_on": [
+   {
+    "name": "CLIP",
+    "evidence": "In this paper, based on the CLIP model, we revisit temporal modeling in the context of image-to-video knowledge transferring."
+   }
+  ],
+  "compared_with": [
+   {
+    "name": "ClipBERT",
+    "where": "Table 1"
+   },
+   {
+    "name": "Frozen",
+    "where": "Table 1"
+   },
+   {
+    "name": "HD-VILA",
+    "where": "Table 1"
+   },
+   {
+    "name": "All-in-one",
+    "where": "Table 1"
+   },
+   {
+    "name": "BridgeFormer",
+    "where": "Table 1"
+   },
+   {
+    "name": "Clover",
+    "where": "Table 1"
+   },
+   {
+    "name": "Clip4clip",
+    "where": "Table 1"
+   },
+   {
+    "name": "CenterCLIP",
+    "where": "Table 1"
+   },
+   {
+    "name": "CLIP2Video",
+    "where": "Table 1"
+   },
+   {
+    "name": "CAMoE",
+    "where": "Table 1"
+   },
+   {
+    "name": "CLIP2TV-B/16",
+    "where": "Table 1"
+   },
+   {
+    "name": "DRL-B/16",
+    "where": "Table 1"
+   },
+   {
+    "name": "STAN-self-B/32",
+    "where": "Table 1"
+   },
+   {
+    "name": "STAN-conv-B/32",
+    "where": "Table 1"
+   },
+   {
+    "name": "STAN-self-B/32",
+    "where": "Table 2"
+   },
+   {
+    "name": "STAN-conv-B/32",
+    "where": "Table 2"
+   },
+   {
+    "name": "STAN-conv-B/32",
+    "where": "Table 2"
+   },
+   {
+    "name": "STAN-conv-B/16",
+    "where": "Table 2"
+   },
+   {
+    "name": "STAN-conv-B/16",
+    "where": "Table 2"
+   },
+   {
+    "name": "Frozen",
+    "where": "Table 3"
+   },
+   {
+    "name": "HD-VILA",
+    "where": "Table 3"
+   },
+   {
+    "name": "BridgeFormer",
+    "where": "Table 3"
+   },
+   {
+    "name": "Clover",
+    "where": "Table 3"
+   },
+   {
+    "name": "Clip4Clip",
+    "where": "Table 3"
+   },
+   {
+    "name": "CAMoE",
+    "where": "Table 3"
+   },
+   {
+    "name": "CCLIP-B/16",
+    "where": "Table 3"
+   },
+   {
+    "name": "DRL-B/16",
+    "where": "Table 3"
+   },
+   {
+    "name": "STAN-self-B/32",
+    "where": "Table 3"
+   },
+   {
+    "name": "STAN-conv-B/32",
+    "where": "Table 3"
+   },
+   {
+    "name": "STAN-self-B/32",
+    "where": "Table 3"
+   },
+   {
+    "name": "STAN-self-B/16",
+    "where": "Table 3"
+   },
+   {
+    "name": "STAN-self-B/16",
+    "where": "Table 3"
+   },
+   {
+    "name": "TimeSformer-L",
+    "where": "Table 4"
+   },
+   {
+    "name": "Video-Swin-L (384 ↑)",
+    "where": "Table 4"
+   },
+   {
+    "name": "MViTv2-L (312 ↑)",
+    "where": "Table 4"
+   },
+   {
+    "name": "ViViT-H",
+    "where": "Table 4"
+   },
+   {
+    "name": "TokenLearner-L/10",
+    "where": "Table 4"
+   },
+   {
+    "name": "CLIP-B/16",
+    "where": "Table 4"
+   },
+   {
+    "name": "Action-CLIP-B/16",
+    "where": "Table 4"
+   },
+   {
+    "name": "A6",
+    "where": "Table 4"
+   }
+  ],
+  "components": [
+   {
+    "name": "CLIP visual backbone",
+    "evidence": "Given a video with T frames, the frames are fed into the CLIP visual backbone to obtain intermediate outputs at last K+1 level of CLIP layers."
+   }
+  ],
+  "results": [
+   {
+    "where": "Table 1",
+    "dataset": "MSR-VTT",
+    "split": "Test-1k-A",
+    "direction": "video-to-text",
+    "setting": "STAN-self-B/32",
+    "R@1": 46.9,
+    "R@5": 72.8,
+    "R@10": 82.8
+   },
+   {
+    "where": "Table 1",
+    "dataset": "MSR-VTT",
+    "split": "Test-1k-A",
+    "direction": "video-to-text",
+    "setting": "STAN-conv-B/32",
+    "R@1": 46.6,
+    "R@5": 72.8,
+    "R@10": 82.2
+   },
+   {
+    "where": "Table 1",
+    "dataset": "MSR-VTT",
+    "split": "Test-1k-A",
+    "direction": "video-to-text",
+    "setting": "STAN-self-B/32*",
+    "R@1": 49.0,
+    "R@5": 74.8,
+    "R@10": 83.5
+   },
+   {
+    "where": "Table 1",
+    "dataset": "MSR-VTT",
+    "split": "Test-1k-A",
+    "direction": "video-to-text",
+    "setting": "STAN-self-B/16",
+    "R@1": 50.0,
+    "R@5": 75.2,
+    "R@10": 84.1
+   },
+   {
+    "where": "Table 1",
+    "dataset": "MSR-VTT",
+    "split": "Test-1k-A",
+    "direction": "video-to-text",
+    "setting": "STAN-self-B/16*",
+    "R@1": 54.1,
+    "R@5": 79.5,
+    "R@10": 87.8
+   },
+   {
+    "where": "Table 2",
+    "dataset": "DiDemo",
+    "split": "",
+    "direction": "video-to-text",
+    "setting": "STAN-self-B/32",
+    "R@1": 46.2,
+    "R@5": 70.4,
+    "R@10": 80.0
+   },
+   {
+    "where": "Table 2",
+    "dataset": "DiDemo",
+    "split": "",
+    "direction": "video-to-text",
+    "setting": "STAN-conv-B/32",
+    "R@1": 46.5,
+    "R@5": 71.5,
+    "R@10": 80.9
+   },
+   {
+    "where": "Table 2",
+    "dataset": "DiDemo",
+    "split": "",
+    "direction": "video-to-text",
+    "setting": "STAN-conv-B/32*",
+    "R@1": 51.3,
+    "R@5": 75.1,
+    "R@10": 83.4
+   },
+   {
+    "where": "Table 2",
+    "dataset": "DiDemo",
+    "split": "",
+    "direction": "video-to-text",
+    "setting": "STAN-conv-B/16",
+    "R@1": 49.4,
+    "R@5": 74.9,
+    "R@10": 84.5
+   },
+   {
+    "where": "Table 2",
+    "dataset": "DiDemo",
+    "split": "",
+    "direction": "video-to-text",
+    "setting": "STAN-conv-B/16*",
+    "R@1": 54.6,
+    "R@5": 78.4,
+    "R@10": 85.1
+   },
+   {
+    "where": "Table 3",
+    "dataset": "LSMDC",
+    "split": "",
+    "direction": "video-to-text",
+    "setting": "STAN-self-B/32",
+    "R@1": 23.7,
+    "R@5": 42.7,
+    "R@10": 51.8
+   },
+   {
+    "where": "Table 3",
+    "dataset": "LSMDC",
+    "split": "",
+    "direction": "video-to-text",
+    "setting": "STAN-conv-B/32",
+    "R@1": 23.1,
+    "R@5": 42.2,
+    "R@10": 51.0
+   },
+   {
+    "where": "Table 3",
+    "dataset": "LSMDC",
+    "split": "",
+    "direction": "video-to-text",
+    "setting": "STAN-self-B/32*",
+    "R@1": 26.2,
+    "R@5": 46.0,
+    "R@10": 53.9
+   },
+   {
+    "where": "Table 3",
+    "dataset": "LSMDC",
+    "split": "",
+    "direction": "video-to-text",
+    "setting": "STAN-self-B/16",
+    "R@1": 27.1,
+    "R@5": 49.3,
+    "R@10": 58.7
+   },
+   {
+    "where": "Table 3",
+    "dataset": "LSMDC",
+    "split": "",
+    "direction": "video-to-text",
+    "setting": "STAN-self-B/16*",
+    "R@1": 29.2,
+    "R@5": 49.5,
+    "R@10": 58.8
+   },
+   {
+    "where": "Table 4",
+    "dataset": "Kinetics-400",
+    "split": "validation set",
+    "direction": "video-to-text",
+    "setting": "STAN-conv-B/16",
+    "R@1": null,
+    "R@5": null,
+    "R@10": null
+   },
+   {
+    "where": "Table 4",
+    "dataset": "Kinetics-400",
+    "split": "validation set",
+    "direction": "video-to-text",
+    "setting": "STAN-self-B/16",
+    "R@1": null,
+    "R@5": null,
+    "R@10": null
+   },
+   {
+    "where": "Table 4",
+    "dataset": "Kinetics-400",
+    "split": "validation set",
+    "direction": "video-to-text",
+    "setting": "STAN-self-B/16",
+    "R@1": null,
+    "R@5": null,
+    "R@10": null
+   },
+   {
+    "where": "Table 5",
+    "dataset": "Something-Something-v2",
+    "split": "validation set",
+    "direction": "video-to-text",
+    "setting": "STAN-conv-B/16",
+    "R@1": null,
+    "R@5": null,
+    "R@10": null
+   },
+   {
+    "where": "Table 5",
+    "dataset": "Something-Something-v2",
+    "split": "validation set",
+    "direction": "video-to-text",
+    "setting": "STAN-self-B/16",
+    "R@1": null,
+    "R@5": null,
+    "R@10": null
+   },
+   {
+    "where": "Table 5",
+    "dataset": "Something-Something-v2",
+    "split": "validation set",
+    "direction": "video-to-text",
+    "setting": "STAN-self-B/16",
+    "R@1": null,
+    "R@5": null,
+    "R@10": null
+   }
+  ]
+ },
+ "blanked": [],
+ "bib_entries": 49,
+ "retries": 0,
+ "output_tokens": 3302
+}

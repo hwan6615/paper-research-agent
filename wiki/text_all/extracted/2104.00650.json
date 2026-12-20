@@ -1,0 +1,190 @@
+{
+ "proposed_method": {
+  "name": "Frozen in Time",
+  "aliases": [
+   "end-to-end model",
+   "dual encoder architecture"
+  ]
+ },
+ "entities": [
+  {
+   "name": "WebVid-2M",
+   "type": "Dataset",
+   "aliases": [],
+   "facts": [
+    {
+     "text": "Consists of 2.5 million video-text pairs scraped from the web with manually generated captions.",
+     "evidence": "Notes section"
+    },
+    {
+     "text": "Contains 2.5M clips with an average duration of 18 seconds.",
+     "evidence": "Notes section"
+    },
+    {
+     "text": "Is noted to be an order of magnitude smaller than HowTo100M in terms of paired clip-captions but yields better or comparable performance due to lower noise.",
+     "evidence": "Notes section"
+    }
+   ]
+  },
+  {
+   "name": "CC3M",
+   "type": "Dataset",
+   "aliases": [],
+   "facts": [
+    {
+     "text": "Used as a pretraining source for images (Google Conceptual Captions).",
+     "evidence": "Notes section"
+    },
+    {
+     "text": "The model is trained end-to-end on image-text pairs using this dataset.",
+     "evidence": "Proposed method -> Training Strategy"
+    }
+   ]
+  },
+  {
+   "name": "COCO",
+   "type": "Dataset",
+   "aliases": [],
+   "facts": [
+    {
+     "text": "Adding COCO Captions further boosts performance on MSR-VTT and Flickr30K benchmarks.",
+     "evidence": "Notes section"
+    },
+    {
+     "text": "Used as additional training data alongside CC3M and WebVid-2M for improved results.",
+     "evidence": "Results tables (MSR-VTT, Flickr30K)"
+    }
+   ]
+  },
+  {
+   "name": "ViT",
+   "type": "Model",
+   "aliases": [],
+   "facts": [
+    {
+     "text": "The visual encoder is inspired by ViT.",
+     "evidence": "Proposed method -> Architecture"
+    }
+   ]
+  },
+  {
+   "name": "Timesformer",
+   "type": "Model",
+   "aliases": [],
+   "facts": [
+    {
+     "text": "The visual encoder utilizes a transformer-based architecture inspired by Timesformer.",
+     "evidence": "Proposed method -> Architecture"
+    },
+    {
+     "text": "The model employs modified divided space-time attention blocks unlike the original Timesformer.",
+     "evidence": "Proposed method -> Architecture"
+    }
+   ]
+  },
+  {
+   "name": "InfoNCE",
+   "type": "Method",
+   "aliases": [],
+   "facts": [
+    {
+     "text": "The model minimizes the sum of video-to-text and text-to-video contrastive losses in an InfoNCE-style manner.",
+     "evidence": "Proposed method -> Loss Function"
+    }
+   ]
+  },
+  {
+   "name": "MSR-VTT",
+   "type": "Dataset",
+   "aliases": [],
+   "facts": [
+    {
+     "text": "Frozen in Time achieves R@1 of 31.0 (Text-to-Video) using CC3M and WebVid-2M.",
+     "evidence": "Results -> MSR-VTT table"
+    },
+    {
+     "text": "Finetuning the 4-frame model for 50 epochs on this dataset takes 10 hours on 2 Quadro RTX 6000 GPUs.",
+     "evidence": "Notes section -> Training Efficiency"
+    }
+   ]
+  },
+  {
+   "name": "MSVD",
+   "type": "Dataset",
+   "aliases": [],
+   "facts": [
+    {
+     "text": "Frozen in Time achieves R@1 of 33.7 (Text-to-Video) on the Standard Split.",
+     "evidence": "Results -> MSVD table"
+    }
+   ]
+  },
+  {
+   "name": "DiDeMo",
+   "type": "Dataset",
+   "aliases": [],
+   "facts": [
+    {
+     "text": "Frozen in Time achieves R@1 of 31.0 (Text-to-Video) without GT proposals.",
+     "evidence": "Results -> DiDeMo table"
+    },
+    {
+     "text": "Frozen in Time achieves R@1 of 34.6 (Text-to-Video) with GT proposals.",
+     "evidence": "Results -> DiDeMo table"
+    }
+   ]
+  },
+  {
+   "name": "LSMDC",
+   "type": "Dataset",
+   "aliases": [],
+   "facts": [
+    {
+     "text": "Frozen in Time achieves R@1 of 15.0 (Text-to-Video) on the Standard Split.",
+     "evidence": "Results -> LSMDC table"
+    }
+   ]
+  },
+  {
+   "name": "Flickr30K",
+   "type": "Dataset",
+   "aliases": [],
+   "facts": [
+    {
+     "text": "Frozen in Time achieves R@1 of 54.2 (Text-to-Image) on the Standard Split.",
+     "evidence": "Results -> Flickr30K table"
+    },
+    {
+     "text": "Frozen in Time achieves R@1 of 61.0 (Text-to-Image) when trained with CC3M, WebVid-2M, and COCO.",
+     "evidence": "Results -> Flickr30K table"
+    }
+   ]
+  },
+  {
+   "name": "ActivityNet",
+   "type": "Dataset",
+   "aliases": [],
+   "facts": [
+    {
+     "text": "Frozen in Time achieves R@1 of 28.8 (Text-to-Video) on the val1k split.",
+     "evidence": "Results -> ActivityNet Captions table"
+    }
+   ]
+  },
+  {
+   "name": "HowTo100M",
+   "type": "Dataset",
+   "aliases": [],
+   "facts": [
+    {
+     "text": "The paper claims their model outperforms methods relying on noisy large-scale datasets like HowTo100M.",
+     "evidence": "Summary"
+    },
+    {
+     "text": "WebVid-2M is noted to be an order of magnitude smaller than HowTo100M in terms of paired clip-captions.",
+     "evidence": "Notes section -> Dataset Statistics"
+    }
+   ]
+  }
+ ]
+}

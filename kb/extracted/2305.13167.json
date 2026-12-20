@@ -1,0 +1,524 @@
+{
+ "data": {
+  "proposed_method": {
+   "name": "VLAB",
+   "aliases": [
+    "VLAB"
+   ]
+  },
+  "builds_on": [
+   {
+    "name": "CLIP",
+    "evidence": "VLAB evolves from vanilla CLIP through feature adapting and blending.",
+    "cites": [
+     "12"
+    ],
+    "title": "Clip for video caption, in Proceedings of the 29th ACM International Conference on Multimedia, 2021, pp"
+   },
+   {
+    "name": "BERT-base",
+    "evidence": "The multi-modal encoder of both models is partly initialized from the BERT-base model [55], which comprises 12 transformer blocks, whereas the rest of the cross-attention modules are randomly initialized.",
+    "cites": [],
+    "title": null
+   }
+  ],
+  "compared_with": [
+   {
+    "name": "ALPRO",
+    "where": "Table 1",
+    "cites": [
+     "1"
+    ],
+    "title": "Video-and-language pre-training with entity prompts, in Proceedings of the IEEE/CVF Conference on Computer Vision and Pattern Recognition, 2022, pp"
+   },
+   {
+    "name": "Clover",
+    "where": "Table 1",
+    "cites": [
+     "58"
+    ],
+    "title": "Towards a unified video-language alignment and fusion model, arXiv preprint arXiv:2207.07885"
+   },
+   {
+    "name": "HiTeA",
+    "where": "Table 1",
+    "cites": [
+     "59"
+    ],
+    "title": "Hierarchical temporal-aware video-language pre-training, arXiv preprint arXiv:2212.14546"
+   },
+   {
+    "name": "OmniVL",
+    "where": "Table 1",
+    "cites": [
+     "60"
+    ],
+    "title": "One foundation model for image-language and video-language tasks, in Advances in Neural Information Processing Systems"
+   },
+   {
+    "name": "mPLUG-2",
+    "where": "Table 1",
+    "cites": [
+     "61"
+    ],
+    "title": "A modularized multi-modal foundation model across text, image and video, arXiv preprint arXiv:2302.00402"
+   },
+   {
+    "name": "SINGULARITY",
+    "where": "Table 1",
+    "cites": [
+     "62"
+    ],
+    "title": "Lei, T"
+   },
+   {
+    "name": "VINDLU",
+    "where": "Table 1",
+    "cites": [
+     "63"
+    ],
+    "title": "A recipe for effective video-and-language pretraining, arXiv preprint arXiv:2212.05051"
+   },
+   {
+    "name": "LAVENDER",
+    "where": "Table 1",
+    "cites": [
+     "6"
+    ],
+    "title": "Unifying video-language understanding as masked language modeling, arXiv preprint arXiv:2206.07160"
+   },
+   {
+    "name": "FrozenBiLM",
+    "where": "Table 1",
+    "cites": [
+     "64"
+    ],
+    "title": "Yang, A"
+   },
+   {
+    "name": "VideoCoCa",
+    "where": "Table 1",
+    "cites": [
+     "65"
+    ],
+    "title": "Yan, T"
+   },
+   {
+    "name": "All-in-one",
+    "where": "Table 1",
+    "cites": [
+     "4"
+    ],
+    "title": "Exploring unified video-language pre-training, arXiv preprint arXiv:2203.07303"
+   },
+   {
+    "name": "InternVideo",
+    "where": "Table 1",
+    "cites": [
+     "66"
+    ],
+    "title": "General video foundation models via generative and discriminative learning, arXiv preprint arXiv:2212.03191"
+   },
+   {
+    "name": "GiT",
+    "where": "Table 1",
+    "cites": [
+     "3"
+    ],
+    "title": "A generative image-to-text transformer for vision and language, arXiv preprint arXiv:2205.14100"
+   },
+   {
+    "name": "Flamingo",
+    "where": "Table 1",
+    "cites": [
+     "17"
+    ],
+    "title": "a visual language model for few-shot learning, Advances in Neural Information Processing Systems, vol"
+   },
+   {
+    "name": "GiT2",
+    "where": "Table 1",
+    "cites": [
+     "3"
+    ],
+    "title": "A generative image-to-text transformer for vision and language, arXiv preprint arXiv:2205.14100"
+   },
+   {
+    "name": "SwinBERT",
+    "where": "Table 2",
+    "cites": [
+     "75"
+    ],
+    "title": "End-to-end transformers with sparse attention for video captioning, in Proceedings of the IEEE/CVF Conference on Computer Vision and Pattern Recognition, 2022, pp"
+   },
+   {
+    "name": "CLIP4Caption",
+    "where": "Table 2",
+    "cites": [
+     "12"
+    ],
+    "title": "Clip for video caption, in Proceedings of the 29th ACM International Conference on Multimedia, 2021, pp"
+   },
+   {
+    "name": "MV-GPT",
+    "where": "Table 2",
+    "cites": [
+     "76"
+    ],
+    "title": "H"
+   },
+   {
+    "name": "UniVL",
+    "where": "Table 2",
+    "cites": [
+     "9"
+    ],
+    "title": "A unified video and language pre-training model for multimodal understanding and generation, arXiv preprint arXiv:2002.06353"
+   },
+   {
+    "name": "VIOLET",
+    "where": "Table 3",
+    "cites": [
+     "2"
+    ],
+    "title": "End-to-end video-language transformers with masked visual-token modeling, arXiv preprint arXiv:2111.12681"
+   },
+   {
+    "name": "TS2Net",
+    "where": "Table 3",
+    "cites": [
+     "78"
+    ],
+    "title": "Token shift and selection transformer for text-video retrieval, in Computer Vision–ECCV 2022: 17th European Conference, Tel Aviv, Israel, October 23–27, 2022, Proceedings, Part XIV"
+   },
+   {
+    "name": "X-CLIP",
+    "where": "Table 3",
+    "cites": [
+     "79"
+    ],
+    "title": "End-to-end multi-grained contrastive learning for video-text retrieval, in Proceedings of the 30th ACM International Conference on Multimedia, 2022, pp"
+   },
+   {
+    "name": "TACo",
+    "where": "Table 3",
+    "cites": [
+     "80"
+    ],
+    "title": "Token-aware cascade contrastive learning for video-text alignment, in Proceedings of the IEEE/CVF International Conference on Computer Vision, 2021, pp"
+   },
+   {
+    "name": "ALL-in-one",
+    "where": "Table 3",
+    "cites": [
+     "4"
+    ],
+    "title": "Exploring unified video-language pre-training, arXiv preprint arXiv:2203.07303"
+   }
+  ],
+  "components": [
+   {
+    "name": "CLIP-large",
+    "evidence": "{VLAB}_{{L}} comprises 0.9B parameters and is constructed by incorporating the CLIP-large model and its adapted model, i.e. {VLAB}_{{FA}} ."
+   },
+   {
+    "name": "EVA-CLIP-g",
+    "evidence": "{VLAB}_{{G}} replaces CLIP-large with EVA-CLIP-g [54] while employing the same adapter model, resulting in a model with 1.6B parameters."
+   }
+  ],
+  "results": [
+   {
+    "where": "Table 1",
+    "dataset": "MSRVTT",
+    "split": "",
+    "direction": "video-to-text",
+    "setting": "{VLAB}_{{G}}",
+    "R@1": "",
+    "R@5": "",
+    "R@10": ""
+   },
+   {
+    "where": "Table 1",
+    "dataset": "MSVD",
+    "split": "",
+    "direction": "video-to-text",
+    "setting": "{VLAB}_{{G}}",
+    "R@1": "",
+    "R@5": "",
+    "R@10": ""
+   },
+   {
+    "where": "Table 1",
+    "dataset": "TGIF",
+    "split": "",
+    "direction": "video-to-text",
+    "setting": "{VLAB}_{{G}}",
+    "R@1": "",
+    "R@5": "",
+    "R@10": ""
+   },
+   {
+    "where": "Table 2",
+    "dataset": "MSRVTT",
+    "split": "",
+    "direction": "video-to-text",
+    "setting": "{VLAB}_{{G}}",
+    "R@1": "",
+    "R@5": "",
+    "R@10": ""
+   },
+   {
+    "where": "Table 2",
+    "dataset": "MSVD",
+    "split": "",
+    "direction": "video-to-text",
+    "setting": "{VLAB}_{{G}}",
+    "R@1": "",
+    "R@5": "",
+    "R@10": ""
+   },
+   {
+    "where": "Table 3",
+    "dataset": "MSRVTT",
+    "split": "",
+    "direction": "text-to-video",
+    "setting": "{VLAB}_{{G}}",
+    "R@1": "55.1",
+    "R@5": "78.8",
+    "R@10": "87.6"
+   },
+   {
+    "where": "Table 3",
+    "dataset": "MSVD",
+    "split": "",
+    "direction": "text-to-video",
+    "setting": "{VLAB}_{{G}}",
+    "R@1": "57.5",
+    "R@5": "83.6",
+    "R@10": "89.9"
+   },
+   {
+    "where": "Table 3",
+    "dataset": "DIDEMO",
+    "split": "",
+    "direction": "text-to-video",
+    "setting": "{VLAB}_{{G}}",
+    "R@1": "56.8",
+    "R@5": "81.6",
+    "R@10": "88.7"
+   }
+  ]
+ },
+ "raw": {
+  "proposed_method": {
+   "name": "VLAB",
+   "aliases": [
+    "VLAB"
+   ]
+  },
+  "builds_on": [
+   {
+    "name": "CLIP",
+    "evidence": "VLAB evolves from vanilla CLIP through feature adapting and blending."
+   },
+   {
+    "name": "BERT-base",
+    "evidence": "The multi-modal encoder of both models is partly initialized from the BERT-base model [55], which comprises 12 transformer blocks, whereas the rest of the cross-attention modules are randomly initialized."
+   }
+  ],
+  "compared_with": [
+   {
+    "name": "ALPRO",
+    "where": "Table 1"
+   },
+   {
+    "name": "Clover",
+    "where": "Table 1"
+   },
+   {
+    "name": "HiTeA",
+    "where": "Table 1"
+   },
+   {
+    "name": "OmniVL",
+    "where": "Table 1"
+   },
+   {
+    "name": "mPLUG-2",
+    "where": "Table 1"
+   },
+   {
+    "name": "SINGULARITY",
+    "where": "Table 1"
+   },
+   {
+    "name": "VINDLU",
+    "where": "Table 1"
+   },
+   {
+    "name": "LAVENDER",
+    "where": "Table 1"
+   },
+   {
+    "name": "FrozenBiLM",
+    "where": "Table 1"
+   },
+   {
+    "name": "VideoCoCa",
+    "where": "Table 1"
+   },
+   {
+    "name": "All-in-one",
+    "where": "Table 1"
+   },
+   {
+    "name": "InternVideo",
+    "where": "Table 1"
+   },
+   {
+    "name": "GiT",
+    "where": "Table 1"
+   },
+   {
+    "name": "Flamingo",
+    "where": "Table 1"
+   },
+   {
+    "name": "GiT2",
+    "where": "Table 1"
+   },
+   {
+    "name": "SwinBERT",
+    "where": "Table 2"
+   },
+   {
+    "name": "CLIP4Caption",
+    "where": "Table 2"
+   },
+   {
+    "name": "MV-GPT",
+    "where": "Table 2"
+   },
+   {
+    "name": "UniVL",
+    "where": "Table 2"
+   },
+   {
+    "name": "VIOLET",
+    "where": "Table 3"
+   },
+   {
+    "name": "TS2Net",
+    "where": "Table 3"
+   },
+   {
+    "name": "X-CLIP",
+    "where": "Table 3"
+   },
+   {
+    "name": "TACo",
+    "where": "Table 3"
+   },
+   {
+    "name": "ALL-in-one",
+    "where": "Table 3"
+   }
+  ],
+  "components": [
+   {
+    "name": "CLIP-large",
+    "evidence": "{VLAB}_{{L}} comprises 0.9B parameters and is constructed by incorporating the CLIP-large model and its adapted model, i.e. {VLAB}_{{FA}} ."
+   },
+   {
+    "name": "EVA-CLIP-g",
+    "evidence": "{VLAB}_{{G}} replaces CLIP-large with EVA-CLIP-g [54] while employing the same adapter model, resulting in a model with 1.6B parameters."
+   }
+  ],
+  "results": [
+   {
+    "where": "Table 1",
+    "dataset": "MSRVTT",
+    "split": "",
+    "direction": "video-to-text",
+    "setting": "{VLAB}_{{G}}",
+    "R@1": null,
+    "R@5": null,
+    "R@10": null
+   },
+   {
+    "where": "Table 1",
+    "dataset": "MSVD",
+    "split": "",
+    "direction": "video-to-text",
+    "setting": "{VLAB}_{{G}}",
+    "R@1": null,
+    "R@5": null,
+    "R@10": null
+   },
+   {
+    "where": "Table 1",
+    "dataset": "TGIF",
+    "split": "",
+    "direction": "video-to-text",
+    "setting": "{VLAB}_{{G}}",
+    "R@1": null,
+    "R@5": null,
+    "R@10": null
+   },
+   {
+    "where": "Table 2",
+    "dataset": "MSRVTT",
+    "split": "",
+    "direction": "video-to-text",
+    "setting": "{VLAB}_{{G}}",
+    "R@1": null,
+    "R@5": null,
+    "R@10": null
+   },
+   {
+    "where": "Table 2",
+    "dataset": "MSVD",
+    "split": "",
+    "direction": "video-to-text",
+    "setting": "{VLAB}_{{G}}",
+    "R@1": null,
+    "R@5": null,
+    "R@10": null
+   },
+   {
+    "where": "Table 3",
+    "dataset": "MSRVTT",
+    "split": "",
+    "direction": "text-to-video",
+    "setting": "{VLAB}_{{G}}",
+    "R@1": 55.1,
+    "R@5": 78.8,
+    "R@10": 87.6
+   },
+   {
+    "where": "Table 3",
+    "dataset": "MSVD",
+    "split": "",
+    "direction": "text-to-video",
+    "setting": "{VLAB}_{{G}}",
+    "R@1": 57.5,
+    "R@5": 83.6,
+    "R@10": 89.9
+   },
+   {
+    "where": "Table 3",
+    "dataset": "DIDEMO",
+    "split": "",
+    "direction": "text-to-video",
+    "setting": "{VLAB}_{{G}}",
+    "R@1": 56.8,
+    "R@5": 81.6,
+    "R@10": 88.7
+   }
+  ]
+ },
+ "blanked": [],
+ "bib_entries": 80,
+ "retries": 0,
+ "output_tokens": 1133
+}

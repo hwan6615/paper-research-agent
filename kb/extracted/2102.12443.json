@@ -1,0 +1,466 @@
+{
+ "data": {
+  "proposed_method": {
+   "name": "CLIP",
+   "aliases": [
+    "CLIP"
+   ]
+  },
+  "builds_on": [
+   {
+    "name": "CLIP",
+    "evidence": "In this work, we chose CLIP as the base image-text model.",
+    "cites": [],
+    "title": null
+   },
+   {
+    "name": "Mithun et al. [12]",
+    "evidence": "Similarly to Mithun et al. [12], our approach consists of using pre-trained models that measure the similarity between image and text.",
+    "cites": [],
+    "title": null
+   }
+  ],
+  "compared_with": [
+   {
+    "name": "JSFusion",
+    "where": "Table 2",
+    "cites": [
+     "19"
+    ],
+    "title": "A joint sequence fusion model for video question answering and retrieval"
+   },
+   {
+    "name": "HT100M",
+    "where": "Table 2",
+    "cites": [
+     "11"
+    ],
+    "title": "Howto100m: Learning a text-video embedding by watching hundred million narrated video clips"
+   },
+   {
+    "name": "CE",
+    "where": "Table 2",
+    "cites": [
+     "7"
+    ],
+    "title": "Use what you have: Video retrieval using representations from collaborative experts"
+   },
+   {
+    "name": "AVLnet",
+    "where": "Table 2",
+    "cites": [
+     "16"
+    ],
+    "title": "Avlnet: Learning audio-visual language representations from instructional videos"
+   },
+   {
+    "name": "MMT",
+    "where": "Table 2",
+    "cites": [
+     "5"
+    ],
+    "title": "Multi-modal transformer for video retrieval"
+   },
+   {
+    "name": "SSB",
+    "where": "Table 2",
+    "cites": [
+     "13"
+    ],
+    "title": "Support-set bottlenecks for video-text representation learning"
+   },
+   {
+    "name": "VSE",
+    "where": "Table 2",
+    "cites": [
+     "12"
+    ],
+    "title": "Learning joint embedding with multimodal cues for cross-modal video-text retrieval"
+   },
+   {
+    "name": "VSE++",
+    "where": "Table 2",
+    "cites": [
+     "12"
+    ],
+    "title": "Learning joint embedding with multimodal cues for cross-modal video-text retrieval"
+   },
+   {
+    "name": "Multi Cues",
+    "where": "Table 2",
+    "cites": [
+     "12"
+    ],
+    "title": "Learning joint embedding with multimodal cues for cross-modal video-text retrieval"
+   },
+   {
+    "name": "W2VV",
+    "where": "Table 2",
+    "cites": [
+     "3"
+    ],
+    "title": "Predicting visual features from text for image and video caption retrieval"
+   },
+   {
+    "name": "Dual Enc.",
+    "where": "Table 2",
+    "cites": [
+     "4"
+    ],
+    "title": "Dual encoding for zero-example video retrieval"
+   },
+   {
+    "name": "E2E",
+    "where": "Table 2",
+    "cites": [
+     "9"
+    ],
+    "title": "End-to-end learning of visual representations from uncurated instructional videos"
+   },
+   {
+    "name": "VSE",
+    "where": "Table 3",
+    "cites": [
+     "12"
+    ],
+    "title": "Learning joint embedding with multimodal cues for cross-modal video-text retrieval"
+   },
+   {
+    "name": "VSE++",
+    "where": "Table 3",
+    "cites": [
+     "12"
+    ],
+    "title": "Learning joint embedding with multimodal cues for cross-modal video-text retrieval"
+   },
+   {
+    "name": "Multi Cues",
+    "where": "Table 3",
+    "cites": [
+     "12"
+    ],
+    "title": "Learning joint embedding with multimodal cues for cross-modal video-text retrieval"
+   },
+   {
+    "name": "CE",
+    "where": "Table 3",
+    "cites": [
+     "7"
+    ],
+    "title": "Use what you have: Video retrieval using representations from collaborative experts"
+   },
+   {
+    "name": "Support-set Bottleneck",
+    "where": "Table 3",
+    "cites": [
+     "13"
+    ],
+    "title": "Support-set bottlenecks for video-text representation learning"
+   },
+   {
+    "name": "JSFusion",
+    "where": "Table 4",
+    "cites": [
+     "19"
+    ],
+    "title": "A joint sequence fusion model for video question answering and retrieval"
+   },
+   {
+    "name": "CE",
+    "where": "Table 4",
+    "cites": [
+     "7"
+    ],
+    "title": "Use what you have: Video retrieval using representations from collaborative experts"
+   },
+   {
+    "name": "MMT",
+    "where": "Table 4",
+    "cites": [
+     "5"
+    ],
+    "title": "Multi-modal transformer for video retrieval"
+   }
+  ],
+  "components": [
+   {
+    "name": "CLIP (ViT-B/32 and transformer)",
+    "evidence": "As a siamese neural network, it is composed of an image (ViT-B/32) and text encoder (transformer) that funnel information into a common space where objects can be compared using cosine similarity [14]."
+   }
+  ],
+  "results": [
+   {
+    "where": "Table 2",
+    "dataset": "MSR-VTT",
+    "split": "1k-A",
+    "direction": "text-to-video",
+    "setting": "",
+    "R@1": "31.2",
+    "R@5": "53.7",
+    "R@10": "64.2"
+   },
+   {
+    "where": "Table 2",
+    "dataset": "MSR-VTT",
+    "split": "Full",
+    "direction": "text-to-video",
+    "setting": "",
+    "R@1": "21.4",
+    "R@5": "41.1",
+    "R@10": "50.4"
+   },
+   {
+    "where": "Table 2",
+    "dataset": "MSR-VTT",
+    "split": "1k-A",
+    "direction": "video-to-text",
+    "setting": "",
+    "R@1": "27.2",
+    "R@5": "51.7",
+    "R@10": "62.6"
+   },
+   {
+    "where": "Table 2",
+    "dataset": "MSR-VTT",
+    "split": "Full",
+    "direction": "video-to-text",
+    "setting": "",
+    "R@1": "40.3",
+    "R@5": "69.7",
+    "R@10": "79.2"
+   },
+   {
+    "where": "Table 3",
+    "dataset": "MSVD",
+    "split": "",
+    "direction": "text-to-video",
+    "setting": "",
+    "R@1": "37",
+    "R@5": "64.1",
+    "R@10": "73.8"
+   },
+   {
+    "where": "Table 3",
+    "dataset": "MSVD",
+    "split": "",
+    "direction": "video-to-text",
+    "setting": "",
+    "R@1": "59.9",
+    "R@5": "85.2",
+    "R@10": "90.7"
+   },
+   {
+    "where": "Table 4",
+    "dataset": "LSMDC",
+    "split": "",
+    "direction": "text-to-video",
+    "setting": "",
+    "R@1": "11.3",
+    "R@5": "22.7",
+    "R@10": "29.2"
+   },
+   {
+    "where": "Table 4",
+    "dataset": "LSMDC",
+    "split": "",
+    "direction": "video-to-text",
+    "setting": "",
+    "R@1": "6.8",
+    "R@5": "16.4",
+    "R@10": "22.1"
+   }
+  ]
+ },
+ "raw": {
+  "proposed_method": {
+   "name": "CLIP",
+   "aliases": [
+    "CLIP"
+   ]
+  },
+  "builds_on": [
+   {
+    "name": "CLIP",
+    "evidence": "In this work, we chose CLIP as the base image-text model."
+   },
+   {
+    "name": "Mithun et al. [12]",
+    "evidence": "Similarly to Mithun et al. [12], our approach consists of using pre-trained models that measure the similarity between image and text."
+   }
+  ],
+  "compared_with": [
+   {
+    "name": "JSFusion",
+    "where": "Table 2"
+   },
+   {
+    "name": "HT100M",
+    "where": "Table 2"
+   },
+   {
+    "name": "CE",
+    "where": "Table 2"
+   },
+   {
+    "name": "AVLnet",
+    "where": "Table 2"
+   },
+   {
+    "name": "MMT",
+    "where": "Table 2"
+   },
+   {
+    "name": "SSB",
+    "where": "Table 2"
+   },
+   {
+    "name": "VSE",
+    "where": "Table 2"
+   },
+   {
+    "name": "VSE++",
+    "where": "Table 2"
+   },
+   {
+    "name": "Multi Cues",
+    "where": "Table 2"
+   },
+   {
+    "name": "W2VV",
+    "where": "Table 2"
+   },
+   {
+    "name": "Dual Enc.",
+    "where": "Table 2"
+   },
+   {
+    "name": "E2E",
+    "where": "Table 2"
+   },
+   {
+    "name": "VSE",
+    "where": "Table 3"
+   },
+   {
+    "name": "VSE++",
+    "where": "Table 3"
+   },
+   {
+    "name": "Multi Cues",
+    "where": "Table 3"
+   },
+   {
+    "name": "CE",
+    "where": "Table 3"
+   },
+   {
+    "name": "Support-set Bottleneck",
+    "where": "Table 3"
+   },
+   {
+    "name": "JSFusion",
+    "where": "Table 4"
+   },
+   {
+    "name": "CE",
+    "where": "Table 4"
+   },
+   {
+    "name": "MMT",
+    "where": "Table 4"
+   }
+  ],
+  "components": [
+   {
+    "name": "CLIP (ViT-B/32 and transformer)",
+    "evidence": "As a siamese neural network, it is composed of an image (ViT-B/32) and text encoder (transformer) that funnel information into a common space where objects can be compared using cosine similarity [14]."
+   }
+  ],
+  "results": [
+   {
+    "where": "Table 2",
+    "dataset": "MSR-VTT",
+    "split": "1k-A",
+    "direction": "text-to-video",
+    "setting": "",
+    "R@1": 31.2,
+    "R@5": 53.7,
+    "R@10": 64.2
+   },
+   {
+    "where": "Table 2",
+    "dataset": "MSR-VTT",
+    "split": "Full",
+    "direction": "text-to-video",
+    "setting": "",
+    "R@1": 21.4,
+    "R@5": 41.1,
+    "R@10": 50.4
+   },
+   {
+    "where": "Table 2",
+    "dataset": "MSR-VTT",
+    "split": "1k-A",
+    "direction": "video-to-text",
+    "setting": "",
+    "R@1": 27.2,
+    "R@5": 51.7,
+    "R@10": 62.6
+   },
+   {
+    "where": "Table 2",
+    "dataset": "MSR-VTT",
+    "split": "Full",
+    "direction": "video-to-text",
+    "setting": "",
+    "R@1": 40.3,
+    "R@5": 69.7,
+    "R@10": 79.2
+   },
+   {
+    "where": "Table 3",
+    "dataset": "MSVD",
+    "split": "",
+    "direction": "text-to-video",
+    "setting": "",
+    "R@1": 37,
+    "R@5": 64.1,
+    "R@10": 73.8
+   },
+   {
+    "where": "Table 3",
+    "dataset": "MSVD",
+    "split": "",
+    "direction": "video-to-text",
+    "setting": "",
+    "R@1": 59.9,
+    "R@5": 85.2,
+    "R@10": 90.7
+   },
+   {
+    "where": "Table 4",
+    "dataset": "LSMDC",
+    "split": "",
+    "direction": "text-to-video",
+    "setting": "",
+    "R@1": 11.3,
+    "R@5": 22.7,
+    "R@10": 29.2
+   },
+   {
+    "where": "Table 4",
+    "dataset": "LSMDC",
+    "split": "",
+    "direction": "video-to-text",
+    "setting": "",
+    "R@1": 6.8,
+    "R@5": 16.4,
+    "R@10": 22.1
+   }
+  ]
+ },
+ "blanked": [],
+ "bib_entries": 19,
+ "retries": 0,
+ "output_tokens": 1037
+}

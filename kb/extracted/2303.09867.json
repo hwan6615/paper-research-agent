@@ -1,0 +1,706 @@
+{
+ "data": {
+  "proposed_method": {
+   "name": "DiffusionRet",
+   "aliases": []
+  },
+  "builds_on": [
+   {
+    "name": "CLIP (ViT-B/32)",
+    "evidence": "Specifically, for text representation, we adopt the text encoder of CLIP (ViT-B/32) [60] and take the output from the [CLS] token as the text representation C_{t}\\in\\mathbb{R}^{D}",
+    "cites": [
+     "60"
+    ],
+    "title": "Learning transferable visual models from natural language supervision"
+   },
+   {
+    "name": "ViT",
+    "evidence": "Then we use ViT [20] to encode the frame sequence and adapt the output from the [CLS] token as the frame embedding.",
+    "cites": [
+     "20"
+    ],
+    "title": "An image is worth 16x16 words: Transformers for image recognition at scale"
+   },
+   {
+    "name": "diffusion model",
+    "evidence": "Inspired by the great success of diffusion models [65, 29, 19], we adopt the diffusion model as the generator.",
+    "cites": [
+     "65",
+     "29",
+     "19"
+    ],
+    "title": null
+   }
+  ],
+  "compared_with": [
+   {
+    "name": "MMT",
+    "where": "Table 1",
+    "cites": [
+     "24"
+    ],
+    "title": "Multi-modal transformer for video retrieval"
+   },
+   {
+    "name": "Support-Set",
+    "where": "Table 1",
+    "cites": [
+     "58"
+    ],
+    "title": "Support-set bottlenecks for video-text representation learning"
+   },
+   {
+    "name": "T2VLAD",
+    "where": "Table 1",
+    "cites": [
+     "71"
+    ],
+    "title": "T2vlad: Global-local sequence alignment for text-video retrieval"
+   },
+   {
+    "name": "TT-CE",
+    "where": "Table 1",
+    "cites": [
+     "17"
+    ],
+    "title": "Teachtext: Crossmodal generalized distillation for text-video retrieval"
+   },
+   {
+    "name": "FROZEN",
+    "where": "Table 1",
+    "cites": [
+     "4"
+    ],
+    "title": "Frozen in time: A joint video and image encoder for end-to-end retrieval"
+   },
+   {
+    "name": "CLIP4Clip",
+    "where": "Table 1",
+    "cites": [
+     "54"
+    ],
+    "title": "Clip4clip: An empirical study of clip for end to end video clip retrieval and captioning"
+   },
+   {
+    "name": "X-Pool",
+    "where": "Table 1",
+    "cites": [
+     "28"
+    ],
+    "title": "X-pool: Cross-modal language-video attention for text-video retrieval"
+   },
+   {
+    "name": "TS2-Net",
+    "where": "Table 1",
+    "cites": [
+     "53"
+    ],
+    "title": "Ts2-net: Token shift and selection transformer for text-video retrieval"
+   },
+   {
+    "name": "EMCL-Net",
+    "where": "Table 1",
+    "cites": [
+     "31"
+    ],
+    "title": "Expectation-maximization contrastive learning for compact video-and-language representations"
+   },
+   {
+    "name": "TABLE",
+    "where": "Table 1",
+    "cites": [
+     "14"
+    ],
+    "title": "Tagging before alignment: Integrating multi-modal tags for video-text retrieval"
+   },
+   {
+    "name": "DiCoSA",
+    "where": "Table 1",
+    "cites": [
+     "33"
+    ],
+    "title": "Text-video retrieval with disentangled conceptualization and set-to-set alignment"
+   },
+   {
+    "name": "HBI",
+    "where": "Table 1",
+    "cites": [
+     "32"
+    ],
+    "title": "Video-text as game players: Hierarchical banzhaf interaction for cross-modal representation learning"
+   },
+   {
+    "name": "DiffusionRet + QB-Norm",
+    "where": "Table 1",
+    "cites": [],
+    "title": null
+   },
+   {
+    "name": "FROZEN",
+    "where": "Table 2",
+    "cites": [
+     "4"
+    ],
+    "title": "Frozen in time: A joint video and image encoder for end-to-end retrieval"
+   },
+   {
+    "name": "TT-CE",
+    "where": "Table 2",
+    "cites": [
+     "17"
+    ],
+    "title": "Teachtext: Crossmodal generalized distillation for text-video retrieval"
+   },
+   {
+    "name": "CLIP4Clip",
+    "where": "Table 2",
+    "cites": [
+     "54"
+    ],
+    "title": "Clip4clip: An empirical study of clip for end to end video clip retrieval and captioning"
+   },
+   {
+    "name": "TS2-Net",
+    "where": "Table 2",
+    "cites": [
+     "53"
+    ],
+    "title": "Ts2-net: Token shift and selection transformer for text-video retrieval"
+   },
+   {
+    "name": "EMCL-Net",
+    "where": "Table 2",
+    "cites": [
+     "31"
+    ],
+    "title": "Expectation-maximization contrastive learning for compact video-and-language representations"
+   },
+   {
+    "name": "DiffusionRet + QB-Norm",
+    "where": "Table 2",
+    "cites": [],
+    "title": null
+   },
+   {
+    "name": "ClipBERT",
+    "where": "Table 2",
+    "cites": [
+     "38"
+    ],
+    "title": "Less is more: Clipbert for video-and-language learning via sparse sampling"
+   },
+   {
+    "name": "CLIP4Clip",
+    "where": "Table 2",
+    "cites": [
+     "54"
+    ],
+    "title": "Clip4clip: An empirical study of clip for end to end video clip retrieval and captioning"
+   },
+   {
+    "name": "TS2-Net",
+    "where": "Table 2",
+    "cites": [
+     "53"
+    ],
+    "title": "Ts2-net: Token shift and selection transformer for text-video retrieval"
+   },
+   {
+    "name": "EMCL-Net",
+    "where": "Table 2",
+    "cites": [
+     "31"
+    ],
+    "title": "Expectation-maximization contrastive learning for compact video-and-language representations"
+   },
+   {
+    "name": "DiCoSA",
+    "where": "Table 2",
+    "cites": [
+     "33"
+    ],
+    "title": "Text-video retrieval with disentangled conceptualization and set-to-set alignment"
+   },
+   {
+    "name": "HBI",
+    "where": "Table 2",
+    "cites": [
+     "32"
+    ],
+    "title": "Video-text as game players: Hierarchical banzhaf interaction for cross-modal representation learning"
+   },
+   {
+    "name": "DiffusionRet + QB-Norm",
+    "where": "Table 2",
+    "cites": [],
+    "title": null
+   },
+   {
+    "name": "CLIP4Clip",
+    "where": "Table 4",
+    "cites": [
+     "54"
+    ],
+    "title": "Clip4clip: An empirical study of clip for end to end video clip retrieval and captioning"
+   },
+   {
+    "name": "X-Pool",
+    "where": "Table 4",
+    "cites": [
+     "28"
+    ],
+    "title": "X-pool: Cross-modal language-video attention for text-video retrieval"
+   },
+   {
+    "name": "TS2-Net",
+    "where": "Table 4",
+    "cites": [
+     "53"
+    ],
+    "title": "Ts2-net: Token shift and selection transformer for text-video retrieval"
+   },
+   {
+    "name": "CLIP4Clip",
+    "where": "Table 5",
+    "cites": [
+     "54"
+    ],
+    "title": "Clip4clip: An empirical study of clip for end to end video clip retrieval and captioning"
+   },
+   {
+    "name": "EMCL-Net",
+    "where": "Table 5",
+    "cites": [
+     "31"
+    ],
+    "title": "Expectation-maximization contrastive learning for compact video-and-language representations"
+   },
+   {
+    "name": "TT-CE",
+    "where": "Table A",
+    "cites": [
+     "17"
+    ],
+    "title": "Teachtext: Crossmodal generalized distillation for text-video retrieval"
+   },
+   {
+    "name": "CLIP4Clip",
+    "where": "Table A",
+    "cites": [
+     "54"
+    ],
+    "title": "Clip4clip: An empirical study of clip for end to end video clip retrieval and captioning"
+   },
+   {
+    "name": "EMCL-Net",
+    "where": "Table A",
+    "cites": [
+     "31"
+    ],
+    "title": "Expectation-maximization contrastive learning for compact video-and-language representations"
+   },
+   {
+    "name": "TT-CE",
+    "where": "Table B",
+    "cites": [
+     "17"
+    ],
+    "title": "Teachtext: Crossmodal generalized distillation for text-video retrieval"
+   },
+   {
+    "name": "CLIP4Clip",
+    "where": "Table B",
+    "cites": [
+     "54"
+    ],
+    "title": "Clip4clip: An empirical study of clip for end to end video clip retrieval and captioning"
+   },
+   {
+    "name": "EMCL-Net",
+    "where": "Table B",
+    "cites": [
+     "31"
+    ],
+    "title": "Expectation-maximization contrastive learning for compact video-and-language representations"
+   }
+  ],
+  "components": [
+   {
+    "name": "CLIP (ViT-B/32)",
+    "evidence": "Following previous works [54, 53, 31, 32], we utilize the CLIP (ViT-B/32) [60] as the pre-trained model."
+   },
+   {
+    "name": "temporal transformer",
+    "evidence": "The temporal transformer [68, 44] is composed of 4-layer blocks, each including 8 heads and 512 hidden channels."
+   }
+  ],
+  "results": [
+   {
+    "where": "Table 1",
+    "dataset": "MSRVTT",
+    "split": "1k-A split",
+    "direction": "text-to-video",
+    "setting": "",
+    "R@1": "49",
+    "R@5": "75.2",
+    "R@10": "82.7"
+   },
+   {
+    "where": "Table 1",
+    "dataset": "MSRVTT",
+    "split": "1k-A split",
+    "direction": "video-to-text",
+    "setting": "",
+    "R@1": "47.7",
+    "R@5": "73.8",
+    "R@10": "84.5"
+   },
+   {
+    "where": "Table 2",
+    "dataset": "LSMDC",
+    "split": "",
+    "direction": "text-to-video",
+    "setting": "",
+    "R@1": "24.4",
+    "R@5": "43.1",
+    "R@10": "54.3"
+   },
+   {
+    "where": "Table 2",
+    "dataset": "MSVD",
+    "split": "",
+    "direction": "text-to-video",
+    "setting": "",
+    "R@1": "46.6",
+    "R@5": "75.9",
+    "R@10": "84.1"
+   },
+   {
+    "where": "Table 2",
+    "dataset": "ActivityNet Captions",
+    "split": "val1",
+    "direction": "text-to-video",
+    "setting": "",
+    "R@1": "45.8",
+    "R@5": "75.6",
+    "R@10": "86.3"
+   },
+   {
+    "where": "Table 2",
+    "dataset": "DiDeMo",
+    "split": "",
+    "direction": "text-to-video",
+    "setting": "",
+    "R@1": "46.7",
+    "R@5": "74.7",
+    "R@10": "82.7"
+   },
+   {
+    "where": "Table 5",
+    "dataset": "MSRVTT->DiDeMo",
+    "split": "",
+    "direction": "text-to-video",
+    "setting": "",
+    "R@1": "33.2",
+    "R@5": "59.3",
+    "R@10": "68.4"
+   },
+   {
+    "where": "Table 5",
+    "dataset": "MSRVTT->LSMDC",
+    "split": "",
+    "direction": "text-to-video",
+    "setting": "",
+    "R@1": "17.1",
+    "R@5": "32.4",
+    "R@10": "41"
+   },
+   {
+    "where": "Table B",
+    "dataset": "MSRVTT->ActivityNet Captions",
+    "split": "",
+    "direction": "text-to-video",
+    "setting": "",
+    "R@1": "31.5",
+    "R@5": "60",
+    "R@10": "73.8"
+   }
+  ]
+ },
+ "raw": {
+  "proposed_method": {
+   "name": "DiffusionRet",
+   "aliases": []
+  },
+  "builds_on": [
+   {
+    "name": "CLIP (ViT-B/32)",
+    "evidence": "Specifically, for text representation, we adopt the text encoder of CLIP (ViT-B/32) [60] and take the output from the [CLS] token as the text representation C_{t}\\in\\mathbb{R}^{D}"
+   },
+   {
+    "name": "ViT",
+    "evidence": "Then we use ViT [20] to encode the frame sequence and adapt the output from the [CLS] token as the frame embedding."
+   },
+   {
+    "name": "diffusion model",
+    "evidence": "Inspired by the great success of diffusion models [65, 29, 19], we adopt the diffusion model as the generator."
+   }
+  ],
+  "compared_with": [
+   {
+    "name": "MMT",
+    "where": "Table 1"
+   },
+   {
+    "name": "Support-Set",
+    "where": "Table 1"
+   },
+   {
+    "name": "T2VLAD",
+    "where": "Table 1"
+   },
+   {
+    "name": "TT-CE",
+    "where": "Table 1"
+   },
+   {
+    "name": "FROZEN",
+    "where": "Table 1"
+   },
+   {
+    "name": "CLIP4Clip",
+    "where": "Table 1"
+   },
+   {
+    "name": "X-Pool",
+    "where": "Table 1"
+   },
+   {
+    "name": "TS2-Net",
+    "where": "Table 1"
+   },
+   {
+    "name": "EMCL-Net",
+    "where": "Table 1"
+   },
+   {
+    "name": "TABLE",
+    "where": "Table 1"
+   },
+   {
+    "name": "DiCoSA",
+    "where": "Table 1"
+   },
+   {
+    "name": "HBI",
+    "where": "Table 1"
+   },
+   {
+    "name": "DiffusionRet + QB-Norm",
+    "where": "Table 1"
+   },
+   {
+    "name": "FROZEN",
+    "where": "Table 2"
+   },
+   {
+    "name": "TT-CE",
+    "where": "Table 2"
+   },
+   {
+    "name": "CLIP4Clip",
+    "where": "Table 2"
+   },
+   {
+    "name": "TS2-Net",
+    "where": "Table 2"
+   },
+   {
+    "name": "EMCL-Net",
+    "where": "Table 2"
+   },
+   {
+    "name": "DiffusionRet + QB-Norm",
+    "where": "Table 2"
+   },
+   {
+    "name": "ClipBERT",
+    "where": "Table 2"
+   },
+   {
+    "name": "CLIP4Clip",
+    "where": "Table 2"
+   },
+   {
+    "name": "TS2-Net",
+    "where": "Table 2"
+   },
+   {
+    "name": "EMCL-Net",
+    "where": "Table 2"
+   },
+   {
+    "name": "DiCoSA",
+    "where": "Table 2"
+   },
+   {
+    "name": "HBI",
+    "where": "Table 2"
+   },
+   {
+    "name": "DiffusionRet + QB-Norm",
+    "where": "Table 2"
+   },
+   {
+    "name": "CLIP4Clip",
+    "where": "Table 4"
+   },
+   {
+    "name": "X-Pool",
+    "where": "Table 4"
+   },
+   {
+    "name": "TS2-Net",
+    "where": "Table 4"
+   },
+   {
+    "name": "CLIP4Clip",
+    "where": "Table 5"
+   },
+   {
+    "name": "EMCL-Net",
+    "where": "Table 5"
+   },
+   {
+    "name": "TT-CE",
+    "where": "Table A"
+   },
+   {
+    "name": "CLIP4Clip",
+    "where": "Table A"
+   },
+   {
+    "name": "EMCL-Net",
+    "where": "Table A"
+   },
+   {
+    "name": "TT-CE",
+    "where": "Table B"
+   },
+   {
+    "name": "CLIP4Clip",
+    "where": "Table B"
+   },
+   {
+    "name": "EMCL-Net",
+    "where": "Table B"
+   }
+  ],
+  "components": [
+   {
+    "name": "CLIP (ViT-B/32)",
+    "evidence": "Following previous works [54, 53, 31, 32], we utilize the CLIP (ViT-B/32) [60] as the pre-trained model."
+   },
+   {
+    "name": "temporal transformer",
+    "evidence": "The temporal transformer [68, 44] is composed of 4-layer blocks, each including 8 heads and 512 hidden channels."
+   }
+  ],
+  "results": [
+   {
+    "where": "Table 1",
+    "dataset": "MSRVTT",
+    "split": "1k-A split",
+    "direction": "text-to-video",
+    "setting": "",
+    "R@1": 49.0,
+    "R@5": 75.2,
+    "R@10": 82.7
+   },
+   {
+    "where": "Table 1",
+    "dataset": "MSRVTT",
+    "split": "1k-A split",
+    "direction": "video-to-text",
+    "setting": "",
+    "R@1": 47.7,
+    "R@5": 73.8,
+    "R@10": 84.5
+   },
+   {
+    "where": "Table 2",
+    "dataset": "LSMDC",
+    "split": "",
+    "direction": "text-to-video",
+    "setting": "",
+    "R@1": 24.4,
+    "R@5": 43.1,
+    "R@10": 54.3
+   },
+   {
+    "where": "Table 2",
+    "dataset": "MSVD",
+    "split": "",
+    "direction": "text-to-video",
+    "setting": "",
+    "R@1": 46.6,
+    "R@5": 75.9,
+    "R@10": 84.1
+   },
+   {
+    "where": "Table 2",
+    "dataset": "ActivityNet Captions",
+    "split": "val1",
+    "direction": "text-to-video",
+    "setting": "",
+    "R@1": 45.8,
+    "R@5": 75.6,
+    "R@10": 86.3
+   },
+   {
+    "where": "Table 2",
+    "dataset": "DiDeMo",
+    "split": "",
+    "direction": "text-to-video",
+    "setting": "",
+    "R@1": 46.7,
+    "R@5": 74.7,
+    "R@10": 82.7
+   },
+   {
+    "where": "Table 5",
+    "dataset": "MSRVTT->DiDeMo",
+    "split": "",
+    "direction": "text-to-video",
+    "setting": "",
+    "R@1": 33.2,
+    "R@5": 59.3,
+    "R@10": 68.4
+   },
+   {
+    "where": "Table 5",
+    "dataset": "MSRVTT->LSMDC",
+    "split": "",
+    "direction": "text-to-video",
+    "setting": "",
+    "R@1": 17.1,
+    "R@5": 32.4,
+    "R@10": 41.0
+   },
+   {
+    "where": "Table B",
+    "dataset": "MSRVTT->ActivityNet Captions",
+    "split": "",
+    "direction": "text-to-video",
+    "setting": "",
+    "R@1": 31.5,
+    "R@5": 60.0,
+    "R@10": 73.8
+   }
+  ]
+ },
+ "blanked": [],
+ "bib_entries": 79,
+ "retries": 0,
+ "output_tokens": 2173
+}

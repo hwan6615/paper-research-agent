@@ -1,0 +1,274 @@
+{
+ "proposed_method": {
+  "name": "Expectation-Maximization Contrastive Learning",
+  "aliases": [
+   "EMCL"
+  ]
+ },
+ "entities": [
+  {
+   "name": "MSR-VTT",
+   "type": "Dataset",
+   "aliases": [],
+   "facts": [
+    {
+     "text": "The paper evaluates EMCL-Net on the MSR-VTT dataset using a 1k-A split (9,000 videos for training, 1,000 for testing).",
+     "evidence": "Table 1 caption and footnotes"
+    },
+    {
+     "text": "Results are reported for text-to-video retrieval directions on this dataset.",
+     "evidence": "Table 1 rows for MSR-VTT"
+    },
+    {
+     "text": "The paper uses the MSR-VTT dataset for generalization analysis of EMCL equipped with strong contrastive learning baselines.",
+     "evidence": "Table 2 caption"
+    }
+   ]
+  },
+  {
+   "name": "ActivityNet",
+   "type": "Dataset",
+   "aliases": [
+    "ActivityNet Captions"
+   ],
+   "facts": [
+    {
+     "text": "The paper evaluates EMCL-Net on the ActivityNet dataset using the 'vall' split (10,009 training, 4,917 testing).",
+     "evidence": "Table 1 caption"
+    },
+    {
+     "text": "Results for text-to-video and video-to-text retrieval directions are reported on this dataset.",
+     "evidence": "Table 1 rows for ActivityNet"
+    }
+   ]
+  },
+  {
+   "name": "LSMDC",
+   "type": "Dataset",
+   "aliases": [
+    "MSVC"
+   ],
+   "facts": [
+    {
+     "text": "The paper evaluates EMCL-Net on the LSMDC dataset using a split with 1,000 videos for testing.",
+     "evidence": "Table 1 caption"
+    },
+    {
+     "text": "Results are reported for both text-to-video and video-to-text retrieval directions on this dataset.",
+     "evidence": "Table 1 rows for LSMDC"
+    }
+   ]
+  },
+  {
+   "name": "InfoNCE",
+   "type": "Method",
+   "aliases": [
+    "OT loss",
+    "info-NCE loss"
+   ],
+   "facts": [
+    {
+     "text": "The compact, low-rank reconstructed features are used for contrastive learning using InfoNCE loss to bridge the modality gap.",
+     "evidence": "Proposed method section, point 3"
+    }
+   ]
+  },
+  {
+   "name": "ViT",
+   "type": "Model",
+   "aliases": [
+    "Vision Transformer"
+   ],
+   "facts": [
+    {
+     "text": "The EMCL module is inserted at the end of video-text encoders, such as ViT.",
+     "evidence": "EMCL-Net Specifics section, Integration bullet point"
+    },
+    {
+     "text": "Experiments utilize CLIP equipped with Temporal Transformer (based on ViT) as the pre-trained Bi-Encoder.",
+     "evidence": "Notes section, Implementation Details bullet point"
+    }
+   ]
+  },
+  {
+   "name": "CLIP",
+   "type": "Model",
+   "aliases": [
+    "Contrastive Language-Image Pretraining",
+    "WIT-trained CLIP"
+   ],
+   "facts": [
+    {
+     "text": "The paper uses CLIP text encoder as part of the video-text encoders for EMCL integration.",
+     "evidence": "EMCL-Net Specifics section, Integration bullet point"
+    },
+    {
+     "text": "Experiments utilize CLIP (ViT-B/32) equipped with Temporal Transformer as the pre-trained Bi-Encoder.",
+     "evidence": "Notes section, Implementation Details bullet point"
+    }
+   ]
+  },
+  {
+   "name": "Adam",
+   "type": "Method",
+   "aliases": [],
+   "facts": [
+    {
+     "text": "The Adam optimizer is used with a linear warmup for the experiments.",
+     "evidence": "Notes section, Implementation Details bullet point"
+    }
+   ]
+  },
+  {
+   "name": "CIDEr",
+   "type": "Metric",
+   "aliases": [
+    "CIDEr"
+   ],
+   "facts": [
+    {
+     "text": "CIDEr is used as a metric for video captioning tasks on the MSR-VTT dataset.",
+     "evidence": "Table 5 header and rows"
+    }
+   ]
+  },
+  {
+   "name": "Accuracy",
+   "type": "Metric",
+   "aliases": [
+    "Acc"
+   ],
+   "facts": [
+    {
+     "text": "Accuracy is used as a metric for video question answering tasks on the MSRVTT-QA dataset.",
+     "evidence": "Table 6 header and rows"
+    }
+   ]
+  },
+  {
+   "name": "BLEU-4",
+   "type": "Metric",
+   "aliases": [
+    "B@4"
+   ],
+   "facts": [
+    {
+     "text": "BLEU-4 is used as a metric for video captioning tasks on the MSR-VTT dataset.",
+     "evidence": "Table 5 header and rows"
+    }
+   ]
+  },
+  {
+   "name": "METEOR",
+   "type": "Metric",
+   "aliases": [],
+   "facts": [
+    {
+     "text": "METEOR is used as a metric for video captioning tasks on the MSR-VTT dataset.",
+     "evidence": "Table 5 header and rows"
+    }
+   ]
+  },
+  {
+   "name": "ROUGE-L",
+   "type": "Metric",
+   "aliases": [],
+   "facts": [
+    {
+     "text": "ROUGE-L is used as a metric for video captioning tasks on the MSR-VTT dataset.",
+     "evidence": "Table 5 header and rows"
+    }
+   ]
+  },
+  {
+   "name": "Mean",
+   "type": "Metric",
+   "aliases": [],
+   "facts": [
+    {
+     "text": "The paper mentions using an average moving method (similar to Batch Normalization) to update a separate initial value M.",
+     "evidence": "EMCL-Net Specifics section, Parameter Initialization Strategy bullet point"
+    }
+   ]
+  },
+  {
+   "name": "Gaussian kernel",
+   "type": "Method",
+   "aliases": [],
+   "facts": [
+    {
+     "text": "The kernel function used in the Maximum Probability Projection part is a Gaussian kernel similar to an attention model.",
+     "evidence": "Proposed method section, How it works point 1"
+    }
+   ]
+  },
+  {
+   "name": "Batch Normalization",
+   "type": "Method",
+   "aliases": [],
+   "facts": [
+    {
+     "text": "The parameter initialization strategy uses an average moving method similar to Batch Normalization.",
+     "evidence": "EMCL-Net Specifics section, Parameter Initialization Strategy bullet point"
+    }
+   ]
+  },
+  {
+   "name": "PCA",
+   "type": "Method",
+   "aliases": [],
+   "facts": [
+    {
+     "text": "The paper compares EMCL to PCA, noting PCA has complexity O(D^3) in time and O(D^2) in space.",
+     "evidence": "Table 3 row for + PCA"
+    }
+   ]
+  },
+  {
+   "name": "Transformer",
+   "type": "Method",
+   "aliases": [],
+   "facts": [
+    {
+     "text": "The paper compares EMCL to a Transformer approach, noting it has complexity O(B^2D) in time and O(D^2) in space.",
+     "evidence": "Table 3 row for + Transformer"
+    }
+   ]
+  },
+  {
+   "name": "Fully Connected Layers",
+   "type": "Method",
+   "aliases": [],
+   "facts": [
+    {
+     "text": "The paper compares EMCL to Fully Connected Layers, noting they have complexity O(BDK) in time and O(DK) in space.",
+     "evidence": "Table 3 row for + Fully Connected Layers"
+    }
+   ]
+  },
+  {
+   "name": "Sparse Autoencoders",
+   "type": "Method",
+   "aliases": [],
+   "facts": [
+    {
+     "text": "The paper compares EMCL to Sparse Autoencoders, noting they have complexity O(BDK) in time and O(DK) in space.",
+     "evidence": "Table 3 row for + Sparse Autoencoders"
+    }
+   ]
+  },
+  {
+   "name": "dVAE",
+   "type": "Model",
+   "aliases": [
+    "Discrete Variational Autoencoder"
+   ],
+   "facts": [
+    {
+     "text": "The paper compares EMCL to Discrete Variational Autoencoders (dVAE) in terms of complexity and training requirements.",
+     "evidence": "Notes section, Complexity bullet point"
+    }
+   ]
+  }
+ ]
+}

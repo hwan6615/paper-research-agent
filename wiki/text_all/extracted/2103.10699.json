@@ -1,0 +1,257 @@
+{
+ "proposed_method": {
+  "name": "MDMMT",
+  "aliases": [
+   "Multidomain Multimodal Transformer"
+  ]
+ },
+ "entities": [
+  {
+   "name": "MSRVTT",
+   "type": "Dataset",
+   "aliases": [],
+   "facts": [
+    {
+     "text": "The model is trained on the MSRVTT dataset as part of a combined training set.",
+     "evidence": "Summary"
+    },
+    {
+     "text": "Results are reported for the full, 1k-A, and 1k-B splits of the MSRVTT dataset.",
+     "evidence": "Results (MSRVTT Dataset)"
+    },
+    {
+     "text": "A 'clean' split (Mc) is defined by removing overlapping videos from the training part of MSRVTT.",
+     "evidence": "Notes"
+    }
+   ]
+  },
+  {
+   "name": "LSMDC",
+   "type": "Dataset",
+   "aliases": [],
+   "facts": [
+    {
+     "text": "The model is trained on the LSMDC dataset as part of a combined training set.",
+     "evidence": "Summary"
+    },
+    {
+     "text": "Results are reported for the public test split of the LSMDC dataset.",
+     "evidence": "Results (LSMDC Dataset)"
+    }
+   ]
+  },
+  {
+   "name": "ActivityNet",
+   "type": "Dataset",
+   "aliases": [],
+   "facts": [
+    {
+     "text": "The model is trained on the ActivityNet dataset as part of a combined training set.",
+     "evidence": "Summary"
+    },
+    {
+     "text": "Results are reported for the val1+val2 splits of the ActivityNet dataset.",
+     "evidence": "Results (ActivityNet Dataset)"
+    }
+   ]
+  },
+  {
+   "name": "TwitterVines",
+   "type": "Dataset",
+   "aliases": [],
+   "facts": [
+    {
+     "text": "The model is trained on the TwitterVines dataset as part of a combined training set.",
+     "evidence": "Summary"
+    }
+   ]
+  },
+  {
+   "name": "YouCook2",
+   "type": "Dataset",
+   "aliases": [],
+   "facts": [
+    {
+     "text": "The model is trained on the YouCook2 dataset as part of a combined training set.",
+     "evidence": "Summary"
+    }
+   ]
+  },
+  {
+   "name": "MSVD",
+   "type": "Dataset",
+   "aliases": [],
+   "facts": [
+    {
+     "text": "The model is trained on the MSVD dataset as part of a combined training set.",
+     "evidence": "Summary"
+    }
+   ]
+  },
+  {
+   "name": "TGIF",
+   "type": "Dataset",
+   "aliases": [],
+   "facts": [
+    {
+     "text": "The model is trained on the TGIF dataset as part of a combined training set.",
+     "evidence": "Summary"
+    }
+   ]
+  },
+  {
+   "name": "Something-something V2",
+   "type": "Dataset",
+   "aliases": [],
+   "facts": [
+    {
+     "text": "The model is trained on the Something-something V2 dataset as part of a combined training set.",
+     "evidence": "Summary"
+    }
+   ]
+  },
+  {
+   "name": "CLIP",
+   "type": "Model",
+   "aliases": [
+    "Contrastive Language-Image Pretraining",
+    "WIT-trained CLIP"
+   ],
+   "facts": [
+    {
+     "text": "The model uses a pretrained CLIP ViT-B/32 for the RGB modality.",
+     "evidence": "Architecture and Components"
+    },
+    {
+     "text": "A baseline model using only CLIP achieves an R@1 of 15.1 on MSRVTT full split.",
+     "evidence": "Results (MSRVTT Dataset)"
+    }
+   ]
+  },
+  {
+   "name": "irCSN152",
+   "type": "Model",
+   "aliases": [],
+   "facts": [
+    {
+     "text": "The final best configuration uses irCSN152 pretrained on IG65M for the motion modality.",
+     "evidence": "Architecture and Components"
+    }
+   ]
+  },
+  {
+   "name": "IG65M",
+   "type": "Dataset",
+   "aliases": [],
+   "facts": [
+    {
+     "text": "The irCSN152 motion expert is pretrained on the IG65M dataset.",
+     "evidence": "Architecture and Components"
+    }
+   ]
+  },
+  {
+   "name": "vggish",
+   "type": "Model",
+   "aliases": [],
+   "facts": [
+    {
+     "text": "The model uses vggish as the audio encoder.",
+     "evidence": "Architecture and Components"
+    }
+   ]
+  },
+  {
+   "name": "BERT",
+   "type": "Model",
+   "aliases": [],
+   "facts": [
+    {
+     "text": "The model uses a pretrained BERT model for text encoding, utilizing the output of the [CLS] token.",
+     "evidence": "Architecture and Components"
+    }
+   ]
+  },
+  {
+   "name": "Max-Margin",
+   "type": "Method",
+   "aliases": [
+    "MM"
+   ],
+   "facts": [
+    {
+     "text": "The model is trained with a bi-directional max-margin ranking loss.",
+     "evidence": "Architecture and Components"
+    }
+   ]
+  },
+  {
+   "name": "R@1",
+   "type": "Metric",
+   "aliases": [],
+   "facts": [
+    {
+     "text": "The R@1 metric is used to evaluate performance on the MSRVTT dataset.",
+     "evidence": "Results (MSRVTT Dataset)"
+    }
+   ]
+  },
+  {
+   "name": "R@5",
+   "type": "Metric",
+   "aliases": [],
+   "facts": [
+    {
+     "text": "The R@5 metric is used to evaluate performance on the MSRVTT dataset.",
+     "evidence": "Results (MSRVTT Dataset)"
+    }
+   ]
+  },
+  {
+   "name": "R@10",
+   "type": "Metric",
+   "aliases": [],
+   "facts": [
+    {
+     "text": "The R@10 metric is used to evaluate performance on the MSRVTT dataset.",
+     "evidence": "Results (MSRVTT Dataset)"
+    }
+   ]
+  },
+  {
+   "name": "MnR",
+   "type": "Metric",
+   "aliases": [],
+   "facts": [
+    {
+     "text": "The MnR metric is used to evaluate performance on the MSRVTT dataset.",
+     "evidence": "Results (MSRVTT Dataset)"
+    }
+   ]
+  },
+  {
+   "name": "MdR",
+   "type": "Metric",
+   "aliases": [
+    "Median Rank"
+   ],
+   "facts": [
+    {
+     "text": "The MdR metric is used to evaluate performance on the MSRVTT dataset.",
+     "evidence": "Results (MSRVTT Dataset)"
+    }
+   ]
+  },
+  {
+   "name": "YouTube ID",
+   "type": "Method",
+   "aliases": [],
+   "facts": [
+    {
+     "text": "Matching by YouTube ID is used in the two-stage filtration process to remove overlaps between training and test sets.",
+     "evidence": "Notes"
+    }
+   ]
+  }
+ ]
+}

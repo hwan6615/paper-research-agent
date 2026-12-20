@@ -1,0 +1,1352 @@
+{
+ "data": {
+  "proposed_method": {
+   "name": "Contrastive Captioners",
+   "aliases": [
+    "CoCa"
+   ]
+  },
+  "builds_on": [
+   {
+    "name": "single-encoder classification pretraining",
+    "evidence": "We begin with a review of three foundation model families that utilize natural language supervision differently: single-encoder classification pretraining, dual-encoder contrastive learning, and encoder-decoder image captioning.",
+    "cites": [],
+    "title": null
+   },
+   {
+    "name": "dual-encoder contrastive learning",
+    "evidence": "We begin with a review of three foundation model families that utilize natural language supervision differently: single-encoder classification pretraining, dual-encoder contrastive learning, and encoder-decoder image captioning.",
+    "cites": [],
+    "title": null
+   },
+   {
+    "name": "encoder-decoder image captioning",
+    "evidence": "We begin with a review of three foundation model families that utilize natural language supervision differently: single-encoder classification pretraining, dual-encoder contrastive learning, and encoder-decoder image captioning.",
+    "cites": [],
+    "title": null
+   }
+  ],
+  "compared_with": [
+   {
+    "name": "ALIGN",
+    "where": "Table 2",
+    "cites": [
+     "13"
+    ],
+    "title": "Scaling up visual and vision-language representation learning with noisy text supervision"
+   },
+   {
+    "name": "Florence",
+    "where": "Table 2",
+    "cites": [
+     "14"
+    ],
+    "title": "Florence: A new foundation model for computer vision"
+   },
+   {
+    "name": "MetaPseudoLabels",
+    "where": "Table 2",
+    "cites": [
+     "51"
+    ],
+    "title": "Meta pseudo labels"
+   },
+   {
+    "name": "CoAtNet",
+    "where": "Table 2",
+    "cites": [
+     "10"
+    ],
+    "title": "Coatnet: Marrying convolution and attention for all data sizes"
+   },
+   {
+    "name": "ViT-G",
+    "where": "Table 2",
+    "cites": [
+     "21"
+    ],
+    "title": "Scaling vision transformers"
+   },
+   {
+    "name": "Model Soups",
+    "where": "Table 2",
+    "cites": [
+     "52"
+    ],
+    "title": "Model soups: averaging weights of multiple fine-tuned models improves accuracy without increasing inference time"
+   },
+   {
+    "name": "ViViT",
+    "where": "Table 2",
+    "cites": [
+     "53"
+    ],
+    "title": "Vivit: A video vision transformer"
+   },
+   {
+    "name": "MoViNet",
+    "where": "Table 2",
+    "cites": [
+     "54"
+    ],
+    "title": "Movinets: Mobile video networks for efficient video recognition"
+   },
+   {
+    "name": "VATT",
+    "where": "Table 2",
+    "cites": [
+     "55"
+    ],
+    "title": "Vatt: Transformers for multimodal self-supervised learning from raw video, audio and text"
+   },
+   {
+    "name": "MaskFeat",
+    "where": "Table 2",
+    "cites": [
+     "56"
+    ],
+    "title": "Masked feature prediction for self-supervised visual pre-training"
+   },
+   {
+    "name": "CoVeR",
+    "where": "Table 2",
+    "cites": [
+     "11"
+    ],
+    "title": "Co-training transformer with videos and images improves action recognition"
+   },
+   {
+    "name": "CLIP",
+    "where": "Table 3",
+    "cites": [
+     "12"
+    ],
+    "title": "Learning transferable visual models from natural language supervision"
+   },
+   {
+    "name": "FLAVA",
+    "where": "Table 3",
+    "cites": [
+     "35"
+    ],
+    "title": "Flava: A foundational language and vision alignment model"
+   },
+   {
+    "name": "FILIP",
+    "where": "Table 3",
+    "cites": [
+     "61"
+    ],
+    "title": "Filip: Fine-grained interactive language-image pre-training"
+   },
+   {
+    "name": "CoCa-Base",
+    "where": "Table 3",
+    "cites": [],
+    "title": null
+   },
+   {
+    "name": "CoCa-Large",
+    "where": "Table 3",
+    "cites": [],
+    "title": null
+   },
+   {
+    "name": "CLIP",
+    "where": "Table 4",
+    "cites": [
+     "12"
+    ],
+    "title": "Learning transferable visual models from natural language supervision"
+   },
+   {
+    "name": "ALIGN",
+    "where": "Table 4",
+    "cites": [
+     "13"
+    ],
+    "title": "Scaling up visual and vision-language representation learning with noisy text supervision"
+   },
+   {
+    "name": "FILIP",
+    "where": "Table 4",
+    "cites": [
+     "61"
+    ],
+    "title": "Filip: Fine-grained interactive language-image pre-training"
+   },
+   {
+    "name": "Florence",
+    "where": "Table 4",
+    "cites": [
+     "14"
+    ],
+    "title": "Florence: A new foundation model for computer vision"
+   },
+   {
+    "name": "LiT",
+    "where": "Table 4",
+    "cites": [
+     "32"
+    ],
+    "title": "Lit: Zero-shot transfer with locked-image text tuning"
+   },
+   {
+    "name": "BASIC",
+    "where": "Table 4",
+    "cites": [
+     "33"
+    ],
+    "title": "Combined scaling for open-vocabulary image classification"
+   },
+   {
+    "name": "CoCa-Base",
+    "where": "Table 4",
+    "cites": [],
+    "title": null
+   },
+   {
+    "name": "CoCa-Large",
+    "where": "Table 4",
+    "cites": [],
+    "title": null
+   },
+   {
+    "name": "CLIP",
+    "where": "Table 5",
+    "cites": [
+     "12"
+    ],
+    "title": "Learning transferable visual models from natural language supervision"
+   },
+   {
+    "name": "Socratic Models",
+    "where": "Table 5",
+    "cites": [
+     "70"
+    ],
+    "title": "Socratic models: Composing zero-shot multimodal reasoning with language"
+   },
+   {
+    "name": "CoCa (subset)",
+    "where": "Table 5",
+    "cites": [],
+    "title": null
+   },
+   {
+    "name": "Socratic Models (subset)",
+    "where": "Table 5",
+    "cites": [],
+    "title": null
+   },
+   {
+    "name": "UNITER",
+    "where": "Table 6",
+    "cites": [
+     "26"
+    ],
+    "title": "Uniter: Universal image-text representation learning"
+   },
+   {
+    "name": "VinVL",
+    "where": "Table 6",
+    "cites": [
+     "27"
+    ],
+    "title": "Vinvl: Revisiting visual representations in vision-language models"
+   },
+   {
+    "name": "CLIP-ViL",
+    "where": "Table 6",
+    "cites": [
+     "73"
+    ],
+    "title": "How much can clip benefit vision-and-language tasks?"
+   },
+   {
+    "name": "ALBEF",
+    "where": "Table 6",
+    "cites": [
+     "36"
+    ],
+    "title": "Align before fuse: Vision and language representation learning with momentum distillation"
+   },
+   {
+    "name": "BLIP",
+    "where": "Table 6",
+    "cites": [
+     "37"
+    ],
+    "title": "Blip: Bootstrapping language-image pre-training for unified vision-language understanding and generation"
+   },
+   {
+    "name": "OFA",
+    "where": "Table 6",
+    "cites": [
+     "17"
+    ],
+    "title": "Unifying architectures, tasks, and modalities through a simple sequence-to-sequence learning framework"
+   },
+   {
+    "name": "VLMo",
+    "where": "Table 6",
+    "cites": [
+     "30"
+    ],
+    "title": "Vlmo: Unified vision-language pre-training with mixture-of-modality-experts"
+   },
+   {
+    "name": "SimVLM",
+    "where": "Table 6",
+    "cites": [
+     "16"
+    ],
+    "title": "Simvlm: Simple visual language model pretraining with weak supervision"
+   },
+   {
+    "name": "Florence",
+    "where": "Table 6",
+    "cites": [
+     "14"
+    ],
+    "title": "Florence: A new foundation model for computer vision"
+   },
+   {
+    "name": "METER",
+    "where": "Table 6",
+    "cites": [
+     "74"
+    ],
+    "title": "An empirical study of training end-to-end vision-and-language transformers"
+   },
+   {
+    "name": "CoCa",
+    "where": "Table 7",
+    "cites": [],
+    "title": null
+   },
+   {
+    "name": "CLIP-ViL",
+    "where": "Table 7",
+    "cites": [
+     "73"
+    ],
+    "title": "How much can clip benefit vision-and-language tasks?"
+   }
+  ],
+  "components": [
+   {
+    "name": "Vision Transformer (ViT)",
+    "evidence": "Similar to standard image-text encoder-decoder models, CoCa encodes images to latent representations by a neural network encoder, for example, vision transformer (ViT) [39] (used by default; it can also be other image encoders like ConvNets [40])"
+   },
+   {
+    "name": "causal masking transformer decoder",
+    "evidence": "Similar to standard image-text encoder-decoder models, CoCa encodes images to latent representations by a neural network encoder, for example, vision transformer (ViT) [39] (used by default; it can also be other image encoders like ConvNets [40]), and decodes texts with a causal masking transformer decoder."
+   }
+  ],
+  "results": [
+   {
+    "where": "Table 2",
+    "dataset": "ImageNet",
+    "split": "",
+    "direction": "",
+    "setting": "CoCa (frozen)",
+    "R@1": "90.6",
+    "R@5": "",
+    "R@10": ""
+   },
+   {
+    "where": "Table 2",
+    "dataset": "ImageNet",
+    "split": "",
+    "direction": "",
+    "setting": "CoCa (finetuned)",
+    "R@1": "91",
+    "R@5": "",
+    "R@10": ""
+   },
+   {
+    "where": "Table 2",
+    "dataset": "Kinetics-400",
+    "split": "",
+    "direction": "",
+    "setting": "CoCa (frozen)",
+    "R@1": "88",
+    "R@5": "",
+    "R@10": ""
+   },
+   {
+    "where": "Table 2",
+    "dataset": "Kinetics-600",
+    "split": "",
+    "direction": "",
+    "setting": "CoCa (frozen)",
+    "R@1": "88.5",
+    "R@5": "",
+    "R@10": ""
+   },
+   {
+    "where": "Table 2",
+    "dataset": "Kinetics-700",
+    "split": "",
+    "direction": "",
+    "setting": "CoCa (frozen)",
+    "R@1": "81.1",
+    "R@5": "",
+    "R@10": ""
+   },
+   {
+    "where": "Table 2",
+    "dataset": "Moments-in-Time",
+    "split": "",
+    "direction": "",
+    "setting": "CoCa (frozen)",
+    "R@1": "47.4",
+    "R@5": "",
+    "R@10": ""
+   },
+   {
+    "where": "Table 2",
+    "dataset": "Kinetics-400",
+    "split": "",
+    "direction": "",
+    "setting": "CoCa (finetuned)",
+    "R@1": "88.9",
+    "R@5": "",
+    "R@10": ""
+   },
+   {
+    "where": "Table 2",
+    "dataset": "Kinetics-600",
+    "split": "",
+    "direction": "",
+    "setting": "CoCa (finetuned)",
+    "R@1": "89.4",
+    "R@5": "",
+    "R@10": ""
+   },
+   {
+    "where": "Table 2",
+    "dataset": "Kinetics-700",
+    "split": "",
+    "direction": "",
+    "setting": "CoCa (finetuned)",
+    "R@1": "82.7",
+    "R@5": "",
+    "R@10": ""
+   },
+   {
+    "where": "Table 2",
+    "dataset": "Moments-in-Time",
+    "split": "",
+    "direction": "",
+    "setting": "CoCa (finetuned)",
+    "R@1": "49",
+    "R@5": "",
+    "R@10": ""
+   },
+   {
+    "where": "Table 3",
+    "dataset": "Flickr30K",
+    "split": "1K test set",
+    "direction": "Image -> Text",
+    "setting": "CoCa-Base",
+    "R@1": "89.8",
+    "R@5": "98.8",
+    "R@10": "99.8"
+   },
+   {
+    "where": "Table 3",
+    "dataset": "Flickr30K",
+    "split": "1K test set",
+    "direction": "Text -> Image",
+    "setting": "CoCa-Base",
+    "R@1": "63.8",
+    "R@5": "84.7",
+    "R@10": "90.7"
+   },
+   {
+    "where": "Table 3",
+    "dataset": "Flickr30K",
+    "split": "1K test set",
+    "direction": "Image -> Text",
+    "setting": "CoCa-Large",
+    "R@1": "91.4",
+    "R@5": "99.2",
+    "R@10": "99.9"
+   },
+   {
+    "where": "Table 3",
+    "dataset": "Flickr30K",
+    "split": "1K test set",
+    "direction": "Text -> Image",
+    "setting": "CoCa-Large",
+    "R@1": "79",
+    "R@5": "95.1",
+    "R@10": "97.4"
+   },
+   {
+    "where": "Table 3",
+    "dataset": "Flickr30K",
+    "split": "1K test set",
+    "direction": "Image -> Text",
+    "setting": "CoCa",
+    "R@1": "92.5",
+    "R@5": "99.5",
+    "R@10": "99.9"
+   },
+   {
+    "where": "Table 3",
+    "dataset": "Flickr30K",
+    "split": "1K test set",
+    "direction": "Text -> Image",
+    "setting": "CoCa",
+    "R@1": "80.4",
+    "R@5": "95.7",
+    "R@10": "97.7"
+   },
+   {
+    "where": "Table 3",
+    "dataset": "MSCOCO",
+    "split": "5K test set",
+    "direction": "Image -> Text",
+    "setting": "CoCa-Base",
+    "R@1": "63.8",
+    "R@5": "84.7",
+    "R@10": "90.7"
+   },
+   {
+    "where": "Table 3",
+    "dataset": "MSCOCO",
+    "split": "5K test set",
+    "direction": "Text -> Image",
+    "setting": "CoCa-Base",
+    "R@1": "47.5",
+    "R@5": "72.4",
+    "R@10": "80.9"
+   },
+   {
+    "where": "Table 3",
+    "dataset": "MSCOCO",
+    "split": "5K test set",
+    "direction": "Image -> Text",
+    "setting": "CoCa-Large",
+    "R@1": "65.4",
+    "R@5": "85.6",
+    "R@10": "91.4"
+   },
+   {
+    "where": "Table 3",
+    "dataset": "MSCOCO",
+    "split": "5K test set",
+    "direction": "Text -> Image",
+    "setting": "CoCa-Large",
+    "R@1": "50.1",
+    "R@5": "73.8",
+    "R@10": "81.8"
+   },
+   {
+    "where": "Table 3",
+    "dataset": "MSCOCO",
+    "split": "5K test set",
+    "direction": "Image -> Text",
+    "setting": "CoCa",
+    "R@1": "66.3",
+    "R@5": "86.2",
+    "R@10": "91.8"
+   },
+   {
+    "where": "Table 3",
+    "dataset": "MSCOCO",
+    "split": "5K test set",
+    "direction": "Text -> Image",
+    "setting": "CoCa",
+    "R@1": "51.2",
+    "R@5": "74.2",
+    "R@10": "82"
+   },
+   {
+    "where": "Table 4",
+    "dataset": "ImageNet",
+    "split": "",
+    "direction": "",
+    "setting": "CoCa-Base",
+    "R@1": "82.6",
+    "R@5": "",
+    "R@10": ""
+   },
+   {
+    "where": "Table 4",
+    "dataset": "ImageNet",
+    "split": "",
+    "direction": "",
+    "setting": "CoCa-Large",
+    "R@1": "84.8",
+    "R@5": "",
+    "R@10": ""
+   },
+   {
+    "where": "Table 4",
+    "dataset": "ImageNet",
+    "split": "",
+    "direction": "",
+    "setting": "CoCa",
+    "R@1": "86.3",
+    "R@5": "",
+    "R@10": ""
+   },
+   {
+    "where": "Table 4",
+    "dataset": "ImageNet-A",
+    "split": "",
+    "direction": "",
+    "setting": "CoCa-Base",
+    "R@1": "76.4",
+    "R@5": "",
+    "R@10": ""
+   },
+   {
+    "where": "Table 4",
+    "dataset": "ImageNet-A",
+    "split": "",
+    "direction": "",
+    "setting": "CoCa-Large",
+    "R@1": "85.7",
+    "R@5": "",
+    "R@10": ""
+   },
+   {
+    "where": "Table 4",
+    "dataset": "ImageNet-A",
+    "split": "",
+    "direction": "",
+    "setting": "CoCa",
+    "R@1": "90.2",
+    "R@5": "",
+    "R@10": ""
+   },
+   {
+    "where": "Table 4",
+    "dataset": "ImageNet-R",
+    "split": "",
+    "direction": "",
+    "setting": "CoCa-Base",
+    "R@1": "93.2",
+    "R@5": "",
+    "R@10": ""
+   },
+   {
+    "where": "Table 4",
+    "dataset": "ImageNet-R",
+    "split": "",
+    "direction": "",
+    "setting": "CoCa-Large",
+    "R@1": "95.6",
+    "R@5": "",
+    "R@10": ""
+   },
+   {
+    "where": "Table 4",
+    "dataset": "ImageNet-R",
+    "split": "",
+    "direction": "",
+    "setting": "CoCa",
+    "R@1": "96.5",
+    "R@5": "",
+    "R@10": ""
+   },
+   {
+    "where": "Table 4",
+    "dataset": "ImageNet-V2",
+    "split": "",
+    "direction": "",
+    "setting": "CoCa-Base",
+    "R@1": "76.5",
+    "R@5": "",
+    "R@10": ""
+   },
+   {
+    "where": "Table 4",
+    "dataset": "ImageNet-V2",
+    "split": "",
+    "direction": "",
+    "setting": "CoCa-Large",
+    "R@1": "79.6",
+    "R@5": "",
+    "R@10": ""
+   },
+   {
+    "where": "Table 4",
+    "dataset": "ImageNet-V2",
+    "split": "",
+    "direction": "",
+    "setting": "CoCa",
+    "R@1": "80.7",
+    "R@5": "",
+    "R@10": ""
+   },
+   {
+    "where": "Table 4",
+    "dataset": "ImageNet-Sketch",
+    "split": "",
+    "direction": "",
+    "setting": "CoCa-Base",
+    "R@1": "71.7",
+    "R@5": "",
+    "R@10": ""
+   },
+   {
+    "where": "Table 4",
+    "dataset": "ImageNet-Sketch",
+    "split": "",
+    "direction": "",
+    "setting": "CoCa-Large",
+    "R@1": "75.7",
+    "R@5": "",
+    "R@10": ""
+   },
+   {
+    "where": "Table 4",
+    "dataset": "ImageNet-Sketch",
+    "split": "",
+    "direction": "",
+    "setting": "CoCa",
+    "R@1": "77.6",
+    "R@5": "",
+    "R@10": ""
+   },
+   {
+    "where": "Table 4",
+    "dataset": "ObjectNet",
+    "split": "",
+    "direction": "",
+    "setting": "CoCa-Base",
+    "R@1": "71.6",
+    "R@5": "",
+    "R@10": ""
+   },
+   {
+    "where": "Table 4",
+    "dataset": "ObjectNet",
+    "split": "",
+    "direction": "",
+    "setting": "CoCa-Large",
+    "R@1": "78.6",
+    "R@5": "",
+    "R@10": ""
+   },
+   {
+    "where": "Table 4",
+    "dataset": "ObjectNet",
+    "split": "",
+    "direction": "",
+    "setting": "CoCa",
+    "R@1": "82.7",
+    "R@5": "",
+    "R@10": ""
+   }
+  ]
+ },
+ "raw": {
+  "proposed_method": {
+   "name": "Contrastive Captioners",
+   "aliases": [
+    "CoCa"
+   ]
+  },
+  "builds_on": [
+   {
+    "name": "single-encoder classification pretraining",
+    "evidence": "We begin with a review of three foundation model families that utilize natural language supervision differently: single-encoder classification pretraining, dual-encoder contrastive learning, and encoder-decoder image captioning."
+   },
+   {
+    "name": "dual-encoder contrastive learning",
+    "evidence": "We begin with a review of three foundation model families that utilize natural language supervision differently: single-encoder classification pretraining, dual-encoder contrastive learning, and encoder-decoder image captioning."
+   },
+   {
+    "name": "encoder-decoder image captioning",
+    "evidence": "We begin with a review of three foundation model families that utilize natural language supervision differently: single-encoder classification pretraining, dual-encoder contrastive learning, and encoder-decoder image captioning."
+   }
+  ],
+  "compared_with": [
+   {
+    "name": "ALIGN",
+    "where": "Table 2"
+   },
+   {
+    "name": "Florence",
+    "where": "Table 2"
+   },
+   {
+    "name": "MetaPseudoLabels",
+    "where": "Table 2"
+   },
+   {
+    "name": "CoAtNet",
+    "where": "Table 2"
+   },
+   {
+    "name": "ViT-G",
+    "where": "Table 2"
+   },
+   {
+    "name": "Model Soups",
+    "where": "Table 2"
+   },
+   {
+    "name": "ViViT",
+    "where": "Table 2"
+   },
+   {
+    "name": "MoViNet",
+    "where": "Table 2"
+   },
+   {
+    "name": "VATT",
+    "where": "Table 2"
+   },
+   {
+    "name": "MaskFeat",
+    "where": "Table 2"
+   },
+   {
+    "name": "CoVeR",
+    "where": "Table 2"
+   },
+   {
+    "name": "CLIP",
+    "where": "Table 3"
+   },
+   {
+    "name": "FLAVA",
+    "where": "Table 3"
+   },
+   {
+    "name": "FILIP",
+    "where": "Table 3"
+   },
+   {
+    "name": "CoCa-Base",
+    "where": "Table 3"
+   },
+   {
+    "name": "CoCa-Large",
+    "where": "Table 3"
+   },
+   {
+    "name": "CLIP",
+    "where": "Table 4"
+   },
+   {
+    "name": "ALIGN",
+    "where": "Table 4"
+   },
+   {
+    "name": "FILIP",
+    "where": "Table 4"
+   },
+   {
+    "name": "Florence",
+    "where": "Table 4"
+   },
+   {
+    "name": "LiT",
+    "where": "Table 4"
+   },
+   {
+    "name": "BASIC",
+    "where": "Table 4"
+   },
+   {
+    "name": "CoCa-Base",
+    "where": "Table 4"
+   },
+   {
+    "name": "CoCa-Large",
+    "where": "Table 4"
+   },
+   {
+    "name": "CLIP",
+    "where": "Table 5"
+   },
+   {
+    "name": "Socratic Models",
+    "where": "Table 5"
+   },
+   {
+    "name": "CoCa (subset)",
+    "where": "Table 5"
+   },
+   {
+    "name": "Socratic Models (subset)",
+    "where": "Table 5"
+   },
+   {
+    "name": "UNITER",
+    "where": "Table 6"
+   },
+   {
+    "name": "VinVL",
+    "where": "Table 6"
+   },
+   {
+    "name": "CLIP-ViL",
+    "where": "Table 6"
+   },
+   {
+    "name": "ALBEF",
+    "where": "Table 6"
+   },
+   {
+    "name": "BLIP",
+    "where": "Table 6"
+   },
+   {
+    "name": "OFA",
+    "where": "Table 6"
+   },
+   {
+    "name": "VLMo",
+    "where": "Table 6"
+   },
+   {
+    "name": "SimVLM",
+    "where": "Table 6"
+   },
+   {
+    "name": "Florence",
+    "where": "Table 6"
+   },
+   {
+    "name": "METER",
+    "where": "Table 6"
+   },
+   {
+    "name": "CoCa",
+    "where": "Table 7"
+   },
+   {
+    "name": "CLIP-ViL",
+    "where": "Table 7"
+   }
+  ],
+  "components": [
+   {
+    "name": "Vision Transformer (ViT)",
+    "evidence": "Similar to standard image-text encoder-decoder models, CoCa encodes images to latent representations by a neural network encoder, for example, vision transformer (ViT) [39] (used by default; it can also be other image encoders like ConvNets [40])"
+   },
+   {
+    "name": "causal masking transformer decoder",
+    "evidence": "Similar to standard image-text encoder-decoder models, CoCa encodes images to latent representations by a neural network encoder, for example, vision transformer (ViT) [39] (used by default; it can also be other image encoders like ConvNets [40]), and decodes texts with a causal masking transformer decoder."
+   }
+  ],
+  "results": [
+   {
+    "where": "Table 2",
+    "dataset": "ImageNet",
+    "split": "",
+    "direction": "",
+    "setting": "CoCa (frozen)",
+    "R@1": 90.6,
+    "R@5": null,
+    "R@10": null
+   },
+   {
+    "where": "Table 2",
+    "dataset": "ImageNet",
+    "split": "",
+    "direction": "",
+    "setting": "CoCa (finetuned)",
+    "R@1": 91.0,
+    "R@5": null,
+    "R@10": null
+   },
+   {
+    "where": "Table 2",
+    "dataset": "Kinetics-400",
+    "split": "",
+    "direction": "",
+    "setting": "CoCa (frozen)",
+    "R@1": 88.0,
+    "R@5": null,
+    "R@10": null
+   },
+   {
+    "where": "Table 2",
+    "dataset": "Kinetics-600",
+    "split": "",
+    "direction": "",
+    "setting": "CoCa (frozen)",
+    "R@1": 88.5,
+    "R@5": null,
+    "R@10": null
+   },
+   {
+    "where": "Table 2",
+    "dataset": "Kinetics-700",
+    "split": "",
+    "direction": "",
+    "setting": "CoCa (frozen)",
+    "R@1": 81.1,
+    "R@5": null,
+    "R@10": null
+   },
+   {
+    "where": "Table 2",
+    "dataset": "Moments-in-Time",
+    "split": "",
+    "direction": "",
+    "setting": "CoCa (frozen)",
+    "R@1": 47.4,
+    "R@5": null,
+    "R@10": null
+   },
+   {
+    "where": "Table 2",
+    "dataset": "Kinetics-400",
+    "split": "",
+    "direction": "",
+    "setting": "CoCa (finetuned)",
+    "R@1": 88.9,
+    "R@5": null,
+    "R@10": null
+   },
+   {
+    "where": "Table 2",
+    "dataset": "Kinetics-600",
+    "split": "",
+    "direction": "",
+    "setting": "CoCa (finetuned)",
+    "R@1": 89.4,
+    "R@5": null,
+    "R@10": null
+   },
+   {
+    "where": "Table 2",
+    "dataset": "Kinetics-700",
+    "split": "",
+    "direction": "",
+    "setting": "CoCa (finetuned)",
+    "R@1": 82.7,
+    "R@5": null,
+    "R@10": null
+   },
+   {
+    "where": "Table 2",
+    "dataset": "Moments-in-Time",
+    "split": "",
+    "direction": "",
+    "setting": "CoCa (finetuned)",
+    "R@1": 49.0,
+    "R@5": null,
+    "R@10": null
+   },
+   {
+    "where": "Table 3",
+    "dataset": "Flickr30K",
+    "split": "1K test set",
+    "direction": "Image -> Text",
+    "setting": "CoCa-Base",
+    "R@1": 89.8,
+    "R@5": 98.8,
+    "R@10": 99.8
+   },
+   {
+    "where": "Table 3",
+    "dataset": "Flickr30K",
+    "split": "1K test set",
+    "direction": "Text -> Image",
+    "setting": "CoCa-Base",
+    "R@1": 63.8,
+    "R@5": 84.7,
+    "R@10": 90.7
+   },
+   {
+    "where": "Table 3",
+    "dataset": "Flickr30K",
+    "split": "1K test set",
+    "direction": "Image -> Text",
+    "setting": "CoCa-Large",
+    "R@1": 91.4,
+    "R@5": 99.2,
+    "R@10": 99.9
+   },
+   {
+    "where": "Table 3",
+    "dataset": "Flickr30K",
+    "split": "1K test set",
+    "direction": "Text -> Image",
+    "setting": "CoCa-Large",
+    "R@1": 79.0,
+    "R@5": 95.1,
+    "R@10": 97.4
+   },
+   {
+    "where": "Table 3",
+    "dataset": "Flickr30K",
+    "split": "1K test set",
+    "direction": "Image -> Text",
+    "setting": "CoCa",
+    "R@1": 92.5,
+    "R@5": 99.5,
+    "R@10": 99.9
+   },
+   {
+    "where": "Table 3",
+    "dataset": "Flickr30K",
+    "split": "1K test set",
+    "direction": "Text -> Image",
+    "setting": "CoCa",
+    "R@1": 80.4,
+    "R@5": 95.7,
+    "R@10": 97.7
+   },
+   {
+    "where": "Table 3",
+    "dataset": "MSCOCO",
+    "split": "5K test set",
+    "direction": "Image -> Text",
+    "setting": "CoCa-Base",
+    "R@1": 63.8,
+    "R@5": 84.7,
+    "R@10": 90.7
+   },
+   {
+    "where": "Table 3",
+    "dataset": "MSCOCO",
+    "split": "5K test set",
+    "direction": "Text -> Image",
+    "setting": "CoCa-Base",
+    "R@1": 47.5,
+    "R@5": 72.4,
+    "R@10": 80.9
+   },
+   {
+    "where": "Table 3",
+    "dataset": "MSCOCO",
+    "split": "5K test set",
+    "direction": "Image -> Text",
+    "setting": "CoCa-Large",
+    "R@1": 65.4,
+    "R@5": 85.6,
+    "R@10": 91.4
+   },
+   {
+    "where": "Table 3",
+    "dataset": "MSCOCO",
+    "split": "5K test set",
+    "direction": "Text -> Image",
+    "setting": "CoCa-Large",
+    "R@1": 50.1,
+    "R@5": 73.8,
+    "R@10": 81.8
+   },
+   {
+    "where": "Table 3",
+    "dataset": "MSCOCO",
+    "split": "5K test set",
+    "direction": "Image -> Text",
+    "setting": "CoCa",
+    "R@1": 66.3,
+    "R@5": 86.2,
+    "R@10": 91.8
+   },
+   {
+    "where": "Table 3",
+    "dataset": "MSCOCO",
+    "split": "5K test set",
+    "direction": "Text -> Image",
+    "setting": "CoCa",
+    "R@1": 51.2,
+    "R@5": 74.2,
+    "R@10": 82.0
+   },
+   {
+    "where": "Table 4",
+    "dataset": "ImageNet",
+    "split": "",
+    "direction": "",
+    "setting": "CoCa-Base",
+    "R@1": 82.6,
+    "R@5": null,
+    "R@10": null
+   },
+   {
+    "where": "Table 4",
+    "dataset": "ImageNet",
+    "split": "",
+    "direction": "",
+    "setting": "CoCa-Large",
+    "R@1": 84.8,
+    "R@5": null,
+    "R@10": null
+   },
+   {
+    "where": "Table 4",
+    "dataset": "ImageNet",
+    "split": "",
+    "direction": "",
+    "setting": "CoCa",
+    "R@1": 86.3,
+    "R@5": null,
+    "R@10": null
+   },
+   {
+    "where": "Table 4",
+    "dataset": "ImageNet-A",
+    "split": "",
+    "direction": "",
+    "setting": "CoCa-Base",
+    "R@1": 76.4,
+    "R@5": null,
+    "R@10": null
+   },
+   {
+    "where": "Table 4",
+    "dataset": "ImageNet-A",
+    "split": "",
+    "direction": "",
+    "setting": "CoCa-Large",
+    "R@1": 85.7,
+    "R@5": null,
+    "R@10": null
+   },
+   {
+    "where": "Table 4",
+    "dataset": "ImageNet-A",
+    "split": "",
+    "direction": "",
+    "setting": "CoCa",
+    "R@1": 90.2,
+    "R@5": null,
+    "R@10": null
+   },
+   {
+    "where": "Table 4",
+    "dataset": "ImageNet-R",
+    "split": "",
+    "direction": "",
+    "setting": "CoCa-Base",
+    "R@1": 93.2,
+    "R@5": null,
+    "R@10": null
+   },
+   {
+    "where": "Table 4",
+    "dataset": "ImageNet-R",
+    "split": "",
+    "direction": "",
+    "setting": "CoCa-Large",
+    "R@1": 95.6,
+    "R@5": null,
+    "R@10": null
+   },
+   {
+    "where": "Table 4",
+    "dataset": "ImageNet-R",
+    "split": "",
+    "direction": "",
+    "setting": "CoCa",
+    "R@1": 96.5,
+    "R@5": null,
+    "R@10": null
+   },
+   {
+    "where": "Table 4",
+    "dataset": "ImageNet-V2",
+    "split": "",
+    "direction": "",
+    "setting": "CoCa-Base",
+    "R@1": 76.5,
+    "R@5": null,
+    "R@10": null
+   },
+   {
+    "where": "Table 4",
+    "dataset": "ImageNet-V2",
+    "split": "",
+    "direction": "",
+    "setting": "CoCa-Large",
+    "R@1": 79.6,
+    "R@5": null,
+    "R@10": null
+   },
+   {
+    "where": "Table 4",
+    "dataset": "ImageNet-V2",
+    "split": "",
+    "direction": "",
+    "setting": "CoCa",
+    "R@1": 80.7,
+    "R@5": null,
+    "R@10": null
+   },
+   {
+    "where": "Table 4",
+    "dataset": "ImageNet-Sketch",
+    "split": "",
+    "direction": "",
+    "setting": "CoCa-Base",
+    "R@1": 71.7,
+    "R@5": null,
+    "R@10": null
+   },
+   {
+    "where": "Table 4",
+    "dataset": "ImageNet-Sketch",
+    "split": "",
+    "direction": "",
+    "setting": "CoCa-Large",
+    "R@1": 75.7,
+    "R@5": null,
+    "R@10": null
+   },
+   {
+    "where": "Table 4",
+    "dataset": "ImageNet-Sketch",
+    "split": "",
+    "direction": "",
+    "setting": "CoCa",
+    "R@1": 77.6,
+    "R@5": null,
+    "R@10": null
+   },
+   {
+    "where": "Table 4",
+    "dataset": "ObjectNet",
+    "split": "",
+    "direction": "",
+    "setting": "CoCa-Base",
+    "R@1": 71.6,
+    "R@5": null,
+    "R@10": null
+   },
+   {
+    "where": "Table 4",
+    "dataset": "ObjectNet",
+    "split": "",
+    "direction": "",
+    "setting": "CoCa-Large",
+    "R@1": 78.6,
+    "R@5": null,
+    "R@10": null
+   },
+   {
+    "where": "Table 4",
+    "dataset": "ObjectNet",
+    "split": "",
+    "direction": "",
+    "setting": "CoCa",
+    "R@1": 82.7,
+    "R@5": null,
+    "R@10": null
+   }
+  ]
+ },
+ "raw_reread": [],
+ "flagged_first": 28,
+ "blanked": [],
+ "bib_entries": 80,
+ "retries": 0,
+ "output_tokens": 3585
+}

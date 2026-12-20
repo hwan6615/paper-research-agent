@@ -1,0 +1,744 @@
+{
+ "data": {
+  "proposed_method": {
+   "name": "MDMMT-2",
+   "aliases": [
+    "Multidomain Multimodal Transformer"
+   ]
+  },
+  "builds_on": [
+   {
+    "name": "MDMMT",
+    "evidence": "Our model follows the idea of MDMMT [14, 11].",
+    "cites": [
+     "11"
+    ],
+    "title": "MDMMT: Multidomain Multimodal Transformer for Video Retrieval"
+   },
+   {
+    "name": "CLIP",
+    "evidence": "Later works [15, 6, 13, 29, 11] use CLIP model as initialization for both text and vision encoders.",
+    "cites": [
+     "39"
+    ],
+    "title": "Learning Transferable Visual Models From Natural Language Supervision"
+   },
+   {
+    "name": "BERT",
+    "evidence": "In [14] the authors additionally adopted BERT model [8] as initialization for text encoder.",
+    "cites": [
+     "8"
+    ],
+    "title": "BERT: Pre-training of Deep Bidirectional Transformers for Language Understanding"
+   },
+   {
+    "name": "irCSN152-IG65M",
+    "evidence": "The most popular are CLIP, BERT and irCSN152, which are trained with the IG65M dataset (irCSN152-IG65M) [16].",
+    "cites": [],
+    "title": null
+   },
+   {
+    "name": "Noise Contrastive Estimation",
+    "evidence": "Noise Contrastive Estimation (NCE) is currently the most common framework for this task [14, 34, 38, 29, 13, 6, 15].",
+    "cites": [],
+    "title": null
+   }
+  ],
+  "compared_with": [
+   {
+    "name": "JSFusion",
+    "where": "Table 11",
+    "cites": [
+     "49"
+    ],
+    "title": "A Joint Sequence Fusion Model for Video Question Answering and Retrieval"
+   },
+   {
+    "name": "E2E",
+    "where": "Table 11",
+    "cites": [
+     "33"
+    ],
+    "title": "End-to-End Learning of Visual Representations from Uncurated Instructional Videos"
+   },
+   {
+    "name": "HT",
+    "where": "Table 11",
+    "cites": [
+     "34"
+    ],
+    "title": "HowTo100M: Learning a Text-Video Embedding by Watching Hundred Million Narrated Video Clips"
+   },
+   {
+    "name": "CE",
+    "where": "Table 11",
+    "cites": [
+     "28"
+    ],
+    "title": "Use What You Have: Video Retrieval Using Representations From Collaborative Experts"
+   },
+   {
+    "name": "CLIP",
+    "where": "Table 11",
+    "cites": [
+     "39"
+    ],
+    "title": "Learning Transferable Visual Models From Natural Language Supervision"
+   },
+   {
+    "name": "MMT",
+    "where": "Table 11",
+    "cites": [
+     "14"
+    ],
+    "title": "Multi-modal Transformer for Video Retrieval"
+   },
+   {
+    "name": "AVLnet",
+    "where": "Table 11",
+    "cites": [
+     "42"
+    ],
+    "title": "AVLnet: Learning Audio-Visual Language Representations from Instructional Videos"
+   },
+   {
+    "name": "SSB",
+    "where": "Table 11",
+    "cites": [
+     "37"
+    ],
+    "title": "Support-set bottlenecks for video-text representation learning"
+   },
+   {
+    "name": "CLIP agg",
+    "where": "Table 11",
+    "cites": [
+     "38"
+    ],
+    "title": "A Straightforward Framework For Video Retrieval Using CLIP"
+   },
+   {
+    "name": "MDMMT",
+    "where": "Table 11",
+    "cites": [
+     "11"
+    ],
+    "title": "MDMMT: Multidomain Multimodal Transformer for Video Retrieval"
+   },
+   {
+    "name": "CLIP4Clip",
+    "where": "Table 11",
+    "cites": [
+     "29"
+    ],
+    "title": "CLIP4Clip: An Empirical Study of CLIP for End to End Video Clip Retrieval"
+   },
+   {
+    "name": "CLIP2Video",
+    "where": "Table 11",
+    "cites": [
+     "13"
+    ],
+    "title": "CLIP2Video: Mastering Video-Text Retrieval via Image CLIP"
+   },
+   {
+    "name": "LAFF",
+    "where": "Table 11",
+    "cites": [
+     "20"
+    ],
+    "title": "Lightweight Attentional Feature Fusion for Video Retrieval by Text"
+   },
+   {
+    "name": "CAMoE",
+    "where": "Table 11",
+    "cites": [
+     "6"
+    ],
+    "title": "Improving Video-Text Retrieval by Multi-Stream Corpus Alignment and Dual Softmax Loss"
+   },
+   {
+    "name": "QB-Norm+CLIP2Video",
+    "where": "Table 11",
+    "cites": [
+     "2"
+    ],
+    "title": "Cross Modal Retrieval with Querybank Normalisation"
+   },
+   {
+    "name": "CLIP2TV",
+    "where": "Table 11",
+    "cites": [
+     "15"
+    ],
+    "title": "CLIP2TV: An Empirical Study on Transformer-based Methods for Video-Text Retrieval"
+   },
+   {
+    "name": "VSE",
+    "where": "Table 12",
+    "cites": [
+     "35"
+    ],
+    "title": "Learning joint embedding with multimodal cues for cross-modal video-text retrieval"
+   },
+   {
+    "name": "VSE++",
+    "where": "Table 12",
+    "cites": [
+     "35"
+    ],
+    "title": "Learning joint embedding with multimodal cues for cross-modal video-text retrieval"
+   },
+   {
+    "name": "Multi Cues",
+    "where": "Table 12",
+    "cites": [
+     "35"
+    ],
+    "title": "Learning joint embedding with multimodal cues for cross-modal video-text retrieval"
+   },
+   {
+    "name": "W2VV",
+    "where": "Table 12",
+    "cites": [
+     "9"
+    ],
+    "title": "Predicting Visual Features From Text for Image and Video Caption Retrieval"
+   },
+   {
+    "name": "Dual Enc.",
+    "where": "Table 12",
+    "cites": [
+     "10"
+    ],
+    "title": "Dual Encoding for Zero-Example Video Retrieval"
+   },
+   {
+    "name": "TACo",
+    "where": "Table 12",
+    "cites": [
+     "47"
+    ],
+    "title": "TACo: Token-aware Cascade Contrastive Learning for Video-Text Alignment"
+   },
+   {
+    "name": "MMT (full clean)",
+    "where": "Table 12",
+    "cites": [],
+    "title": null
+   },
+   {
+    "name": "MDMMT",
+    "where": "Table 12",
+    "cites": [
+     "11"
+    ],
+    "title": "MDMMT: Multidomain Multimodal Transformer for Video Retrieval"
+   },
+   {
+    "name": "CT-SAN",
+    "where": "Table 13",
+    "cites": [
+     "50"
+    ],
+    "title": "End-to-end Concept Word Detection for Video Captioning, Retrieval, and Question Answering"
+   },
+   {
+    "name": "JSFusion",
+    "where": "Table 13",
+    "cites": [
+     "49"
+    ],
+    "title": "A Joint Sequence Fusion Model for Video Question Answering and Retrieval"
+   },
+   {
+    "name": "MEE",
+    "where": "Table 13",
+    "cites": [
+     "32"
+    ],
+    "title": "Learning a Text-Video Embedding from Incomplete and Heterogeneous Data"
+   },
+   {
+    "name": "MEE-COCO",
+    "where": "Table 13",
+    "cites": [
+     "32"
+    ],
+    "title": "Learning a Text-Video Embedding from Incomplete and Heterogeneous Data"
+   },
+   {
+    "name": "CE",
+    "where": "Table 13",
+    "cites": [
+     "28"
+    ],
+    "title": "Use What You Have: Video Retrieval Using Representations From Collaborative Experts"
+   },
+   {
+    "name": "CLIP agg",
+    "where": "Table 13",
+    "cites": [
+     "38"
+    ],
+    "title": "A Straightforward Framework For Video Retrieval Using CLIP"
+   },
+   {
+    "name": "CLIP",
+    "where": "Table 13",
+    "cites": [
+     "39"
+    ],
+    "title": "Learning Transferable Visual Models From Natural Language Supervision"
+   },
+   {
+    "name": "MMT",
+    "where": "Table 13",
+    "cites": [
+     "14"
+    ],
+    "title": "Multi-modal Transformer for Video Retrieval"
+   },
+   {
+    "name": "MDMMT",
+    "where": "Table 13",
+    "cites": [
+     "11"
+    ],
+    "title": "MDMMT: Multidomain Multimodal Transformer for Video Retrieval"
+   },
+   {
+    "name": "CLIP4Clip",
+    "where": "Table 13",
+    "cites": [
+     "29"
+    ],
+    "title": "CLIP4Clip: An Empirical Study of CLIP for End to End Video Clip Retrieval"
+   },
+   {
+    "name": "QB-Norm+CLIP4Clip",
+    "where": "Table 13",
+    "cites": [
+     "2"
+    ],
+    "title": "Cross Modal Retrieval with Querybank Normalisation"
+   },
+   {
+    "name": "CAMoE",
+    "where": "Table 13",
+    "cites": [
+     "6"
+    ],
+    "title": "Improving Video-Text Retrieval by Multi-Stream Corpus Alignment and Dual Softmax Loss"
+   },
+   {
+    "name": "LAFF",
+    "where": "Table 14",
+    "cites": [
+     "20"
+    ],
+    "title": "Lightweight Attentional Feature Fusion for Video Retrieval by Text"
+   },
+   {
+    "name": "CLIP4Clip",
+    "where": "Table 14",
+    "cites": [
+     "29"
+    ],
+    "title": "CLIP4Clip: An Empirical Study of CLIP for End to End Video Clip Retrieval"
+   },
+   {
+    "name": "CLIP2Video",
+    "where": "Table 14",
+    "cites": [
+     "13"
+    ],
+    "title": "CLIP2Video: Mastering Video-Text Retrieval via Image CLIP"
+   },
+   {
+    "name": "QB-Norm+CLIP2Video",
+    "where": "Table 14",
+    "cites": [
+     "2"
+    ],
+    "title": "Cross Modal Retrieval with Querybank Normalisation"
+   }
+  ],
+  "components": [
+   {
+    "name": "CLIP ViT-L/14 (RGB modality)",
+    "evidence": "Our best solution uses three modalities: CLIP ViT-L/14 (RGB modality), irCSN152-IG65M (motion modality), Slow-Fast trained on VGG-Sound (audio modality)."
+   },
+   {
+    "name": "irCSN152-IG65M (motion modality)",
+    "evidence": "Our best solution uses three modalities: CLIP ViT-L/14 (RGB modality), irCSN152-IG65M (motion modality), Slow-Fast trained on VGG-Sound (audio modality)."
+   },
+   {
+    "name": "Slow-Fast trained on VGG-Sound (audio modality)",
+    "evidence": "Our best solution uses three modalities: CLIP ViT-L/14 (RGB modality), irCSN152-IG65M (motion modality), Slow-Fast trained on VGG-Sound (audio modality)."
+   },
+   {
+    "name": "CLIP ViT-B/32",
+    "evidence": "Text backbone is used from CLIP ViT-L/14."
+   }
+  ],
+  "results": [
+   {
+    "where": "Table 11",
+    "dataset": "MSR-VTT-1k-A",
+    "split": "full(7k)",
+    "direction": "text-to-video",
+    "setting": "MDMMT-2 full (Ours)",
+    "R@1": "46.5",
+    "R@5": "74.3",
+    "R@10": "83.3"
+   },
+   {
+    "where": "Table 11",
+    "dataset": "MSR-VTT-1k-A",
+    "split": "1k-A(9k)",
+    "direction": "text-to-video",
+    "setting": "MDMMT-2 1k-A (Ours)",
+    "R@1": "48.5",
+    "R@5": "75.4",
+    "R@10": "83.9"
+   },
+   {
+    "where": "Table 12",
+    "dataset": "MSR-VTT",
+    "split": "full clean",
+    "direction": "text-to-video",
+    "setting": "MDMMT-2 (Ours)",
+    "R@1": "33.3",
+    "R@5": "59.8",
+    "R@10": "70.2"
+   },
+   {
+    "where": "Table 13",
+    "dataset": "LSMDC",
+    "split": "",
+    "direction": "text-to-video",
+    "setting": "MDMMT-2 (Ours)",
+    "R@1": "26.9",
+    "R@5": "46.7",
+    "R@10": "55.9"
+   },
+   {
+    "where": "Table 14",
+    "dataset": "MSVD",
+    "split": "",
+    "direction": "text-to-video",
+    "setting": "MDMMT-2 (Ours)",
+    "R@1": "56.8",
+    "R@5": "83.1",
+    "R@10": "89.2"
+   },
+   {
+    "where": "Table 15",
+    "dataset": "YouCook2",
+    "split": "",
+    "direction": "text-to-video",
+    "setting": "MDMMT-2 (Ours)",
+    "R@1": "32",
+    "R@5": "64",
+    "R@10": "74.8"
+   },
+   {
+    "where": "Table 16",
+    "dataset": "TGIF",
+    "split": "",
+    "direction": "text-to-video",
+    "setting": "MDMMT-2 (Ours)",
+    "R@1": "25.5",
+    "R@5": "46.1",
+    "R@10": "55.7"
+   }
+  ]
+ },
+ "raw": {
+  "proposed_method": {
+   "name": "MDMMT-2",
+   "aliases": [
+    "Multidomain Multimodal Transformer"
+   ]
+  },
+  "builds_on": [
+   {
+    "name": "MDMMT",
+    "evidence": "Our model follows the idea of MDMMT [14, 11]."
+   },
+   {
+    "name": "CLIP",
+    "evidence": "Later works [15, 6, 13, 29, 11] use CLIP model as initialization for both text and vision encoders."
+   },
+   {
+    "name": "BERT",
+    "evidence": "In [14] the authors additionally adopted BERT model [8] as initialization for text encoder."
+   },
+   {
+    "name": "irCSN152-IG65M",
+    "evidence": "The most popular are CLIP, BERT and irCSN152, which are trained with the IG65M dataset (irCSN152-IG65M) [16]."
+   },
+   {
+    "name": "Noise Contrastive Estimation",
+    "evidence": "Noise Contrastive Estimation (NCE) is currently the most common framework for this task [14, 34, 38, 29, 13, 6, 15]."
+   }
+  ],
+  "compared_with": [
+   {
+    "name": "JSFusion",
+    "where": "Table 11"
+   },
+   {
+    "name": "E2E",
+    "where": "Table 11"
+   },
+   {
+    "name": "HT",
+    "where": "Table 11"
+   },
+   {
+    "name": "CE",
+    "where": "Table 11"
+   },
+   {
+    "name": "CLIP",
+    "where": "Table 11"
+   },
+   {
+    "name": "MMT",
+    "where": "Table 11"
+   },
+   {
+    "name": "AVLnet",
+    "where": "Table 11"
+   },
+   {
+    "name": "SSB",
+    "where": "Table 11"
+   },
+   {
+    "name": "CLIP agg",
+    "where": "Table 11"
+   },
+   {
+    "name": "MDMMT",
+    "where": "Table 11"
+   },
+   {
+    "name": "CLIP4Clip",
+    "where": "Table 11"
+   },
+   {
+    "name": "CLIP2Video",
+    "where": "Table 11"
+   },
+   {
+    "name": "LAFF",
+    "where": "Table 11"
+   },
+   {
+    "name": "CAMoE",
+    "where": "Table 11"
+   },
+   {
+    "name": "QB-Norm+CLIP2Video",
+    "where": "Table 11"
+   },
+   {
+    "name": "CLIP2TV",
+    "where": "Table 11"
+   },
+   {
+    "name": "VSE",
+    "where": "Table 12"
+   },
+   {
+    "name": "VSE++",
+    "where": "Table 12"
+   },
+   {
+    "name": "Multi Cues",
+    "where": "Table 12"
+   },
+   {
+    "name": "W2VV",
+    "where": "Table 12"
+   },
+   {
+    "name": "Dual Enc.",
+    "where": "Table 12"
+   },
+   {
+    "name": "TACo",
+    "where": "Table 12"
+   },
+   {
+    "name": "MMT (full clean)",
+    "where": "Table 12"
+   },
+   {
+    "name": "MDMMT",
+    "where": "Table 12"
+   },
+   {
+    "name": "CT-SAN",
+    "where": "Table 13"
+   },
+   {
+    "name": "JSFusion",
+    "where": "Table 13"
+   },
+   {
+    "name": "MEE",
+    "where": "Table 13"
+   },
+   {
+    "name": "MEE-COCO",
+    "where": "Table 13"
+   },
+   {
+    "name": "CE",
+    "where": "Table 13"
+   },
+   {
+    "name": "CLIP agg",
+    "where": "Table 13"
+   },
+   {
+    "name": "CLIP",
+    "where": "Table 13"
+   },
+   {
+    "name": "MMT",
+    "where": "Table 13"
+   },
+   {
+    "name": "MDMMT",
+    "where": "Table 13"
+   },
+   {
+    "name": "CLIP4Clip",
+    "where": "Table 13"
+   },
+   {
+    "name": "QB-Norm+CLIP4Clip",
+    "where": "Table 13"
+   },
+   {
+    "name": "CAMoE",
+    "where": "Table 13"
+   },
+   {
+    "name": "LAFF",
+    "where": "Table 14"
+   },
+   {
+    "name": "CLIP4Clip",
+    "where": "Table 14"
+   },
+   {
+    "name": "CLIP2Video",
+    "where": "Table 14"
+   },
+   {
+    "name": "QB-Norm+CLIP2Video",
+    "where": "Table 14"
+   }
+  ],
+  "components": [
+   {
+    "name": "CLIP ViT-L/14 (RGB modality)",
+    "evidence": "Our best solution uses three modalities: CLIP ViT-L/14 (RGB modality), irCSN152-IG65M (motion modality), Slow-Fast trained on VGG-Sound (audio modality)."
+   },
+   {
+    "name": "irCSN152-IG65M (motion modality)",
+    "evidence": "Our best solution uses three modalities: CLIP ViT-L/14 (RGB modality), irCSN152-IG65M (motion modality), Slow-Fast trained on VGG-Sound (audio modality)."
+   },
+   {
+    "name": "Slow-Fast trained on VGG-Sound (audio modality)",
+    "evidence": "Our best solution uses three modalities: CLIP ViT-L/14 (RGB modality), irCSN152-IG65M (motion modality), Slow-Fast trained on VGG-Sound (audio modality)."
+   },
+   {
+    "name": "CLIP ViT-B/32",
+    "evidence": "Text backbone is used from CLIP ViT-L/14."
+   }
+  ],
+  "results": [
+   {
+    "where": "Table 11",
+    "dataset": "MSR-VTT-1k-A",
+    "split": "full(7k)",
+    "direction": "text-to-video",
+    "setting": "MDMMT-2 full (Ours)",
+    "R@1": 46.5,
+    "R@5": 74.3,
+    "R@10": 83.3
+   },
+   {
+    "where": "Table 11",
+    "dataset": "MSR-VTT-1k-A",
+    "split": "1k-A(9k)",
+    "direction": "text-to-video",
+    "setting": "MDMMT-2 1k-A (Ours)",
+    "R@1": 48.5,
+    "R@5": 75.4,
+    "R@10": 83.9
+   },
+   {
+    "where": "Table 12",
+    "dataset": "MSR-VTT",
+    "split": "full clean",
+    "direction": "text-to-video",
+    "setting": "MDMMT-2 (Ours)",
+    "R@1": 33.3,
+    "R@5": 59.8,
+    "R@10": 70.2
+   },
+   {
+    "where": "Table 13",
+    "dataset": "LSMDC",
+    "split": "",
+    "direction": "text-to-video",
+    "setting": "MDMMT-2 (Ours)",
+    "R@1": 26.9,
+    "R@5": 46.7,
+    "R@10": 55.9
+   },
+   {
+    "where": "Table 14",
+    "dataset": "MSVD",
+    "split": "",
+    "direction": "text-to-video",
+    "setting": "MDMMT-2 (Ours)",
+    "R@1": 56.8,
+    "R@5": 83.1,
+    "R@10": 89.2
+   },
+   {
+    "where": "Table 15",
+    "dataset": "YouCook2",
+    "split": "",
+    "direction": "text-to-video",
+    "setting": "MDMMT-2 (Ours)",
+    "R@1": 32.0,
+    "R@5": 64.0,
+    "R@10": 74.8
+   },
+   {
+    "where": "Table 16",
+    "dataset": "TGIF",
+    "split": "",
+    "direction": "text-to-video",
+    "setting": "MDMMT-2 (Ours)",
+    "R@1": 25.5,
+    "R@5": 46.1,
+    "R@10": 55.7
+   }
+  ]
+ },
+ "blanked": [],
+ "bib_entries": 52,
+ "retries": 0,
+ "output_tokens": 1794
+}

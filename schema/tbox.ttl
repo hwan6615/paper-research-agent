@@ -1,0 +1,44 @@
+@prefix pw:   <https://hwan6615.github.io/ontology-llm-wiki/ns#> .
+@prefix owl:  <http://www.w3.org/2002/07/owl#> .
+@prefix rdf:  <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix xsd:  <http://www.w3.org/2001/XMLSchema#> .
+@prefix skos: <http://www.w3.org/2004/02/skos/core#> .
+@prefix dct:  <http://purl.org/dc/terms/> .
+
+<https://hwan6615.github.io/ontology-llm-wiki/ns> a owl:Ontology ;
+    dct:title "Paper Wiki T-box (draft v0.1)"@en ;
+    rdfs:comment "ML/NLP 논문(image captioning 계열) 지식을 담기 위한 최소 T-box 초안. 별칭은 skos:altLabel, 근거 문장은 pw:evidence로 둠."@ko .
+
+# ---------- Classes ----------
+pw:Paper   a owl:Class ; rdfs:label "Paper"@en ;   rdfs:comment "논문 한 편"@ko .
+pw:Method  a owl:Class ; rdfs:label "Method"@en ;  rdfs:comment "모델, 기법, 사전학습 모델 등 이름이 있는 방법"@ko .
+pw:Task    a owl:Class ; rdfs:label "Task"@en ;    rdfs:comment "해결하려는 과제 (예: image captioning)"@ko .
+pw:Dataset a owl:Class ; rdfs:label "Dataset"@en ; rdfs:comment "학습/평가에 쓰인 데이터셋"@ko .
+pw:Metric  a owl:Class ; rdfs:label "Metric"@en ;  rdfs:comment "평가 지표"@ko .
+pw:Result  a owl:Class ; rdfs:label "Result"@en ;  rdfs:comment "방법 x 데이터셋 x 지표 x 설정에 대한 보고된 수치 하나 (n항 관계를 풀어 둔 클래스)"@ko .
+
+# ---------- Object properties ----------
+pw:proposes a owl:ObjectProperty ; rdfs:domain pw:Paper ; rdfs:range pw:Method ;
+    rdfs:comment "논문이 새로 제안한 방법"@ko .
+pw:extends a owl:ObjectProperty ; rdfs:domain pw:Method ; rdfs:range pw:Method ;
+    rdfs:comment "기존 방법을 확장/개선한 관계"@ko .
+pw:uses a owl:ObjectProperty ; rdfs:domain pw:Method ; rdfs:range pw:Method ;
+    rdfs:comment "구성요소로 쓰는 다른 방법 (예: 사전학습 인코더)"@ko .
+pw:addressesTask a owl:ObjectProperty ; rdfs:domain pw:Method ; rdfs:range pw:Task .
+pw:trainedOn a owl:ObjectProperty ; rdfs:domain pw:Method ; rdfs:range pw:Dataset .
+pw:reportsResult a owl:ObjectProperty ; rdfs:domain pw:Paper ; rdfs:range pw:Result .
+pw:ofMethod  a owl:ObjectProperty, owl:FunctionalProperty ; rdfs:domain pw:Result ; rdfs:range pw:Method .
+pw:onDataset a owl:ObjectProperty, owl:FunctionalProperty ; rdfs:domain pw:Result ; rdfs:range pw:Dataset .
+pw:withMetric a owl:ObjectProperty, owl:FunctionalProperty ; rdfs:domain pw:Result ; rdfs:range pw:Metric .
+
+# ---------- Datatype properties ----------
+pw:year     a owl:DatatypeProperty, owl:FunctionalProperty ; rdfs:domain pw:Paper ; rdfs:range xsd:integer .
+pw:arxivId  a owl:DatatypeProperty, owl:FunctionalProperty ; rdfs:domain pw:Paper ; rdfs:range xsd:string .
+pw:venue    a owl:DatatypeProperty ; rdfs:domain pw:Paper ; rdfs:range xsd:string .
+pw:value    a owl:DatatypeProperty, owl:FunctionalProperty ; rdfs:domain pw:Result ; rdfs:range xsd:decimal .
+pw:setting  a owl:DatatypeProperty ; rdfs:domain pw:Result ; rdfs:range xsd:string ;
+    rdfs:comment "예: zero-shot, supervised, text-only"@ko .
+pw:higherIsBetter a owl:DatatypeProperty, owl:FunctionalProperty ; rdfs:domain pw:Metric ; rdfs:range xsd:boolean .
+pw:evidence a owl:DatatypeProperty ; rdfs:range xsd:string ;
+    rdfs:comment "이 사실의 근거가 되는 원문 구절 또는 표/페이지 위치 (출처 추적용)"@ko .
