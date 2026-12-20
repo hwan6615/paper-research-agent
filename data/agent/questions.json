@@ -1,0 +1,452 @@
+[
+ {
+  "id": "m01",
+  "question": "TeachText와 비교한 논문은 어떤 것들이야?",
+  "intent": "relation",
+  "gold_kind": "set",
+  "gold_plan": {
+   "tool": "papers_using_method_as_baseline",
+   "method": "TeachText",
+   "other_method": null,
+   "dataset": null,
+   "metric": "R@1",
+   "direction": "text-to-video"
+  },
+  "judged": true
+ },
+ {
+  "id": "m02",
+  "question": "HERO와 비교한 논문을 알려줘.",
+  "intent": "relation",
+  "gold_kind": "set",
+  "gold_plan": {
+   "tool": "papers_using_method_as_baseline",
+   "method": "HERO",
+   "other_method": null,
+   "dataset": null,
+   "metric": "R@1",
+   "direction": "text-to-video"
+  },
+  "judged": true
+ },
+ {
+  "id": "m03",
+  "question": "CLIP2Video와 비교한 논문에는 뭐가 있어?",
+  "intent": "relation",
+  "gold_kind": "set",
+  "gold_plan": {
+   "tool": "papers_using_method_as_baseline",
+   "method": "CLIP2Video",
+   "other_method": null,
+   "dataset": null,
+   "metric": "R@1",
+   "direction": "text-to-video"
+  },
+  "judged": false
+ },
+ {
+  "id": "m04",
+  "question": "X-Pool과 비교한 논문은 어떤 게 있나요?",
+  "intent": "relation",
+  "gold_kind": "set",
+  "gold_plan": {
+   "tool": "papers_using_method_as_baseline",
+   "method": "X-Pool",
+   "other_method": null,
+   "dataset": null,
+   "metric": "R@1",
+   "direction": "text-to-video"
+  },
+  "judged": true
+ },
+ {
+  "id": "m05",
+  "question": "JSFusion과 비교한 논문은?",
+  "intent": "relation",
+  "gold_kind": "set",
+  "gold_plan": {
+   "tool": "papers_using_method_as_baseline",
+   "method": "JSFusion",
+   "other_method": null,
+   "dataset": null,
+   "metric": "R@1",
+   "direction": "text-to-video"
+  },
+  "judged": true
+ },
+ {
+  "id": "m06",
+  "question": "MDMMT를 비교 대상으로 삼은 논문을 찾아줘.",
+  "intent": "relation",
+  "gold_kind": "set",
+  "gold_plan": {
+   "tool": "papers_using_method_as_baseline",
+   "method": "MDMMT",
+   "other_method": null,
+   "dataset": null,
+   "metric": "R@1",
+   "direction": "text-to-video"
+  },
+  "judged": false
+ },
+ {
+  "id": "m07",
+  "question": "TACo와 비교한 논문은 무엇인가요?",
+  "intent": "relation",
+  "gold_kind": "set",
+  "gold_plan": {
+   "tool": "papers_using_method_as_baseline",
+   "method": "TACo",
+   "other_method": null,
+   "dataset": null,
+   "metric": "R@1",
+   "direction": "text-to-video"
+  },
+  "judged": true
+ },
+ {
+  "id": "m08",
+  "question": "Cap4Video는 어떤 베이스라인들과 비교했어?",
+  "intent": "relation",
+  "gold_kind": "set",
+  "gold_plan": {
+   "tool": "baselines_of_method",
+   "method": "Cap4Video",
+   "other_method": null,
+   "dataset": null,
+   "metric": "R@1",
+   "direction": "text-to-video"
+  },
+  "judged": false
+ },
+ {
+  "id": "m09",
+  "question": "X-CLIP이 비교한 방법은 어떤 것들이야?",
+  "intent": "relation",
+  "gold_kind": "set",
+  "gold_plan": {
+   "tool": "baselines_of_method",
+   "method": "X-CLIP",
+   "other_method": null,
+   "dataset": null,
+   "metric": "R@1",
+   "direction": "text-to-video"
+  },
+  "judged": false
+ },
+ {
+  "id": "m10",
+  "question": "DiffusionRet은 무엇을 기반으로 만들어졌어?",
+  "intent": "relation",
+  "gold_kind": "set",
+  "gold_plan": {
+   "tool": "bases_of_method",
+   "method": "DiffusionRet",
+   "other_method": null,
+   "dataset": null,
+   "metric": "R@1",
+   "direction": "text-to-video"
+  },
+  "judged": true
+ },
+ {
+  "id": "m11",
+  "question": "CLIP을 기반으로 한 방법들은 뭐가 있어?",
+  "intent": "relation",
+  "gold_kind": "set",
+  "gold_plan": {
+   "tool": "methods_built_on_method",
+   "method": "CLIP",
+   "other_method": null,
+   "dataset": null,
+   "metric": "R@1",
+   "direction": "text-to-video"
+  },
+  "judged": true
+ },
+ {
+  "id": "m12",
+  "question": "Cap4Video는 무엇을 기반으로 했나요?",
+  "intent": "relation",
+  "gold_kind": "set",
+  "gold_plan": {
+   "tool": "bases_of_method",
+   "method": "Cap4Video",
+   "other_method": null,
+   "dataset": null,
+   "metric": "R@1",
+   "direction": "text-to-video"
+  },
+  "judged": false
+ },
+ {
+  "id": "m13",
+  "question": "DiDeMo에서 CLIP4Clip보다 텍스트-비디오 R@1이 높다고 보고한 방법은?",
+  "intent": "comparison",
+  "gold_kind": "set",
+  "gold_plan": {
+   "tool": "higher_than",
+   "method": "CLIP4Clip",
+   "other_method": null,
+   "dataset": "DiDeMo",
+   "metric": "R@1",
+   "direction": "text-to-video"
+  },
+  "judged": true
+ },
+ {
+  "id": "m14",
+  "question": "MSVD에서 CLIP2Video보다 text-to-video R@1이 높은 방법을 알려줘.",
+  "intent": "comparison",
+  "gold_kind": "set",
+  "gold_plan": {
+   "tool": "higher_than",
+   "method": "CLIP2Video",
+   "other_method": null,
+   "dataset": "MSVD",
+   "metric": "R@1",
+   "direction": "text-to-video"
+  },
+  "judged": true
+ },
+ {
+  "id": "m15",
+  "question": "MSR-VTT에서 Frozen in Time보다 텍스트-비디오 R@1이 높은 방법은 뭐가 있어?",
+  "intent": "comparison",
+  "gold_kind": "set",
+  "gold_plan": {
+   "tool": "higher_than",
+   "method": "Frozen in Time",
+   "other_method": null,
+   "dataset": "MSR-VTT",
+   "metric": "R@1",
+   "direction": "text-to-video"
+  },
+  "judged": false
+ },
+ {
+  "id": "m16",
+  "question": "ActivityNet에서 텍스트-비디오 R@1이 가장 높은 방법은?",
+  "intent": "comparison",
+  "gold_kind": "top",
+  "gold_plan": {
+   "tool": "best",
+   "method": null,
+   "other_method": null,
+   "dataset": "ActivityNet",
+   "metric": "R@1",
+   "direction": "text-to-video"
+  },
+  "judged": true
+ },
+ {
+  "id": "m17",
+  "question": "LSMDC 텍스트-비디오 R@1 최고 성능을 낸 방법이 뭐야?",
+  "intent": "comparison",
+  "gold_kind": "top",
+  "gold_plan": {
+   "tool": "best",
+   "method": null,
+   "other_method": null,
+   "dataset": "LSMDC",
+   "metric": "R@1",
+   "direction": "text-to-video"
+  },
+  "judged": true
+ },
+ {
+  "id": "m18",
+  "question": "DiDeMo에서 비디오-텍스트 R@1이 가장 좋은 방법은 무엇인가요?",
+  "intent": "comparison",
+  "gold_kind": "top",
+  "gold_plan": {
+   "tool": "best",
+   "method": null,
+   "other_method": null,
+   "dataset": "DiDeMo",
+   "metric": "R@1",
+   "direction": "video-to-text"
+  },
+  "judged": false
+ },
+ {
+  "id": "m19",
+  "question": "CLIP2TV와 X-Pool 중에 MSR-VTT 텍스트-비디오 R@1이 더 높은 건 어느 쪽이야?",
+  "intent": "comparison",
+  "gold_kind": "top",
+  "gold_plan": {
+   "tool": "results",
+   "method": "CLIP2TV",
+   "other_method": "X-Pool",
+   "dataset": "MSR-VTT",
+   "metric": "R@1",
+   "direction": "text-to-video"
+  },
+  "judged": true
+ },
+ {
+  "id": "m20",
+  "question": "MSR-VTT 텍스트-비디오 R@1에서 Cap4Video는 CLIP4Clip과 비교하면 어때?",
+  "intent": "comparison",
+  "gold_kind": "set",
+  "gold_plan": {
+   "tool": "results",
+   "method": "Cap4Video",
+   "other_method": "CLIP4Clip",
+   "dataset": "MSR-VTT",
+   "metric": "R@1",
+   "direction": "text-to-video"
+  },
+  "judged": true
+ },
+ {
+  "id": "m21",
+  "question": "MSVD에서 텍스트-비디오 R@5가 가장 높은 방법은?",
+  "intent": "comparison",
+  "gold_kind": "top",
+  "gold_plan": {
+   "tool": "best",
+   "method": null,
+   "other_method": null,
+   "dataset": "MSVD",
+   "metric": "R@5",
+   "direction": "text-to-video"
+  },
+  "judged": false
+ },
+ {
+  "id": "m22",
+  "question": "ActivityNet에서 CenterCLIP보다 텍스트-비디오 R@1이 높은 방법들은?",
+  "intent": "comparison",
+  "gold_kind": "set",
+  "gold_plan": {
+   "tool": "higher_than",
+   "method": "CenterCLIP",
+   "other_method": null,
+   "dataset": "ActivityNet",
+   "metric": "R@1",
+   "direction": "text-to-video"
+  },
+  "judged": true
+ },
+ {
+  "id": "m23",
+  "question": "CLIP2Video는 프레임 사이의 시간 관계를 어떻게 모델링해?",
+  "intent": "explanation",
+  "gold_kind": null,
+  "gold_plan": {
+   "tool": "describe",
+   "method": "CLIP2Video",
+   "other_method": null,
+   "dataset": null,
+   "metric": "R@1",
+   "direction": "text-to-video"
+  },
+  "judged": true
+ },
+ {
+  "id": "m24",
+  "question": "Querybank Normalisation은 어떤 문제를 어떻게 해결하나요?",
+  "intent": "explanation",
+  "gold_kind": null,
+  "gold_plan": {
+   "tool": "describe",
+   "method": "Querybank Normalisation",
+   "other_method": null,
+   "dataset": null,
+   "metric": "R@1",
+   "direction": "text-to-video"
+  },
+  "judged": false
+ },
+ {
+  "id": "m25",
+  "question": "DiffusionRet은 검색에 확산 모델을 어떻게 쓰나요?",
+  "intent": "explanation",
+  "gold_kind": null,
+  "gold_plan": {
+   "tool": "describe",
+   "method": "DiffusionRet",
+   "other_method": null,
+   "dataset": null,
+   "metric": "R@1",
+   "direction": "text-to-video"
+  },
+  "judged": true
+ },
+ {
+  "id": "m26",
+  "question": "Cap4Video는 보조 캡션을 어디에 쓰나요?",
+  "intent": "explanation",
+  "gold_kind": null,
+  "gold_plan": {
+   "tool": "describe",
+   "method": "Cap4Video",
+   "other_method": null,
+   "dataset": null,
+   "metric": "R@1",
+   "direction": "text-to-video"
+  },
+  "judged": true
+ },
+ {
+  "id": "m27",
+  "question": "X-CLIP은 coarse-grained와 fine-grained 유사도를 어떻게 합치나요?",
+  "intent": "explanation",
+  "gold_kind": null,
+  "gold_plan": {
+   "tool": "describe",
+   "method": "X-CLIP",
+   "other_method": null,
+   "dataset": null,
+   "metric": "R@1",
+   "direction": "text-to-video"
+  },
+  "judged": false
+ },
+ {
+  "id": "m28",
+  "question": "Expectation-Maximization Contrastive Learning의 핵심 아이디어가 뭐야?",
+  "intent": "explanation",
+  "gold_kind": null,
+  "gold_plan": {
+   "tool": "describe",
+   "method": "Expectation-Maximization Contrastive Learning",
+   "other_method": null,
+   "dataset": null,
+   "metric": "R@1",
+   "direction": "text-to-video"
+  },
+  "judged": true
+ },
+ {
+  "id": "m29",
+  "question": "VindLU는 비디오-언어 사전학습 레시피를 어떻게 정하나요?",
+  "intent": "explanation",
+  "gold_kind": null,
+  "gold_plan": {
+   "tool": "describe",
+   "method": "VindLU",
+   "other_method": null,
+   "dataset": null,
+   "metric": "R@1",
+   "direction": "text-to-video"
+  },
+  "judged": true
+ },
+ {
+  "id": "m30",
+  "question": "Frozen in Time은 이미지와 비디오를 함께 어떻게 학습해?",
+  "intent": "explanation",
+  "gold_kind": null,
+  "gold_plan": {
+   "tool": "describe",
+   "method": "Frozen in Time",
+   "other_method": null,
+   "dataset": null,
+   "metric": "R@1",
+   "direction": "text-to-video"
+  },
+  "judged": false
+ }
+]

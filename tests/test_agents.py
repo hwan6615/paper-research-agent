@@ -184,6 +184,8 @@ class FakeModel:
         self.calls.append((kind, user))
         queue = self.plans if kind == "plan" else self.answers
         item = queue.pop(0) if len(queue) > 1 else queue[0]
+        if isinstance(item, Exception):
+            raise item
         return {"text": json.dumps(item if kind == "plan" else {"answer": item})}
 
     def of(self, kind):
@@ -288,3 +290,20 @@ async def test_explanation_agent_reads_the_wiki(monkeypatch):
     out = await run_agent(monkeypatch, model, "explanation", "Cap4Video는 보조 캡션을 어디에 쓰나요?")
     assert out["intent"] == "explanation" and out["plan"]["tool"] == "describe"
     assert "wiki page of" in out["answer"]
+
+
+async def test_generation_error_is_a_failure_and_the_retry_prompt_has_no_previous_answer(monkeypatch):
+    method = await first_row_method()
+    model = FakeModel([REL_PLAN], [RuntimeError("Ollama 500: token repeat limit reached"), f"- {method} [1]"])
+    out = await run_agent(monkeypatch, model, "relation", Q_REL)
+    assert out["status"] == "answered" and out["attempts"] == 1
+    assert out["drafts"][0]["error"].startswith("RuntimeError") and out["drafts"][0]["answer"] == ""
+    assert out["verdicts"][0]["failures"][0]["kind"] == "generation_error"
+    second = model.of("answer")[1]
+    assert "# Your previous answer" not in second and "failed to produce an answer" in second
+
+
+async def test_generation_error_every_time_ends_unknown(monkeypatch):
+    model = FakeModel([REL_PLAN], [RuntimeError("boom")])
+    out = await run_agent(monkeypatch, model, "relation", Q_REL)
+    assert out["status"] == "unknown" and out["attempts"] == agents.MAX_RETRIES and out["answer"] == verifier.SALVAGE_NOTHING

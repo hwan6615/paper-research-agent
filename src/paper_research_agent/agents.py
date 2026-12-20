@@ -46,6 +46,7 @@ class AgentState(TypedDict, total=False):
     pages: dict
     material: dict
     answer: str
+    error: str
     citations: dict
     trace: list
 
@@ -66,15 +67,17 @@ class State(TypedDict, total=False):
     pages: dict
     material: dict
     answer: str
+    error: str
     citations: dict
     verdicts: Annotated[list, operator.add]
+    drafts: Annotated[list, operator.add]  # 시도마다 쓴 답(첫 답이 Verifier 없는 조건의 답)
     attempts: int
     final: dict
     trace: Annotated[list, operator.add]
 
 
 AGENT_FIELDS = ("plan", "plan_feedback", "write_feedback", "rows", "papers", "notes", "wiki", "given", "pages",
-                "material", "answer", "citations")
+                "material", "answer", "error", "citations")
 
 
 def span(name: str, started: float, usage: dict, **info) -> dict:
@@ -106,14 +109,18 @@ def build_agent(intent: str, client: KBClient, datasets: dict):
         t0, u0 = time.perf_counter(), dict(llm.USAGE)
         a = kb_ask.answer_request(s["question"], s["plan"], s["rows"], s["papers"], list(s["notes"]), s["wiki"])
         request = a["request"]
-        if s.get("write_feedback") and s.get("answer"):
-            request += (f"\n\n# Your previous answer\n{verifier.model_body(s['answer'])}\n\n# Check result\n"
-                        f"{s['write_feedback']}\nWrite the answer again so that these problems are fixed. "
-                        "Use only the given rows and wiki pages.")
-        answer, check = kb_ask.compose(kb_ask.ANSWER_SYSTEM, request, a["given"], a["pages"], a["material"])
-        answer = kb_ask.with_reference(answer, s["rows"], s["plan"]["metric"])
-        return {"answer": answer, "citations": check, "given": a["given"], "pages": a["pages"], "material": a["material"],
-                "write_feedback": "", "trace": s["trace"] + [span("write", t0, u0, rewrite=bool(s.get("write_feedback")))]}
+        if s.get("write_feedback"):
+            before = f"# Your previous answer\n{verifier.model_body(s['answer'])}\n\n" if s.get("answer") else ""
+            request += (f"\n\n{before}# Check result\n{s['write_feedback']}\nWrite the answer again so that these "
+                        "problems are fixed. Use only the given rows and wiki pages.")
+        result = {"given": a["given"], "pages": a["pages"], "material": a["material"], "write_feedback": ""}
+        try:
+            answer, check = kb_ask.compose(kb_ask.ANSWER_SYSTEM, request, a["given"], a["pages"], a["material"])
+            result.update(answer=kb_ask.with_reference(answer, s["rows"], s["plan"]["metric"]), citations=check, error="")
+        except (RuntimeError, ValueError, KeyError) as e:  # 생성 실패(반복 한도, 잘림, JSON 오류)는 Verifier가 실패로 다룹니다
+            result.update(answer="", citations={}, error=f"{type(e).__name__}: {e}"[:200])
+        result["trace"] = s["trace"] + [span("write", t0, u0, rewrite=bool(s.get("write_feedback")), error=result["error"])]
+        return result
 
     def entry(s: AgentState) -> str:
         return "plan" if (not s.get("plan") or s.get("plan_feedback")) else "write"
@@ -166,9 +173,17 @@ class Agent:
 
     async def verify_node(self, s: State) -> dict:
         t0, u0 = time.perf_counter(), dict(llm.USAGE)
-        verdict = (verifier.check(s["intent"], s["question"], s["plan"], s["given"], s["notes"], s["answer"],
-                                  s["citations"], s["material"], self.datasets) if self.verify else verifier.Verdict())
-        return {"verdicts": [verdict.as_dict()],
+        if s.get("error"):  # 답을 쓰지 못함. Verifier 없는 조건에서도 답이 없는 것으로 남습니다
+            verdict = verifier.Verdict([verifier.Failure("generation_error", "The previous attempt failed to produce an "
+                                                         "answer. Write a short answer with the facts and their ids.")]
+                                       if self.verify else [])
+        else:
+            verdict = (verifier.check(s["intent"], s["question"], s["plan"], s["given"], s["notes"], s["answer"],
+                                      s["citations"], s["material"], self.datasets) if self.verify else verifier.Verdict())
+        draft = {"attempt": s.get("attempts", 0), "answer": s["answer"], "plan": s["plan"], "given": s["given"],
+                 "pages": s["pages"], "material": s["material"], "notes": s["notes"], "citations": s["citations"],
+                 "error": s.get("error", "")}
+        return {"verdicts": [verdict.as_dict()], "drafts": [draft],
                 "trace": [span("verify", t0, u0, passed=verdict.passed, failures=[f.kind for f in verdict.failures])]}
 
     async def retry(self, s: State) -> dict:
@@ -227,7 +242,8 @@ class Agent:
         out = await self.graph.ainvoke({"question": question, "attempts": 0})
         trace = out["trace"]
         return {"question": question, **out["final"], "decision": out["decision"], "plan": out.get("plan"),
-                "citations": out.get("citations"), "verdicts": out.get("verdicts", []), "trace": trace,
+                "citations": out.get("citations"), "verdicts": out.get("verdicts", []),
+                "drafts": out.get("drafts", []), "trace": trace,
                 "seconds": round(time.perf_counter() - began, 3),
                 "llm_calls": sum(t["llm_calls"] for t in trace),
                 "tokens": sum(t["prompt_tokens"] + t["output_tokens"] for t in trace)}

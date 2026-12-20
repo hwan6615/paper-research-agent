@@ -1,0 +1,175 @@
+"""3-2: 평가 코드(질문 파일, 정답 계산, 채점, 집계). 모델은 가짜로 바꿉니다."""
+import json
+import re
+from collections import Counter
+
+import pytest
+
+from paper_research_agent import agent_eval as ev, kb_ask, llm, router as router_mod
+
+pytestmark = pytest.mark.anyio
+
+
+@pytest.fixture(scope="module")
+def kb():
+    return kb_ask.KnowledgeBase()
+
+
+@pytest.fixture(scope="module")
+def entries():
+    return ev.load_questions()
+
+
+# ---------- 질문 파일 ----------
+
+def test_questions_file_shape(entries):
+    assert [e["id"] for e in entries] == [f"m{n:02d}" for n in range(1, 31)]
+    assert Counter(e["intent"] for e in entries) == {"relation": 12, "comparison": 10, "explanation": 8}
+    assert sum(e["judged"] for e in entries) == 19
+    assert all(re.search(r"[가-힣]", e["question"]) for e in entries)
+    assert {e["gold_kind"] for e in entries if e["intent"] == "explanation"} == {None}
+
+
+def test_questions_match_the_router_test_translations(entries):
+    """Router 평가용 번역(data/router/test.txt)과 같은 질문입니다. 따로 고치면 어긋나지 않게 확인합니다."""
+    lines = router_mod.TEST.read_text(encoding="utf-8").split("\n")
+    ko = {l[2:]: lines[i + 1].strip() for i, l in enumerate(lines) if re.fullmatch(r"# m\d\d", l)}
+    assert {e["id"]: e["question"] for e in entries} == ko
+
+
+def test_gold_sets(kb, entries):
+    golds = {e["id"]: ev.gold(kb, e) for e in entries}
+    assert all(golds[e["id"]]["keys"] for e in entries if e["gold_kind"])
+    assert all(golds[e["id"]] is None for e in entries if not e["gold_kind"])
+    assert golds["m16"]["keys"] == {"clipvip220906430"}
+    assert golds["m19"]["keys"] == {"clip2tv211105610"}  # 같은 분할(1k-A)에서 52.9 대 46.9
+    assert len(golds["m20"]["keys"]) == 2 and len(golds["m01"]["keys"]) == 8
+    # 기준 행(질문의 방법)은 정답에 들어가지 않는다
+    assert "clip4clip210408860" not in golds["m13"]["keys"]
+
+
+# ---------- 채점 ----------
+
+def test_score_cases():
+    assert ev.score({"a", "b"}, {"a", "b"}) == {"precision": 1.0, "recall": 1.0, "f1": 1.0, "exact": True}
+    s = ev.score({"a", "x"}, {"a", "b"})
+    assert (s["precision"], s["recall"], s["f1"], s["exact"]) == (0.5, 0.5, 0.5, False)
+    assert ev.score(set(), {"a"})["f1"] == 0.0 and ev.score(set(), {"a"})["precision"] == 0.0
+    assert ev.score(set(), set())["exact"] and not ev.score({"a"}, set())["exact"]
+
+
+def test_cited_keys_reads_row_and_wiki_ids_and_skips_reference_rows():
+    given = [{"method": "A (1111.11111)", "paper": "1111.11111", "role": ev.REFERENCE},
+             {"method": "B (2222.22222)", "paper": "2222.22222"}, {"method": "C (3333.33333)", "paper": "3333.33333"}]
+    pages = {"W1": "3333.33333"}
+    assert ev.cited_keys("- B [2]\n- A [1]\n- 근거 [W1] [9]\n\nSources\n[2] x", given, pages) == {"b222222222", "c333333333"}
+
+
+def test_plan_ok(kb):
+    want = {"tool": "higher_than", "method": "CLIP4Clip", "other_method": None, "dataset": "DiDeMo", "metric": "R@1",
+            "direction": "text-to-video"}
+    same = {**want, "method": "clip4clip", "dataset": "DIDEMO"}
+    assert ev.plan_ok(kb, same, want) == {"tool_ok": True, "args_ok": True}
+    assert ev.plan_ok(kb, {**same, "metric": "R@5"}, want) == {"tool_ok": True, "args_ok": False}
+    assert ev.plan_ok(kb, {**same, "tool": "best"}, want) == {"tool_ok": False, "args_ok": False}
+    assert ev.plan_ok(kb, {**same, "dataset": "MSVD"}, want)["args_ok"] is False
+    assert ev.plan_ok(kb, None, want) == {"tool_ok": False, "args_ok": False}
+
+
+def test_audit_flags():
+    material = {"1": json.dumps({"method": "A", "R@1": 44.5})}
+    ok = ev.audit("질문", "A의 R@1은 44.5입니다 [1].", material, [])
+    assert not ok["flagged"]
+    assert ev.audit("질문", "A의 R@1은 45.7입니다 [1].", material, [])["number_outside"]
+    assert ev.audit("질문", "A는 検索 성능이 44.5입니다 [1].", material, [])["hanja"]
+    assert ev.audit("질문", "- A 44.5 [1]\n- B", material, [])["uncited"]
+    assert ev.audit("질문", "A [7]", material, [])["unknown_id"]
+    assert ev.audit("질문", "- ZetaNet: 44.5 [1]", material, [])["unsupported"]  # ZetaNet이 근거에 없음
+    assert not ev.audit("질문", "- B\n\n모릅니다.", material, [])["uncited"]
+
+
+def test_rebuild_material_equals_what_the_answer_prompt_used(kb):
+    """저장한 기록에서 점검 자료를 다시 만들 수 있어야 합니다(위키 본문은 저장하지 않으므로)."""
+    p = {"tool": "describe", "method": "Cap4Video", "other_method": None, "dataset": None, "metric": "R@1",
+         "direction": "text-to-video"}
+    rows, papers, notes = kb_ask.run(kb, p)
+    wiki = {a: ev.page_body((ev.WIKI / "papers" / f"{a}.md").read_text(encoding="utf-8"))[:kb_ask.WIKI_CHARS] for a in papers}
+    a = kb_ask.answer_request("q", p, rows, papers, list(notes), wiki)
+    assert ev.rebuild_material(a["given"], a["pages"]) == a["material"]
+    p2 = {**p, "tool": "papers_using_method_as_baseline", "method": "TeachText"}
+    rows, papers, notes = kb_ask.run(kb, p2)
+    a = kb_ask.answer_request("q", p2, rows, papers, list(notes), {})
+    assert ev.rebuild_material(a["given"], a["pages"]) == a["material"]
+
+
+# ---------- 집계 ----------
+
+def row(f1, exact=None, flagged=False, attempts=0, status="answered"):
+    return {"id": "x", "status": status, "answered": status in ev.ANSWERED, "tool_ok": True, "args_ok": True,
+            "score": None if f1 is None else {"precision": f1, "recall": f1, "f1": f1, "exact": f1 == 1.0 if exact is None else exact},
+            "audit": {"flagged": flagged, "hanja": flagged, "garbled": False, "unknown_id": False, "uncited": False,
+                      "unsupported": False, "number_outside": False},
+            "seconds": 2.0, "llm_calls": 2, "tokens": 100, "attempts": attempts}
+
+
+def test_summarize_and_paired_difference():
+    a = [row(0.5), row(1.0), row(None)]
+    b = [row(1.0), row(1.0), row(None)]
+    s = ev.summarize(a)
+    assert s["n"] == 3 and s["n_gold"] == 2 and s["f1"] == 0.75 and s["exact"] == 0.5 and s["seconds"] == 2.0
+    d = ev.paired(a, b, lambda r: r["score"]["f1"])
+    assert d["n"] == 2 and d["diff"] == pytest.approx(0.25) and d["ci"][0] <= 0.25 <= d["ci"][1]
+
+
+def test_bootstrap_ci_is_a_point_when_values_are_equal():
+    assert ev.bootstrap([1.0] * 10) == (1.0, 1.0)
+
+
+def test_verifier_effect_counts():
+    first = [row(1.0), row(0.5, flagged=True), row(0.5), row(None)]
+    final = [row(1.0, attempts=1), row(1.0, attempts=1), row(0.0, attempts=2, status="partial"), row(None)]
+    v = ev.verifier_effect(first, final)
+    assert v["retried"] == 3 and v["false_rejection"] == 1  # 첫 답이 정확했는데 재시도한 질문 1개
+    assert (v["fixed"], v["worse"], v["unchanged"]) == (1, 1, 1)
+    assert v["flagged_first"] == 1 and v["flagged_final"] == 0 and v["statuses"]["partial"] == 1
+
+
+def test_first_draft_cost_stops_at_the_first_verify():
+    t = lambda n, s: {"node": n, "seconds": s, "llm_calls": 1, "prompt_tokens": 10, "output_tokens": 5}
+    c = ev.first_draft_cost([t("route", 1), t("plan", 2), t("write", 3), t("verify", 0.1), t("write", 3)])
+    assert c == {"seconds": 6, "llm_calls": 3, "tokens": 45, "attempts": 0}
+
+
+# ---------- 실행(가짜 모델) ----------
+
+def test_run_kb_ask_and_judge_with_a_fake_model(kb, entries, monkeypatch):
+    e = next(x for x in entries if x["id"] == "m01")
+    rows, _, _ = kb_ask.run(kb, e["gold_plan"])
+    reply = "\n".join(f"- {r['method']} [{n}]" for n, r in enumerate(rows, 1))
+
+    def fake(system, user, *, schema=None, num_predict=1024, num_ctx=0, think=False):
+        text = json.dumps(e["gold_plan"]) if schema and "tool" in schema["properties"] else json.dumps({"answer": reply})
+        return {"text": text, "prompt_tokens": 1, "output_tokens": 1}
+
+    monkeypatch.setattr(llm, "chat", fake)
+    rec = ev.run_kb_ask(kb, e)
+    assert rec["status"] == "answered" and "material" not in rec["drafts"][0] and rec["llm_calls"] == 0  # 가짜는 USAGE를 안 올림
+    j = ev.judge(kb, e, ev.gold(kb, e), rec["drafts"][0], rec["answer"], "answered")
+    assert j["score"]["exact"] and j["tool_ok"] and j["args_ok"] and not j["audit"]["flagged"]
+    nothing = ev.judge(kb, e, ev.gold(kb, e), None, "안내", "ask_back")
+    assert nothing["score"]["f1"] == 0.0 and not nothing["answered"] and nothing["audit"] is None
+
+
+def test_a_failed_generation_is_recorded_as_an_error_and_scored_as_no_answer(kb, entries, monkeypatch):
+    e = next(x for x in entries if x["id"] == "m01")
+
+    def boom(system, user, *, schema=None, num_predict=1024, num_ctx=0, think=False):
+        if schema and "tool" in schema["properties"]:
+            return {"text": json.dumps(e["gold_plan"])}
+        raise RuntimeError("Ollama 500: token repeat limit reached")
+
+    monkeypatch.setattr(llm, "chat", boom)
+    rec = ev.run_kb_ask(kb, e)
+    assert rec["status"] == "error" and rec["drafts"] == [] and "token repeat" in rec["error"]
+    j = ev.judge(kb, e, ev.gold(kb, e), None, rec["answer"], rec["status"])
+    assert not j["answered"] and j["score"]["f1"] == 0.0
