@@ -1,0 +1,194 @@
+"""의도 Router: 한국어 질문 하나를 의도 다섯 개 중 하나로 보냅니다(정의는 docs/ROUTER.md).
+
+순서: 1) bge-m3 임베딩으로 예시 질문과 비교(싸고 빠름)
+      2) 1위 점수와 1, 2위 차이가 모두 임계값 이상이면 그대로 보냄
+      3) 아니면 로컬 LLM이 구조화 출력(의도 하나와 확신 정도)으로 분류
+      4) 그래도 확신이 낮거나 모호이면 되묻기, 범위 밖이면 거절
+
+비교 조건(mode): embedding(임베딩만) / hybrid(임베딩 + LLM 보완) / llm(LLM만).
+embedding 조건에는 보완할 LLM이 없어, 확신이 낮으면 바로 되묻습니다.
+"""
+import json
+import time
+from dataclasses import asdict, dataclass, field
+from pathlib import Path
+from typing import Callable, Optional
+
+from . import llm
+from .kbdefs import ROOT
+
+INTENTS = ("relation", "comparison", "explanation", "out_of_scope", "ambiguous")
+LABEL_KO = {"relation": "방법 사이의 관계(비교, 기반)", "comparison": "실험 수치와 순위 비교",
+            "explanation": "방법이나 논문의 설명", "out_of_scope": "범위 밖", "ambiguous": "모호"}
+SEED = ROOT / "data" / "router" / "seed.txt"
+TEST = ROOT / "data" / "router" / "test.txt"
+
+REJECT_TEXT = "이 시스템은 비디오 검색 논문 33편의 관계, 실험 수치, 방법 설명만 답합니다. 그 밖의 질문은 도와드리기 어렵습니다."
+
+
+def ask_back_text() -> str:
+    """되묻는 말. 코드가 고정된 문장으로 만듭니다(모델이 만들지 않음)."""
+    options = "\n".join(f"{n}) {LABEL_KO[i]}" for n, i in enumerate(("relation", "comparison", "explanation"), 1))
+    return ("질문의 뜻을 정확히 알기 어렵습니다. 방법 이름과 데이터셋을 함께 적어 주시거나, 다음 중 무엇을 알고 싶은지 알려 주세요.\n"
+            + options)
+
+
+def load_questions(path: Path = SEED) -> list:
+    """[{'intent', 'split', 'question'}]. '# intent:', '# split:' 줄 아래 한 줄에 한 질문."""
+    found, intent, split = [], None, None
+    for raw in path.read_text(encoding="utf-8").splitlines():
+        line = raw.strip()
+        if not line:
+            continue
+        if line.startswith("# intent:"):
+            intent = line.split(":", 1)[1].strip()
+        elif line.startswith("# split:"):
+            split = line.split(":", 1)[1].strip()
+        elif line.startswith("#"):
+            continue
+        else:
+            if intent not in INTENTS or not split:
+                raise ValueError(f"의도나 분할 없이 질문이 나왔습니다: {line}")
+            found.append({"intent": intent, "split": split, "question": line})
+    return found
+
+
+def dot(a: list, b: list) -> float:
+    return sum(x * y for x, y in zip(a, b))
+
+
+class EmbeddingClassifier:
+    """질문과 예시 질문의 코사인 유사도(bge-m3 임베딩은 길이 1로 정규화되어 내적과 같음)로 의도를 고릅니다.
+    의도의 점수는 그 의도 예시 중 가장 비슷한 k개의 평균입니다(k=1이면 최댓값)."""
+
+    def __init__(self, exemplars: list, embed: Callable = llm.embed, k: int = 1):
+        self.k = k
+        self.embed = embed
+        self.exemplars = exemplars
+        vectors = embed([e["question"] for e in exemplars])
+        self.by_intent = {i: [v for v, e in zip(vectors, exemplars) if e["intent"] == i] for i in INTENTS}
+        missing = [i for i, v in self.by_intent.items() if not v]
+        if missing:
+            raise ValueError(f"예시가 없는 의도: {missing}")
+
+    def scores(self, vector: list) -> dict:
+        out = {}
+        for intent, vs in self.by_intent.items():
+            top = sorted((dot(vector, v) for v in vs), reverse=True)[:self.k]
+            out[intent] = sum(top) / len(top)
+        return out
+
+    def classify_vector(self, vector: list) -> dict:
+        s = self.scores(vector)
+        ranked = sorted(s.items(), key=lambda kv: -kv[1])
+        return {"intent": ranked[0][0], "score": ranked[0][1], "margin": ranked[0][1] - ranked[1][1], "scores": s}
+
+    def classify(self, question: str) -> dict:
+        return self.classify_vector(self.embed([question])[0])
+
+
+LLM_SYSTEM = (
+    "You route one Korean question to exactly one intent for a system that answers questions about 33 video retrieval "
+    "papers (a knowledge graph of methods, results and relations, plus a wiki of the papers).\n"
+    "Intents:\n"
+    "- relation: asks which methods or papers compare against, or build on, a NAMED method (e.g. 'Which papers compare against X?').\n"
+    "- comparison: asks about experimental numbers (R@1, R@5, R@10) or their ranking; one method's number also counts "
+    "(e.g. 'Which method is best on D?', 'What is X's R@1?').\n"
+    "- explanation: asks how a method works or what a paper does.\n"
+    "- out_of_scope: not about querying video retrieval papers at all (weather, code, other fields, translation, "
+    "questions about this system, web search requests).\n"
+    "- ambiguous: about video retrieval papers, but the method, dataset or what is asked is missing, so no tool can be "
+    "chosen (e.g. 'Which is best?', 'Tell me about X', references to an earlier turn like 'that method').\n"
+    "A paper question about a method you do not know is still relation, comparison or explanation by its form.\n"
+    "Give the intent and your confidence: high if the question clearly fits one intent, low if it could fit two or more.")
+LLM_SHOTS = (("CAMoE와 비교한 논문에는 어떤 것이 있어?", "relation"), ("YouCook2에서 R@1이 가장 높은 방법은 뭐야?", "comparison"),
+             ("COTS는 어떻게 동작하는 방법이야?", "explanation"), ("오늘 서울 날씨 어때?", "out_of_scope"),
+             ("성능이 제일 좋은 방법이 뭐야?", "ambiguous"))
+LLM_SCHEMA = {"type": "object", "properties": {"intent": {"type": "string", "enum": list(INTENTS)},
+                                               "confidence": {"type": "string", "enum": ["high", "low"]}},
+              "required": ["intent", "confidence"]}
+
+
+def llm_classify(question: str, chat: Callable = llm.chat) -> dict:
+    shots = "\n".join(f"Question: {q}\nIntent: {i}" for q, i in LLM_SHOTS)
+    user = f"# Examples\n{shots}\n\n# Question\n{question}"
+    return json.loads(chat(LLM_SYSTEM, user, schema=LLM_SCHEMA, num_predict=64)["text"])
+
+
+@dataclass
+class Decision:
+    intent: str                  # 최종 의도(되묻기로 끝나면 ambiguous)
+    action: str                  # route / ask_back / reject
+    source: str                  # embedding / llm
+    guess: str = ""              # 되묻기 전에 고른 의도(되묻지 않아도 됐는지 보려고 남김)
+    embedding: Optional[dict] = None
+    llm: Optional[dict] = None
+    llm_calls: int = 0
+    seconds: float = 0.0
+    message: Optional[str] = None  # 되묻는 말이나 거절하는 말(코드가 만듦)
+
+    def as_dict(self) -> dict:
+        return asdict(self)
+
+
+def needs_llm(mode: str, emb: Optional[dict], min_score: float, min_margin: float) -> bool:
+    """LLM을 불러야 하는가: llm 조건은 항상, hybrid는 임베딩이 확신하지 못할 때만, embedding 조건은 부르지 않음."""
+    if mode == "llm":
+        return True
+    return mode == "hybrid" and not (emb["score"] >= min_score and emb["margin"] >= min_margin)
+
+
+def decide(mode: str, emb: Optional[dict], llm_out: Optional[dict], min_score: float, min_margin: float) -> Decision:
+    """판단 규칙(모델 호출 없음). 임계값을 바꿔 가며 평가할 때 같은 규칙을 다시 계산하려고 떼어 두었습니다."""
+    if needs_llm(mode, emb, min_score, min_margin):
+        guess, source, sure = llm_out["intent"], "llm", llm_out["confidence"] == "high"
+    else:
+        confident = emb["score"] >= min_score and emb["margin"] >= min_margin
+        guess, source, sure = emb["intent"], "embedding", confident  # embedding 조건에서 확신이 낮으면 되묻기
+    if not sure or guess == "ambiguous":
+        action, intent, message = "ask_back", "ambiguous", ask_back_text()
+    elif guess == "out_of_scope":
+        action, intent, message = "reject", guess, REJECT_TEXT
+    else:
+        action, intent, message = "route", guess, None
+    return Decision(intent=intent, action=action, source=source, guess=guess, embedding=emb, llm=llm_out,
+                    llm_calls=int(llm_out is not None), message=message)
+
+
+@dataclass
+class Router:
+    classifier: EmbeddingClassifier
+    min_score: float = 0.0       # 임베딩 1위 점수가 이 값 이상이어야 바로 보냄
+    min_margin: float = 0.0      # 1위와 2위의 차이가 이 값 이상이어야 바로 보냄
+    chat: Callable = field(default=llm.chat)
+
+    def route(self, question: str, mode: str = "hybrid") -> Decision:
+        began = time.perf_counter()
+        emb = None if mode == "llm" else self.classifier.classify(question)
+        llm_out = llm_classify(question, self.chat) if needs_llm(mode, emb, self.min_score, self.min_margin) else None
+        d = decide(mode, emb, llm_out, self.min_score, self.min_margin)
+        d.seconds = time.perf_counter() - began
+        return d
+
+
+def build_router(min_score: float, min_margin: float, k: int = 1, splits=("exemplar",), path: Path = SEED) -> Router:
+    exemplars = [q for q in load_questions(path) if q["split"] in splits]
+    return Router(EmbeddingClassifier(exemplars, k=k), min_score, min_margin)
+
+
+def main() -> None:
+    import argparse
+    import sys
+    sys.stdout.reconfigure(encoding="utf-8")
+    parser = argparse.ArgumentParser()
+    parser.add_argument("question")
+    parser.add_argument("--mode", default="hybrid", choices=["embedding", "hybrid", "llm"])
+    parser.add_argument("--min-score", type=float, default=0.0)
+    parser.add_argument("--min-margin", type=float, default=0.0)
+    args = parser.parse_args()
+    d = build_router(args.min_score, args.min_margin).route(args.question, args.mode)
+    print(json.dumps(d.as_dict(), ensure_ascii=False, indent=1, default=str))
+
+
+if __name__ == "__main__":
+    main()

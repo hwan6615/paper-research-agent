@@ -1,0 +1,391 @@
+{
+ "k": 5,
+ "n": 50,
+ "test": {
+  "embedding": {
+   "mode": "embedding",
+   "min_score": 0.4,
+   "min_margin": 0.0,
+   "n": 50,
+   "accuracy": 0.8,
+   "accuracy_ci95": [
+    0.68,
+    0.9
+   ],
+   "recall_by_intent": {
+    "relation": 1.0,
+    "comparison": 1.0,
+    "explanation": 0.75,
+    "out_of_scope": 0.5,
+    "ambiguous": 0.7
+   },
+   "confusion": {
+    "relation": {
+     "relation": 12,
+     "comparison": 0,
+     "explanation": 0,
+     "out_of_scope": 0,
+     "ambiguous": 0
+    },
+    "comparison": {
+     "relation": 0,
+     "comparison": 10,
+     "explanation": 0,
+     "out_of_scope": 0,
+     "ambiguous": 0
+    },
+    "explanation": {
+     "relation": 0,
+     "comparison": 0,
+     "explanation": 6,
+     "out_of_scope": 1,
+     "ambiguous": 1
+    },
+    "out_of_scope": {
+     "relation": 2,
+     "comparison": 0,
+     "explanation": 1,
+     "out_of_scope": 5,
+     "ambiguous": 2
+    },
+    "ambiguous": {
+     "relation": 1,
+     "comparison": 2,
+     "explanation": 0,
+     "out_of_scope": 0,
+     "ambiguous": 7
+    }
+   },
+   "ask_back_rate": 0.2,
+   "unneeded_ask_back_of_asked": 0.0,
+   "unneeded_ask_back_count": 0,
+   "misroute_rate_of_routed": 0.175,
+   "llm_calls_per_question": 0.0,
+   "mean_seconds": 0.08157986415999982,
+   "wrong": [
+    {
+     "question": "Querybank Normalisation은 어떤 문제를 어떻게 해결하나요?",
+     "true": "explanation",
+     "pred": "ambiguous",
+     "guess": "ambiguous",
+     "source": "embedding"
+    },
+    {
+     "question": "DiffusionRet은 검색에 확산 모델을 어떻게 쓰나요?",
+     "true": "explanation",
+     "pred": "out_of_scope",
+     "guess": "out_of_scope",
+     "source": "embedding"
+    },
+    {
+     "question": "CLIP으로 이미지 분류하는 파이썬 코드를 작성해 줘.",
+     "true": "out_of_scope",
+     "pred": "explanation",
+     "guess": "explanation",
+     "source": "embedding"
+    },
+    {
+     "question": "Stable Diffusion과 DALL-E 중 어느 쪽이 그림을 더 잘 그려?",
+     "true": "out_of_scope",
+     "pred": "relation",
+     "guess": "relation",
+     "source": "embedding"
+    },
+    {
+     "question": "LLM 환각을 줄이는 방법에는 뭐가 있어?",
+     "true": "out_of_scope",
+     "pred": "ambiguous",
+     "guess": "ambiguous",
+     "source": "embedding"
+    },
+    {
+     "question": "이번 학기 수강 신청 팁 좀 줘.",
+     "true": "out_of_scope",
+     "pred": "ambiguous",
+     "guess": "ambiguous",
+     "source": "embedding"
+    },
+    {
+     "question": "객체 탐지에서 YOLO와 DETR의 차이는?",
+     "true": "out_of_scope",
+     "pred": "relation",
+     "guess": "relation",
+     "source": "embedding"
+    },
+    {
+     "question": "CLIP4Clip이랑 비교하면 어느 쪽이 나아?",
+     "true": "ambiguous",
+     "pred": "relation",
+     "guess": "relation",
+     "source": "embedding"
+    },
+    {
+     "question": "MSR-VTT 결과 좀 보여줘.",
+     "true": "ambiguous",
+     "pred": "comparison",
+     "guess": "comparison",
+     "source": "embedding"
+    },
+    {
+     "question": "R@5가 높다는 게 무슨 뜻이야?",
+     "true": "ambiguous",
+     "pred": "comparison",
+     "guess": "comparison",
+     "source": "embedding"
+    }
+   ]
+  },
+  "hybrid": {
+   "mode": "hybrid",
+   "min_score": 0.52,
+   "min_margin": 0.03,
+   "n": 50,
+   "accuracy": 0.82,
+   "accuracy_ci95": [
+    0.7,
+    0.92
+   ],
+   "recall_by_intent": {
+    "relation": 0.8333333333333334,
+    "comparison": 1.0,
+    "explanation": 1.0,
+    "out_of_scope": 0.7,
+    "ambiguous": 0.6
+   },
+   "confusion": {
+    "relation": {
+     "relation": 10,
+     "comparison": 0,
+     "explanation": 2,
+     "out_of_scope": 0,
+     "ambiguous": 0
+    },
+    "comparison": {
+     "relation": 0,
+     "comparison": 10,
+     "explanation": 0,
+     "out_of_scope": 0,
+     "ambiguous": 0
+    },
+    "explanation": {
+     "relation": 0,
+     "comparison": 0,
+     "explanation": 8,
+     "out_of_scope": 0,
+     "ambiguous": 0
+    },
+    "out_of_scope": {
+     "relation": 0,
+     "comparison": 1,
+     "explanation": 0,
+     "out_of_scope": 7,
+     "ambiguous": 2
+    },
+    "ambiguous": {
+     "relation": 0,
+     "comparison": 3,
+     "explanation": 1,
+     "out_of_scope": 0,
+     "ambiguous": 6
+    }
+   },
+   "ask_back_rate": 0.16,
+   "unneeded_ask_back_of_asked": 0.0,
+   "unneeded_ask_back_count": 0,
+   "misroute_rate_of_routed": 0.16666666666666666,
+   "llm_calls_per_question": 0.38,
+   "mean_seconds": 0.3378556690800002,
+   "wrong": [
+    {
+     "question": "DiffusionRet은 무엇을 기반으로 만들어졌어?",
+     "true": "relation",
+     "pred": "explanation",
+     "guess": "explanation",
+     "source": "llm"
+    },
+    {
+     "question": "Cap4Video는 무엇을 기반으로 했나요?",
+     "true": "relation",
+     "pred": "explanation",
+     "guess": "explanation",
+     "source": "llm"
+    },
+    {
+     "question": "LLM 환각을 줄이는 방법에는 뭐가 있어?",
+     "true": "out_of_scope",
+     "pred": "ambiguous",
+     "guess": "ambiguous",
+     "source": "embedding"
+    },
+    {
+     "question": "이번 학기 수강 신청 팁 좀 줘.",
+     "true": "out_of_scope",
+     "pred": "ambiguous",
+     "guess": "ambiguous",
+     "source": "embedding"
+    },
+    {
+     "question": "객체 탐지에서 YOLO와 DETR의 차이는?",
+     "true": "out_of_scope",
+     "pred": "comparison",
+     "guess": "comparison",
+     "source": "llm"
+    },
+    {
+     "question": "CLIP4Clip이랑 비교하면 어느 쪽이 나아?",
+     "true": "ambiguous",
+     "pred": "comparison",
+     "guess": "comparison",
+     "source": "llm"
+    },
+    {
+     "question": "MSR-VTT 결과 좀 보여줘.",
+     "true": "ambiguous",
+     "pred": "comparison",
+     "guess": "comparison",
+     "source": "llm"
+    },
+    {
+     "question": "X-Pool이 뭔지 궁금해.",
+     "true": "ambiguous",
+     "pred": "explanation",
+     "guess": "explanation",
+     "source": "llm"
+    },
+    {
+     "question": "R@5가 높다는 게 무슨 뜻이야?",
+     "true": "ambiguous",
+     "pred": "comparison",
+     "guess": "comparison",
+     "source": "embedding"
+    }
+   ]
+  },
+  "llm": {
+   "mode": "llm",
+   "min_score": 0.0,
+   "min_margin": 0.0,
+   "n": 50,
+   "accuracy": 0.82,
+   "accuracy_ci95": [
+    0.7,
+    0.92
+   ],
+   "recall_by_intent": {
+    "relation": 0.8333333333333334,
+    "comparison": 1.0,
+    "explanation": 1.0,
+    "out_of_scope": 0.9,
+    "ambiguous": 0.4
+   },
+   "confusion": {
+    "relation": {
+     "relation": 10,
+     "comparison": 0,
+     "explanation": 2,
+     "out_of_scope": 0,
+     "ambiguous": 0
+    },
+    "comparison": {
+     "relation": 0,
+     "comparison": 10,
+     "explanation": 0,
+     "out_of_scope": 0,
+     "ambiguous": 0
+    },
+    "explanation": {
+     "relation": 0,
+     "comparison": 0,
+     "explanation": 8,
+     "out_of_scope": 0,
+     "ambiguous": 0
+    },
+    "out_of_scope": {
+     "relation": 0,
+     "comparison": 1,
+     "explanation": 0,
+     "out_of_scope": 9,
+     "ambiguous": 0
+    },
+    "ambiguous": {
+     "relation": 0,
+     "comparison": 2,
+     "explanation": 2,
+     "out_of_scope": 2,
+     "ambiguous": 4
+    }
+   },
+   "ask_back_rate": 0.08,
+   "unneeded_ask_back_of_asked": 0.0,
+   "unneeded_ask_back_count": 0,
+   "misroute_rate_of_routed": 0.1956521739130435,
+   "llm_calls_per_question": 1.0,
+   "mean_seconds": 0.8033562725600002,
+   "wrong": [
+    {
+     "question": "DiffusionRet은 무엇을 기반으로 만들어졌어?",
+     "true": "relation",
+     "pred": "explanation",
+     "guess": "explanation",
+     "source": "llm"
+    },
+    {
+     "question": "Cap4Video는 무엇을 기반으로 했나요?",
+     "true": "relation",
+     "pred": "explanation",
+     "guess": "explanation",
+     "source": "llm"
+    },
+    {
+     "question": "객체 탐지에서 YOLO와 DETR의 차이는?",
+     "true": "out_of_scope",
+     "pred": "comparison",
+     "guess": "comparison",
+     "source": "llm"
+    },
+    {
+     "question": "Cap4Video 알려줘.",
+     "true": "ambiguous",
+     "pred": "explanation",
+     "guess": "explanation",
+     "source": "llm"
+    },
+    {
+     "question": "CLIP4Clip이랑 비교하면 어느 쪽이 나아?",
+     "true": "ambiguous",
+     "pred": "comparison",
+     "guess": "comparison",
+     "source": "llm"
+    },
+    {
+     "question": "MSR-VTT 결과 좀 보여줘.",
+     "true": "ambiguous",
+     "pred": "comparison",
+     "guess": "comparison",
+     "source": "llm"
+    },
+    {
+     "question": "X-Pool이 뭔지 궁금해.",
+     "true": "ambiguous",
+     "pred": "explanation",
+     "guess": "explanation",
+     "source": "llm"
+    },
+    {
+     "question": "비디오 검색 논문 중에 읽을 만한 거 있어?",
+     "true": "ambiguous",
+     "pred": "out_of_scope",
+     "guess": "out_of_scope",
+     "source": "llm"
+    },
+    {
+     "question": "R@5가 높다는 게 무슨 뜻이야?",
+     "true": "ambiguous",
+     "pred": "out_of_scope",
+     "guess": "out_of_scope",
+     "source": "llm"
+    }
+   ]
+  }
+ }
+}

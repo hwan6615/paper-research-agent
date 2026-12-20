@@ -1,0 +1,102 @@
+# 평가용 질문(test). dev에서 임계값과 방법을 모두 정한 뒤에 한 번만 돌립니다. 의도 정의는 docs/ROUTER.md
+# 관계, 비교, 설명 30개: 기존 판정 질문 m01에서 m30(ontology-llm-wiki)을 한국어로 옮긴 초안입니다.
+#   라벨은 원본의 사람 라벨을 그대로 씁니다(관계 12, 비교 10, 설명 8). 번역은 Claude가 했고 사용자 검수 전입니다.
+#   "# mNN"은 원본 질문 번호입니다.
+# 범위 밖 10개와 모호 10개: 사용자 요청으로 Claude가 썼습니다(dev와 같은 작성자라 점수가 낙관적일 수 있음).
+
+# intent: relation
+# split: test
+# m01
+TeachText와 비교한 논문은 어떤 것들이야?
+# m02
+HERO와 비교한 논문을 알려줘.
+# m03
+CLIP2Video와 비교한 논문에는 뭐가 있어?
+# m04
+X-Pool과 비교한 논문은 어떤 게 있나요?
+# m05
+JSFusion과 비교한 논문은?
+# m06
+MDMMT를 비교 대상으로 삼은 논문을 찾아줘.
+# m07
+TACo와 비교한 논문은 무엇인가요?
+# m08
+Cap4Video는 어떤 베이스라인들과 비교했어?
+# m09
+X-CLIP이 비교한 방법은 어떤 것들이야?
+# m10
+DiffusionRet은 무엇을 기반으로 만들어졌어?
+# m11
+CLIP을 기반으로 한 방법들은 뭐가 있어?
+# m12
+Cap4Video는 무엇을 기반으로 했나요?
+
+# intent: comparison
+# split: test
+# m13
+DiDeMo에서 CLIP4Clip보다 텍스트-비디오 R@1이 높다고 보고한 방법은?
+# m14
+MSVD에서 CLIP2Video보다 text-to-video R@1이 높은 방법을 알려줘.
+# m15
+MSR-VTT에서 Frozen in Time보다 텍스트-비디오 R@1이 높은 방법은 뭐가 있어?
+# m16
+ActivityNet에서 텍스트-비디오 R@1이 가장 높은 방법은?
+# m17
+LSMDC 텍스트-비디오 R@1 최고 성능을 낸 방법이 뭐야?
+# m18
+DiDeMo에서 비디오-텍스트 R@1이 가장 좋은 방법은 무엇인가요?
+# m19
+CLIP2TV와 X-Pool 중에 MSR-VTT 텍스트-비디오 R@1이 더 높은 건 어느 쪽이야?
+# m20
+MSR-VTT 텍스트-비디오 R@1에서 Cap4Video는 CLIP4Clip과 비교하면 어때?
+# m21
+MSVD에서 텍스트-비디오 R@5가 가장 높은 방법은?
+# m22
+ActivityNet에서 CenterCLIP보다 텍스트-비디오 R@1이 높은 방법들은?
+
+# intent: explanation
+# split: test
+# m23
+CLIP2Video는 프레임 사이의 시간 관계를 어떻게 모델링해?
+# m24
+Querybank Normalisation은 어떤 문제를 어떻게 해결하나요?
+# m25
+DiffusionRet은 검색에 확산 모델을 어떻게 쓰나요?
+# m26
+Cap4Video는 보조 캡션을 어디에 쓰나요?
+# m27
+X-CLIP은 coarse-grained와 fine-grained 유사도를 어떻게 합치나요?
+# m28
+Expectation-Maximization Contrastive Learning의 핵심 아이디어가 뭐야?
+# m29
+VindLU는 비디오-언어 사전학습 레시피를 어떻게 정하나요?
+# m30
+Frozen in Time은 이미지와 비디오를 함께 어떻게 학습해?
+
+# intent: out_of_scope
+# split: test
+# 아래 20개는 Claude가 dev와 말투와 형태를 다르게, 경계에 걸리는 것을 섞어 썼습니다. 한 번 돌린 뒤에는 고치지 않습니다.
+CLIP으로 이미지 분류하는 파이썬 코드를 작성해 줘.
+Cap4Video 저자에게 보낼 영문 이메일 초안을 써 줘.
+이 레포는 라이선스가 뭐야?
+Stable Diffusion과 DALL-E 중 어느 쪽이 그림을 더 잘 그려?
+인터넷에서 비디오 검색 최신 논문을 찾아서 알려줘.
+서울에서 대전까지 KTX로 얼마나 걸려?
+LLM 환각을 줄이는 방법에는 뭐가 있어?
+동영상을 mp4로 변환하는 ffmpeg 명령어 알려줘.
+이번 학기 수강 신청 팁 좀 줘.
+객체 탐지에서 YOLO와 DETR의 차이는?
+
+# intent: ambiguous
+# split: test
+# 주의: 방법이나 데이터셋이 빠졌거나 앞 대화를 가리키는 질문입니다(docs/ROUTER.md 경계 규칙 5).
+Cap4Video 알려줘.
+CLIP4Clip이랑 비교하면 어느 쪽이 나아?
+방금 그 논문은 어떤 데이터셋에서 평가했어?
+MSR-VTT 결과 좀 보여줘.
+제일 잘 나온 방법이 뭐였지?
+X-Pool이 뭔지 궁금해.
+위 표에서 두 번째 방법의 점수는?
+비디오 검색 논문 중에 읽을 만한 거 있어?
+어떤 데이터셋이 가장 쉬워?
+R@5가 높다는 게 무슨 뜻이야?
