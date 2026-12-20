@@ -175,18 +175,19 @@ class FakeRouter:
 class FakeModel:
     """plan 호출과 답 쓰기 호출을 구분해 차례로 준비한 출력을 냅니다."""
 
-    def __init__(self, plans, answers):
-        self.plans, self.answers = list(plans), list(answers)
+    def __init__(self, plans, answers, judges=()):
+        self.plans, self.answers, self.judges = list(plans), list(answers), list(judges)
         self.calls = []
 
     def __call__(self, system, user, *, schema=None, num_predict=1024, num_ctx=0, think=False):
-        kind = "plan" if schema and "tool" in schema["properties"] else "answer"
+        props = schema["properties"] if schema else {}
+        kind = "plan" if "tool" in props else "judge" if "query_matches" in props else "answer"
         self.calls.append((kind, user))
-        queue = self.plans if kind == "plan" else self.answers
+        queue = {"plan": self.plans, "answer": self.answers, "judge": self.judges}[kind]
         item = queue.pop(0) if len(queue) > 1 else queue[0]
         if isinstance(item, Exception):
             raise item
-        return {"text": json.dumps(item if kind == "plan" else {"answer": item})}
+        return {"text": json.dumps({"answer": item} if kind == "answer" else item)}
 
     def of(self, kind):
         return [u for k, u in self.calls if k == kind]
@@ -307,3 +308,146 @@ async def test_generation_error_every_time_ends_unknown(monkeypatch):
     model = FakeModel([REL_PLAN], [RuntimeError("boom")])
     out = await run_agent(monkeypatch, model, "relation", Q_REL)
     assert out["status"] == "unknown" and out["attempts"] == agents.MAX_RETRIES and out["answer"] == verifier.SALVAGE_NOTHING
+
+
+# ---------- 판단 모델과 재분류 ----------
+
+OK = {"query_matches": "yes", "answers_question": "yes", "intent": None}
+
+
+def ok(intent):
+    return {**OK, "intent": intent}
+
+
+async def rows_of(plan_dict):
+    async with KBClient(mcp) as client:
+        return (await client.run_plan(plan_dict))[0]
+
+
+def test_says_unknown_needs_no_citation():
+    assert verifier.says_unknown("제공된 지식 베이스에는 정보가 없습니다.")
+    assert verifier.says_unknown("I do not know.")
+    assert not verifier.says_unknown("X는 Y와 비교했지만 Z에 대한 정보는 없습니다 [1].")
+    assert not verifier.says_unknown("CLIP4Clip의 R@1은 44.5입니다 [1].")
+
+
+async def test_judge_sees_a_different_intent_and_the_question_goes_to_that_agent(monkeypatch):
+    q = "DiffusionRet은 무엇을 기반으로 만들어졌어?"
+    explain = {**REL_PLAN, "tool": "describe", "method": "DiffusionRet"}
+    relate = {**REL_PLAN, "tool": "bases_of_method", "method": "DiffusionRet"}
+    rows = await rows_of(relate)
+    model = FakeModel([explain, relate], ["DiffusionRet은 확산 모델을 씁니다 [W1].", "\n".join(f"- {r['method']} [{n}]" for n, r in enumerate(rows, 1))],
+                      [ok("relation"), ok("relation")])
+    out = await run_agent(monkeypatch, model, "explanation", q, judge=True)
+    assert out["status"] == "answered" and out["intent"] == "relation" and out["reclassified"] and out["attempts"] == 0
+    assert [t["node"] for t in out["trace"]].count("reclassify") == 1
+    assert out["decision"]["intent"] == "explanation"
+    assert len(model.of("plan")) == 2 and len(model.of("judge")) == 2
+
+
+async def test_reclassify_happens_once(monkeypatch):
+    explain = {**REL_PLAN, "tool": "describe", "method": "DiffusionRet"}
+    relate = {**REL_PLAN, "tool": "bases_of_method", "method": "DiffusionRet"}
+    rows = await rows_of(relate)
+    answer = "\n".join(f"- {r['method']} [{n}]" for n, r in enumerate(rows, 1))
+    # 판단 모델이 계속 다른 의도라고 해도 두 번째부터는 무시하고 통과시킨다
+    model = FakeModel([explain, relate], ["DiffusionRet은 확산 모델을 씁니다 [W1].", answer], [ok("relation"), ok("explanation")])
+    out = await run_agent(monkeypatch, model, "explanation", "DiffusionRet은 무엇을 기반으로 만들어졌어?", judge=True)
+    assert out["status"] == "answered" and out["intent"] == "relation" and len(model.of("judge")) == 2
+
+
+async def test_judge_query_mismatch_makes_the_agent_choose_the_query_again(monkeypatch):
+    q = "CLIP을 기반으로 한 방법들은 뭐가 있어?"
+    reversed_plan = {**REL_PLAN, "tool": "bases_of_method", "method": "CLIP"}
+    right = {**REL_PLAN, "tool": "methods_built_on_method", "method": "CLIP"}
+    rows = await rows_of(right)
+    good = "\n".join(f"- {r['method']} [{n}]" for n, r in enumerate(rows, 1))
+    model = FakeModel([reversed_plan, right], ["제공된 지식 베이스에는 정보가 없습니다.", good],
+                      [{**ok("relation"), "query_matches": "no", "answers_question": "no"}, ok("relation")])
+    out = await run_agent(monkeypatch, model, "relation", q, judge=True)
+    assert out["status"] == "answered" and out["attempts"] == 1 and out["plan"]["tool"] == "methods_built_on_method"
+    assert "A reviewer judged that the query does not match" in model.of("plan")[1]
+    assert out["verdicts"][0]["failures"][0]["kind"] == "judge_query_mismatch"  # 모른다는 답은 answers_question을 따지지 않음
+    assert [f["kind"] for f in out["verdicts"][0]["failures"]] == ["judge_query_mismatch"]
+
+
+async def test_judge_says_the_answer_misses_the_point_so_it_is_rewritten(monkeypatch):
+    method = await first_row_method()
+    model = FakeModel([REL_PLAN], [f"- {method} [1]"], [{**ok("relation"), "answers_question": "no"}, ok("relation")])
+    out = await run_agent(monkeypatch, model, "relation", Q_REL, judge=True)
+    assert out["status"] == "answered" and out["attempts"] == 1 and len(model.of("answer")) == 2
+    assert "does not address the question" in model.of("answer")[1]
+
+
+async def test_judge_is_called_only_after_the_code_check_passes(monkeypatch):
+    method = await first_row_method()
+    model = FakeModel([REL_PLAN], [f"- {method} [1]\n- 존재하지않는방법Zzz [1]", f"- {method} [1]"], [ok("relation")])
+    out = await run_agent(monkeypatch, model, "relation", Q_REL, judge=True)
+    assert out["status"] == "answered" and out["attempts"] == 1
+    assert len(model.of("judge")) == 1  # 첫 답은 코드 검사에서 떨어져 판단 모델을 부르지 않음
+    assert out["verdicts"][0]["judge"] is None and out["verdicts"][1]["judge"]["intent"] == "relation"
+
+
+async def test_a_failing_judge_call_falls_back_to_the_code_check(monkeypatch):
+    method = await first_row_method()
+    model = FakeModel([REL_PLAN], [f"- {method} [1]"], [RuntimeError("boom")])
+    out = await run_agent(monkeypatch, model, "relation", Q_REL, judge=True)
+    assert out["status"] == "answered" and out["attempts"] == 0 and "error" in out["verdicts"][0]["judge"]
+
+
+async def test_without_the_judge_flag_no_judge_call(monkeypatch):
+    method = await first_row_method()
+    model = FakeModel([REL_PLAN], [f"- {method} [1]"], [ok("comparison")])
+    out = await run_agent(monkeypatch, model, "relation", Q_REL)
+    assert out["status"] == "answered" and model.of("judge") == []
+
+
+async def test_explanation_has_one_query_so_the_judge_query_mismatch_is_not_used(monkeypatch):
+    plan = {**REL_PLAN, "tool": "describe", "method": "DiffusionRet"}
+    model = FakeModel([plan], ["DiffusionRet은 확산 모델로 검색을 푼다 [W1]."], [{**ok("explanation"), "query_matches": "no"}])
+    out = await run_agent(monkeypatch, model, "explanation", "DiffusionRet은 검색을 어떻게 풀어?", judge=True)
+    assert out["status"] == "answered" and out["attempts"] == 0 and len(model.of("plan")) == 1
+
+
+def test_judge_failures_ignore_the_mismatch_when_the_query_cannot_change():
+    from paper_research_agent import judge
+    r = {"query_matches": "no", "answers_question": "yes", "intent": "explanation"}
+    assert [f.kind for f in judge.judge_failures(r, "explanation", "답", can_replan=False)] == []
+    assert [f.kind for f in judge.judge_failures(r, "relation", "답", can_reclassify=False)] == ["judge_query_mismatch"]
+
+
+# ---------- 질의 선택 안내와 두 방법 비교 규칙 ----------
+
+Q_TWO = "CAMoE와 CLIP4Clip 중에 MSVD 텍스트-비디오 R@1이 더 높은 건 어느 쪽이야?"
+TWO = {"tool": "higher_than", "method": "CAMoE", "other_method": "CLIP4Clip", "dataset": "MSVD", "metric": "R@1",
+       "direction": "text-to-video"}
+
+
+def test_normalize_plan_sends_a_two_method_comparison_to_results():
+    plan, changed = agents.normalize_plan("comparison", Q_TWO, TWO)
+    assert changed and plan["tool"] == "results" and plan["other_method"] == "CLIP4Clip"
+    # 한 방법만 있거나 다른 의도, 또는 이름이 질문에 없으면 그대로
+    assert agents.normalize_plan("comparison", Q_TWO, {**TWO, "other_method": None}) == ({**TWO, "other_method": None}, False)
+    assert agents.normalize_plan("relation", Q_TWO, TWO)[1] is False
+    assert agents.normalize_plan("comparison", Q_TWO, {**TWO, "other_method": "ZetaNet"})[1] is False
+    assert agents.normalize_plan("comparison", Q_TWO, {**TWO, "tool": "results"})[1] is False
+
+
+async def test_the_agent_runs_results_when_the_model_picks_higher_than_for_two_methods(monkeypatch):
+    model = FakeModel([TWO], ["CAMoE와 CLIP4Clip의 MSVD R@1을 비교한 결과를 확인했습니다 [1]."])
+    out = await run_agent(monkeypatch, model, "comparison", Q_TWO)
+    assert out["plan"]["tool"] == "results" and any(t.get("normalized") for t in out["trace"] if t["node"] == "plan")
+    assert "Never use it when the question names two methods" in model.of("plan")[0]
+
+
+async def test_hints_off_keeps_the_old_query_choice(monkeypatch):
+    model = FakeModel([TWO], ["답 [1]."])
+    out = await run_agent(monkeypatch, model, "comparison", Q_TWO, hints=False)
+    assert out["plan"]["tool"] == "higher_than" and "Never use it" not in model.of("plan")[0]
+
+
+def test_router_prompt_versions_differ_only_in_the_based_on_direction():
+    from paper_research_agent import router
+    v1, v2 = router.PROMPTS["v1"], router.PROMPTS["v2"]
+    assert "is based on" not in v1[0] and "is based on" in v2[0]
+    assert len(v2[1]) == len(v1[1]) + 1 and ("ClipBERT는 무엇을 바탕으로 만들어졌어?", "relation") in v2[1]

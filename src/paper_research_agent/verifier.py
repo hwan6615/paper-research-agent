@@ -18,7 +18,8 @@ from . import kb_ask, names
 CJK = re.compile(r"[\u3400-\u4dbf\u4e00-\u9fff\uf900-\ufaff]")  # 한자
 # 같은 덩어리의 반복: 8자 이상은 4번, 3자 이상은 6번 이어짐. 단어 문자로 시작해야 해서 표 구분선(|---|)은 걸리지 않음
 REPEAT = re.compile(r"([^\W_].{7,}?)\1{3,}|([^\W_].{2,}?)\2{5,}", re.S)
-UNKNOWN = re.compile(r"do not know|don't know|모릅니다|알 수 없|확인할 수 없|찾을 수 없|답할 수 없", re.I)
+UNKNOWN = re.compile(r"do not know|don't know|no information|모릅니다|알 수 없|확인할 수 없|찾을 수 없|답할 수 없|정보가 없|정보는 없|"
+                     r"존재하지 않|찾지 못|확인되지 않|제공되지 않|언급되지 않", re.I)
 # 방법 이름처럼 보이는 낱말: 첫 글자 뒤에 대문자나 숫자가 있고 4자 이상(CLIP4Clip, DiffusionRet, BERT)
 NAME_TOKEN = re.compile(r"(?<![A-Za-z0-9])[A-Za-z][a-z]*[A-Z0-9][A-Za-z0-9\-]{2,}(?![A-Za-z0-9])")  # 한글 조사가 붙어도 잡도록 \b를 쓰지 않음
 BODY_END = ("\n\nReference values", "\n\nCheck (added by code)", "\n\nSources\n")
@@ -30,7 +31,7 @@ SALVAGE_NOTHING = "근거로 확인된 내용이 없어 답하지 못합니다. 
 class Failure:
     kind: str
     detail: str            # 모델에게 되돌려 주는 말(영어, 프롬프트에 그대로 들어감)
-    fix: str = "rewrite"   # rewrite 또는 replan
+    fix: str = "rewrite"   # rewrite, replan, reclassify(detail에 새 의도를 담음)
 
     def as_dict(self) -> dict:
         return asdict(self)
@@ -39,6 +40,7 @@ class Failure:
 @dataclass
 class Verdict:
     failures: list = field(default_factory=list)
+    judge: Optional[dict] = None   # 판단 모델의 출력(불렀을 때만)
 
     @property
     def passed(self) -> bool:
@@ -48,11 +50,16 @@ class Verdict:
     def needs_replan(self) -> bool:
         return any(f.fix == "replan" for f in self.failures)
 
+    @property
+    def new_intent(self) -> Optional[str]:
+        """판단 모델이 다른 의도라고 본 경우의 그 의도(재분류 대상)."""
+        return next((f.detail for f in self.failures if f.fix == "reclassify"), None)
+
     def feedback(self, fix: Optional[str] = None) -> str:
         return "\n".join(f"- {f.detail}" for f in self.failures if fix is None or f.fix == fix)
 
     def as_dict(self) -> dict:
-        return {"passed": self.passed, "failures": [f.as_dict() for f in self.failures]}
+        return {"passed": self.passed, "failures": [f.as_dict() for f in self.failures], "judge": self.judge}
 
 
 def model_body(answer: str) -> str:
@@ -62,7 +69,8 @@ def model_body(answer: str) -> str:
 
 
 def says_unknown(text: str) -> bool:
-    return bool(UNKNOWN.search(text))
+    """모른다는 답인가. 근거 번호가 붙은 문장이 하나라도 있으면 사실을 말하는 답이라 모른다로 보지 않습니다."""
+    return bool(UNKNOWN.search(text)) and not kb_ask.cited_ids(text)
 
 
 def material_text(material: dict, notes: list) -> str:

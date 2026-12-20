@@ -1,0 +1,542 @@
+[
+ {
+  "id": "v01",
+  "question": "Frozen in Time과 비교한 논문은 어떤 게 있어?",
+  "intent": "relation",
+  "gold_kind": "set",
+  "gold_plan": {
+   "tool": "papers_using_method_as_baseline",
+   "method": "Frozen in Time",
+   "other_method": null,
+   "dataset": null,
+   "metric": "R@1",
+   "direction": "text-to-video"
+  },
+  "judged": false
+ },
+ {
+  "id": "v02",
+  "question": "X-Pool을 비교 대상으로 한 논문을 알려줘.",
+  "intent": "relation",
+  "gold_kind": "set",
+  "gold_plan": {
+   "tool": "papers_using_method_as_baseline",
+   "method": "X-Pool",
+   "other_method": null,
+   "dataset": null,
+   "metric": "R@1",
+   "direction": "text-to-video"
+  },
+  "judged": false
+ },
+ {
+  "id": "v03",
+  "question": "CLIP2Video와 성능을 비교한 논문들은?",
+  "intent": "relation",
+  "gold_kind": "set",
+  "gold_plan": {
+   "tool": "papers_using_method_as_baseline",
+   "method": "CLIP2Video",
+   "other_method": null,
+   "dataset": null,
+   "metric": "R@1",
+   "direction": "text-to-video"
+  },
+  "judged": false
+ },
+ {
+  "id": "v04",
+  "question": "Cap4Video는 무엇을 기반으로 만들어졌어?",
+  "intent": "relation",
+  "gold_kind": "set",
+  "gold_plan": {
+   "tool": "bases_of_method",
+   "method": "Cap4Video",
+   "other_method": null,
+   "dataset": null,
+   "metric": "R@1",
+   "direction": "text-to-video"
+  },
+  "judged": false
+ },
+ {
+  "id": "v05",
+  "question": "Querybank Normalisation이 바탕으로 한 방법은 뭐야?",
+  "intent": "relation",
+  "gold_kind": "set",
+  "gold_plan": {
+   "tool": "bases_of_method",
+   "method": "Querybank Normalisation",
+   "other_method": null,
+   "dataset": null,
+   "metric": "R@1",
+   "direction": "text-to-video"
+  },
+  "judged": false
+ },
+ {
+  "id": "v06",
+  "question": "VLAB은 어떤 방법을 토대로 만들었어?",
+  "intent": "relation",
+  "gold_kind": "set",
+  "gold_plan": {
+   "tool": "bases_of_method",
+   "method": "VLAB",
+   "other_method": null,
+   "dataset": null,
+   "metric": "R@1",
+   "direction": "text-to-video"
+  },
+  "judged": false
+ },
+ {
+  "id": "v07",
+  "question": "CAMoE는 무엇을 바탕으로 만들어졌나요?",
+  "intent": "relation",
+  "gold_kind": "set",
+  "gold_plan": {
+   "tool": "bases_of_method",
+   "method": "CAMoE",
+   "other_method": null,
+   "dataset": null,
+   "metric": "R@1",
+   "direction": "text-to-video"
+  },
+  "judged": false
+ },
+ {
+  "id": "v08",
+  "question": "LAFF는 어떤 방법을 기반으로 했어?",
+  "intent": "relation",
+  "gold_kind": "set",
+  "gold_plan": {
+   "tool": "bases_of_method",
+   "method": "LAFF",
+   "other_method": null,
+   "dataset": null,
+   "metric": "R@1",
+   "direction": "text-to-video"
+  },
+  "judged": false
+ },
+ {
+  "id": "v09",
+  "question": "disentangled representation을 기반으로 삼은 방법이 있어?",
+  "intent": "relation",
+  "gold_kind": "set",
+  "gold_plan": {
+   "tool": "methods_built_on_method",
+   "method": "disentangled representation",
+   "other_method": null,
+   "dataset": null,
+   "metric": "R@1",
+   "direction": "text-to-video"
+  },
+  "judged": false
+ },
+ {
+  "id": "v10",
+  "question": "X-Pool을 기반으로 한 방법은 어떤 게 있어?",
+  "intent": "relation",
+  "gold_kind": "set",
+  "gold_plan": {
+   "tool": "methods_built_on_method",
+   "method": "X-Pool",
+   "other_method": null,
+   "dataset": null,
+   "metric": "R@1",
+   "direction": "text-to-video"
+  },
+  "judged": false
+ },
+ {
+  "id": "v11",
+  "question": "Hierarchical Banzhaf Interaction이 비교한 방법들을 알려줘.",
+  "intent": "relation",
+  "gold_kind": "set",
+  "gold_plan": {
+   "tool": "baselines_of_method",
+   "method": "Hierarchical Banzhaf Interaction",
+   "other_method": null,
+   "dataset": null,
+   "metric": "R@1",
+   "direction": "text-to-video"
+  },
+  "judged": false
+ },
+ {
+  "id": "v12",
+  "question": "Cap4Video는 어떤 방법들과 비교했어?",
+  "intent": "relation",
+  "gold_kind": "set",
+  "gold_plan": {
+   "tool": "baselines_of_method",
+   "method": "Cap4Video",
+   "other_method": null,
+   "dataset": null,
+   "metric": "R@1",
+   "direction": "text-to-video"
+  },
+  "judged": false
+ },
+ {
+  "id": "v13",
+  "question": "VATEX에서 Querybank Normalisation보다 텍스트-비디오 R@5가 높은 방법은?",
+  "intent": "comparison",
+  "gold_kind": "set",
+  "gold_plan": {
+   "tool": "higher_than",
+   "method": "Querybank Normalisation",
+   "other_method": null,
+   "dataset": "VATEX",
+   "metric": "R@5",
+   "direction": "text-to-video"
+  },
+  "judged": false
+ },
+ {
+  "id": "v14",
+  "question": "LSMDC에서 X-Pool보다 텍스트-비디오 R@10이 높다고 보고한 방법을 알려줘.",
+  "intent": "comparison",
+  "gold_kind": "set",
+  "gold_plan": {
+   "tool": "higher_than",
+   "method": "X-Pool",
+   "other_method": null,
+   "dataset": "LSMDC",
+   "metric": "R@10",
+   "direction": "text-to-video"
+  },
+  "judged": false
+ },
+ {
+  "id": "v15",
+  "question": "DiDeMo에서 비디오-텍스트 R@1이 Hierarchical Banzhaf Interaction보다 높은 방법은?",
+  "intent": "comparison",
+  "gold_kind": "set",
+  "gold_plan": {
+   "tool": "higher_than",
+   "method": "Hierarchical Banzhaf Interaction",
+   "other_method": null,
+   "dataset": "DiDeMo",
+   "metric": "R@1",
+   "direction": "video-to-text"
+  },
+  "judged": false
+ },
+ {
+  "id": "v16",
+  "question": "LSMDC 텍스트-비디오 R@10이 CLIP-ViP보다 높은 방법들은?",
+  "intent": "comparison",
+  "gold_kind": "set",
+  "gold_plan": {
+   "tool": "higher_than",
+   "method": "CLIP-ViP",
+   "other_method": null,
+   "dataset": "LSMDC",
+   "metric": "R@10",
+   "direction": "text-to-video"
+  },
+  "judged": false
+ },
+ {
+  "id": "v17",
+  "question": "MSVD에서 텍스트-비디오 R@1이 가장 높은 방법은?",
+  "intent": "comparison",
+  "gold_kind": "top",
+  "gold_plan": {
+   "tool": "best",
+   "method": null,
+   "other_method": null,
+   "dataset": "MSVD",
+   "metric": "R@1",
+   "direction": "text-to-video"
+  },
+  "judged": false
+ },
+ {
+  "id": "v18",
+  "question": "MSVD 비디오-텍스트 R@5 1위 방법을 알려줘.",
+  "intent": "comparison",
+  "gold_kind": "top",
+  "gold_plan": {
+   "tool": "best",
+   "method": null,
+   "other_method": null,
+   "dataset": "MSVD",
+   "metric": "R@5",
+   "direction": "video-to-text"
+  },
+  "judged": false
+ },
+ {
+  "id": "v19",
+  "question": "MSR-VTT에서 R@10 최고 성능을 낸 방법은 뭐야?",
+  "intent": "comparison",
+  "gold_kind": "top",
+  "gold_plan": {
+   "tool": "best",
+   "method": null,
+   "other_method": null,
+   "dataset": "MSR-VTT",
+   "metric": "R@10",
+   "direction": "text-to-video"
+  },
+  "judged": false
+ },
+ {
+  "id": "v20",
+  "question": "DiDeMo에서 텍스트-비디오 R@5가 가장 높은 방법은?",
+  "intent": "comparison",
+  "gold_kind": "top",
+  "gold_plan": {
+   "tool": "best",
+   "method": null,
+   "other_method": null,
+   "dataset": "DiDeMo",
+   "metric": "R@5",
+   "direction": "text-to-video"
+  },
+  "judged": false
+ },
+ {
+  "id": "v21",
+  "question": "ActivityNet 비디오-텍스트 R@1에서 가장 좋은 방법은 어느 거야?",
+  "intent": "comparison",
+  "gold_kind": "top",
+  "gold_plan": {
+   "tool": "best",
+   "method": null,
+   "other_method": null,
+   "dataset": "ActivityNet",
+   "metric": "R@1",
+   "direction": "video-to-text"
+  },
+  "judged": false
+ },
+ {
+  "id": "v22",
+  "question": "LSMDC에서 R@5가 제일 높은 방법을 알려줘.",
+  "intent": "comparison",
+  "gold_kind": "top",
+  "gold_plan": {
+   "tool": "best",
+   "method": null,
+   "other_method": null,
+   "dataset": "LSMDC",
+   "metric": "R@5",
+   "direction": "text-to-video"
+  },
+  "judged": false
+ },
+ {
+  "id": "v23",
+  "question": "X-Pool과 CenterCLIP 중에 MSR-VTT R@1이 더 높은 건 어느 쪽이야?",
+  "intent": "comparison",
+  "gold_kind": "top",
+  "gold_plan": {
+   "tool": "results",
+   "method": "X-Pool",
+   "other_method": "CenterCLIP",
+   "dataset": "MSR-VTT",
+   "metric": "R@1",
+   "direction": "text-to-video"
+  },
+  "judged": false
+ },
+ {
+  "id": "v24",
+  "question": "CLIP2Video와 CAMoE의 MSVD R@5를 비교하면 어느 방법이 더 좋아?",
+  "intent": "comparison",
+  "gold_kind": "top",
+  "gold_plan": {
+   "tool": "results",
+   "method": "CLIP2Video",
+   "other_method": "CAMoE",
+   "dataset": "MSVD",
+   "metric": "R@5",
+   "direction": "text-to-video"
+  },
+  "judged": false
+ },
+ {
+  "id": "v25",
+  "question": "DiffusionRet과 CAMoE 중 LSMDC R@10이 높은 쪽은?",
+  "intent": "comparison",
+  "gold_kind": "top",
+  "gold_plan": {
+   "tool": "results",
+   "method": "DiffusionRet",
+   "other_method": "CAMoE",
+   "dataset": "LSMDC",
+   "metric": "R@10",
+   "direction": "text-to-video"
+  },
+  "judged": false
+ },
+ {
+  "id": "v26",
+  "question": "CenterCLIP과 CLIP-ViP를 LSMDC R@10으로 비교해 줘.",
+  "intent": "comparison",
+  "gold_kind": "top",
+  "gold_plan": {
+   "tool": "results",
+   "method": "CenterCLIP",
+   "other_method": "CLIP-ViP",
+   "dataset": "LSMDC",
+   "metric": "R@10",
+   "direction": "text-to-video"
+  },
+  "judged": false
+ },
+ {
+  "id": "v27",
+  "question": "CAMoE가 LSMDC에서 보고한 텍스트-비디오 R@5는 얼마야?",
+  "intent": "comparison",
+  "gold_kind": "set",
+  "gold_plan": {
+   "tool": "results",
+   "method": "CAMoE",
+   "other_method": null,
+   "dataset": "LSMDC",
+   "metric": "R@5",
+   "direction": "text-to-video"
+  },
+  "judged": false
+ },
+ {
+  "id": "v28",
+  "question": "Cap4Video의 MSR-VTT R@1 결과를 알려줘.",
+  "intent": "comparison",
+  "gold_kind": "set",
+  "gold_plan": {
+   "tool": "results",
+   "method": "Cap4Video",
+   "other_method": null,
+   "dataset": "MSR-VTT",
+   "metric": "R@1",
+   "direction": "text-to-video"
+  },
+  "judged": false
+ },
+ {
+  "id": "v29",
+  "question": "X-Pool은 텍스트에 따라 프레임을 어떻게 고르나요?",
+  "intent": "explanation",
+  "gold_kind": null,
+  "gold_plan": {
+   "tool": "describe",
+   "method": "X-Pool",
+   "other_method": null,
+   "dataset": null,
+   "metric": "R@1",
+   "direction": "text-to-video"
+  },
+  "judged": false
+ },
+ {
+  "id": "v30",
+  "question": "Cap4Video는 캡션을 어떻게 활용하나요?",
+  "intent": "explanation",
+  "gold_kind": null,
+  "gold_plan": {
+   "tool": "describe",
+   "method": "Cap4Video",
+   "other_method": null,
+   "dataset": null,
+   "metric": "R@1",
+   "direction": "text-to-video"
+  },
+  "judged": false
+ },
+ {
+  "id": "v31",
+  "question": "VLAB의 구조를 설명해 줘.",
+  "intent": "explanation",
+  "gold_kind": null,
+  "gold_plan": {
+   "tool": "describe",
+   "method": "VLAB",
+   "other_method": null,
+   "dataset": null,
+   "metric": "R@1",
+   "direction": "text-to-video"
+  },
+  "judged": false
+ },
+ {
+  "id": "v32",
+  "question": "DiffusionRet은 검색을 어떻게 생성 문제로 바꾸나요?",
+  "intent": "explanation",
+  "gold_kind": null,
+  "gold_plan": {
+   "tool": "describe",
+   "method": "DiffusionRet",
+   "other_method": null,
+   "dataset": null,
+   "metric": "R@1",
+   "direction": "text-to-video"
+  },
+  "judged": false
+ },
+ {
+  "id": "v33",
+  "question": "Hierarchical Banzhaf Interaction은 무엇을 계층적으로 보나요?",
+  "intent": "explanation",
+  "gold_kind": null,
+  "gold_plan": {
+   "tool": "describe",
+   "method": "Hierarchical Banzhaf Interaction",
+   "other_method": null,
+   "dataset": null,
+   "metric": "R@1",
+   "direction": "text-to-video"
+  },
+  "judged": false
+ },
+ {
+  "id": "v34",
+  "question": "Expectation-Maximization Contrastive Learning은 어떤 문제를 풀려고 하나요?",
+  "intent": "explanation",
+  "gold_kind": null,
+  "gold_plan": {
+   "tool": "describe",
+   "method": "Expectation-Maximization Contrastive Learning",
+   "other_method": null,
+   "dataset": null,
+   "metric": "R@1",
+   "direction": "text-to-video"
+  },
+  "judged": false
+ },
+ {
+  "id": "v35",
+  "question": "CLIP-ViP는 CLIP을 비디오에 어떻게 맞추나요?",
+  "intent": "explanation",
+  "gold_kind": null,
+  "gold_plan": {
+   "tool": "describe",
+   "method": "CLIP-ViP",
+   "other_method": null,
+   "dataset": null,
+   "metric": "R@1",
+   "direction": "text-to-video"
+  },
+  "judged": false
+ },
+ {
+  "id": "v36",
+  "question": "Querybank Normalisation은 허브니스 문제를 어떻게 줄여?",
+  "intent": "explanation",
+  "gold_kind": null,
+  "gold_plan": {
+   "tool": "describe",
+   "method": "Querybank Normalisation",
+   "other_method": null,
+   "dataset": null,
+   "metric": "R@1",
+   "direction": "text-to-video"
+  },
+  "judged": false
+ }
+]

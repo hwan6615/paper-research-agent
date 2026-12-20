@@ -1,0 +1,4202 @@
+{
+ "suite": "3-3c",
+ "summary": {
+  "kb_ask": {
+   "n": 36,
+   "n_gold": 28,
+   "f1": 0.7531512605042018,
+   "f1_ci": [
+    0.6071428571428571,
+    0.8869047619047619
+   ],
+   "exact": 0.6428571428571429,
+   "exact_ci": [
+    0.4642857142857143,
+    0.8214285714285714
+   ],
+   "precision": 0.7245670995670996,
+   "recall": 0.8154761904761905,
+   "answered": 0.9722222222222222,
+   "tool_ok": 0.8333333333333334,
+   "args_ok": 0.75,
+   "n_audited": 35,
+   "flagged": 1,
+   "flag_kinds": {
+    "hanja": 0,
+    "garbled": 0,
+    "unknown_id": 1,
+    "uncited": 0,
+    "unsupported": 0,
+    "number_outside": 0
+   },
+   "seconds": 8.776472222222221,
+   "llm_calls": 2.1666666666666665,
+   "tokens": 6051.472222222223,
+   "attempts": 0.0
+  },
+  "agent_old": {
+   "n": 36,
+   "n_gold": 28,
+   "f1": 0.8005952380952381,
+   "f1_ci": [
+    0.6517857142857143,
+    0.9285714285714286
+   ],
+   "exact": 0.75,
+   "exact_ci": [
+    0.5714285714285714,
+    0.8928571428571429
+   ],
+   "precision": 0.7848639455782312,
+   "recall": 0.8571428571428571,
+   "answered": 1.0,
+   "tool_ok": 0.8611111111111112,
+   "args_ok": 0.8611111111111112,
+   "n_audited": 36,
+   "flagged": 0,
+   "flag_kinds": {
+    "hanja": 0,
+    "garbled": 0,
+    "unknown_id": 0,
+    "uncited": 0,
+    "unsupported": 0,
+    "number_outside": 0
+   },
+   "seconds": 10.159055555555556,
+   "llm_calls": 2.638888888888889,
+   "tokens": 7927.611111111111,
+   "attempts": 0.19444444444444445
+  },
+  "agent_new": {
+   "n": 36,
+   "n_gold": 28,
+   "f1": 0.8839285714285714,
+   "f1_ci": [
+    0.7797619047619048,
+    0.9642857142857143
+   ],
+   "exact": 0.7857142857142857,
+   "exact_ci": [
+    0.6428571428571429,
+    0.9285714285714286
+   ],
+   "precision": 0.8562925170068026,
+   "recall": 0.9642857142857143,
+   "answered": 1.0,
+   "tool_ok": 1.0,
+   "args_ok": 1.0,
+   "n_audited": 36,
+   "flagged": 0,
+   "flag_kinds": {
+    "hanja": 0,
+    "garbled": 0,
+    "unknown_id": 0,
+    "uncited": 0,
+    "unsupported": 0,
+    "number_outside": 0
+   },
+   "seconds": 9.668805555555556,
+   "llm_calls": 2.611111111111111,
+   "tokens": 7147.805555555556,
+   "attempts": 0.16666666666666666
+  }
+ },
+ "comparisons": {
+  "agent_old - kb_ask": {
+   "diff": 0.04744397759103642,
+   "ci": [
+    -0.1253501400560224,
+    0.21726190476190474
+   ],
+   "n": 28
+  },
+  "agent_new - kb_ask": {
+   "diff": 0.13077731092436976,
+   "ci": [
+    0.029411764705882353,
+    0.2615546218487395
+   ],
+   "n": 28
+  },
+  "agent_new - agent_old": {
+   "diff": 0.08333333333333333,
+   "ci": [
+    -0.011904761904761906,
+    0.20238095238095238
+   ],
+   "n": 28
+  }
+ },
+ "verifier": {},
+ "routing": {
+  "agent_old": {
+   "correct": 36,
+   "n": 36,
+   "wrong": []
+  },
+  "agent_new": {
+   "correct": 36,
+   "n": 36,
+   "wrong": []
+  }
+ },
+ "rows": {
+  "kb_ask": [
+   {
+    "id": "w01",
+    "status": "answered",
+    "answered": true,
+    "plan": {
+     "tool": "bases_of_method",
+     "method": "CLIP-ViP",
+     "other_method": null,
+     "dataset": null,
+     "metric": "R@1",
+     "direction": "text-to-video"
+    },
+    "tool_ok": true,
+    "args_ok": true,
+    "audit": {
+     "hanja": false,
+     "garbled": false,
+     "unknown_id": false,
+     "uncited": false,
+     "unsupported": false,
+     "number_outside": false,
+     "flagged": false
+    },
+    "cited": [
+     "clip"
+    ],
+    "score": {
+     "precision": 1.0,
+     "recall": 1.0,
+     "f1": 1.0,
+     "exact": true
+    },
+    "seconds": 4.4,
+    "llm_calls": 2,
+    "tokens": 3208,
+    "attempts": 0
+   },
+   {
+    "id": "w02",
+    "status": "answered",
+    "answered": true,
+    "plan": {
+     "tool": "bases_of_method",
+     "method": "Hierarchical Cross-Modal Interaction",
+     "other_method": null,
+     "dataset": null,
+     "metric": "R@1",
+     "direction": "text-to-video"
+    },
+    "tool_ok": true,
+    "args_ok": true,
+    "audit": {
+     "hanja": false,
+     "garbled": false,
+     "unknown_id": false,
+     "uncited": false,
+     "unsupported": false,
+     "number_outside": false,
+     "flagged": false
+    },
+    "cited": [
+     "clip",
+     "clip4clip210408860",
+     "disentangledrepresentation220307111"
+    ],
+    "score": {
+     "precision": 1.0,
+     "recall": 1.0,
+     "f1": 1.0,
+     "exact": true
+    },
+    "seconds": 3.401,
+    "llm_calls": 2,
+    "tokens": 2402,
+    "attempts": 0
+   },
+   {
+    "id": "w03",
+    "status": "answered",
+    "answered": true,
+    "plan": {
+     "tool": "bases_of_method",
+     "method": "X-CLIP",
+     "other_method": null,
+     "dataset": null,
+     "metric": "R@1",
+     "direction": "text-to-video"
+    },
+    "tool_ok": true,
+    "args_ok": true,
+    "audit": {
+     "hanja": false,
+     "garbled": false,
+     "unknown_id": false,
+     "uncited": false,
+     "unsupported": false,
+     "number_outside": false,
+     "flagged": false
+    },
+    "cited": [
+     "clip",
+     "clip4clip210408860"
+    ],
+    "score": {
+     "precision": 1.0,
+     "recall": 1.0,
+     "f1": 1.0,
+     "exact": true
+    },
+    "seconds": 6.524,
+    "llm_calls": 3,
+    "tokens": 9907,
+    "attempts": 0
+   },
+   {
+    "id": "w04",
+    "status": "answered",
+    "answered": true,
+    "plan": {
+     "tool": "bases_of_method",
+     "method": "Spatial-Temporal Auxiliary Network",
+     "other_method": null,
+     "dataset": null,
+     "metric": "R@1",
+     "direction": "text-to-video"
+    },
+    "tool_ok": true,
+    "args_ok": true,
+    "audit": {
+     "hanja": false,
+     "garbled": false,
+     "unknown_id": false,
+     "uncited": false,
+     "unsupported": false,
+     "number_outside": false,
+     "flagged": false
+    },
+    "cited": [
+     "clip"
+    ],
+    "score": {
+     "precision": 1.0,
+     "recall": 1.0,
+     "f1": 1.0,
+     "exact": true
+    },
+    "seconds": 7.067,
+    "llm_calls": 2,
+    "tokens": 3276,
+    "attempts": 0
+   },
+   {
+    "id": "w05",
+    "status": "answered",
+    "answered": true,
+    "plan": {
+     "tool": "bases_of_method",
+     "method": "Expectation-Maximization Contrastive Learning",
+     "other_method": null,
+     "dataset": null,
+     "metric": "R@1",
+     "direction": "text-to-video"
+    },
+    "tool_ok": true,
+    "args_ok": true,
+    "audit": {
+     "hanja": false,
+     "garbled": false,
+     "unknown_id": false,
+     "uncited": false,
+     "unsupported": false,
+     "number_outside": false,
+     "flagged": false
+    },
+    "cited": [
+     "clip",
+     "expectationmaximizationemalgorithm",
+     "gaussianmixturemodel",
+     "vit"
+    ],
+    "score": {
+     "precision": 1.0,
+     "recall": 1.0,
+     "f1": 1.0,
+     "exact": true
+    },
+    "seconds": 6.347,
+    "llm_calls": 2,
+    "tokens": 5774,
+    "attempts": 0
+   },
+   {
+    "id": "w06",
+    "status": "answered",
+    "answered": true,
+    "plan": {
+     "tool": "bases_of_method",
+     "method": "S3MA",
+     "other_method": null,
+     "dataset": null,
+     "metric": "R@1",
+     "direction": "text-to-video"
+    },
+    "tool_ok": true,
+    "args_ok": true,
+    "audit": {
+     "hanja": false,
+     "garbled": false,
+     "unknown_id": false,
+     "uncited": false,
+     "unsupported": false,
+     "number_outside": false,
+     "flagged": false
+    },
+    "cited": [
+     "clip",
+     "discretecodebook"
+    ],
+    "score": {
+     "precision": 1.0,
+     "recall": 1.0,
+     "f1": 1.0,
+     "exact": true
+    },
+    "seconds": 5.502,
+    "llm_calls": 3,
+    "tokens": 6180,
+    "attempts": 0
+   },
+   {
+    "id": "w07",
+    "status": "answered",
+    "answered": true,
+    "plan": {
+     "tool": "methods_built_on_method",
+     "method": "CLIP2Video",
+     "other_method": null,
+     "dataset": null,
+     "metric": "R@1",
+     "direction": "text-to-video"
+    },
+    "tool_ok": true,
+    "args_ok": true,
+    "audit": {
+     "hanja": false,
+     "garbled": false,
+     "unknown_id": false,
+     "uncited": false,
+     "unsupported": false,
+     "number_outside": false,
+     "flagged": false
+    },
+    "cited": [],
+    "score": {
+     "precision": 1.0,
+     "recall": 1.0,
+     "f1": 1.0,
+     "exact": true
+    },
+    "seconds": 4.23,
+    "llm_calls": 2,
+    "tokens": 2368,
+    "attempts": 0
+   },
+   {
+    "id": "w08",
+    "status": "answered",
+    "answered": true,
+    "plan": {
+     "tool": "methods_built_on_method",
+     "method": "CLIP4Clip",
+     "other_method": null,
+     "dataset": null,
+     "metric": "R@1",
+     "direction": "text-to-video"
+    },
+    "tool_ok": true,
+    "args_ok": true,
+    "audit": {
+     "hanja": false,
+     "garbled": false,
+     "unknown_id": false,
+     "uncited": false,
+     "unsupported": false,
+     "number_outside": false,
+     "flagged": false
+    },
+    "cited": [
+     "centerclip220500823",
+     "clip2tv211105610",
+     "hierarchicalcrossmodalinteraction220403382",
+     "xclip220707285"
+    ],
+    "score": {
+     "precision": 1.0,
+     "recall": 1.0,
+     "f1": 1.0,
+     "exact": true
+    },
+    "seconds": 8.738,
+    "llm_calls": 2,
+    "tokens": 8200,
+    "attempts": 0
+   },
+   {
+    "id": "w09",
+    "status": "answered",
+    "answered": true,
+    "plan": {
+     "tool": "papers_using_method_as_baseline",
+     "method": "MDMMT-2",
+     "other_method": null,
+     "dataset": null,
+     "metric": "R@1",
+     "direction": "text-to-video"
+    },
+    "tool_ok": true,
+    "args_ok": true,
+    "audit": {
+     "hanja": false,
+     "garbled": false,
+     "unknown_id": false,
+     "uncited": false,
+     "unsupported": false,
+     "number_outside": false,
+     "flagged": false
+    },
+    "cited": [
+     "hierarchicalcrossmodalinteraction220403382"
+    ],
+    "score": {
+     "precision": 1.0,
+     "recall": 1.0,
+     "f1": 1.0,
+     "exact": true
+    },
+    "seconds": 4.962,
+    "llm_calls": 2,
+    "tokens": 4282,
+    "attempts": 0
+   },
+   {
+    "id": "w10",
+    "status": "answered",
+    "answered": true,
+    "plan": {
+     "tool": "papers_using_method_as_baseline",
+     "method": "CLIP-ViP",
+     "other_method": null,
+     "dataset": null,
+     "metric": "R@1",
+     "direction": "text-to-video"
+    },
+    "tool_ok": true,
+    "args_ok": true,
+    "audit": {
+     "hanja": false,
+     "garbled": false,
+     "unknown_id": false,
+     "uncited": false,
+     "unsupported": false,
+     "number_outside": false,
+     "flagged": false
+    },
+    "cited": [
+     "vindlu221205051"
+    ],
+    "score": {
+     "precision": 1.0,
+     "recall": 1.0,
+     "f1": 1.0,
+     "exact": true
+    },
+    "seconds": 8.473,
+    "llm_calls": 2,
+    "tokens": 5731,
+    "attempts": 0
+   },
+   {
+    "id": "w11",
+    "status": "answered",
+    "answered": true,
+    "plan": {
+     "tool": "results",
+     "method": "Hierarchical Cross-Modal Interaction",
+     "other_method": null,
+     "dataset": null,
+     "metric": "R@1",
+     "direction": "text-to-video"
+    },
+    "tool_ok": false,
+    "args_ok": false,
+    "audit": {
+     "hanja": false,
+     "garbled": false,
+     "unknown_id": false,
+     "uncited": false,
+     "unsupported": false,
+     "number_outside": false,
+     "flagged": false
+    },
+    "cited": [],
+    "score": {
+     "precision": 0.0,
+     "recall": 0.0,
+     "f1": 0.0,
+     "exact": false
+    },
+    "seconds": 7.023,
+    "llm_calls": 3,
+    "tokens": 6885,
+    "attempts": 0
+   },
+   {
+    "id": "w12",
+    "status": "answered",
+    "answered": true,
+    "plan": {
+     "tool": "results",
+     "method": "VLAB",
+     "other_method": null,
+     "dataset": null,
+     "metric": "R@1",
+     "direction": "text-to-video"
+    },
+    "tool_ok": false,
+    "args_ok": false,
+    "audit": {
+     "hanja": false,
+     "garbled": false,
+     "unknown_id": false,
+     "uncited": false,
+     "unsupported": false,
+     "number_outside": false,
+     "flagged": false
+    },
+    "cited": [
+     "vlab230513167"
+    ],
+    "score": {
+     "precision": 0.0,
+     "recall": 0.0,
+     "f1": 0.0,
+     "exact": false
+    },
+    "seconds": 4.061,
+    "llm_calls": 3,
+    "tokens": 5007,
+    "attempts": 0
+   },
+   {
+    "id": "w13",
+    "status": "answered",
+    "answered": true,
+    "plan": {
+     "tool": "higher_than",
+     "method": "CLIP2Video",
+     "other_method": null,
+     "dataset": "MSVD",
+     "metric": "R@1",
+     "direction": "text-to-video"
+    },
+    "tool_ok": true,
+    "args_ok": true,
+    "audit": {
+     "hanja": false,
+     "garbled": false,
+     "unknown_id": false,
+     "uncited": false,
+     "unsupported": false,
+     "number_outside": false,
+     "flagged": false
+    },
+    "cited": [
+     "camoe210904290",
+     "cap4video230100184",
+     "centerclip220500823",
+     "disentangledrepresentation220307111",
+     "hierarchicalcrossmodalinteraction220403382",
+     "mdmmt2220307086",
+     "prototypebasedaleatoricuncertaintyquantification230917093",
+     "querybanknormalisation211212777",
+     "s3ma230209473",
+     "ucofia230910091",
+     "vlab230513167",
+     "xclip220707285",
+     "xpool220315086"
+    ],
+    "score": {
+     "precision": 1.0,
+     "recall": 1.0,
+     "f1": 1.0,
+     "exact": true
+    },
+    "seconds": 14.745,
+    "llm_calls": 2,
+    "tokens": 7875,
+    "attempts": 0
+   },
+   {
+    "id": "w14",
+    "status": "answered",
+    "answered": true,
+    "plan": {
+     "tool": "higher_than",
+     "method": "CenterCLIP",
+     "other_method": null,
+     "dataset": "DiDeMo",
+     "metric": "R@5",
+     "direction": "text-to-video"
+    },
+    "tool_ok": true,
+    "args_ok": true,
+    "audit": {
+     "hanja": false,
+     "garbled": false,
+     "unknown_id": false,
+     "uncited": false,
+     "unsupported": false,
+     "number_outside": false,
+     "flagged": false
+    },
+    "cited": [],
+    "score": {
+     "precision": 1.0,
+     "recall": 1.0,
+     "f1": 1.0,
+     "exact": true
+    },
+    "seconds": 3.765,
+    "llm_calls": 2,
+    "tokens": 3331,
+    "attempts": 0
+   },
+   {
+    "id": "w15",
+    "status": "answered",
+    "answered": true,
+    "plan": {
+     "tool": "higher_than",
+     "method": "UCoFiA",
+     "other_method": null,
+     "dataset": "DiDeMo",
+     "metric": "R@1",
+     "direction": "text-to-video"
+    },
+    "tool_ok": true,
+    "args_ok": false,
+    "audit": {
+     "hanja": false,
+     "garbled": false,
+     "unknown_id": false,
+     "uncited": false,
+     "unsupported": false,
+     "number_outside": false,
+     "flagged": false
+    },
+    "cited": [
+     "cap4video230100184",
+     "clipvip220906430",
+     "diffusionret230309867",
+     "disentangledrepresentation220307111",
+     "dualmodalattentionenhancedtextvideoretrievalwithtripletpartialmargincontrastivelearning230911082",
+     "hierarchicalbanzhafinteraction230314369",
+     "hierarchicalcrossmodalinteraction220403382",
+     "prototypebasedaleatoricuncertaintyquantification230917093",
+     "vindlu221205051",
+     "vlab230513167",
+     "xclip220707285"
+    ],
+    "score": {
+     "precision": 0.45454545454545453,
+     "recall": 0.8333333333333334,
+     "f1": 0.5882352941176471,
+     "exact": false
+    },
+    "seconds": 17.328,
+    "llm_calls": 2,
+    "tokens": 9053,
+    "attempts": 0
+   },
+   {
+    "id": "w16",
+    "status": "answered",
+    "answered": true,
+    "plan": {
+     "tool": "best",
+     "method": null,
+     "other_method": null,
+     "dataset": "MSRVTT",
+     "metric": "R@1",
+     "direction": "text-to-video"
+    },
+    "tool_ok": true,
+    "args_ok": false,
+    "audit": {
+     "hanja": false,
+     "garbled": false,
+     "unknown_id": false,
+     "uncited": false,
+     "unsupported": false,
+     "number_outside": false,
+     "flagged": false
+    },
+    "cited": [
+     "clipvip220906430"
+    ],
+    "score": {
+     "precision": 0.0,
+     "recall": 0.0,
+     "f1": 0.0,
+     "exact": false
+    },
+    "seconds": 8.667,
+    "llm_calls": 2,
+    "tokens": 11631,
+    "attempts": 0
+   },
+   {
+    "id": "w17",
+    "status": "answered",
+    "answered": true,
+    "plan": {
+     "tool": "best",
+     "method": null,
+     "other_method": null,
+     "dataset": "VATEX",
+     "metric": "R@10",
+     "direction": "text-to-video"
+    },
+    "tool_ok": true,
+    "args_ok": true,
+    "audit": {
+     "hanja": false,
+     "garbled": false,
+     "unknown_id": false,
+     "uncited": false,
+     "unsupported": false,
+     "number_outside": false,
+     "flagged": false
+    },
+    "cited": [
+     "cap4video230100184"
+    ],
+    "score": {
+     "precision": 1.0,
+     "recall": 1.0,
+     "f1": 1.0,
+     "exact": true
+    },
+    "seconds": 7.857,
+    "llm_calls": 2,
+    "tokens": 10212,
+    "attempts": 0
+   },
+   {
+    "id": "w18",
+    "status": "answered",
+    "answered": true,
+    "plan": {
+     "tool": "best",
+     "method": null,
+     "other_method": null,
+     "dataset": "MSCOCO",
+     "metric": "R@5",
+     "direction": "text-to-video"
+    },
+    "tool_ok": true,
+    "args_ok": true,
+    "audit": {
+     "hanja": false,
+     "garbled": false,
+     "unknown_id": false,
+     "uncited": false,
+     "unsupported": false,
+     "number_outside": false,
+     "flagged": false
+    },
+    "cited": [
+     "contrastivecaptioners220501917",
+     "cots220407441",
+     "prototypebasedaleatoricuncertaintyquantification230917093"
+    ],
+    "score": {
+     "precision": 0.3333333333333333,
+     "recall": 1.0,
+     "f1": 0.5,
+     "exact": false
+    },
+    "seconds": 10.464,
+    "llm_calls": 2,
+    "tokens": 10696,
+    "attempts": 0
+   },
+   {
+    "id": "w19",
+    "status": "answered",
+    "answered": true,
+    "plan": {
+     "tool": "best",
+     "method": null,
+     "other_method": null,
+     "dataset": "LSMDC",
+     "metric": "R@5",
+     "direction": "text-to-video"
+    },
+    "tool_ok": true,
+    "args_ok": false,
+    "audit": {
+     "hanja": false,
+     "garbled": false,
+     "unknown_id": false,
+     "uncited": false,
+     "unsupported": false,
+     "number_outside": false,
+     "flagged": false
+    },
+    "cited": [
+     "camoe210904290",
+     "centerclip220500823",
+     "clipvip220906430",
+     "disentangledrepresentation220307111",
+     "hierarchicalcrossmodalinteraction220403382",
+     "mdmmt2220307086",
+     "multiplechoicequestions220104850",
+     "xclip220707285"
+    ],
+    "score": {
+     "precision": 0.0,
+     "recall": 0.0,
+     "f1": 0.0,
+     "exact": false
+    },
+    "seconds": 11.863,
+    "llm_calls": 2,
+    "tokens": 11476,
+    "attempts": 0
+   },
+   {
+    "id": "w20",
+    "status": "answered",
+    "answered": true,
+    "plan": {
+     "tool": "higher_than",
+     "method": "CLIP4Clip",
+     "other_method": "X-CLIP",
+     "dataset": "MSRVTT",
+     "metric": "R@1",
+     "direction": "text-to-video"
+    },
+    "tool_ok": false,
+    "args_ok": false,
+    "audit": {
+     "hanja": false,
+     "garbled": false,
+     "unknown_id": false,
+     "uncited": false,
+     "unsupported": false,
+     "number_outside": false,
+     "flagged": false
+    },
+    "cited": [
+     "clip4clip210408860",
+     "xclip220707285"
+    ],
+    "score": {
+     "precision": 0.5,
+     "recall": 1.0,
+     "f1": 0.6666666666666666,
+     "exact": false
+    },
+    "seconds": 13.17,
+    "llm_calls": 2,
+    "tokens": 10110,
+    "attempts": 0
+   },
+   {
+    "id": "w21",
+    "status": "answered",
+    "answered": true,
+    "plan": {
+     "tool": "results",
+     "method": "CenterCLIP",
+     "other_method": "DiffusionRet",
+     "dataset": "DiDeMo",
+     "metric": "R@1",
+     "direction": "text-to-video"
+    },
+    "tool_ok": true,
+    "args_ok": true,
+    "audit": {
+     "hanja": false,
+     "garbled": false,
+     "unknown_id": true,
+     "uncited": false,
+     "unsupported": false,
+     "number_outside": false,
+     "flagged": true
+    },
+    "cited": [
+     "diffusionret230309867"
+    ],
+    "score": {
+     "precision": 1.0,
+     "recall": 1.0,
+     "f1": 1.0,
+     "exact": true
+    },
+    "seconds": 7.43,
+    "llm_calls": 2,
+    "tokens": 7019,
+    "attempts": 0
+   },
+   {
+    "id": "w22",
+    "status": "answered",
+    "answered": true,
+    "plan": {
+     "tool": "higher_than",
+     "method": "MDMMT-2",
+     "other_method": "CAMoE",
+     "dataset": "LSMDC",
+     "metric": "R@5",
+     "direction": "text-to-video"
+    },
+    "tool_ok": false,
+    "args_ok": false,
+    "audit": {
+     "hanja": false,
+     "garbled": false,
+     "unknown_id": false,
+     "uncited": false,
+     "unsupported": false,
+     "number_outside": false,
+     "flagged": false
+    },
+    "cited": [
+     "camoe210904290",
+     "mdmmt2220307086"
+    ],
+    "score": {
+     "precision": 0.5,
+     "recall": 1.0,
+     "f1": 0.6666666666666666,
+     "exact": false
+    },
+    "seconds": 7.145,
+    "llm_calls": 2,
+    "tokens": 6975,
+    "attempts": 0
+   },
+   {
+    "id": "w23",
+    "status": "answered",
+    "answered": true,
+    "plan": {
+     "tool": "results",
+     "method": "UCoFiA",
+     "other_method": "Cap4Video",
+     "dataset": "MSRVTT",
+     "metric": "R@10",
+     "direction": "text-to-video"
+    },
+    "tool_ok": true,
+    "args_ok": true,
+    "audit": {
+     "hanja": false,
+     "garbled": false,
+     "unknown_id": false,
+     "uncited": false,
+     "unsupported": false,
+     "number_outside": false,
+     "flagged": false
+    },
+    "cited": [
+     "cap4video230100184"
+    ],
+    "score": {
+     "precision": 1.0,
+     "recall": 1.0,
+     "f1": 1.0,
+     "exact": true
+    },
+    "seconds": 7.659,
+    "llm_calls": 2,
+    "tokens": 5663,
+    "attempts": 0
+   },
+   {
+    "id": "w24",
+    "status": "answered",
+    "answered": true,
+    "plan": {
+     "tool": "higher_than",
+     "method": "X-Pool",
+     "other_method": "CLIP2Video",
+     "dataset": "MSVD",
+     "metric": "R@1",
+     "direction": "text-to-video"
+    },
+    "tool_ok": false,
+    "args_ok": false,
+    "audit": {
+     "hanja": false,
+     "garbled": false,
+     "unknown_id": false,
+     "uncited": false,
+     "unsupported": false,
+     "number_outside": false,
+     "flagged": false
+    },
+    "cited": [
+     "clip2video210611097",
+     "xpool220315086"
+    ],
+    "score": {
+     "precision": 0.5,
+     "recall": 1.0,
+     "f1": 0.6666666666666666,
+     "exact": false
+    },
+    "seconds": 5.756,
+    "llm_calls": 2,
+    "tokens": 4580,
+    "attempts": 0
+   },
+   {
+    "id": "w25",
+    "status": "answered",
+    "answered": true,
+    "plan": {
+     "tool": "results",
+     "method": "CenterCLIP",
+     "other_method": null,
+     "dataset": "MSVD",
+     "metric": "R@1",
+     "direction": "text-to-video"
+    },
+    "tool_ok": true,
+    "args_ok": true,
+    "audit": {
+     "hanja": false,
+     "garbled": false,
+     "unknown_id": false,
+     "uncited": false,
+     "unsupported": false,
+     "number_outside": false,
+     "flagged": false
+    },
+    "cited": [
+     "centerclip220500823"
+    ],
+    "score": {
+     "precision": 1.0,
+     "recall": 1.0,
+     "f1": 1.0,
+     "exact": true
+    },
+    "seconds": 7.227,
+    "llm_calls": 2,
+    "tokens": 4088,
+    "attempts": 0
+   },
+   {
+    "id": "w26",
+    "status": "answered",
+    "answered": true,
+    "plan": {
+     "tool": "results",
+     "method": "DiffusionRet",
+     "other_method": null,
+     "dataset": "MSRVTT",
+     "metric": "R@5",
+     "direction": "text-to-video"
+    },
+    "tool_ok": true,
+    "args_ok": true,
+    "audit": {
+     "hanja": false,
+     "garbled": false,
+     "unknown_id": false,
+     "uncited": false,
+     "unsupported": false,
+     "number_outside": false,
+     "flagged": false
+    },
+    "cited": [
+     "diffusionret230309867"
+    ],
+    "score": {
+     "precision": 1.0,
+     "recall": 1.0,
+     "f1": 1.0,
+     "exact": true
+    },
+    "seconds": 5.169,
+    "llm_calls": 2,
+    "tokens": 4545,
+    "attempts": 0
+   },
+   {
+    "id": "w27",
+    "status": "answered",
+    "answered": true,
+    "plan": {
+     "tool": "results",
+     "method": "CLIP-ViP",
+     "other_method": null,
+     "dataset": "DiDeMo",
+     "metric": "R@1",
+     "direction": "text-to-video"
+    },
+    "tool_ok": true,
+    "args_ok": true,
+    "audit": {
+     "hanja": false,
+     "garbled": false,
+     "unknown_id": false,
+     "uncited": false,
+     "unsupported": false,
+     "number_outside": false,
+     "flagged": false
+    },
+    "cited": [
+     "clipvip220906430"
+    ],
+    "score": {
+     "precision": 1.0,
+     "recall": 1.0,
+     "f1": 1.0,
+     "exact": true
+    },
+    "seconds": 4.783,
+    "llm_calls": 3,
+    "tokens": 6303,
+    "attempts": 0
+   },
+   {
+    "id": "w28",
+    "status": "answered",
+    "answered": true,
+    "plan": {
+     "tool": "results",
+     "method": "X-CLIP",
+     "other_method": null,
+     "dataset": "ActivityNet",
+     "metric": "R@10",
+     "direction": "text-to-video"
+    },
+    "tool_ok": true,
+    "args_ok": true,
+    "audit": {
+     "hanja": false,
+     "garbled": false,
+     "unknown_id": false,
+     "uncited": false,
+     "unsupported": false,
+     "number_outside": false,
+     "flagged": false
+    },
+    "cited": [],
+    "score": {
+     "precision": 0.0,
+     "recall": 0.0,
+     "f1": 0.0,
+     "exact": false
+    },
+    "seconds": 5.444,
+    "llm_calls": 3,
+    "tokens": 10460,
+    "attempts": 0
+   },
+   {
+    "id": "w29",
+    "status": "answered",
+    "answered": true,
+    "plan": {
+     "tool": "describe",
+     "method": "Frozen in Time",
+     "other_method": null,
+     "dataset": null,
+     "metric": "R@1",
+     "direction": "text-to-video"
+    },
+    "tool_ok": true,
+    "args_ok": true,
+    "audit": {
+     "hanja": false,
+     "garbled": false,
+     "unknown_id": false,
+     "uncited": false,
+     "unsupported": false,
+     "number_outside": false,
+     "flagged": false
+    },
+    "cited": [],
+    "score": null,
+    "seconds": 6.815,
+    "llm_calls": 2,
+    "tokens": 2920,
+    "attempts": 0
+   },
+   {
+    "id": "w30",
+    "status": "error",
+    "answered": false,
+    "tool_ok": false,
+    "args_ok": false,
+    "audit": null,
+    "cited": [],
+    "score": null,
+    "seconds": 44.971,
+    "llm_calls": 1,
+    "tokens": 482,
+    "attempts": 0
+   },
+   {
+    "id": "w31",
+    "status": "answered",
+    "answered": true,
+    "plan": {
+     "tool": "describe",
+     "method": "Multiple Choice Questions",
+     "other_method": null,
+     "dataset": null,
+     "metric": "R@1",
+     "direction": "text-to-video"
+    },
+    "tool_ok": true,
+    "args_ok": true,
+    "audit": {
+     "hanja": false,
+     "garbled": false,
+     "unknown_id": false,
+     "uncited": false,
+     "unsupported": false,
+     "number_outside": false,
+     "flagged": false
+    },
+    "cited": [],
+    "score": null,
+    "seconds": 8.883,
+    "llm_calls": 2,
+    "tokens": 5321,
+    "attempts": 0
+   },
+   {
+    "id": "w32",
+    "status": "answered",
+    "answered": true,
+    "plan": {
+     "tool": "describe",
+     "method": "Contrastive Captioners",
+     "other_method": null,
+     "dataset": null,
+     "metric": "R@1",
+     "direction": "text-to-video"
+    },
+    "tool_ok": true,
+    "args_ok": true,
+    "audit": {
+     "hanja": false,
+     "garbled": false,
+     "unknown_id": false,
+     "uncited": false,
+     "unsupported": false,
+     "number_outside": false,
+     "flagged": false
+    },
+    "cited": [],
+    "score": null,
+    "seconds": 5.911,
+    "llm_calls": 2,
+    "tokens": 2730,
+    "attempts": 0
+   },
+   {
+    "id": "w33",
+    "status": "answered",
+    "answered": true,
+    "plan": {
+     "tool": "describe",
+     "method": "Spatial-Temporal Auxiliary Network",
+     "other_method": null,
+     "dataset": null,
+     "metric": "R@1",
+     "direction": "text-to-video"
+    },
+    "tool_ok": true,
+    "args_ok": true,
+    "audit": {
+     "hanja": false,
+     "garbled": false,
+     "unknown_id": false,
+     "uncited": false,
+     "unsupported": false,
+     "number_outside": false,
+     "flagged": false
+    },
+    "cited": [],
+    "score": null,
+    "seconds": 19.038,
+    "llm_calls": 3,
+    "tokens": 6624,
+    "attempts": 0
+   },
+   {
+    "id": "w34",
+    "status": "answered",
+    "answered": true,
+    "plan": {
+     "tool": "describe",
+     "method": "Prototype-based Aleatoric Uncertainty Quantification",
+     "other_method": null,
+     "dataset": null,
+     "metric": "R@1",
+     "direction": "text-to-video"
+    },
+    "tool_ok": true,
+    "args_ok": true,
+    "audit": {
+     "hanja": false,
+     "garbled": false,
+     "unknown_id": false,
+     "uncited": false,
+     "unsupported": false,
+     "number_outside": false,
+     "flagged": false
+    },
+    "cited": [],
+    "score": null,
+    "seconds": 10.422,
+    "llm_calls": 2,
+    "tokens": 4849,
+    "attempts": 0
+   },
+   {
+    "id": "w35",
+    "status": "answered",
+    "answered": true,
+    "plan": {
+     "tool": "describe",
+     "method": "MDMMT",
+     "other_method": null,
+     "dataset": null,
+     "metric": "R@1",
+     "direction": "text-to-video"
+    },
+    "tool_ok": true,
+    "args_ok": true,
+    "audit": {
+     "hanja": false,
+     "garbled": false,
+     "unknown_id": false,
+     "uncited": false,
+     "unsupported": false,
+     "number_outside": false,
+     "flagged": false
+    },
+    "cited": [],
+    "score": null,
+    "seconds": 5.469,
+    "llm_calls": 2,
+    "tokens": 5629,
+    "attempts": 0
+   },
+   {
+    "id": "w36",
+    "status": "answered",
+    "answered": true,
+    "plan": {
+     "tool": "describe",
+     "method": "Hierarchical Cross-Modal Interaction",
+     "other_method": null,
+     "dataset": null,
+     "metric": "R@1",
+     "direction": "text-to-video"
+    },
+    "tool_ok": true,
+    "args_ok": true,
+    "audit": {
+     "hanja": false,
+     "garbled": false,
+     "unknown_id": false,
+     "uncited": false,
+     "unsupported": false,
+     "number_outside": false,
+     "flagged": false
+    },
+    "cited": [],
+    "score": null,
+    "seconds": 5.244,
+    "llm_calls": 2,
+    "tokens": 2061,
+    "attempts": 0
+   }
+  ],
+  "agent_old": [
+   {
+    "id": "w01",
+    "status": "answered",
+    "answered": true,
+    "plan": {
+     "tool": "bases_of_method",
+     "method": "CLIP-ViP",
+     "other_method": null,
+     "dataset": null,
+     "metric": "R@1",
+     "direction": "text-to-video"
+    },
+    "tool_ok": true,
+    "args_ok": true,
+    "audit": {
+     "hanja": false,
+     "garbled": false,
+     "unknown_id": false,
+     "uncited": false,
+     "unsupported": false,
+     "number_outside": false,
+     "flagged": false
+    },
+    "cited": [
+     "clip"
+    ],
+    "score": {
+     "precision": 1.0,
+     "recall": 1.0,
+     "f1": 1.0,
+     "exact": true
+    },
+    "seconds": 4.572,
+    "llm_calls": 2,
+    "tokens": 3125,
+    "attempts": 0,
+    "reclassified": false
+   },
+   {
+    "id": "w02",
+    "status": "answered",
+    "answered": true,
+    "plan": {
+     "tool": "bases_of_method",
+     "method": "Hierarchical Cross-Modal Interaction",
+     "other_method": null,
+     "dataset": null,
+     "metric": "R@1",
+     "direction": "text-to-video"
+    },
+    "tool_ok": true,
+    "args_ok": true,
+    "audit": {
+     "hanja": false,
+     "garbled": false,
+     "unknown_id": false,
+     "uncited": false,
+     "unsupported": false,
+     "number_outside": false,
+     "flagged": false
+    },
+    "cited": [
+     "clip",
+     "clip4clip210408860",
+     "disentangledrepresentation220307111"
+    ],
+    "score": {
+     "precision": 1.0,
+     "recall": 1.0,
+     "f1": 1.0,
+     "exact": true
+    },
+    "seconds": 3.54,
+    "llm_calls": 2,
+    "tokens": 2319,
+    "attempts": 0,
+    "reclassified": false
+   },
+   {
+    "id": "w03",
+    "status": "answered",
+    "answered": true,
+    "plan": {
+     "tool": "bases_of_method",
+     "method": "X-CLIP",
+     "other_method": null,
+     "dataset": null,
+     "metric": "R@1",
+     "direction": "text-to-video"
+    },
+    "tool_ok": true,
+    "args_ok": true,
+    "audit": {
+     "hanja": false,
+     "garbled": false,
+     "unknown_id": false,
+     "uncited": false,
+     "unsupported": false,
+     "number_outside": false,
+     "flagged": false
+    },
+    "cited": [
+     "clip",
+     "clip4clip210408860"
+    ],
+    "score": {
+     "precision": 1.0,
+     "recall": 1.0,
+     "f1": 1.0,
+     "exact": true
+    },
+    "seconds": 6.227,
+    "llm_calls": 3,
+    "tokens": 9809,
+    "attempts": 0,
+    "reclassified": false
+   },
+   {
+    "id": "w04",
+    "status": "answered",
+    "answered": true,
+    "plan": {
+     "tool": "bases_of_method",
+     "method": "Spatial-Temporal Auxiliary Network",
+     "other_method": null,
+     "dataset": null,
+     "metric": "R@1",
+     "direction": "text-to-video"
+    },
+    "tool_ok": true,
+    "args_ok": true,
+    "audit": {
+     "hanja": false,
+     "garbled": false,
+     "unknown_id": false,
+     "uncited": false,
+     "unsupported": false,
+     "number_outside": false,
+     "flagged": false
+    },
+    "cited": [
+     "clip"
+    ],
+    "score": {
+     "precision": 1.0,
+     "recall": 1.0,
+     "f1": 1.0,
+     "exact": true
+    },
+    "seconds": 6.644,
+    "llm_calls": 2,
+    "tokens": 3178,
+    "attempts": 0,
+    "reclassified": false
+   },
+   {
+    "id": "w05",
+    "status": "answered",
+    "answered": true,
+    "plan": {
+     "tool": "bases_of_method",
+     "method": "Expectation-Maximization Contrastive Learning",
+     "other_method": null,
+     "dataset": null,
+     "metric": "R@1",
+     "direction": "text-to-video"
+    },
+    "tool_ok": true,
+    "args_ok": true,
+    "audit": {
+     "hanja": false,
+     "garbled": false,
+     "unknown_id": false,
+     "uncited": false,
+     "unsupported": false,
+     "number_outside": false,
+     "flagged": false
+    },
+    "cited": [
+     "clip",
+     "expectationmaximizationemalgorithm",
+     "gaussianmixturemodel",
+     "vit"
+    ],
+    "score": {
+     "precision": 1.0,
+     "recall": 1.0,
+     "f1": 1.0,
+     "exact": true
+    },
+    "seconds": 5.946,
+    "llm_calls": 2,
+    "tokens": 5676,
+    "attempts": 0,
+    "reclassified": false
+   },
+   {
+    "id": "w06",
+    "status": "answered",
+    "answered": true,
+    "plan": {
+     "tool": "bases_of_method",
+     "method": "S3MA",
+     "other_method": null,
+     "dataset": null,
+     "metric": "R@1",
+     "direction": "text-to-video"
+    },
+    "tool_ok": true,
+    "args_ok": true,
+    "audit": {
+     "hanja": false,
+     "garbled": false,
+     "unknown_id": false,
+     "uncited": false,
+     "unsupported": false,
+     "number_outside": false,
+     "flagged": false
+    },
+    "cited": [
+     "clip",
+     "discretecodebook"
+    ],
+    "score": {
+     "precision": 1.0,
+     "recall": 1.0,
+     "f1": 1.0,
+     "exact": true
+    },
+    "seconds": 5.388,
+    "llm_calls": 3,
+    "tokens": 6097,
+    "attempts": 0,
+    "reclassified": false
+   },
+   {
+    "id": "w07",
+    "status": "answered",
+    "answered": true,
+    "plan": {
+     "tool": "bases_of_method",
+     "method": "CLIP2Video",
+     "other_method": null,
+     "dataset": null,
+     "metric": "R@1",
+     "direction": "text-to-video"
+    },
+    "tool_ok": false,
+    "args_ok": false,
+    "audit": {
+     "hanja": false,
+     "garbled": false,
+     "unknown_id": false,
+     "uncited": false,
+     "unsupported": false,
+     "number_outside": false,
+     "flagged": false
+    },
+    "cited": [
+     "clip210212443",
+     "contrastivelanguageimagepretraining"
+    ],
+    "score": {
+     "precision": 0.0,
+     "recall": 0.0,
+     "f1": 0.0,
+     "exact": false
+    },
+    "seconds": 4.763,
+    "llm_calls": 2,
+    "tokens": 2561,
+    "attempts": 0,
+    "reclassified": false
+   },
+   {
+    "id": "w08",
+    "status": "answered",
+    "answered": true,
+    "plan": {
+     "tool": "bases_of_method",
+     "method": "CLIP4Clip",
+     "other_method": null,
+     "dataset": null,
+     "metric": "R@1",
+     "direction": "text-to-video"
+    },
+    "tool_ok": false,
+    "args_ok": false,
+    "audit": {
+     "hanja": false,
+     "garbled": false,
+     "unknown_id": false,
+     "uncited": false,
+     "unsupported": false,
+     "number_outside": false,
+     "flagged": false
+    },
+    "cited": [
+     "clipcontrastivelanguageimagepretraining",
+     "vitb32"
+    ],
+    "score": {
+     "precision": 0.0,
+     "recall": 0.0,
+     "f1": 0.0,
+     "exact": false
+    },
+    "seconds": 5.45,
+    "llm_calls": 2,
+    "tokens": 5210,
+    "attempts": 0,
+    "reclassified": false
+   },
+   {
+    "id": "w09",
+    "status": "answered",
+    "answered": true,
+    "plan": {
+     "tool": "papers_using_method_as_baseline",
+     "method": "MDMMT-2",
+     "other_method": null,
+     "dataset": null,
+     "metric": "R@1",
+     "direction": "text-to-video"
+    },
+    "tool_ok": true,
+    "args_ok": true,
+    "audit": {
+     "hanja": false,
+     "garbled": false,
+     "unknown_id": false,
+     "uncited": false,
+     "unsupported": false,
+     "number_outside": false,
+     "flagged": false
+    },
+    "cited": [
+     "hierarchicalcrossmodalinteraction220403382"
+    ],
+    "score": {
+     "precision": 1.0,
+     "recall": 1.0,
+     "f1": 1.0,
+     "exact": true
+    },
+    "seconds": 4.903,
+    "llm_calls": 2,
+    "tokens": 4199,
+    "attempts": 0,
+    "reclassified": false
+   },
+   {
+    "id": "w10",
+    "status": "answered",
+    "answered": true,
+    "plan": {
+     "tool": "papers_using_method_as_baseline",
+     "method": "CLIP-ViP",
+     "other_method": null,
+     "dataset": null,
+     "metric": "R@1",
+     "direction": "text-to-video"
+    },
+    "tool_ok": true,
+    "args_ok": true,
+    "audit": {
+     "hanja": false,
+     "garbled": false,
+     "unknown_id": false,
+     "uncited": false,
+     "unsupported": false,
+     "number_outside": false,
+     "flagged": false
+    },
+    "cited": [
+     "vindlu221205051"
+    ],
+    "score": {
+     "precision": 1.0,
+     "recall": 1.0,
+     "f1": 1.0,
+     "exact": true
+    },
+    "seconds": 8.084,
+    "llm_calls": 2,
+    "tokens": 5633,
+    "attempts": 0,
+    "reclassified": false
+   },
+   {
+    "id": "w11",
+    "status": "answered",
+    "answered": true,
+    "plan": {
+     "tool": "baselines_of_method",
+     "method": "Hierarchical Cross-Modal Interaction",
+     "other_method": null,
+     "dataset": null,
+     "metric": "R@1",
+     "direction": "text-to-video"
+    },
+    "tool_ok": true,
+    "args_ok": true,
+    "audit": {
+     "hanja": false,
+     "garbled": false,
+     "unknown_id": false,
+     "uncited": false,
+     "unsupported": false,
+     "number_outside": false,
+     "flagged": false
+    },
+    "cited": [
+     "camoe210904290",
+     "ce",
+     "clip2tv211105610",
+     "clip2video210611097",
+     "clip4clip210408860",
+     "clipbert",
+     "disentangledrepresentation220307111",
+     "frozenintime210400650",
+     "hero",
+     "mdmmt210310699",
+     "mdmmt2220307086",
+     "ssb",
+     "univl"
+    ],
+    "score": {
+     "precision": 1.0,
+     "recall": 1.0,
+     "f1": 1.0,
+     "exact": true
+    },
+    "seconds": 7.49,
+    "llm_calls": 4,
+    "tokens": 6576,
+    "attempts": 0,
+    "reclassified": false
+   },
+   {
+    "id": "w12",
+    "status": "answered",
+    "answered": true,
+    "plan": {
+     "tool": "baselines_of_method",
+     "method": "VLAB",
+     "other_method": null,
+     "dataset": null,
+     "metric": "R@1",
+     "direction": "text-to-video"
+    },
+    "tool_ok": true,
+    "args_ok": true,
+    "audit": {
+     "hanja": false,
+     "garbled": false,
+     "unknown_id": false,
+     "uncited": false,
+     "unsupported": false,
+     "number_outside": false,
+     "flagged": false
+    },
+    "cited": [
+     "allinone",
+     "alpro",
+     "clip4caption",
+     "clover",
+     "flamingo",
+     "frozenbilm",
+     "git",
+     "git2",
+     "hitea",
+     "internvideo",
+     "lavender",
+     "mplug2",
+     "mvgpt",
+     "omnivl",
+     "singularity",
+     "swinbert",
+     "taco",
+     "ts2net",
+     "univl",
+     "videococa",
+     "vindlu221205051",
+     "violet",
+     "xclip220707285"
+    ],
+    "score": {
+     "precision": 1.0,
+     "recall": 1.0,
+     "f1": 1.0,
+     "exact": true
+    },
+    "seconds": 7.485,
+    "llm_calls": 2,
+    "tokens": 4297,
+    "attempts": 0,
+    "reclassified": false
+   },
+   {
+    "id": "w13",
+    "status": "answered",
+    "answered": true,
+    "plan": {
+     "tool": "higher_than",
+     "method": "CLIP2Video",
+     "other_method": null,
+     "dataset": "MSVD",
+     "metric": "R@1",
+     "direction": "text-to-video"
+    },
+    "tool_ok": true,
+    "args_ok": true,
+    "audit": {
+     "hanja": false,
+     "garbled": false,
+     "unknown_id": false,
+     "uncited": false,
+     "unsupported": false,
+     "number_outside": false,
+     "flagged": false
+    },
+    "cited": [
+     "camoe210904290",
+     "cap4video230100184",
+     "centerclip220500823",
+     "disentangledrepresentation220307111",
+     "hierarchicalcrossmodalinteraction220403382",
+     "mdmmt2220307086",
+     "prototypebasedaleatoricuncertaintyquantification230917093",
+     "querybanknormalisation211212777",
+     "s3ma230209473",
+     "ucofia230910091",
+     "vlab230513167",
+     "xclip220707285",
+     "xpool220315086"
+    ],
+    "score": {
+     "precision": 1.0,
+     "recall": 1.0,
+     "f1": 1.0,
+     "exact": true
+    },
+    "seconds": 14.759,
+    "llm_calls": 2,
+    "tokens": 7731,
+    "attempts": 0,
+    "reclassified": false
+   },
+   {
+    "id": "w14",
+    "status": "answered",
+    "answered": true,
+    "plan": {
+     "tool": "higher_than",
+     "method": "CenterCLIP",
+     "other_method": null,
+     "dataset": "DiDeMo",
+     "metric": "R@5",
+     "direction": "text-to-video"
+    },
+    "tool_ok": true,
+    "args_ok": true,
+    "audit": {
+     "hanja": false,
+     "garbled": false,
+     "unknown_id": false,
+     "uncited": false,
+     "unsupported": false,
+     "number_outside": false,
+     "flagged": false
+    },
+    "cited": [],
+    "score": {
+     "precision": 1.0,
+     "recall": 1.0,
+     "f1": 1.0,
+     "exact": true
+    },
+    "seconds": 3.744,
+    "llm_calls": 2,
+    "tokens": 3187,
+    "attempts": 0,
+    "reclassified": false
+   },
+   {
+    "id": "w15",
+    "status": "answered",
+    "answered": true,
+    "plan": {
+     "tool": "higher_than",
+     "method": "UCoFiA",
+     "other_method": null,
+     "dataset": "DiDeMo",
+     "metric": "R@1",
+     "direction": "video-to-text"
+    },
+    "tool_ok": true,
+    "args_ok": true,
+    "audit": {
+     "hanja": false,
+     "garbled": false,
+     "unknown_id": false,
+     "uncited": false,
+     "unsupported": false,
+     "number_outside": false,
+     "flagged": false
+    },
+    "cited": [
+     "disentangledrepresentation220307111",
+     "hierarchicalbanzhafinteraction230314369",
+     "hierarchicalcrossmodalinteraction220403382",
+     "prototypebasedaleatoricuncertaintyquantification230917093",
+     "spatialtemporalauxiliarynetwork230111116",
+     "xclip220707285"
+    ],
+    "score": {
+     "precision": 1.0,
+     "recall": 1.0,
+     "f1": 1.0,
+     "exact": true
+    },
+    "seconds": 29.689,
+    "llm_calls": 4,
+    "tokens": 16813,
+    "attempts": 1,
+    "reclassified": false
+   },
+   {
+    "id": "w16",
+    "status": "answered",
+    "answered": true,
+    "plan": {
+     "tool": "best",
+     "method": null,
+     "other_method": null,
+     "dataset": "MSRVTT",
+     "metric": "R@1",
+     "direction": "video-to-text"
+    },
+    "tool_ok": true,
+    "args_ok": true,
+    "audit": {
+     "hanja": false,
+     "garbled": false,
+     "unknown_id": false,
+     "uncited": false,
+     "unsupported": false,
+     "number_outside": false,
+     "flagged": false
+    },
+    "cited": [
+     "disentangledrepresentation220307111"
+    ],
+    "score": {
+     "precision": 1.0,
+     "recall": 1.0,
+     "f1": 1.0,
+     "exact": true
+    },
+    "seconds": 16.146,
+    "llm_calls": 4,
+    "tokens": 21285,
+    "attempts": 1,
+    "reclassified": false
+   },
+   {
+    "id": "w17",
+    "status": "answered",
+    "answered": true,
+    "plan": {
+     "tool": "best",
+     "method": null,
+     "other_method": null,
+     "dataset": "VATEX",
+     "metric": "R@10",
+     "direction": "text-to-video"
+    },
+    "tool_ok": true,
+    "args_ok": true,
+    "audit": {
+     "hanja": false,
+     "garbled": false,
+     "unknown_id": false,
+     "uncited": false,
+     "unsupported": false,
+     "number_outside": false,
+     "flagged": false
+    },
+    "cited": [
+     "cap4video230100184"
+    ],
+    "score": {
+     "precision": 1.0,
+     "recall": 1.0,
+     "f1": 1.0,
+     "exact": true
+    },
+    "seconds": 8.296,
+    "llm_calls": 2,
+    "tokens": 10083,
+    "attempts": 0,
+    "reclassified": false
+   },
+   {
+    "id": "w18",
+    "status": "answered",
+    "answered": true,
+    "plan": {
+     "tool": "best",
+     "method": null,
+     "other_method": null,
+     "dataset": "MSCOCO",
+     "metric": "R@5",
+     "direction": "text-to-video"
+    },
+    "tool_ok": true,
+    "args_ok": true,
+    "audit": {
+     "hanja": false,
+     "garbled": false,
+     "unknown_id": false,
+     "uncited": false,
+     "unsupported": false,
+     "number_outside": false,
+     "flagged": false
+    },
+    "cited": [
+     "contrastivecaptioners220501917",
+     "cots220407441",
+     "prototypebasedaleatoricuncertaintyquantification230917093"
+    ],
+    "score": {
+     "precision": 0.3333333333333333,
+     "recall": 1.0,
+     "f1": 0.5,
+     "exact": false
+    },
+    "seconds": 10.924,
+    "llm_calls": 2,
+    "tokens": 10552,
+    "attempts": 0,
+    "reclassified": false
+   },
+   {
+    "id": "w19",
+    "status": "answered",
+    "answered": true,
+    "plan": {
+     "tool": "best",
+     "method": null,
+     "other_method": null,
+     "dataset": "LSMDC",
+     "metric": "R@5",
+     "direction": "video-to-text"
+    },
+    "tool_ok": true,
+    "args_ok": true,
+    "audit": {
+     "hanja": false,
+     "garbled": false,
+     "unknown_id": false,
+     "uncited": false,
+     "unsupported": false,
+     "number_outside": false,
+     "flagged": false
+    },
+    "cited": [
+     "clip210212443",
+     "disentangledrepresentation220307111",
+     "expectationmaximizationcontrastivelearning221111427",
+     "hierarchicalcrossmodalinteraction220403382",
+     "spatialtemporalauxiliarynetwork230111116",
+     "xclip220707285",
+     "xpool220315086"
+    ],
+    "score": {
+     "precision": 0.14285714285714285,
+     "recall": 1.0,
+     "f1": 0.25,
+     "exact": false
+    },
+    "seconds": 26.148,
+    "llm_calls": 4,
+    "tokens": 22307,
+    "attempts": 1,
+    "reclassified": false
+   },
+   {
+    "id": "w20",
+    "status": "answered",
+    "answered": true,
+    "plan": {
+     "tool": "higher_than",
+     "method": "CLIP4Clip",
+     "other_method": "X-CLIP",
+     "dataset": "MSRVTT",
+     "metric": "R@1",
+     "direction": "text-to-video"
+    },
+    "tool_ok": false,
+    "args_ok": false,
+    "audit": {
+     "hanja": false,
+     "garbled": false,
+     "unknown_id": false,
+     "uncited": false,
+     "unsupported": false,
+     "number_outside": false,
+     "flagged": false
+    },
+    "cited": [
+     "clipvip220906430",
+     "xclip220707285"
+    ],
+    "score": {
+     "precision": 0.5,
+     "recall": 1.0,
+     "f1": 0.6666666666666666,
+     "exact": false
+    },
+    "seconds": 11.929,
+    "llm_calls": 2,
+    "tokens": 11791,
+    "attempts": 0,
+    "reclassified": false
+   },
+   {
+    "id": "w21",
+    "status": "partial",
+    "answered": true,
+    "plan": {
+     "tool": "results",
+     "method": "CenterCLIP",
+     "other_method": "DiffusionRet",
+     "dataset": "DiDeMo",
+     "metric": "R@1",
+     "direction": "text-to-video"
+    },
+    "tool_ok": true,
+    "args_ok": true,
+    "audit": {
+     "hanja": false,
+     "garbled": false,
+     "unknown_id": false,
+     "uncited": false,
+     "unsupported": false,
+     "number_outside": false,
+     "flagged": false
+    },
+    "cited": [
+     "diffusionret230309867"
+    ],
+    "score": {
+     "precision": 1.0,
+     "recall": 1.0,
+     "f1": 1.0,
+     "exact": true
+    },
+    "seconds": 13.192,
+    "llm_calls": 5,
+    "tokens": 20611,
+    "attempts": 2,
+    "reclassified": false
+   },
+   {
+    "id": "w22",
+    "status": "answered",
+    "answered": true,
+    "plan": {
+     "tool": "higher_than",
+     "method": "MDMMT-2",
+     "other_method": "CAMoE",
+     "dataset": "LSMDC",
+     "metric": "R@5",
+     "direction": "text-to-video"
+    },
+    "tool_ok": false,
+    "args_ok": false,
+    "audit": {
+     "hanja": false,
+     "garbled": false,
+     "unknown_id": false,
+     "uncited": false,
+     "unsupported": false,
+     "number_outside": false,
+     "flagged": false
+    },
+    "cited": [
+     "xclip220707285"
+    ],
+    "score": {
+     "precision": 0.0,
+     "recall": 0.0,
+     "f1": 0.0,
+     "exact": false
+    },
+    "seconds": 12.536,
+    "llm_calls": 4,
+    "tokens": 31526,
+    "attempts": 1,
+    "reclassified": false
+   },
+   {
+    "id": "w23",
+    "status": "answered",
+    "answered": true,
+    "plan": {
+     "tool": "results",
+     "method": "UCoFiA",
+     "other_method": "Cap4Video",
+     "dataset": "MSRVTT",
+     "metric": "R@10",
+     "direction": "text-to-video"
+    },
+    "tool_ok": true,
+    "args_ok": true,
+    "audit": {
+     "hanja": false,
+     "garbled": false,
+     "unknown_id": false,
+     "uncited": false,
+     "unsupported": false,
+     "number_outside": false,
+     "flagged": false
+    },
+    "cited": [
+     "cap4video230100184"
+    ],
+    "score": {
+     "precision": 1.0,
+     "recall": 1.0,
+     "f1": 1.0,
+     "exact": true
+    },
+    "seconds": 7.714,
+    "llm_calls": 2,
+    "tokens": 5519,
+    "attempts": 0,
+    "reclassified": false
+   },
+   {
+    "id": "w24",
+    "status": "answered",
+    "answered": true,
+    "plan": {
+     "tool": "higher_than",
+     "method": "CLIP2Video",
+     "other_method": "X-Pool",
+     "dataset": "MSVD",
+     "metric": "R@1",
+     "direction": "text-to-video"
+    },
+    "tool_ok": false,
+    "args_ok": false,
+    "audit": {
+     "hanja": false,
+     "garbled": false,
+     "unknown_id": false,
+     "uncited": false,
+     "unsupported": false,
+     "number_outside": false,
+     "flagged": false
+    },
+    "cited": [
+     "xpool220315086"
+    ],
+    "score": {
+     "precision": 1.0,
+     "recall": 1.0,
+     "f1": 1.0,
+     "exact": true
+    },
+    "seconds": 7.423,
+    "llm_calls": 2,
+    "tokens": 7386,
+    "attempts": 0,
+    "reclassified": false
+   },
+   {
+    "id": "w25",
+    "status": "answered",
+    "answered": true,
+    "plan": {
+     "tool": "results",
+     "method": "CenterCLIP",
+     "other_method": null,
+     "dataset": "MSVD",
+     "metric": "R@1",
+     "direction": "text-to-video"
+    },
+    "tool_ok": true,
+    "args_ok": true,
+    "audit": {
+     "hanja": false,
+     "garbled": false,
+     "unknown_id": false,
+     "uncited": false,
+     "unsupported": false,
+     "number_outside": false,
+     "flagged": false
+    },
+    "cited": [
+     "centerclip220500823"
+    ],
+    "score": {
+     "precision": 1.0,
+     "recall": 1.0,
+     "f1": 1.0,
+     "exact": true
+    },
+    "seconds": 7.082,
+    "llm_calls": 2,
+    "tokens": 3944,
+    "attempts": 0,
+    "reclassified": false
+   },
+   {
+    "id": "w26",
+    "status": "answered",
+    "answered": true,
+    "plan": {
+     "tool": "results",
+     "method": "DiffusionRet",
+     "other_method": null,
+     "dataset": "MSRVTT",
+     "metric": "R@5",
+     "direction": "text-to-video"
+    },
+    "tool_ok": true,
+    "args_ok": true,
+    "audit": {
+     "hanja": false,
+     "garbled": false,
+     "unknown_id": false,
+     "uncited": false,
+     "unsupported": false,
+     "number_outside": false,
+     "flagged": false
+    },
+    "cited": [
+     "diffusionret230309867"
+    ],
+    "score": {
+     "precision": 1.0,
+     "recall": 1.0,
+     "f1": 1.0,
+     "exact": true
+    },
+    "seconds": 5.034,
+    "llm_calls": 2,
+    "tokens": 4401,
+    "attempts": 0,
+    "reclassified": false
+   },
+   {
+    "id": "w27",
+    "status": "answered",
+    "answered": true,
+    "plan": {
+     "tool": "results",
+     "method": "CLIP-ViP",
+     "other_method": null,
+     "dataset": "DiDeMo",
+     "metric": "R@1",
+     "direction": "text-to-video"
+    },
+    "tool_ok": true,
+    "args_ok": true,
+    "audit": {
+     "hanja": false,
+     "garbled": false,
+     "unknown_id": false,
+     "uncited": false,
+     "unsupported": false,
+     "number_outside": false,
+     "flagged": false
+    },
+    "cited": [
+     "clipvip220906430"
+    ],
+    "score": {
+     "precision": 1.0,
+     "recall": 1.0,
+     "f1": 1.0,
+     "exact": true
+    },
+    "seconds": 4.469,
+    "llm_calls": 3,
+    "tokens": 6159,
+    "attempts": 0,
+    "reclassified": false
+   },
+   {
+    "id": "w28",
+    "status": "answered",
+    "answered": true,
+    "plan": {
+     "tool": "results",
+     "method": "X-CLIP",
+     "other_method": null,
+     "dataset": "ActivityNet",
+     "metric": "R@10",
+     "direction": "text-to-video"
+    },
+    "tool_ok": true,
+    "args_ok": true,
+    "audit": {
+     "hanja": false,
+     "garbled": false,
+     "unknown_id": false,
+     "uncited": false,
+     "unsupported": false,
+     "number_outside": false,
+     "flagged": false
+    },
+    "cited": [],
+    "score": {
+     "precision": 0.0,
+     "recall": 0.0,
+     "f1": 0.0,
+     "exact": false
+    },
+    "seconds": 5.182,
+    "llm_calls": 3,
+    "tokens": 10316,
+    "attempts": 0,
+    "reclassified": false
+   },
+   {
+    "id": "w29",
+    "status": "answered",
+    "answered": true,
+    "plan": {
+     "tool": "describe",
+     "method": "Frozen in Time",
+     "other_method": null,
+     "dataset": null,
+     "metric": "R@1",
+     "direction": "text-to-video"
+    },
+    "tool_ok": true,
+    "args_ok": true,
+    "audit": {
+     "hanja": false,
+     "garbled": false,
+     "unknown_id": false,
+     "uncited": false,
+     "unsupported": false,
+     "number_outside": false,
+     "flagged": false
+    },
+    "cited": [],
+    "score": null,
+    "seconds": 7.514,
+    "llm_calls": 3,
+    "tokens": 3149,
+    "attempts": 0,
+    "reclassified": false
+   },
+   {
+    "id": "w30",
+    "status": "answered",
+    "answered": true,
+    "plan": {
+     "tool": "describe",
+     "method": "CLIP2Video",
+     "other_method": null,
+     "dataset": null,
+     "metric": "R@1",
+     "direction": "text-to-video"
+    },
+    "tool_ok": true,
+    "args_ok": true,
+    "audit": {
+     "hanja": false,
+     "garbled": false,
+     "unknown_id": false,
+     "uncited": false,
+     "unsupported": false,
+     "number_outside": false,
+     "flagged": false
+    },
+    "cited": [],
+    "score": null,
+    "seconds": 47.445,
+    "llm_calls": 2,
+    "tokens": 2226,
+    "attempts": 1,
+    "reclassified": false
+   },
+   {
+    "id": "w31",
+    "status": "answered",
+    "answered": true,
+    "plan": {
+     "tool": "describe",
+     "method": "Multiple Choice Questions",
+     "other_method": null,
+     "dataset": null,
+     "metric": "R@1",
+     "direction": "text-to-video"
+    },
+    "tool_ok": true,
+    "args_ok": true,
+    "audit": {
+     "hanja": false,
+     "garbled": false,
+     "unknown_id": false,
+     "uncited": false,
+     "unsupported": false,
+     "number_outside": false,
+     "flagged": false
+    },
+    "cited": [],
+    "score": null,
+    "seconds": 9.2,
+    "llm_calls": 3,
+    "tokens": 5527,
+    "attempts": 0,
+    "reclassified": false
+   },
+   {
+    "id": "w32",
+    "status": "answered",
+    "answered": true,
+    "plan": {
+     "tool": "describe",
+     "method": "Contrastive Captioners",
+     "other_method": null,
+     "dataset": null,
+     "metric": "R@1",
+     "direction": "text-to-video"
+    },
+    "tool_ok": true,
+    "args_ok": true,
+    "audit": {
+     "hanja": false,
+     "garbled": false,
+     "unknown_id": false,
+     "uncited": false,
+     "unsupported": false,
+     "number_outside": false,
+     "flagged": false
+    },
+    "cited": [],
+    "score": null,
+    "seconds": 5.944,
+    "llm_calls": 2,
+    "tokens": 2539,
+    "attempts": 0,
+    "reclassified": false
+   },
+   {
+    "id": "w33",
+    "status": "answered",
+    "answered": true,
+    "plan": {
+     "tool": "describe",
+     "method": "Spatial-Temporal Auxiliary Network",
+     "other_method": null,
+     "dataset": null,
+     "metric": "R@1",
+     "direction": "text-to-video"
+    },
+    "tool_ok": true,
+    "args_ok": true,
+    "audit": {
+     "hanja": false,
+     "garbled": false,
+     "unknown_id": false,
+     "uncited": false,
+     "unsupported": false,
+     "number_outside": false,
+     "flagged": false
+    },
+    "cited": [],
+    "score": null,
+    "seconds": 18.943,
+    "llm_calls": 4,
+    "tokens": 6845,
+    "attempts": 0,
+    "reclassified": false
+   },
+   {
+    "id": "w34",
+    "status": "answered",
+    "answered": true,
+    "plan": {
+     "tool": "describe",
+     "method": "Prototype-based Aleatoric Uncertainty Quantification",
+     "other_method": null,
+     "dataset": null,
+     "metric": "R@1",
+     "direction": "text-to-video"
+    },
+    "tool_ok": true,
+    "args_ok": true,
+    "audit": {
+     "hanja": false,
+     "garbled": false,
+     "unknown_id": false,
+     "uncited": false,
+     "unsupported": false,
+     "number_outside": false,
+     "flagged": false
+    },
+    "cited": [],
+    "score": null,
+    "seconds": 10.819,
+    "llm_calls": 3,
+    "tokens": 5081,
+    "attempts": 0,
+    "reclassified": false
+   },
+   {
+    "id": "w35",
+    "status": "answered",
+    "answered": true,
+    "plan": {
+     "tool": "describe",
+     "method": "MDMMT",
+     "other_method": null,
+     "dataset": null,
+     "metric": "R@1",
+     "direction": "text-to-video"
+    },
+    "tool_ok": true,
+    "args_ok": true,
+    "audit": {
+     "hanja": false,
+     "garbled": false,
+     "unknown_id": false,
+     "uncited": false,
+     "unsupported": false,
+     "number_outside": false,
+     "flagged": false
+    },
+    "cited": [],
+    "score": null,
+    "seconds": 5.983,
+    "llm_calls": 3,
+    "tokens": 5866,
+    "attempts": 0,
+    "reclassified": false
+   },
+   {
+    "id": "w36",
+    "status": "answered",
+    "answered": true,
+    "plan": {
+     "tool": "describe",
+     "method": "Hierarchical Cross-Modal Interaction",
+     "other_method": null,
+     "dataset": null,
+     "metric": "R@1",
+     "direction": "text-to-video"
+    },
+    "tool_ok": true,
+    "args_ok": true,
+    "audit": {
+     "hanja": false,
+     "garbled": false,
+     "unknown_id": false,
+     "uncited": false,
+     "unsupported": false,
+     "number_outside": false,
+     "flagged": false
+    },
+    "cited": [],
+    "score": null,
+    "seconds": 5.119,
+    "llm_calls": 2,
+    "tokens": 1870,
+    "attempts": 0,
+    "reclassified": false
+   }
+  ],
+  "agent_new": [
+   {
+    "id": "w01",
+    "status": "answered",
+    "answered": true,
+    "plan": {
+     "tool": "bases_of_method",
+     "method": "CLIP-ViP",
+     "other_method": null,
+     "dataset": null,
+     "metric": "R@1",
+     "direction": "text-to-video"
+    },
+    "tool_ok": true,
+    "args_ok": true,
+    "audit": {
+     "hanja": false,
+     "garbled": false,
+     "unknown_id": false,
+     "uncited": false,
+     "unsupported": false,
+     "number_outside": false,
+     "flagged": false
+    },
+    "cited": [
+     "clip"
+    ],
+    "score": {
+     "precision": 1.0,
+     "recall": 1.0,
+     "f1": 1.0,
+     "exact": true
+    },
+    "seconds": 4.53,
+    "llm_calls": 2,
+    "tokens": 3208,
+    "attempts": 0,
+    "reclassified": false
+   },
+   {
+    "id": "w02",
+    "status": "answered",
+    "answered": true,
+    "plan": {
+     "tool": "bases_of_method",
+     "method": "Hierarchical Cross-Modal Interaction",
+     "other_method": null,
+     "dataset": null,
+     "metric": "R@1",
+     "direction": "text-to-video"
+    },
+    "tool_ok": true,
+    "args_ok": true,
+    "audit": {
+     "hanja": false,
+     "garbled": false,
+     "unknown_id": false,
+     "uncited": false,
+     "unsupported": false,
+     "number_outside": false,
+     "flagged": false
+    },
+    "cited": [
+     "clip",
+     "clip4clip210408860",
+     "disentangledrepresentation220307111"
+    ],
+    "score": {
+     "precision": 1.0,
+     "recall": 1.0,
+     "f1": 1.0,
+     "exact": true
+    },
+    "seconds": 3.688,
+    "llm_calls": 2,
+    "tokens": 2402,
+    "attempts": 0,
+    "reclassified": false
+   },
+   {
+    "id": "w03",
+    "status": "answered",
+    "answered": true,
+    "plan": {
+     "tool": "bases_of_method",
+     "method": "X-CLIP",
+     "other_method": null,
+     "dataset": null,
+     "metric": "R@1",
+     "direction": "text-to-video"
+    },
+    "tool_ok": true,
+    "args_ok": true,
+    "audit": {
+     "hanja": false,
+     "garbled": false,
+     "unknown_id": false,
+     "uncited": false,
+     "unsupported": false,
+     "number_outside": false,
+     "flagged": false
+    },
+    "cited": [
+     "clip",
+     "clip4clip210408860"
+    ],
+    "score": {
+     "precision": 1.0,
+     "recall": 1.0,
+     "f1": 1.0,
+     "exact": true
+    },
+    "seconds": 6.209,
+    "llm_calls": 3,
+    "tokens": 9892,
+    "attempts": 0,
+    "reclassified": false
+   },
+   {
+    "id": "w04",
+    "status": "answered",
+    "answered": true,
+    "plan": {
+     "tool": "bases_of_method",
+     "method": "Spatial-Temporal Auxiliary Network",
+     "other_method": null,
+     "dataset": null,
+     "metric": "R@1",
+     "direction": "text-to-video"
+    },
+    "tool_ok": true,
+    "args_ok": true,
+    "audit": {
+     "hanja": false,
+     "garbled": false,
+     "unknown_id": false,
+     "uncited": false,
+     "unsupported": false,
+     "number_outside": false,
+     "flagged": false
+    },
+    "cited": [
+     "clip"
+    ],
+    "score": {
+     "precision": 1.0,
+     "recall": 1.0,
+     "f1": 1.0,
+     "exact": true
+    },
+    "seconds": 6.538,
+    "llm_calls": 2,
+    "tokens": 3246,
+    "attempts": 0,
+    "reclassified": false
+   },
+   {
+    "id": "w05",
+    "status": "answered",
+    "answered": true,
+    "plan": {
+     "tool": "bases_of_method",
+     "method": "Expectation-Maximization Contrastive Learning",
+     "other_method": null,
+     "dataset": null,
+     "metric": "R@1",
+     "direction": "text-to-video"
+    },
+    "tool_ok": true,
+    "args_ok": true,
+    "audit": {
+     "hanja": false,
+     "garbled": false,
+     "unknown_id": false,
+     "uncited": false,
+     "unsupported": false,
+     "number_outside": false,
+     "flagged": false
+    },
+    "cited": [
+     "clip",
+     "expectationmaximizationemalgorithm",
+     "gaussianmixturemodel",
+     "vit"
+    ],
+    "score": {
+     "precision": 1.0,
+     "recall": 1.0,
+     "f1": 1.0,
+     "exact": true
+    },
+    "seconds": 6.021,
+    "llm_calls": 2,
+    "tokens": 5759,
+    "attempts": 0,
+    "reclassified": false
+   },
+   {
+    "id": "w06",
+    "status": "answered",
+    "answered": true,
+    "plan": {
+     "tool": "bases_of_method",
+     "method": "S3MA",
+     "other_method": null,
+     "dataset": null,
+     "metric": "R@1",
+     "direction": "text-to-video"
+    },
+    "tool_ok": true,
+    "args_ok": true,
+    "audit": {
+     "hanja": false,
+     "garbled": false,
+     "unknown_id": false,
+     "uncited": false,
+     "unsupported": false,
+     "number_outside": false,
+     "flagged": false
+    },
+    "cited": [
+     "clip",
+     "discretecodebook"
+    ],
+    "score": {
+     "precision": 1.0,
+     "recall": 1.0,
+     "f1": 1.0,
+     "exact": true
+    },
+    "seconds": 5.204,
+    "llm_calls": 3,
+    "tokens": 6165,
+    "attempts": 0,
+    "reclassified": false
+   },
+   {
+    "id": "w07",
+    "status": "answered",
+    "answered": true,
+    "plan": {
+     "tool": "methods_built_on_method",
+     "method": "CLIP2Video",
+     "other_method": null,
+     "dataset": null,
+     "metric": "R@1",
+     "direction": "text-to-video"
+    },
+    "tool_ok": true,
+    "args_ok": true,
+    "audit": {
+     "hanja": false,
+     "garbled": false,
+     "unknown_id": false,
+     "uncited": false,
+     "unsupported": false,
+     "number_outside": false,
+     "flagged": false
+    },
+    "cited": [],
+    "score": {
+     "precision": 1.0,
+     "recall": 1.0,
+     "f1": 1.0,
+     "exact": true
+    },
+    "seconds": 4.262,
+    "llm_calls": 2,
+    "tokens": 2368,
+    "attempts": 0,
+    "reclassified": false
+   },
+   {
+    "id": "w08",
+    "status": "answered",
+    "answered": true,
+    "plan": {
+     "tool": "methods_built_on_method",
+     "method": "CLIP4Clip",
+     "other_method": null,
+     "dataset": null,
+     "metric": "R@1",
+     "direction": "text-to-video"
+    },
+    "tool_ok": true,
+    "args_ok": true,
+    "audit": {
+     "hanja": false,
+     "garbled": false,
+     "unknown_id": false,
+     "uncited": false,
+     "unsupported": false,
+     "number_outside": false,
+     "flagged": false
+    },
+    "cited": [
+     "centerclip220500823",
+     "clip2tv211105610",
+     "hierarchicalcrossmodalinteraction220403382",
+     "xclip220707285"
+    ],
+    "score": {
+     "precision": 1.0,
+     "recall": 1.0,
+     "f1": 1.0,
+     "exact": true
+    },
+    "seconds": 8.25,
+    "llm_calls": 2,
+    "tokens": 8184,
+    "attempts": 0,
+    "reclassified": false
+   },
+   {
+    "id": "w09",
+    "status": "answered",
+    "answered": true,
+    "plan": {
+     "tool": "papers_using_method_as_baseline",
+     "method": "MDMMT-2",
+     "other_method": null,
+     "dataset": null,
+     "metric": "R@1",
+     "direction": "text-to-video"
+    },
+    "tool_ok": true,
+    "args_ok": true,
+    "audit": {
+     "hanja": false,
+     "garbled": false,
+     "unknown_id": false,
+     "uncited": false,
+     "unsupported": false,
+     "number_outside": false,
+     "flagged": false
+    },
+    "cited": [
+     "hierarchicalcrossmodalinteraction220403382"
+    ],
+    "score": {
+     "precision": 1.0,
+     "recall": 1.0,
+     "f1": 1.0,
+     "exact": true
+    },
+    "seconds": 4.441,
+    "llm_calls": 2,
+    "tokens": 4252,
+    "attempts": 0,
+    "reclassified": false
+   },
+   {
+    "id": "w10",
+    "status": "answered",
+    "answered": true,
+    "plan": {
+     "tool": "papers_using_method_as_baseline",
+     "method": "CLIP-ViP",
+     "other_method": null,
+     "dataset": null,
+     "metric": "R@1",
+     "direction": "text-to-video"
+    },
+    "tool_ok": true,
+    "args_ok": true,
+    "audit": {
+     "hanja": false,
+     "garbled": false,
+     "unknown_id": false,
+     "uncited": false,
+     "unsupported": false,
+     "number_outside": false,
+     "flagged": false
+    },
+    "cited": [
+     "vindlu221205051"
+    ],
+    "score": {
+     "precision": 1.0,
+     "recall": 1.0,
+     "f1": 1.0,
+     "exact": true
+    },
+    "seconds": 8.106,
+    "llm_calls": 2,
+    "tokens": 5701,
+    "attempts": 0,
+    "reclassified": false
+   },
+   {
+    "id": "w11",
+    "status": "answered",
+    "answered": true,
+    "plan": {
+     "tool": "baselines_of_method",
+     "method": "Hierarchical Cross-Modal Interaction",
+     "other_method": null,
+     "dataset": null,
+     "metric": "R@1",
+     "direction": "text-to-video"
+    },
+    "tool_ok": true,
+    "args_ok": true,
+    "audit": {
+     "hanja": false,
+     "garbled": false,
+     "unknown_id": false,
+     "uncited": false,
+     "unsupported": false,
+     "number_outside": false,
+     "flagged": false
+    },
+    "cited": [
+     "camoe210904290",
+     "ce",
+     "clip2tv211105610",
+     "clip2video210611097",
+     "clip4clip210408860",
+     "clipbert",
+     "disentangledrepresentation220307111",
+     "frozenintime210400650",
+     "hero",
+     "mdmmt210310699",
+     "mdmmt2220307086",
+     "ssb",
+     "univl"
+    ],
+    "score": {
+     "precision": 1.0,
+     "recall": 1.0,
+     "f1": 1.0,
+     "exact": true
+    },
+    "seconds": 7.473,
+    "llm_calls": 4,
+    "tokens": 6713,
+    "attempts": 0,
+    "reclassified": false
+   },
+   {
+    "id": "w12",
+    "status": "answered",
+    "answered": true,
+    "plan": {
+     "tool": "baselines_of_method",
+     "method": "VLAB",
+     "other_method": null,
+     "dataset": null,
+     "metric": "R@1",
+     "direction": "text-to-video"
+    },
+    "tool_ok": true,
+    "args_ok": true,
+    "audit": {
+     "hanja": false,
+     "garbled": false,
+     "unknown_id": false,
+     "uncited": false,
+     "unsupported": false,
+     "number_outside": false,
+     "flagged": false
+    },
+    "cited": [
+     "allinone",
+     "alpro",
+     "clip4caption",
+     "clover",
+     "flamingo",
+     "frozenbilm",
+     "git",
+     "git2",
+     "hitea",
+     "internvideo",
+     "lavender",
+     "mplug2",
+     "mvgpt",
+     "omnivl",
+     "singularity",
+     "swinbert",
+     "taco",
+     "ts2net",
+     "univl",
+     "videococa",
+     "vindlu221205051",
+     "violet",
+     "xclip220707285"
+    ],
+    "score": {
+     "precision": 1.0,
+     "recall": 1.0,
+     "f1": 1.0,
+     "exact": true
+    },
+    "seconds": 7.126,
+    "llm_calls": 2,
+    "tokens": 4365,
+    "attempts": 0,
+    "reclassified": false
+   },
+   {
+    "id": "w13",
+    "status": "answered",
+    "answered": true,
+    "plan": {
+     "tool": "higher_than",
+     "method": "CLIP2Video",
+     "other_method": null,
+     "dataset": "MSVD",
+     "metric": "R@1",
+     "direction": "text-to-video"
+    },
+    "tool_ok": true,
+    "args_ok": true,
+    "audit": {
+     "hanja": false,
+     "garbled": false,
+     "unknown_id": false,
+     "uncited": false,
+     "unsupported": false,
+     "number_outside": false,
+     "flagged": false
+    },
+    "cited": [
+     "camoe210904290",
+     "cap4video230100184",
+     "centerclip220500823",
+     "disentangledrepresentation220307111",
+     "hierarchicalcrossmodalinteraction220403382",
+     "mdmmt2220307086",
+     "prototypebasedaleatoricuncertaintyquantification230917093",
+     "querybanknormalisation211212777",
+     "s3ma230209473",
+     "ucofia230910091",
+     "vlab230513167",
+     "xclip220707285",
+     "xpool220315086"
+    ],
+    "score": {
+     "precision": 1.0,
+     "recall": 1.0,
+     "f1": 1.0,
+     "exact": true
+    },
+    "seconds": 14.635,
+    "llm_calls": 2,
+    "tokens": 7772,
+    "attempts": 0,
+    "reclassified": false
+   },
+   {
+    "id": "w14",
+    "status": "answered",
+    "answered": true,
+    "plan": {
+     "tool": "higher_than",
+     "method": "CenterCLIP",
+     "other_method": null,
+     "dataset": "DiDeMo",
+     "metric": "R@5",
+     "direction": "text-to-video"
+    },
+    "tool_ok": true,
+    "args_ok": true,
+    "audit": {
+     "hanja": false,
+     "garbled": false,
+     "unknown_id": false,
+     "uncited": false,
+     "unsupported": false,
+     "number_outside": false,
+     "flagged": false
+    },
+    "cited": [],
+    "score": {
+     "precision": 1.0,
+     "recall": 1.0,
+     "f1": 1.0,
+     "exact": true
+    },
+    "seconds": 3.767,
+    "llm_calls": 2,
+    "tokens": 3228,
+    "attempts": 0,
+    "reclassified": false
+   },
+   {
+    "id": "w15",
+    "status": "answered",
+    "answered": true,
+    "plan": {
+     "tool": "higher_than",
+     "method": "UCoFiA",
+     "other_method": null,
+     "dataset": "DiDeMo",
+     "metric": "R@1",
+     "direction": "video-to-text"
+    },
+    "tool_ok": true,
+    "args_ok": true,
+    "audit": {
+     "hanja": false,
+     "garbled": false,
+     "unknown_id": false,
+     "uncited": false,
+     "unsupported": false,
+     "number_outside": false,
+     "flagged": false
+    },
+    "cited": [
+     "disentangledrepresentation220307111",
+     "hierarchicalbanzhafinteraction230314369",
+     "hierarchicalcrossmodalinteraction220403382",
+     "prototypebasedaleatoricuncertaintyquantification230917093",
+     "spatialtemporalauxiliarynetwork230111116",
+     "xclip220707285"
+    ],
+    "score": {
+     "precision": 1.0,
+     "recall": 1.0,
+     "f1": 1.0,
+     "exact": true
+    },
+    "seconds": 28.576,
+    "llm_calls": 4,
+    "tokens": 16895,
+    "attempts": 1,
+    "reclassified": false
+   },
+   {
+    "id": "w16",
+    "status": "answered",
+    "answered": true,
+    "plan": {
+     "tool": "best",
+     "method": null,
+     "other_method": null,
+     "dataset": "MSRVTT",
+     "metric": "R@1",
+     "direction": "video-to-text"
+    },
+    "tool_ok": true,
+    "args_ok": true,
+    "audit": {
+     "hanja": false,
+     "garbled": false,
+     "unknown_id": false,
+     "uncited": false,
+     "unsupported": false,
+     "number_outside": false,
+     "flagged": false
+    },
+    "cited": [
+     "disentangledrepresentation220307111"
+    ],
+    "score": {
+     "precision": 1.0,
+     "recall": 1.0,
+     "f1": 1.0,
+     "exact": true
+    },
+    "seconds": 15.663,
+    "llm_calls": 4,
+    "tokens": 21367,
+    "attempts": 1,
+    "reclassified": false
+   },
+   {
+    "id": "w17",
+    "status": "answered",
+    "answered": true,
+    "plan": {
+     "tool": "best",
+     "method": null,
+     "other_method": null,
+     "dataset": "VATEX",
+     "metric": "R@10",
+     "direction": "text-to-video"
+    },
+    "tool_ok": true,
+    "args_ok": true,
+    "audit": {
+     "hanja": false,
+     "garbled": false,
+     "unknown_id": false,
+     "uncited": false,
+     "unsupported": false,
+     "number_outside": false,
+     "flagged": false
+    },
+    "cited": [
+     "cap4video230100184"
+    ],
+    "score": {
+     "precision": 1.0,
+     "recall": 1.0,
+     "f1": 1.0,
+     "exact": true
+    },
+    "seconds": 7.774,
+    "llm_calls": 2,
+    "tokens": 10124,
+    "attempts": 0,
+    "reclassified": false
+   },
+   {
+    "id": "w18",
+    "status": "answered",
+    "answered": true,
+    "plan": {
+     "tool": "best",
+     "method": null,
+     "other_method": null,
+     "dataset": "MSCOCO",
+     "metric": "R@5",
+     "direction": "text-to-video"
+    },
+    "tool_ok": true,
+    "args_ok": true,
+    "audit": {
+     "hanja": false,
+     "garbled": false,
+     "unknown_id": false,
+     "uncited": false,
+     "unsupported": false,
+     "number_outside": false,
+     "flagged": false
+    },
+    "cited": [
+     "contrastivecaptioners220501917",
+     "cots220407441",
+     "prototypebasedaleatoricuncertaintyquantification230917093"
+    ],
+    "score": {
+     "precision": 0.3333333333333333,
+     "recall": 1.0,
+     "f1": 0.5,
+     "exact": false
+    },
+    "seconds": 10.09,
+    "llm_calls": 2,
+    "tokens": 10593,
+    "attempts": 0,
+    "reclassified": false
+   },
+   {
+    "id": "w19",
+    "status": "answered",
+    "answered": true,
+    "plan": {
+     "tool": "best",
+     "method": null,
+     "other_method": null,
+     "dataset": "LSMDC",
+     "metric": "R@5",
+     "direction": "video-to-text"
+    },
+    "tool_ok": true,
+    "args_ok": true,
+    "audit": {
+     "hanja": false,
+     "garbled": false,
+     "unknown_id": false,
+     "uncited": false,
+     "unsupported": false,
+     "number_outside": false,
+     "flagged": false
+    },
+    "cited": [
+     "clip210212443",
+     "disentangledrepresentation220307111",
+     "expectationmaximizationcontrastivelearning221111427",
+     "hierarchicalcrossmodalinteraction220403382",
+     "spatialtemporalauxiliarynetwork230111116",
+     "xclip220707285",
+     "xpool220315086"
+    ],
+    "score": {
+     "precision": 0.14285714285714285,
+     "recall": 1.0,
+     "f1": 0.25,
+     "exact": false
+    },
+    "seconds": 20.681,
+    "llm_calls": 5,
+    "tokens": 19205,
+    "attempts": 1,
+    "reclassified": false
+   },
+   {
+    "id": "w20",
+    "status": "answered",
+    "answered": true,
+    "plan": {
+     "tool": "results",
+     "method": "CLIP4Clip",
+     "other_method": "X-CLIP",
+     "dataset": "MSRVTT",
+     "metric": "R@1",
+     "direction": "text-to-video"
+    },
+    "tool_ok": true,
+    "args_ok": true,
+    "audit": {
+     "hanja": false,
+     "garbled": false,
+     "unknown_id": false,
+     "uncited": false,
+     "unsupported": false,
+     "number_outside": false,
+     "flagged": false
+    },
+    "cited": [
+     "clip4clip210408860",
+     "xclip220707285"
+    ],
+    "score": {
+     "precision": 0.5,
+     "recall": 1.0,
+     "f1": 0.6666666666666666,
+     "exact": false
+    },
+    "seconds": 9.273,
+    "llm_calls": 2,
+    "tokens": 9827,
+    "attempts": 0,
+    "reclassified": false
+   },
+   {
+    "id": "w21",
+    "status": "partial",
+    "answered": true,
+    "plan": {
+     "tool": "results",
+     "method": "CenterCLIP",
+     "other_method": "DiffusionRet",
+     "dataset": "DiDeMo",
+     "metric": "R@1",
+     "direction": "text-to-video"
+    },
+    "tool_ok": true,
+    "args_ok": true,
+    "audit": {
+     "hanja": false,
+     "garbled": false,
+     "unknown_id": false,
+     "uncited": false,
+     "unsupported": false,
+     "number_outside": false,
+     "flagged": false
+    },
+    "cited": [
+     "diffusionret230309867"
+    ],
+    "score": {
+     "precision": 1.0,
+     "recall": 1.0,
+     "f1": 1.0,
+     "exact": true
+    },
+    "seconds": 13.285,
+    "llm_calls": 5,
+    "tokens": 20736,
+    "attempts": 2,
+    "reclassified": false
+   },
+   {
+    "id": "w22",
+    "status": "answered",
+    "answered": true,
+    "plan": {
+     "tool": "results",
+     "method": "MDMMT-2",
+     "other_method": "CAMoE",
+     "dataset": "LSMDC",
+     "metric": "R@5",
+     "direction": "text-to-video"
+    },
+    "tool_ok": true,
+    "args_ok": true,
+    "audit": {
+     "hanja": false,
+     "garbled": false,
+     "unknown_id": false,
+     "uncited": false,
+     "unsupported": false,
+     "number_outside": false,
+     "flagged": false
+    },
+    "cited": [
+     "camoe210904290",
+     "mdmmt2220307086"
+    ],
+    "score": {
+     "precision": 0.5,
+     "recall": 1.0,
+     "f1": 0.6666666666666666,
+     "exact": false
+    },
+    "seconds": 6.557,
+    "llm_calls": 2,
+    "tokens": 6849,
+    "attempts": 0,
+    "reclassified": false
+   },
+   {
+    "id": "w23",
+    "status": "answered",
+    "answered": true,
+    "plan": {
+     "tool": "results",
+     "method": "UCoFiA",
+     "other_method": "Cap4Video",
+     "dataset": "MSRVTT",
+     "metric": "R@10",
+     "direction": "text-to-video"
+    },
+    "tool_ok": true,
+    "args_ok": true,
+    "audit": {
+     "hanja": false,
+     "garbled": false,
+     "unknown_id": false,
+     "uncited": false,
+     "unsupported": false,
+     "number_outside": false,
+     "flagged": false
+    },
+    "cited": [
+     "cap4video230100184"
+    ],
+    "score": {
+     "precision": 1.0,
+     "recall": 1.0,
+     "f1": 1.0,
+     "exact": true
+    },
+    "seconds": 7.657,
+    "llm_calls": 2,
+    "tokens": 5560,
+    "attempts": 0,
+    "reclassified": false
+   },
+   {
+    "id": "w24",
+    "status": "answered",
+    "answered": true,
+    "plan": {
+     "tool": "results",
+     "method": "X-Pool",
+     "other_method": "CLIP2Video",
+     "dataset": "MSVD",
+     "metric": "R@1",
+     "direction": "text-to-video"
+    },
+    "tool_ok": true,
+    "args_ok": true,
+    "audit": {
+     "hanja": false,
+     "garbled": false,
+     "unknown_id": false,
+     "uncited": false,
+     "unsupported": false,
+     "number_outside": false,
+     "flagged": false
+    },
+    "cited": [
+     "clip2video210611097",
+     "xpool220315086"
+    ],
+    "score": {
+     "precision": 0.5,
+     "recall": 1.0,
+     "f1": 0.6666666666666666,
+     "exact": false
+    },
+    "seconds": 5.24,
+    "llm_calls": 2,
+    "tokens": 4448,
+    "attempts": 0,
+    "reclassified": false
+   },
+   {
+    "id": "w25",
+    "status": "answered",
+    "answered": true,
+    "plan": {
+     "tool": "results",
+     "method": "CenterCLIP",
+     "other_method": null,
+     "dataset": "MSVD",
+     "metric": "R@1",
+     "direction": "text-to-video"
+    },
+    "tool_ok": true,
+    "args_ok": true,
+    "audit": {
+     "hanja": false,
+     "garbled": false,
+     "unknown_id": false,
+     "uncited": false,
+     "unsupported": false,
+     "number_outside": false,
+     "flagged": false
+    },
+    "cited": [
+     "centerclip220500823"
+    ],
+    "score": {
+     "precision": 1.0,
+     "recall": 1.0,
+     "f1": 1.0,
+     "exact": true
+    },
+    "seconds": 7.092,
+    "llm_calls": 2,
+    "tokens": 3985,
+    "attempts": 0,
+    "reclassified": false
+   },
+   {
+    "id": "w26",
+    "status": "answered",
+    "answered": true,
+    "plan": {
+     "tool": "results",
+     "method": "DiffusionRet",
+     "other_method": null,
+     "dataset": "MSRVTT",
+     "metric": "R@5",
+     "direction": "text-to-video"
+    },
+    "tool_ok": true,
+    "args_ok": true,
+    "audit": {
+     "hanja": false,
+     "garbled": false,
+     "unknown_id": false,
+     "uncited": false,
+     "unsupported": false,
+     "number_outside": false,
+     "flagged": false
+    },
+    "cited": [
+     "diffusionret230309867"
+    ],
+    "score": {
+     "precision": 1.0,
+     "recall": 1.0,
+     "f1": 1.0,
+     "exact": true
+    },
+    "seconds": 5.33,
+    "llm_calls": 2,
+    "tokens": 4457,
+    "attempts": 0,
+    "reclassified": false
+   },
+   {
+    "id": "w27",
+    "status": "answered",
+    "answered": true,
+    "plan": {
+     "tool": "results",
+     "method": "CLIP-ViP",
+     "other_method": null,
+     "dataset": "DiDeMo",
+     "metric": "R@1",
+     "direction": "text-to-video"
+    },
+    "tool_ok": true,
+    "args_ok": true,
+    "audit": {
+     "hanja": false,
+     "garbled": false,
+     "unknown_id": false,
+     "uncited": false,
+     "unsupported": false,
+     "number_outside": false,
+     "flagged": false
+    },
+    "cited": [
+     "clipvip220906430"
+    ],
+    "score": {
+     "precision": 1.0,
+     "recall": 1.0,
+     "f1": 1.0,
+     "exact": true
+    },
+    "seconds": 4.597,
+    "llm_calls": 3,
+    "tokens": 6200,
+    "attempts": 0,
+    "reclassified": false
+   },
+   {
+    "id": "w28",
+    "status": "answered",
+    "answered": true,
+    "plan": {
+     "tool": "results",
+     "method": "X-CLIP",
+     "other_method": null,
+     "dataset": "ActivityNet",
+     "metric": "R@10",
+     "direction": "text-to-video"
+    },
+    "tool_ok": true,
+    "args_ok": true,
+    "audit": {
+     "hanja": false,
+     "garbled": false,
+     "unknown_id": false,
+     "uncited": false,
+     "unsupported": false,
+     "number_outside": false,
+     "flagged": false
+    },
+    "cited": [],
+    "score": {
+     "precision": 0.0,
+     "recall": 0.0,
+     "f1": 0.0,
+     "exact": false
+    },
+    "seconds": 5.522,
+    "llm_calls": 3,
+    "tokens": 10372,
+    "attempts": 0,
+    "reclassified": false
+   },
+   {
+    "id": "w29",
+    "status": "answered",
+    "answered": true,
+    "plan": {
+     "tool": "describe",
+     "method": "Frozen in Time",
+     "other_method": null,
+     "dataset": null,
+     "metric": "R@1",
+     "direction": "text-to-video"
+    },
+    "tool_ok": true,
+    "args_ok": true,
+    "audit": {
+     "hanja": false,
+     "garbled": false,
+     "unknown_id": false,
+     "uncited": false,
+     "unsupported": false,
+     "number_outside": false,
+     "flagged": false
+    },
+    "cited": [],
+    "score": null,
+    "seconds": 7.289,
+    "llm_calls": 3,
+    "tokens": 3218,
+    "attempts": 0,
+    "reclassified": false
+   },
+   {
+    "id": "w30",
+    "status": "answered",
+    "answered": true,
+    "plan": {
+     "tool": "describe",
+     "method": "CLIP2Video",
+     "other_method": null,
+     "dataset": null,
+     "metric": "R@1",
+     "direction": "text-to-video"
+    },
+    "tool_ok": true,
+    "args_ok": true,
+    "audit": {
+     "hanja": false,
+     "garbled": false,
+     "unknown_id": false,
+     "uncited": false,
+     "unsupported": false,
+     "number_outside": false,
+     "flagged": false
+    },
+    "cited": [],
+    "score": null,
+    "seconds": 47.615,
+    "llm_calls": 2,
+    "tokens": 2226,
+    "attempts": 1,
+    "reclassified": false
+   },
+   {
+    "id": "w31",
+    "status": "answered",
+    "answered": true,
+    "plan": {
+     "tool": "describe",
+     "method": "Multiple Choice Questions",
+     "other_method": null,
+     "dataset": null,
+     "metric": "R@1",
+     "direction": "text-to-video"
+    },
+    "tool_ok": true,
+    "args_ok": true,
+    "audit": {
+     "hanja": false,
+     "garbled": false,
+     "unknown_id": false,
+     "uncited": false,
+     "unsupported": false,
+     "number_outside": false,
+     "flagged": false
+    },
+    "cited": [],
+    "score": null,
+    "seconds": 8.829,
+    "llm_calls": 3,
+    "tokens": 5596,
+    "attempts": 0,
+    "reclassified": false
+   },
+   {
+    "id": "w32",
+    "status": "answered",
+    "answered": true,
+    "plan": {
+     "tool": "describe",
+     "method": "Contrastive Captioners",
+     "other_method": null,
+     "dataset": null,
+     "metric": "R@1",
+     "direction": "text-to-video"
+    },
+    "tool_ok": true,
+    "args_ok": true,
+    "audit": {
+     "hanja": false,
+     "garbled": false,
+     "unknown_id": false,
+     "uncited": false,
+     "unsupported": false,
+     "number_outside": false,
+     "flagged": false
+    },
+    "cited": [],
+    "score": null,
+    "seconds": 5.642,
+    "llm_calls": 2,
+    "tokens": 2539,
+    "attempts": 0,
+    "reclassified": false
+   },
+   {
+    "id": "w33",
+    "status": "answered",
+    "answered": true,
+    "plan": {
+     "tool": "describe",
+     "method": "Spatial-Temporal Auxiliary Network",
+     "other_method": null,
+     "dataset": null,
+     "metric": "R@1",
+     "direction": "text-to-video"
+    },
+    "tool_ok": true,
+    "args_ok": true,
+    "audit": {
+     "hanja": false,
+     "garbled": false,
+     "unknown_id": false,
+     "uncited": false,
+     "unsupported": false,
+     "number_outside": false,
+     "flagged": false
+    },
+    "cited": [],
+    "score": null,
+    "seconds": 19.228,
+    "llm_calls": 4,
+    "tokens": 6914,
+    "attempts": 0,
+    "reclassified": false
+   },
+   {
+    "id": "w34",
+    "status": "answered",
+    "answered": true,
+    "plan": {
+     "tool": "describe",
+     "method": "Prototype-based Aleatoric Uncertainty Quantification",
+     "other_method": null,
+     "dataset": null,
+     "metric": "R@1",
+     "direction": "text-to-video"
+    },
+    "tool_ok": true,
+    "args_ok": true,
+    "audit": {
+     "hanja": false,
+     "garbled": false,
+     "unknown_id": false,
+     "uncited": false,
+     "unsupported": false,
+     "number_outside": false,
+     "flagged": false
+    },
+    "cited": [],
+    "score": null,
+    "seconds": 10.667,
+    "llm_calls": 3,
+    "tokens": 5150,
+    "attempts": 0,
+    "reclassified": false
+   },
+   {
+    "id": "w35",
+    "status": "answered",
+    "answered": true,
+    "plan": {
+     "tool": "describe",
+     "method": "MDMMT",
+     "other_method": null,
+     "dataset": null,
+     "metric": "R@1",
+     "direction": "text-to-video"
+    },
+    "tool_ok": true,
+    "args_ok": true,
+    "audit": {
+     "hanja": false,
+     "garbled": false,
+     "unknown_id": false,
+     "uncited": false,
+     "unsupported": false,
+     "number_outside": false,
+     "flagged": false
+    },
+    "cited": [],
+    "score": null,
+    "seconds": 6.216,
+    "llm_calls": 3,
+    "tokens": 5935,
+    "attempts": 0,
+    "reclassified": false
+   },
+   {
+    "id": "w36",
+    "status": "answered",
+    "answered": true,
+    "plan": {
+     "tool": "describe",
+     "method": "Hierarchical Cross-Modal Interaction",
+     "other_method": null,
+     "dataset": null,
+     "metric": "R@1",
+     "direction": "text-to-video"
+    },
+    "tool_ok": true,
+    "args_ok": true,
+    "audit": {
+     "hanja": false,
+     "garbled": false,
+     "unknown_id": false,
+     "uncited": false,
+     "unsupported": false,
+     "number_outside": false,
+     "flagged": false
+    },
+    "cited": [],
+    "score": null,
+    "seconds": 5.004,
+    "llm_calls": 2,
+    "tokens": 1870,
+    "attempts": 0,
+    "reclassified": false
+   }
+  ]
+ }
+}

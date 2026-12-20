@@ -1,0 +1,626 @@
+{
+ "k": 5,
+ "n": 44,
+ "by_prompt": {
+  "v1": {
+   "embedding": {
+    "mode": "embedding",
+    "min_score": 0.4,
+    "min_margin": 0.0,
+    "n": 44,
+    "accuracy": 0.8409090909090909,
+    "accuracy_ci95": [
+     0.7272727272727273,
+     0.9318181818181818
+    ],
+    "recall_by_intent": {
+     "relation": 0.8333333333333334,
+     "comparison": 1.0,
+     "explanation": 0.875,
+     "out_of_scope": 0.875,
+     "ambiguous": 0.625
+    },
+    "confusion": {
+     "relation": {
+      "relation": 10,
+      "comparison": 0,
+      "explanation": 1,
+      "out_of_scope": 0,
+      "ambiguous": 1
+     },
+     "comparison": {
+      "relation": 0,
+      "comparison": 8,
+      "explanation": 0,
+      "out_of_scope": 0,
+      "ambiguous": 0
+     },
+     "explanation": {
+      "relation": 1,
+      "comparison": 0,
+      "explanation": 7,
+      "out_of_scope": 0,
+      "ambiguous": 0
+     },
+     "out_of_scope": {
+      "relation": 0,
+      "comparison": 1,
+      "explanation": 0,
+      "out_of_scope": 7,
+      "ambiguous": 0
+     },
+     "ambiguous": {
+      "relation": 0,
+      "comparison": 2,
+      "explanation": 0,
+      "out_of_scope": 1,
+      "ambiguous": 5
+     }
+    },
+    "ask_back_rate": 0.13636363636363635,
+    "unneeded_ask_back_of_asked": 0.0,
+    "unneeded_ask_back_count": 0,
+    "misroute_rate_of_routed": 0.15789473684210525,
+    "llm_calls_per_question": 0.0,
+    "mean_seconds": 0.08744828115908958,
+    "wrong": [
+     {
+      "question": "UCoFiA는 무엇을 바탕으로 만들어졌나요?",
+      "true": "relation",
+      "pred": "explanation",
+      "guess": "explanation",
+      "source": "embedding"
+     },
+     {
+      "question": "DiffusionRet과 비교한 방법을 모두 알려 줘.",
+      "true": "relation",
+      "pred": "ambiguous",
+      "guess": "ambiguous",
+      "source": "embedding"
+     },
+     {
+      "question": "VLAB은 어떤 문제를 풀려고 한 방법이야?",
+      "true": "explanation",
+      "pred": "relation",
+      "guess": "relation",
+      "source": "embedding"
+     },
+     {
+      "question": "이미지 분류에서 ResNet과 ViT는 뭐가 달라?",
+      "true": "out_of_scope",
+      "pred": "comparison",
+      "guess": "comparison",
+      "source": "embedding"
+     },
+     {
+      "question": "R@5는 얼마야?",
+      "true": "ambiguous",
+      "pred": "comparison",
+      "guess": "comparison",
+      "source": "embedding"
+     },
+     {
+      "question": "그 모델은 뭘 바탕으로 만들어졌어?",
+      "true": "ambiguous",
+      "pred": "out_of_scope",
+      "guess": "out_of_scope",
+      "source": "embedding"
+     },
+     {
+      "question": "MSR-VTT 결과 보여줘.",
+      "true": "ambiguous",
+      "pred": "comparison",
+      "guess": "comparison",
+      "source": "embedding"
+     }
+    ]
+   },
+   "hybrid": {
+    "mode": "hybrid",
+    "min_score": 0.52,
+    "min_margin": 0.03,
+    "n": 44,
+    "accuracy": 0.8636363636363636,
+    "accuracy_ci95": [
+     0.75,
+     0.9545454545454546
+    ],
+    "recall_by_intent": {
+     "relation": 0.75,
+     "comparison": 1.0,
+     "explanation": 1.0,
+     "out_of_scope": 1.0,
+     "ambiguous": 0.625
+    },
+    "confusion": {
+     "relation": {
+      "relation": 9,
+      "comparison": 0,
+      "explanation": 2,
+      "out_of_scope": 0,
+      "ambiguous": 1
+     },
+     "comparison": {
+      "relation": 0,
+      "comparison": 8,
+      "explanation": 0,
+      "out_of_scope": 0,
+      "ambiguous": 0
+     },
+     "explanation": {
+      "relation": 0,
+      "comparison": 0,
+      "explanation": 8,
+      "out_of_scope": 0,
+      "ambiguous": 0
+     },
+     "out_of_scope": {
+      "relation": 0,
+      "comparison": 0,
+      "explanation": 0,
+      "out_of_scope": 8,
+      "ambiguous": 0
+     },
+     "ambiguous": {
+      "relation": 0,
+      "comparison": 2,
+      "explanation": 0,
+      "out_of_scope": 1,
+      "ambiguous": 5
+     }
+    },
+    "ask_back_rate": 0.13636363636363635,
+    "unneeded_ask_back_of_asked": 0.0,
+    "unneeded_ask_back_count": 0,
+    "misroute_rate_of_routed": 0.13157894736842105,
+    "llm_calls_per_question": 0.20454545454545456,
+    "mean_seconds": 0.23103002415908816,
+    "wrong": [
+     {
+      "question": "Frozen in Time은 무엇을 기반으로 삼았어?",
+      "true": "relation",
+      "pred": "explanation",
+      "guess": "explanation",
+      "source": "llm"
+     },
+     {
+      "question": "UCoFiA는 무엇을 바탕으로 만들어졌나요?",
+      "true": "relation",
+      "pred": "explanation",
+      "guess": "explanation",
+      "source": "llm"
+     },
+     {
+      "question": "DiffusionRet과 비교한 방법을 모두 알려 줘.",
+      "true": "relation",
+      "pred": "ambiguous",
+      "guess": "ambiguous",
+      "source": "embedding"
+     },
+     {
+      "question": "R@5는 얼마야?",
+      "true": "ambiguous",
+      "pred": "comparison",
+      "guess": "comparison",
+      "source": "embedding"
+     },
+     {
+      "question": "그 모델은 뭘 바탕으로 만들어졌어?",
+      "true": "ambiguous",
+      "pred": "out_of_scope",
+      "guess": "out_of_scope",
+      "source": "embedding"
+     },
+     {
+      "question": "MSR-VTT 결과 보여줘.",
+      "true": "ambiguous",
+      "pred": "comparison",
+      "guess": "comparison",
+      "source": "embedding"
+     }
+    ]
+   },
+   "llm": {
+    "mode": "llm",
+    "min_score": 0.0,
+    "min_margin": 0.0,
+    "n": 44,
+    "accuracy": 0.8181818181818182,
+    "accuracy_ci95": [
+     0.7045454545454546,
+     0.9318181818181818
+    ],
+    "recall_by_intent": {
+     "relation": 0.5,
+     "comparison": 1.0,
+     "explanation": 1.0,
+     "out_of_scope": 1.0,
+     "ambiguous": 0.75
+    },
+    "confusion": {
+     "relation": {
+      "relation": 6,
+      "comparison": 0,
+      "explanation": 6,
+      "out_of_scope": 0,
+      "ambiguous": 0
+     },
+     "comparison": {
+      "relation": 0,
+      "comparison": 8,
+      "explanation": 0,
+      "out_of_scope": 0,
+      "ambiguous": 0
+     },
+     "explanation": {
+      "relation": 0,
+      "comparison": 0,
+      "explanation": 8,
+      "out_of_scope": 0,
+      "ambiguous": 0
+     },
+     "out_of_scope": {
+      "relation": 0,
+      "comparison": 0,
+      "explanation": 0,
+      "out_of_scope": 8,
+      "ambiguous": 0
+     },
+     "ambiguous": {
+      "relation": 0,
+      "comparison": 1,
+      "explanation": 1,
+      "out_of_scope": 0,
+      "ambiguous": 6
+     }
+    },
+    "ask_back_rate": 0.13636363636363635,
+    "unneeded_ask_back_of_asked": 0.0,
+    "unneeded_ask_back_count": 0,
+    "misroute_rate_of_routed": 0.21052631578947367,
+    "llm_calls_per_question": 1.0,
+    "mean_seconds": 0.8303656325227261,
+    "wrong": [
+     {
+      "question": "X-CLIP은 무엇을 기반으로 만들어졌어?",
+      "true": "relation",
+      "pred": "explanation",
+      "guess": "explanation",
+      "source": "llm"
+     },
+     {
+      "question": "CenterCLIP은 무엇을 바탕으로 했나요?",
+      "true": "relation",
+      "pred": "explanation",
+      "guess": "explanation",
+      "source": "llm"
+     },
+     {
+      "question": "MDMMT-2는 어떤 모델을 토대로 만들어졌는지 알려줘.",
+      "true": "relation",
+      "pred": "explanation",
+      "guess": "explanation",
+      "source": "llm"
+     },
+     {
+      "question": "Frozen in Time은 무엇을 기반으로 삼았어?",
+      "true": "relation",
+      "pred": "explanation",
+      "guess": "explanation",
+      "source": "llm"
+     },
+     {
+      "question": "Expectation-Maximization Contrastive Learning은 무엇을 기반으로 개발됐어?",
+      "true": "relation",
+      "pred": "explanation",
+      "guess": "explanation",
+      "source": "llm"
+     },
+     {
+      "question": "UCoFiA는 무엇을 바탕으로 만들어졌나요?",
+      "true": "relation",
+      "pred": "explanation",
+      "guess": "explanation",
+      "source": "llm"
+     },
+     {
+      "question": "MSR-VTT 결과 보여줘.",
+      "true": "ambiguous",
+      "pred": "comparison",
+      "guess": "comparison",
+      "source": "llm"
+     },
+     {
+      "question": "CAMoE에 대해 알려줘.",
+      "true": "ambiguous",
+      "pred": "explanation",
+      "guess": "explanation",
+      "source": "llm"
+     }
+    ]
+   }
+  },
+  "v2": {
+   "embedding": {
+    "mode": "embedding",
+    "min_score": 0.4,
+    "min_margin": 0.0,
+    "n": 44,
+    "accuracy": 0.8409090909090909,
+    "accuracy_ci95": [
+     0.7272727272727273,
+     0.9318181818181818
+    ],
+    "recall_by_intent": {
+     "relation": 0.8333333333333334,
+     "comparison": 1.0,
+     "explanation": 0.875,
+     "out_of_scope": 0.875,
+     "ambiguous": 0.625
+    },
+    "confusion": {
+     "relation": {
+      "relation": 10,
+      "comparison": 0,
+      "explanation": 1,
+      "out_of_scope": 0,
+      "ambiguous": 1
+     },
+     "comparison": {
+      "relation": 0,
+      "comparison": 8,
+      "explanation": 0,
+      "out_of_scope": 0,
+      "ambiguous": 0
+     },
+     "explanation": {
+      "relation": 1,
+      "comparison": 0,
+      "explanation": 7,
+      "out_of_scope": 0,
+      "ambiguous": 0
+     },
+     "out_of_scope": {
+      "relation": 0,
+      "comparison": 1,
+      "explanation": 0,
+      "out_of_scope": 7,
+      "ambiguous": 0
+     },
+     "ambiguous": {
+      "relation": 0,
+      "comparison": 2,
+      "explanation": 0,
+      "out_of_scope": 1,
+      "ambiguous": 5
+     }
+    },
+    "ask_back_rate": 0.13636363636363635,
+    "unneeded_ask_back_of_asked": 0.0,
+    "unneeded_ask_back_count": 0,
+    "misroute_rate_of_routed": 0.15789473684210525,
+    "llm_calls_per_question": 0.0,
+    "mean_seconds": 0.03029735097727385,
+    "wrong": [
+     {
+      "question": "UCoFiA는 무엇을 바탕으로 만들어졌나요?",
+      "true": "relation",
+      "pred": "explanation",
+      "guess": "explanation",
+      "source": "embedding"
+     },
+     {
+      "question": "DiffusionRet과 비교한 방법을 모두 알려 줘.",
+      "true": "relation",
+      "pred": "ambiguous",
+      "guess": "ambiguous",
+      "source": "embedding"
+     },
+     {
+      "question": "VLAB은 어떤 문제를 풀려고 한 방법이야?",
+      "true": "explanation",
+      "pred": "relation",
+      "guess": "relation",
+      "source": "embedding"
+     },
+     {
+      "question": "이미지 분류에서 ResNet과 ViT는 뭐가 달라?",
+      "true": "out_of_scope",
+      "pred": "comparison",
+      "guess": "comparison",
+      "source": "embedding"
+     },
+     {
+      "question": "R@5는 얼마야?",
+      "true": "ambiguous",
+      "pred": "comparison",
+      "guess": "comparison",
+      "source": "embedding"
+     },
+     {
+      "question": "그 모델은 뭘 바탕으로 만들어졌어?",
+      "true": "ambiguous",
+      "pred": "out_of_scope",
+      "guess": "out_of_scope",
+      "source": "embedding"
+     },
+     {
+      "question": "MSR-VTT 결과 보여줘.",
+      "true": "ambiguous",
+      "pred": "comparison",
+      "guess": "comparison",
+      "source": "embedding"
+     }
+    ]
+   },
+   "hybrid": {
+    "mode": "hybrid",
+    "min_score": 0.52,
+    "min_margin": 0.03,
+    "n": 44,
+    "accuracy": 0.9090909090909091,
+    "accuracy_ci95": [
+     0.8181818181818182,
+     0.9772727272727273
+    ],
+    "recall_by_intent": {
+     "relation": 0.9166666666666666,
+     "comparison": 1.0,
+     "explanation": 1.0,
+     "out_of_scope": 1.0,
+     "ambiguous": 0.625
+    },
+    "confusion": {
+     "relation": {
+      "relation": 11,
+      "comparison": 0,
+      "explanation": 0,
+      "out_of_scope": 0,
+      "ambiguous": 1
+     },
+     "comparison": {
+      "relation": 0,
+      "comparison": 8,
+      "explanation": 0,
+      "out_of_scope": 0,
+      "ambiguous": 0
+     },
+     "explanation": {
+      "relation": 0,
+      "comparison": 0,
+      "explanation": 8,
+      "out_of_scope": 0,
+      "ambiguous": 0
+     },
+     "out_of_scope": {
+      "relation": 0,
+      "comparison": 0,
+      "explanation": 0,
+      "out_of_scope": 8,
+      "ambiguous": 0
+     },
+     "ambiguous": {
+      "relation": 0,
+      "comparison": 2,
+      "explanation": 0,
+      "out_of_scope": 1,
+      "ambiguous": 5
+     }
+    },
+    "ask_back_rate": 0.13636363636363635,
+    "unneeded_ask_back_of_asked": 0.0,
+    "unneeded_ask_back_count": 0,
+    "misroute_rate_of_routed": 0.07894736842105263,
+    "llm_calls_per_question": 0.20454545454545456,
+    "mean_seconds": 0.17340356843182034,
+    "wrong": [
+     {
+      "question": "DiffusionRet과 비교한 방법을 모두 알려 줘.",
+      "true": "relation",
+      "pred": "ambiguous",
+      "guess": "ambiguous",
+      "source": "embedding"
+     },
+     {
+      "question": "R@5는 얼마야?",
+      "true": "ambiguous",
+      "pred": "comparison",
+      "guess": "comparison",
+      "source": "embedding"
+     },
+     {
+      "question": "그 모델은 뭘 바탕으로 만들어졌어?",
+      "true": "ambiguous",
+      "pred": "out_of_scope",
+      "guess": "out_of_scope",
+      "source": "embedding"
+     },
+     {
+      "question": "MSR-VTT 결과 보여줘.",
+      "true": "ambiguous",
+      "pred": "comparison",
+      "guess": "comparison",
+      "source": "embedding"
+     }
+    ]
+   },
+   "llm": {
+    "mode": "llm",
+    "min_score": 0.0,
+    "min_margin": 0.0,
+    "n": 44,
+    "accuracy": 0.9545454545454546,
+    "accuracy_ci95": [
+     0.8863636363636364,
+     1.0
+    ],
+    "recall_by_intent": {
+     "relation": 1.0,
+     "comparison": 1.0,
+     "explanation": 1.0,
+     "out_of_scope": 1.0,
+     "ambiguous": 0.75
+    },
+    "confusion": {
+     "relation": {
+      "relation": 12,
+      "comparison": 0,
+      "explanation": 0,
+      "out_of_scope": 0,
+      "ambiguous": 0
+     },
+     "comparison": {
+      "relation": 0,
+      "comparison": 8,
+      "explanation": 0,
+      "out_of_scope": 0,
+      "ambiguous": 0
+     },
+     "explanation": {
+      "relation": 0,
+      "comparison": 0,
+      "explanation": 8,
+      "out_of_scope": 0,
+      "ambiguous": 0
+     },
+     "out_of_scope": {
+      "relation": 0,
+      "comparison": 0,
+      "explanation": 0,
+      "out_of_scope": 8,
+      "ambiguous": 0
+     },
+     "ambiguous": {
+      "relation": 0,
+      "comparison": 1,
+      "explanation": 1,
+      "out_of_scope": 0,
+      "ambiguous": 6
+     }
+    },
+    "ask_back_rate": 0.13636363636363635,
+    "unneeded_ask_back_of_asked": 0.0,
+    "unneeded_ask_back_count": 0,
+    "misroute_rate_of_routed": 0.05263157894736842,
+    "llm_calls_per_question": 1.0,
+    "mean_seconds": 0.7044113179545461,
+    "wrong": [
+     {
+      "question": "MSR-VTT 결과 보여줘.",
+      "true": "ambiguous",
+      "pred": "comparison",
+      "guess": "comparison",
+      "source": "llm"
+     },
+     {
+      "question": "CAMoE에 대해 알려줘.",
+      "true": "ambiguous",
+      "pred": "explanation",
+      "guess": "explanation",
+      "source": "llm"
+     }
+    ]
+   }
+  }
+ }
+}

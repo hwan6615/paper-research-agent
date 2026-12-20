@@ -1,4 +1,5 @@
 {
+ "suite": "3-2",
  "summary": {
   "kb_ask": {
    "n": 30,
@@ -209,7 +210,7 @@
   }
  },
  "verifier": {
-  "agent": {
+  "agent -> agent_verify": {
    "retried": 5,
    "n": 30,
    "statuses": {
@@ -227,7 +228,7 @@
    "flagged_first": 2,
    "flagged_final": 0
   },
-  "oracle": {
+  "oracle -> oracle_verify": {
    "retried": 4,
    "n": 30,
    "statuses": {
@@ -247,22 +248,29 @@
   }
  },
  "routing": {
-  "correct": 28,
-  "n": 30,
-  "wrong": [
-   {
-    "id": "m10",
-    "want": "relation",
-    "got": "explanation",
-    "action": "route"
-   },
-   {
-    "id": "m12",
-    "want": "relation",
-    "got": "explanation",
-    "action": "route"
-   }
-  ]
+  "agent_verify": {
+   "correct": 28,
+   "n": 30,
+   "wrong": [
+    {
+     "id": "m10",
+     "want": "relation",
+     "got": "explanation",
+     "action": "route"
+    },
+    {
+     "id": "m12",
+     "want": "relation",
+     "got": "explanation",
+     "action": "route"
+    }
+   ]
+  },
+  "oracle_verify": {
+   "correct": 30,
+   "n": 30,
+   "wrong": []
+  }
  },
  "rows": {
   "kb_ask": [
@@ -1500,7 +1508,8 @@
     "seconds": 9.303,
     "llm_calls": 2,
     "tokens": 8537,
-    "attempts": 0
+    "attempts": 0,
+    "reclassified": false
    },
    {
     "id": "m02",
@@ -1544,7 +1553,8 @@
     "seconds": 9.793,
     "llm_calls": 3,
     "tokens": 7355,
-    "attempts": 0
+    "attempts": 0,
+    "reclassified": false
    },
    {
     "id": "m03",
@@ -1589,7 +1599,8 @@
     "seconds": 10.614,
     "llm_calls": 2,
     "tokens": 8356,
-    "attempts": 0
+    "attempts": 0,
+    "reclassified": false
    },
    {
     "id": "m04",
@@ -1633,7 +1644,8 @@
     "seconds": 10.681,
     "llm_calls": 2,
     "tokens": 8588,
-    "attempts": 0
+    "attempts": 0,
+    "reclassified": false
    },
    {
     "id": "m05",
@@ -1680,7 +1692,8 @@
     "seconds": 11.874,
     "llm_calls": 3,
     "tokens": 10386,
-    "attempts": 0
+    "attempts": 0,
+    "reclassified": false
    },
    {
     "id": "m06",
@@ -1724,7 +1737,8 @@
     "seconds": 7.916,
     "llm_calls": 2,
     "tokens": 9952,
-    "attempts": 0
+    "attempts": 0,
+    "reclassified": false
    },
    {
     "id": "m07",
@@ -1767,7 +1781,8 @@
     "seconds": 8.67,
     "llm_calls": 2,
     "tokens": 7210,
-    "attempts": 0
+    "attempts": 0,
+    "reclassified": false
    },
    {
     "id": "m08",
@@ -1824,7 +1839,8 @@
     "seconds": 7.991,
     "llm_calls": 2,
     "tokens": 5525,
-    "attempts": 0
+    "attempts": 0,
+    "reclassified": false
    },
    {
     "id": "m09",
@@ -1874,7 +1890,8 @@
     "seconds": 9.149,
     "llm_calls": 3,
     "tokens": 12456,
-    "attempts": 0
+    "attempts": 0,
+    "reclassified": false
    },
    {
     "id": "m10",
@@ -1909,7 +1926,8 @@
     "seconds": 4.417,
     "llm_calls": 4,
     "tokens": 8152,
-    "attempts": 0
+    "attempts": 0,
+    "reclassified": false
    },
    {
     "id": "m11",
@@ -1944,7 +1962,8 @@
     "seconds": 3.757,
     "llm_calls": 2,
     "tokens": 779,
-    "attempts": 0
+    "attempts": 0,
+    "reclassified": false
    },
    {
     "id": "m12",
@@ -1979,7 +1998,8 @@
     "seconds": 6.83,
     "llm_calls": 4,
     "tokens": 6697,
-    "attempts": 0
+    "attempts": 0,
+    "reclassified": false
    },
    {
     "id": "m13",
@@ -2027,7 +2047,8 @@
     "seconds": 22.042,
     "llm_calls": 2,
     "tokens": 11752,
-    "attempts": 0
+    "attempts": 0,
+    "reclassified": false
    },
    {
     "id": "m14",
@@ -2076,7 +2097,8 @@
     "seconds": 14.113,
     "llm_calls": 2,
     "tokens": 7717,
-    "attempts": 0
+    "attempts": 0,
+    "reclassified": false
    },
    {
     "id": "m15",
@@ -2122,7 +2144,8 @@
     "seconds": 16.974,
     "llm_calls": 2,
     "tokens": 9849,
-    "attempts": 0
+    "attempts": 0,
+    "reclassified": false
    },
    {
     "id": "m16",
@@ -2159,7 +2182,8 @@
     "seconds": 7.754,
     "llm_calls": 2,
     "tokens": 8971,
-    "attempts": 0
+    "attempts": 0,
+    "reclassified": false
    },
    {
     "id": "m17",
@@ -2199,7 +2223,8 @@
     "seconds": 10.432,
     "llm_calls": 2,
     "tokens": 8439,
-    "attempts": 0
+    "attempts": 0,
+    "reclassified": false
    },
    {
     "id": "m18",
@@ -2240,7 +2265,8 @@
     "seconds": 13.251,
     "llm_calls": 2,
     "tokens": 8651,
-    "attempts": 0
+    "attempts": 0,
+    "reclassified": false
    },
    {
     "id": "m19",
@@ -2275,7 +2301,8 @@
     "seconds": 8.129,
     "llm_calls": 2,
     "tokens": 7143,
-    "attempts": 0
+    "attempts": 0,
+    "reclassified": false
    },
    {
     "id": "m20",
@@ -2313,7 +2340,8 @@
     "seconds": 15.236,
     "llm_calls": 2,
     "tokens": 8652,
-    "attempts": 0
+    "attempts": 0,
+    "reclassified": false
    },
    {
     "id": "m21",
@@ -2350,7 +2378,8 @@
     "seconds": 5.931,
     "llm_calls": 2,
     "tokens": 6761,
-    "attempts": 0
+    "attempts": 0,
+    "reclassified": false
    },
    {
     "id": "m22",
@@ -2390,7 +2419,8 @@
     "seconds": 10.963,
     "llm_calls": 2,
     "tokens": 8571,
-    "attempts": 0
+    "attempts": 0,
+    "reclassified": false
    },
    {
     "id": "m23",
@@ -2412,7 +2442,8 @@
     "seconds": 45.483,
     "llm_calls": 2,
     "tokens": 724,
-    "attempts": 0
+    "attempts": 0,
+    "reclassified": false
    },
    {
     "id": "m24",
@@ -2442,7 +2473,8 @@
     "seconds": 7.403,
     "llm_calls": 3,
     "tokens": 4345,
-    "attempts": 0
+    "attempts": 0,
+    "reclassified": false
    },
    {
     "id": "m25",
@@ -2472,7 +2504,8 @@
     "seconds": 5.417,
     "llm_calls": 3,
     "tokens": 4520,
-    "attempts": 0
+    "attempts": 0,
+    "reclassified": false
    },
    {
     "id": "m26",
@@ -2502,7 +2535,8 @@
     "seconds": 4.189,
     "llm_calls": 3,
     "tokens": 6180,
-    "attempts": 0
+    "attempts": 0,
+    "reclassified": false
    },
    {
     "id": "m27",
@@ -2532,7 +2566,8 @@
     "seconds": 11.213,
     "llm_calls": 4,
     "tokens": 9907,
-    "attempts": 0
+    "attempts": 0,
+    "reclassified": false
    },
    {
     "id": "m28",
@@ -2562,7 +2597,8 @@
     "seconds": 7.748,
     "llm_calls": 3,
     "tokens": 5527,
-    "attempts": 0
+    "attempts": 0,
+    "reclassified": false
    },
    {
     "id": "m29",
@@ -2592,7 +2628,8 @@
     "seconds": 16.51,
     "llm_calls": 3,
     "tokens": 6537,
-    "attempts": 0
+    "attempts": 0,
+    "reclassified": false
    },
    {
     "id": "m30",
@@ -2622,7 +2659,8 @@
     "seconds": 7.551,
     "llm_calls": 2,
     "tokens": 2779,
-    "attempts": 0
+    "attempts": 0,
+    "reclassified": false
    }
   ],
   "agent_verify": [
@@ -2668,7 +2706,8 @@
     "seconds": 9.314,
     "llm_calls": 2,
     "tokens": 8537,
-    "attempts": 0
+    "attempts": 0,
+    "reclassified": false
    },
    {
     "id": "m02",
@@ -2712,7 +2751,8 @@
     "seconds": 9.801,
     "llm_calls": 3,
     "tokens": 7355,
-    "attempts": 0
+    "attempts": 0,
+    "reclassified": false
    },
    {
     "id": "m03",
@@ -2757,7 +2797,8 @@
     "seconds": 10.624,
     "llm_calls": 2,
     "tokens": 8356,
-    "attempts": 0
+    "attempts": 0,
+    "reclassified": false
    },
    {
     "id": "m04",
@@ -2801,7 +2842,8 @@
     "seconds": 10.69,
     "llm_calls": 2,
     "tokens": 8588,
-    "attempts": 0
+    "attempts": 0,
+    "reclassified": false
    },
    {
     "id": "m05",
@@ -2848,7 +2890,8 @@
     "seconds": 11.882,
     "llm_calls": 3,
     "tokens": 10386,
-    "attempts": 0
+    "attempts": 0,
+    "reclassified": false
    },
    {
     "id": "m06",
@@ -2892,7 +2935,8 @@
     "seconds": 7.922,
     "llm_calls": 2,
     "tokens": 9952,
-    "attempts": 0
+    "attempts": 0,
+    "reclassified": false
    },
    {
     "id": "m07",
@@ -2935,7 +2979,8 @@
     "seconds": 8.676,
     "llm_calls": 2,
     "tokens": 7210,
-    "attempts": 0
+    "attempts": 0,
+    "reclassified": false
    },
    {
     "id": "m08",
@@ -2992,7 +3037,8 @@
     "seconds": 7.999,
     "llm_calls": 2,
     "tokens": 5525,
-    "attempts": 0
+    "attempts": 0,
+    "reclassified": false
    },
    {
     "id": "m09",
@@ -3042,7 +3088,8 @@
     "seconds": 9.156,
     "llm_calls": 3,
     "tokens": 12456,
-    "attempts": 0
+    "attempts": 0,
+    "reclassified": false
    },
    {
     "id": "m10",
@@ -3077,7 +3124,8 @@
     "seconds": 4.422,
     "llm_calls": 4,
     "tokens": 8152,
-    "attempts": 0
+    "attempts": 0,
+    "reclassified": false
    },
    {
     "id": "m11",
@@ -3112,7 +3160,8 @@
     "seconds": 7.389,
     "llm_calls": 4,
     "tokens": 1743,
-    "attempts": 2
+    "attempts": 2,
+    "reclassified": false
    },
    {
     "id": "m12",
@@ -3147,7 +3196,8 @@
     "seconds": 9.086,
     "llm_calls": 5,
     "tokens": 9774,
-    "attempts": 1
+    "attempts": 1,
+    "reclassified": false
    },
    {
     "id": "m13",
@@ -3195,7 +3245,8 @@
     "seconds": 22.073,
     "llm_calls": 2,
     "tokens": 11752,
-    "attempts": 0
+    "attempts": 0,
+    "reclassified": false
    },
    {
     "id": "m14",
@@ -3244,7 +3295,8 @@
     "seconds": 14.128,
     "llm_calls": 2,
     "tokens": 7717,
-    "attempts": 0
+    "attempts": 0,
+    "reclassified": false
    },
    {
     "id": "m15",
@@ -3290,7 +3342,8 @@
     "seconds": 16.993,
     "llm_calls": 2,
     "tokens": 9849,
-    "attempts": 0
+    "attempts": 0,
+    "reclassified": false
    },
    {
     "id": "m16",
@@ -3327,7 +3380,8 @@
     "seconds": 7.761,
     "llm_calls": 2,
     "tokens": 8971,
-    "attempts": 0
+    "attempts": 0,
+    "reclassified": false
    },
    {
     "id": "m17",
@@ -3367,7 +3421,8 @@
     "seconds": 10.444,
     "llm_calls": 2,
     "tokens": 8439,
-    "attempts": 0
+    "attempts": 0,
+    "reclassified": false
    },
    {
     "id": "m18",
@@ -3410,7 +3465,8 @@
     "seconds": 31.34,
     "llm_calls": 4,
     "tokens": 18700,
-    "attempts": 1
+    "attempts": 1,
+    "reclassified": false
    },
    {
     "id": "m19",
@@ -3445,7 +3501,8 @@
     "seconds": 8.135,
     "llm_calls": 2,
     "tokens": 7143,
-    "attempts": 0
+    "attempts": 0,
+    "reclassified": false
    },
    {
     "id": "m20",
@@ -3483,7 +3540,8 @@
     "seconds": 25.0,
     "llm_calls": 3,
     "tokens": 17449,
-    "attempts": 1
+    "attempts": 1,
+    "reclassified": false
    },
    {
     "id": "m21",
@@ -3520,7 +3578,8 @@
     "seconds": 5.939,
     "llm_calls": 2,
     "tokens": 6761,
-    "attempts": 0
+    "attempts": 0,
+    "reclassified": false
    },
    {
     "id": "m22",
@@ -3560,7 +3619,8 @@
     "seconds": 10.972,
     "llm_calls": 2,
     "tokens": 8571,
-    "attempts": 0
+    "attempts": 0,
+    "reclassified": false
    },
    {
     "id": "m23",
@@ -3590,7 +3650,8 @@
     "seconds": 48.871,
     "llm_calls": 3,
     "tokens": 2697,
-    "attempts": 1
+    "attempts": 1,
+    "reclassified": false
    },
    {
     "id": "m24",
@@ -3620,7 +3681,8 @@
     "seconds": 7.413,
     "llm_calls": 3,
     "tokens": 4345,
-    "attempts": 0
+    "attempts": 0,
+    "reclassified": false
    },
    {
     "id": "m25",
@@ -3650,7 +3712,8 @@
     "seconds": 5.425,
     "llm_calls": 3,
     "tokens": 4520,
-    "attempts": 0
+    "attempts": 0,
+    "reclassified": false
    },
    {
     "id": "m26",
@@ -3680,7 +3743,8 @@
     "seconds": 4.195,
     "llm_calls": 3,
     "tokens": 6180,
-    "attempts": 0
+    "attempts": 0,
+    "reclassified": false
    },
    {
     "id": "m27",
@@ -3710,7 +3774,8 @@
     "seconds": 11.221,
     "llm_calls": 4,
     "tokens": 9907,
-    "attempts": 0
+    "attempts": 0,
+    "reclassified": false
    },
    {
     "id": "m28",
@@ -3740,7 +3805,8 @@
     "seconds": 7.758,
     "llm_calls": 3,
     "tokens": 5527,
-    "attempts": 0
+    "attempts": 0,
+    "reclassified": false
    },
    {
     "id": "m29",
@@ -3770,7 +3836,8 @@
     "seconds": 16.526,
     "llm_calls": 3,
     "tokens": 6537,
-    "attempts": 0
+    "attempts": 0,
+    "reclassified": false
    },
    {
     "id": "m30",
@@ -3800,7 +3867,8 @@
     "seconds": 7.561,
     "llm_calls": 2,
     "tokens": 2779,
-    "attempts": 0
+    "attempts": 0,
+    "reclassified": false
    }
   ],
   "oracle": [
@@ -3846,7 +3914,8 @@
     "seconds": 9.303,
     "llm_calls": 2,
     "tokens": 8537,
-    "attempts": 0
+    "attempts": 0,
+    "reclassified": false
    },
    {
     "id": "m02",
@@ -3890,7 +3959,8 @@
     "seconds": 9.113,
     "llm_calls": 2,
     "tokens": 6938,
-    "attempts": 0
+    "attempts": 0,
+    "reclassified": false
    },
    {
     "id": "m03",
@@ -3935,7 +4005,8 @@
     "seconds": 10.609,
     "llm_calls": 2,
     "tokens": 8356,
-    "attempts": 0
+    "attempts": 0,
+    "reclassified": false
    },
    {
     "id": "m04",
@@ -3979,7 +4050,8 @@
     "seconds": 10.647,
     "llm_calls": 2,
     "tokens": 8588,
-    "attempts": 0
+    "attempts": 0,
+    "reclassified": false
    },
    {
     "id": "m05",
@@ -4026,7 +4098,8 @@
     "seconds": 11.41,
     "llm_calls": 2,
     "tokens": 9977,
-    "attempts": 0
+    "attempts": 0,
+    "reclassified": false
    },
    {
     "id": "m06",
@@ -4070,7 +4143,8 @@
     "seconds": 7.918,
     "llm_calls": 2,
     "tokens": 9952,
-    "attempts": 0
+    "attempts": 0,
+    "reclassified": false
    },
    {
     "id": "m07",
@@ -4113,7 +4187,8 @@
     "seconds": 8.678,
     "llm_calls": 2,
     "tokens": 7210,
-    "attempts": 0
+    "attempts": 0,
+    "reclassified": false
    },
    {
     "id": "m08",
@@ -4170,7 +4245,8 @@
     "seconds": 7.947,
     "llm_calls": 2,
     "tokens": 5525,
-    "attempts": 0
+    "attempts": 0,
+    "reclassified": false
    },
    {
     "id": "m09",
@@ -4220,7 +4296,8 @@
     "seconds": 9.025,
     "llm_calls": 3,
     "tokens": 12456,
-    "attempts": 0
+    "attempts": 0,
+    "reclassified": false
    },
    {
     "id": "m10",
@@ -4259,7 +4336,8 @@
     "seconds": 5.591,
     "llm_calls": 3,
     "tokens": 8603,
-    "attempts": 0
+    "attempts": 0,
+    "reclassified": false
    },
    {
     "id": "m11",
@@ -4294,7 +4372,8 @@
     "seconds": 3.402,
     "llm_calls": 2,
     "tokens": 779,
-    "attempts": 0
+    "attempts": 0,
+    "reclassified": false
    },
    {
     "id": "m12",
@@ -4333,7 +4412,8 @@
     "seconds": 3.933,
     "llm_calls": 2,
     "tokens": 3609,
-    "attempts": 0
+    "attempts": 0,
+    "reclassified": false
    },
    {
     "id": "m13",
@@ -4381,7 +4461,8 @@
     "seconds": 22.118,
     "llm_calls": 2,
     "tokens": 11752,
-    "attempts": 0
+    "attempts": 0,
+    "reclassified": false
    },
    {
     "id": "m14",
@@ -4430,7 +4511,8 @@
     "seconds": 14.127,
     "llm_calls": 2,
     "tokens": 7717,
-    "attempts": 0
+    "attempts": 0,
+    "reclassified": false
    },
    {
     "id": "m15",
@@ -4476,7 +4558,8 @@
     "seconds": 17.031,
     "llm_calls": 2,
     "tokens": 9849,
-    "attempts": 0
+    "attempts": 0,
+    "reclassified": false
    },
    {
     "id": "m16",
@@ -4513,7 +4596,8 @@
     "seconds": 7.718,
     "llm_calls": 2,
     "tokens": 8971,
-    "attempts": 0
+    "attempts": 0,
+    "reclassified": false
    },
    {
     "id": "m17",
@@ -4553,7 +4637,8 @@
     "seconds": 10.281,
     "llm_calls": 2,
     "tokens": 8439,
-    "attempts": 0
+    "attempts": 0,
+    "reclassified": false
    },
    {
     "id": "m18",
@@ -4594,7 +4679,8 @@
     "seconds": 13.185,
     "llm_calls": 2,
     "tokens": 8651,
-    "attempts": 0
+    "attempts": 0,
+    "reclassified": false
    },
    {
     "id": "m19",
@@ -4629,7 +4715,8 @@
     "seconds": 8.231,
     "llm_calls": 2,
     "tokens": 7143,
-    "attempts": 0
+    "attempts": 0,
+    "reclassified": false
    },
    {
     "id": "m20",
@@ -4667,7 +4754,8 @@
     "seconds": 15.209,
     "llm_calls": 2,
     "tokens": 8652,
-    "attempts": 0
+    "attempts": 0,
+    "reclassified": false
    },
    {
     "id": "m21",
@@ -4704,7 +4792,8 @@
     "seconds": 5.707,
     "llm_calls": 2,
     "tokens": 6761,
-    "attempts": 0
+    "attempts": 0,
+    "reclassified": false
    },
    {
     "id": "m22",
@@ -4744,7 +4833,8 @@
     "seconds": 10.834,
     "llm_calls": 2,
     "tokens": 8571,
-    "attempts": 0
+    "attempts": 0,
+    "reclassified": false
    },
    {
     "id": "m23",
@@ -4766,7 +4856,8 @@
     "seconds": 44.827,
     "llm_calls": 1,
     "tokens": 309,
-    "attempts": 0
+    "attempts": 0,
+    "reclassified": false
    },
    {
     "id": "m24",
@@ -4796,7 +4887,8 @@
     "seconds": 6.715,
     "llm_calls": 2,
     "tokens": 3932,
-    "attempts": 0
+    "attempts": 0,
+    "reclassified": false
    },
    {
     "id": "m25",
@@ -4826,7 +4918,8 @@
     "seconds": 9.708,
     "llm_calls": 2,
     "tokens": 4265,
-    "attempts": 0
+    "attempts": 0,
+    "reclassified": false
    },
    {
     "id": "m26",
@@ -4856,7 +4949,8 @@
     "seconds": 4.91,
     "llm_calls": 2,
     "tokens": 3235,
-    "attempts": 0
+    "attempts": 0,
+    "reclassified": false
    },
    {
     "id": "m27",
@@ -4886,7 +4980,8 @@
     "seconds": 10.505,
     "llm_calls": 3,
     "tokens": 9487,
-    "attempts": 0
+    "attempts": 0,
+    "reclassified": false
    },
    {
     "id": "m28",
@@ -4916,7 +5011,8 @@
     "seconds": 6.988,
     "llm_calls": 2,
     "tokens": 5111,
-    "attempts": 0
+    "attempts": 0,
+    "reclassified": false
    },
    {
     "id": "m29",
@@ -4946,7 +5042,8 @@
     "seconds": 16.122,
     "llm_calls": 3,
     "tokens": 6537,
-    "attempts": 0
+    "attempts": 0,
+    "reclassified": false
    },
    {
     "id": "m30",
@@ -4976,7 +5073,8 @@
     "seconds": 7.428,
     "llm_calls": 2,
     "tokens": 2779,
-    "attempts": 0
+    "attempts": 0,
+    "reclassified": false
    }
   ],
   "oracle_verify": [
@@ -5022,7 +5120,8 @@
     "seconds": 9.31,
     "llm_calls": 2,
     "tokens": 8537,
-    "attempts": 0
+    "attempts": 0,
+    "reclassified": false
    },
    {
     "id": "m02",
@@ -5066,7 +5165,8 @@
     "seconds": 9.12,
     "llm_calls": 2,
     "tokens": 6938,
-    "attempts": 0
+    "attempts": 0,
+    "reclassified": false
    },
    {
     "id": "m03",
@@ -5111,7 +5211,8 @@
     "seconds": 10.62,
     "llm_calls": 2,
     "tokens": 8356,
-    "attempts": 0
+    "attempts": 0,
+    "reclassified": false
    },
    {
     "id": "m04",
@@ -5155,7 +5256,8 @@
     "seconds": 10.656,
     "llm_calls": 2,
     "tokens": 8588,
-    "attempts": 0
+    "attempts": 0,
+    "reclassified": false
    },
    {
     "id": "m05",
@@ -5202,7 +5304,8 @@
     "seconds": 11.419,
     "llm_calls": 2,
     "tokens": 9977,
-    "attempts": 0
+    "attempts": 0,
+    "reclassified": false
    },
    {
     "id": "m06",
@@ -5246,7 +5349,8 @@
     "seconds": 7.924,
     "llm_calls": 2,
     "tokens": 9952,
-    "attempts": 0
+    "attempts": 0,
+    "reclassified": false
    },
    {
     "id": "m07",
@@ -5289,7 +5393,8 @@
     "seconds": 8.686,
     "llm_calls": 2,
     "tokens": 7210,
-    "attempts": 0
+    "attempts": 0,
+    "reclassified": false
    },
    {
     "id": "m08",
@@ -5346,7 +5451,8 @@
     "seconds": 7.956,
     "llm_calls": 2,
     "tokens": 5525,
-    "attempts": 0
+    "attempts": 0,
+    "reclassified": false
    },
    {
     "id": "m09",
@@ -5396,7 +5502,8 @@
     "seconds": 9.032,
     "llm_calls": 3,
     "tokens": 12456,
-    "attempts": 0
+    "attempts": 0,
+    "reclassified": false
    },
    {
     "id": "m10",
@@ -5435,7 +5542,8 @@
     "seconds": 5.597,
     "llm_calls": 3,
     "tokens": 8603,
-    "attempts": 0
+    "attempts": 0,
+    "reclassified": false
    },
    {
     "id": "m11",
@@ -5470,7 +5578,8 @@
     "seconds": 6.942,
     "llm_calls": 4,
     "tokens": 1743,
-    "attempts": 2
+    "attempts": 2,
+    "reclassified": false
    },
    {
     "id": "m12",
@@ -5509,7 +5618,8 @@
     "seconds": 3.938,
     "llm_calls": 2,
     "tokens": 3609,
-    "attempts": 0
+    "attempts": 0,
+    "reclassified": false
    },
    {
     "id": "m13",
@@ -5557,7 +5667,8 @@
     "seconds": 22.149,
     "llm_calls": 2,
     "tokens": 11752,
-    "attempts": 0
+    "attempts": 0,
+    "reclassified": false
    },
    {
     "id": "m14",
@@ -5606,7 +5717,8 @@
     "seconds": 14.143,
     "llm_calls": 2,
     "tokens": 7717,
-    "attempts": 0
+    "attempts": 0,
+    "reclassified": false
    },
    {
     "id": "m15",
@@ -5652,7 +5764,8 @@
     "seconds": 17.052,
     "llm_calls": 2,
     "tokens": 9849,
-    "attempts": 0
+    "attempts": 0,
+    "reclassified": false
    },
    {
     "id": "m16",
@@ -5689,7 +5802,8 @@
     "seconds": 7.726,
     "llm_calls": 2,
     "tokens": 8971,
-    "attempts": 0
+    "attempts": 0,
+    "reclassified": false
    },
    {
     "id": "m17",
@@ -5729,7 +5843,8 @@
     "seconds": 10.291,
     "llm_calls": 2,
     "tokens": 8439,
-    "attempts": 0
+    "attempts": 0,
+    "reclassified": false
    },
    {
     "id": "m18",
@@ -5772,7 +5887,8 @@
     "seconds": 31.252,
     "llm_calls": 4,
     "tokens": 18700,
-    "attempts": 1
+    "attempts": 1,
+    "reclassified": false
    },
    {
     "id": "m19",
@@ -5807,7 +5923,8 @@
     "seconds": 8.237,
     "llm_calls": 2,
     "tokens": 7143,
-    "attempts": 0
+    "attempts": 0,
+    "reclassified": false
    },
    {
     "id": "m20",
@@ -5845,7 +5962,8 @@
     "seconds": 24.995,
     "llm_calls": 3,
     "tokens": 17449,
-    "attempts": 1
+    "attempts": 1,
+    "reclassified": false
    },
    {
     "id": "m21",
@@ -5882,7 +6000,8 @@
     "seconds": 5.712,
     "llm_calls": 2,
     "tokens": 6761,
-    "attempts": 0
+    "attempts": 0,
+    "reclassified": false
    },
    {
     "id": "m22",
@@ -5922,7 +6041,8 @@
     "seconds": 10.843,
     "llm_calls": 2,
     "tokens": 8571,
-    "attempts": 0
+    "attempts": 0,
+    "reclassified": false
    },
    {
     "id": "m23",
@@ -5952,7 +6072,8 @@
     "seconds": 48.197,
     "llm_calls": 2,
     "tokens": 2282,
-    "attempts": 1
+    "attempts": 1,
+    "reclassified": false
    },
    {
     "id": "m24",
@@ -5982,7 +6103,8 @@
     "seconds": 6.725,
     "llm_calls": 2,
     "tokens": 3932,
-    "attempts": 0
+    "attempts": 0,
+    "reclassified": false
    },
    {
     "id": "m25",
@@ -6012,7 +6134,8 @@
     "seconds": 9.723,
     "llm_calls": 2,
     "tokens": 4265,
-    "attempts": 0
+    "attempts": 0,
+    "reclassified": false
    },
    {
     "id": "m26",
@@ -6042,7 +6165,8 @@
     "seconds": 4.918,
     "llm_calls": 2,
     "tokens": 3235,
-    "attempts": 0
+    "attempts": 0,
+    "reclassified": false
    },
    {
     "id": "m27",
@@ -6072,7 +6196,8 @@
     "seconds": 10.514,
     "llm_calls": 3,
     "tokens": 9487,
-    "attempts": 0
+    "attempts": 0,
+    "reclassified": false
    },
    {
     "id": "m28",
@@ -6102,7 +6227,8 @@
     "seconds": 7.0,
     "llm_calls": 2,
     "tokens": 5111,
-    "attempts": 0
+    "attempts": 0,
+    "reclassified": false
    },
    {
     "id": "m29",
@@ -6132,7 +6258,8 @@
     "seconds": 16.139,
     "llm_calls": 3,
     "tokens": 6537,
-    "attempts": 0
+    "attempts": 0,
+    "reclassified": false
    },
    {
     "id": "m30",
@@ -6162,7 +6289,8 @@
     "seconds": 7.44,
     "llm_calls": 2,
     "tokens": 2779,
-    "attempts": 0
+    "attempts": 0,
+    "reclassified": false
    }
   ]
  }

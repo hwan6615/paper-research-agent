@@ -25,7 +25,7 @@ MODES = ("embedding", "hybrid", "llm")
 MIN_TEST_PER_INTENT = 8  # 평가용 질문이 의도마다 이만큼은 있어야 돌립니다(관계 12, 비교 10, 설명 8, 범위 밖 10, 모호 10 예정)
 
 
-def precompute(classifier: EmbeddingClassifier, items: list, chat=llm.chat, with_llm: bool = True) -> list:
+def precompute(classifier: EmbeddingClassifier, items: list, chat=llm.chat, with_llm: bool = True, prompt: str = "v2") -> list:
     """질문마다 임베딩 분류, LLM 분류 결과와 각각 걸린 시간. LLM은 모든 질문에 한 번씩 부릅니다(조건 비교용)."""
     out = []
     for n, it in enumerate(items, 1):
@@ -35,7 +35,7 @@ def precompute(classifier: EmbeddingClassifier, items: list, chat=llm.chat, with
         llm_out, llm_s = None, 0.0
         if with_llm:
             began = time.perf_counter()
-            llm_out = router.llm_classify(it["question"], chat)
+            llm_out = router.llm_classify(it["question"], chat, prompt)
             llm_s = time.perf_counter() - began
         out.append({**it, "emb": emb, "llm": llm_out, "emb_seconds": emb_s, "llm_seconds": llm_s})
         if n % 20 == 0:
@@ -181,10 +181,30 @@ def run_test(out_dir: Path = RUNS, path: Path = router.TEST) -> dict:
     return results
 
 
+def run_test2(out_dir: Path = RUNS) -> dict:
+    """LLM 분류 프롬프트를 고친 뒤(v2) 새 평가 질문(test2)으로 v1과 v2를 같은 질문, 같은 임계값으로 비교합니다.
+    임계값과 예시는 2단계 dev에서 정한 그대로입니다. test2를 보고 바꾸지 않습니다."""
+    cfg = json.loads((out_dir / "router_dev.json").read_text(encoding="utf-8"))
+    items = [q for q in router.load_questions(router.TEST2) if q["split"] == "test"]
+    short = {i: sum(q["intent"] == i for q in items) for i in INTENTS}
+    if min(short.values()) < MIN_TEST_PER_INTENT:
+        raise SystemExit(f"평가용 질문이 모자랍니다(의도마다 {MIN_TEST_PER_INTENT}개 이상 필요): {short}")
+    clf = build_classifier(cfg["k"])
+    out = {"k": cfg["k"], "n": len(items), "by_prompt": {}}
+    for prompt in ("v1", "v2"):
+        pre = precompute(clf, items, prompt=prompt)
+        out["by_prompt"][prompt] = {m: evaluate(pre, m, cfg["settings"][m]["min_score"], cfg["settings"][m]["min_margin"])
+                                    for m in MODES}
+        (out_dir / f"router_test2_{prompt}_precomputed.json").write_text(json.dumps(pre, ensure_ascii=False), encoding="utf-8")
+        print(f"\n== LLM 분류 프롬프트 {prompt} ==\n{format_report(out['by_prompt'][prompt])}")
+    (out_dir / "router_test2.json").write_text(json.dumps(out, ensure_ascii=False, indent=1), encoding="utf-8")
+    return out
+
+
 def main() -> None:
     sys.stdout.reconfigure(encoding="utf-8")
     which = sys.argv[1] if len(sys.argv) > 1 else "dev"
-    {"dev": run_dev, "test": run_test}[which]()
+    {"dev": run_dev, "test": run_test, "test2": run_test2}[which]()
 
 
 if __name__ == "__main__":

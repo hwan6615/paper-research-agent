@@ -173,3 +173,61 @@ def test_a_failed_generation_is_recorded_as_an_error_and_scored_as_no_answer(kb,
     assert rec["status"] == "error" and rec["drafts"] == [] and "token repeat" in rec["error"]
     j = ev.judge(kb, e, ev.gold(kb, e), None, rec["answer"], rec["status"])
     assert not j["answered"] and j["score"]["f1"] == 0.0
+
+
+# ---------- 3-3 질문 세트 ----------
+
+def test_33_questions_shape_and_independence_from_the_32_set_and_router_data():
+    qs = ev.load_questions(ev.SUITES["3-3"]["questions"])
+    assert Counter(e["intent"] for e in qs) == {"relation": 12, "comparison": 16, "explanation": 8}
+    assert len({e["id"] for e in qs}) == len(qs) == 36 and all(re.search(r"[가-힣]", e["question"]) for e in qs)
+    seen = {e["question"] for e in ev.load_questions()}
+    seen |= {q["question"] for q in router_mod.load_questions()} | {q["question"] for q in router_mod.load_questions(router_mod.TEST)}
+    assert not [e["question"] for e in qs if e["question"] in seen]  # 3-2 질문, Router 예시/dev/test와 겹치지 않음
+    assert not any(e["judged"] for e in qs)
+
+
+def test_33_gold(kb):
+    qs = ev.load_questions(ev.SUITES["3-3"]["questions"])
+    golds = {e["id"]: ev.gold(kb, e) for e in qs}
+    empty = [e["id"] for e in qs if e["gold_kind"] and not golds[e["id"]]["keys"]]
+    assert empty == ["t11"]  # 정답이 비는 것은 COTS를 기반으로 한 방법 하나(모른다고 답해야 함)
+    assert all(golds[e["id"]] is None for e in qs if not e["gold_kind"])
+    assert golds["t23"]["keys"] == {"camoe210904290"} and len(golds["t25"]["keys"]) == 2
+
+
+def test_suites_are_consistent():
+    for name, cfg in ev.SUITES.items():
+        assert set(cfg["first"].values()) <= set(cfg["runs"]) and set(cfg["first"]) <= set(cfg["conditions"])
+        assert all(a in cfg["conditions"] and b in cfg["conditions"] for a, b in cfg["pairs"] + cfg["effects"])
+        assert set(cfg["runs"]) - {"kb_ask"} | {"kb_ask"} | set(cfg["first"]) == set(cfg["conditions"])
+
+
+def test_33b_questions_are_new_and_gold_is_computed(kb):
+    qs = ev.load_questions(ev.SUITES["3-3b"]["questions"])
+    assert Counter(e["intent"] for e in qs) == {"relation": 12, "comparison": 16, "explanation": 8}
+    assert len({e["id"] for e in qs}) == len(qs) == 36 and not any(e["judged"] for e in qs)
+    seen = {e["question"] for e in ev.load_questions()} | {e["question"] for e in ev.load_questions(ev.SUITES["3-3"]["questions"])}
+    seen |= {q["question"] for q in router_mod.load_questions()} | {q["question"] for q in router_mod.load_questions(router_mod.TEST)}
+    assert not [e["question"] for e in qs if e["question"] in seen]
+    golds = {e["id"]: ev.gold(kb, e) for e in qs}
+    assert [e["id"] for e in qs if e["gold_kind"] and not golds[e["id"]]["keys"]] == ["v08", "v10"]  # 모른다고 답해야 하는 두 질문
+    assert all(golds[e["id"]] is None for e in qs if not e["gold_kind"])
+    assert all(len(golds[e["id"]]["keys"]) == 1 for e in qs if e["gold_kind"] == "top")
+
+
+def test_33c_questions_and_router_test2_are_new(kb):
+    qs = ev.load_questions(ev.SUITES["3-3c"]["questions"])
+    assert Counter(e["intent"] for e in qs) == {"relation": 12, "comparison": 16, "explanation": 8}
+    assert len({e["id"] for e in qs}) == len(qs) == 36 and not any(e["judged"] for e in qs)
+    old = {e["question"] for s in ("3-2", "3-3", "3-3b") for e in ev.load_questions(ev.SUITES[s]["questions"])}
+    router_seen = {q["question"] for q in router_mod.load_questions()} | {q["question"] for q in router_mod.load_questions(router_mod.TEST)}
+    assert not [e["question"] for e in qs if e["question"] in old | router_seen]
+    t2 = [q for q in router_mod.load_questions(router_mod.TEST2)]
+    assert Counter(q["intent"] for q in t2) == {"relation": 12, "comparison": 8, "explanation": 8, "out_of_scope": 8, "ambiguous": 8}
+    assert all(q["split"] == "test" for q in t2)
+    mine = {q["question"] for q in t2}
+    assert not mine & (old | router_seen | {e["question"] for e in qs})
+    golds = {e["id"]: ev.gold(kb, e) for e in qs}
+    assert [e["id"] for e in qs if e["gold_kind"] and not golds[e["id"]]["keys"]] == ["w07", "w14"]
+    assert all(len(golds[e["id"]]["keys"]) == 1 for e in qs if e["gold_kind"] == "top")

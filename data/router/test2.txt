@@ -1,0 +1,62 @@
+# 평가용 질문 2(test2). 3-3b까지의 에이전트 평가에서 Router가 틀린 유형("X는 무엇을 기반으로 만들어졌어?"를 설명으로 읽음)을
+# 고친 뒤(LLM 분류 프롬프트 v2) 다시 재려고 새로 쓴 질문입니다. 고친 유형 질문과, 그것이 다른 의도를 잘못 끌어오지 않는지 보는 대조 질문이 있습니다.
+# 작성자는 Claude이고 사용자 검수 전입니다. test.txt, seed.txt, 에이전트 평가 질문과 겹치지 않습니다(테스트로 확인). 의도 정의는 docs/ROUTER.md
+
+# intent: relation
+# split: test
+X-CLIP은 무엇을 기반으로 만들어졌어?
+CenterCLIP은 무엇을 바탕으로 했나요?
+MDMMT-2는 어떤 모델을 토대로 만들어졌는지 알려줘.
+Frozen in Time은 무엇을 기반으로 삼았어?
+Expectation-Maximization Contrastive Learning은 무엇을 기반으로 개발됐어?
+UCoFiA는 무엇을 바탕으로 만들어졌나요?
+Cap4Video를 비교 대상으로 삼은 논문이 있어?
+X-Pool과 성능을 견준 논문들은?
+CLIP2TV를 기반으로 한 방법은 뭐가 있어?
+VindLU는 어떤 방법들과 비교했어?
+DiffusionRet과 비교한 방법을 모두 알려 줘.
+Querybank Normalisation은 어떤 방법에서 출발했어?
+
+# intent: comparison
+# split: test
+ActivityNet에서 R@5가 가장 높은 방법은?
+MSVD에서 CLIP4Clip의 R@1은 얼마야?
+DiDeMo 텍스트-비디오 R@10 1위는 어느 방법이야?
+LSMDC에서 X-Pool보다 R@1이 높은 방법을 알려줘.
+MSR-VTT에서 COTS와 RoME 중 R@5가 더 높은 건?
+VATEX에서 CAMoE의 R@10은 몇이야?
+TGIF에서 가장 잘 나온 방법은 뭐야?
+YouCook2 R@5 최고 성능 방법은?
+
+# intent: explanation
+# split: test
+X-CLIP은 어떤 방식으로 비디오와 텍스트를 맞추나요?
+LAFF의 핵심 아이디어는 무엇이야?
+Masked Contrastive Pre-Training은 어떻게 학습하나요?
+CLIP4Clip은 프레임 정보를 어떻게 합치나요?
+VLAB은 어떤 문제를 풀려고 한 방법이야?
+S3MA가 하는 일을 쉽게 설명해 줘.
+COTS는 무엇을 하는 방법이에요?
+STAN은 시간 정보를 어떻게 다루나요?
+
+# intent: out_of_scope
+# split: test
+내일 비 올까?
+파이썬으로 퀵소트 짜 줘.
+오늘은 월요일입니다를 영어로 번역해 줘.
+너는 어떤 모델로 만들어졌어?
+삼성전자 주가가 얼마야?
+인터넷에서 최신 논문을 검색해 줘.
+이미지 분류에서 ResNet과 ViT는 뭐가 달라?
+점심 메뉴 추천해 줘.
+
+# intent: ambiguous
+# split: test
+R@5는 얼마야?
+그 모델은 뭘 바탕으로 만들어졌어?
+비교한 논문 알려줘.
+MSR-VTT 결과 보여줘.
+CAMoE에 대해 알려줘.
+아까 말한 논문이랑 비교하면 어때?
+데이터셋 하나 골라서 순위를 알려줘.
+어떤 방법이 더 나아?

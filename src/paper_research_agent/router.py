@@ -22,6 +22,7 @@ LABEL_KO = {"relation": "방법 사이의 관계(비교, 기반)", "comparison":
             "explanation": "방법이나 논문의 설명", "out_of_scope": "범위 밖", "ambiguous": "모호"}
 SEED = ROOT / "data" / "router" / "seed.txt"
 TEST = ROOT / "data" / "router" / "test.txt"
+TEST2 = ROOT / "data" / "router" / "test2.txt"
 
 REJECT_TEXT = "이 시스템은 비디오 검색 논문 33편의 관계, 실험 수치, 방법 설명만 답합니다. 그 밖의 질문은 도와드리기 어렵습니다."
 
@@ -87,7 +88,7 @@ class EmbeddingClassifier:
         return self.classify_vector(self.embed([question])[0])
 
 
-LLM_SYSTEM = (
+LLM_SYSTEM_V1 = (
     "You route one Korean question to exactly one intent for a system that answers questions about 33 video retrieval "
     "papers (a knowledge graph of methods, results and relations, plus a wiki of the papers).\n"
     "Intents:\n"
@@ -101,7 +102,28 @@ LLM_SYSTEM = (
     "chosen (e.g. 'Which is best?', 'Tell me about X', references to an earlier turn like 'that method').\n"
     "A paper question about a method you do not know is still relation, comparison or explanation by its form.\n"
     "Give the intent and your confidence: high if the question clearly fits one intent, low if it could fit two or more.")
-LLM_SHOTS = (("CAMoE와 비교한 논문에는 어떤 것이 있어?", "relation"), ("YouCook2에서 R@1이 가장 높은 방법은 뭐야?", "comparison"),
+LLM_SHOTS_V1 = (("CAMoE와 비교한 논문에는 어떤 것이 있어?", "relation"), ("YouCook2에서 R@1이 가장 높은 방법은 뭐야?", "comparison"),
+             ("COTS는 어떻게 동작하는 방법이야?", "explanation"), ("오늘 서울 날씨 어때?", "out_of_scope"),
+             ("성능이 제일 좋은 방법이 뭐야?", "ambiguous"))
+# v2: 3-3b에서 본 오류(관계 질문 '무엇을 기반으로 만들어졌어?'를 설명으로 읽음)를 고친 프롬프트. v1은 전후 비교용으로 남김
+LLM_SYSTEM = (
+    "You route one Korean question to exactly one intent for a system that answers questions about 33 video retrieval "
+    "papers (a knowledge graph of methods, results and relations, plus a wiki of the papers).\n"
+    "Intents:\n"
+    "- relation: asks how methods relate to each other, about a NAMED method: which methods or papers compare against it or "
+    "build on it (e.g. 'Which papers compare against X?'), or which methods it compares against, builds on or is based on "
+    "(e.g. 'What is X based on?', 'What did X build on?').\n"
+    "- comparison: asks about experimental numbers (R@1, R@5, R@10) or their ranking; one method's number also counts "
+    "(e.g. 'Which method is best on D?', 'What is X's R@1?').\n"
+    "- explanation: asks how a method works or what a paper does (not which other methods it is based on or compared with).\n"
+    "- out_of_scope: not about querying video retrieval papers at all (weather, code, other fields, translation, "
+    "questions about this system, web search requests).\n"
+    "- ambiguous: about video retrieval papers, but the method, dataset or what is asked is missing, so no tool can be "
+    "chosen (e.g. 'Which is best?', 'Tell me about X', references to an earlier turn like 'that method').\n"
+    "A paper question about a method you do not know is still relation, comparison or explanation by its form.\n"
+    "Give the intent and your confidence: high if the question clearly fits one intent, low if it could fit two or more.")
+LLM_SHOTS = (("CAMoE와 비교한 논문에는 어떤 것이 있어?", "relation"), ("ClipBERT는 무엇을 바탕으로 만들어졌어?", "relation"),
+             ("YouCook2에서 R@1이 가장 높은 방법은 뭐야?", "comparison"),
              ("COTS는 어떻게 동작하는 방법이야?", "explanation"), ("오늘 서울 날씨 어때?", "out_of_scope"),
              ("성능이 제일 좋은 방법이 뭐야?", "ambiguous"))
 LLM_SCHEMA = {"type": "object", "properties": {"intent": {"type": "string", "enum": list(INTENTS)},
@@ -109,10 +131,14 @@ LLM_SCHEMA = {"type": "object", "properties": {"intent": {"type": "string", "enu
               "required": ["intent", "confidence"]}
 
 
-def llm_classify(question: str, chat: Callable = llm.chat) -> dict:
-    shots = "\n".join(f"Question: {q}\nIntent: {i}" for q, i in LLM_SHOTS)
+PROMPTS = {"v1": (LLM_SYSTEM_V1, LLM_SHOTS_V1), "v2": (LLM_SYSTEM, LLM_SHOTS)}
+
+
+def llm_classify(question: str, chat: Callable = llm.chat, prompt: str = "v2") -> dict:
+    system, shots_list = PROMPTS[prompt]
+    shots = "\n".join(f"Question: {q}\nIntent: {i}" for q, i in shots_list)
     user = f"# Examples\n{shots}\n\n# Question\n{question}"
-    return json.loads(chat(LLM_SYSTEM, user, schema=LLM_SCHEMA, num_predict=64)["text"])
+    return json.loads(chat(system, user, schema=LLM_SCHEMA, num_predict=64)["text"])
 
 
 @dataclass
@@ -161,19 +187,21 @@ class Router:
     min_score: float = 0.0       # 임베딩 1위 점수가 이 값 이상이어야 바로 보냄
     min_margin: float = 0.0      # 1위와 2위의 차이가 이 값 이상이어야 바로 보냄
     chat: Callable = field(default=llm.chat)
+    prompt: str = "v2"           # LLM 분류 프롬프트 판(v1은 2단계 때 것)
 
     def route(self, question: str, mode: str = "hybrid") -> Decision:
         began = time.perf_counter()
         emb = None if mode == "llm" else self.classifier.classify(question)
-        llm_out = llm_classify(question, self.chat) if needs_llm(mode, emb, self.min_score, self.min_margin) else None
+        llm_out = llm_classify(question, self.chat, self.prompt) if needs_llm(mode, emb, self.min_score, self.min_margin) else None
         d = decide(mode, emb, llm_out, self.min_score, self.min_margin)
         d.seconds = time.perf_counter() - began
         return d
 
 
-def build_router(min_score: float, min_margin: float, k: int = 1, splits=("exemplar",), path: Path = SEED) -> Router:
+def build_router(min_score: float, min_margin: float, k: int = 1, splits=("exemplar",), path: Path = SEED,
+                 prompt: str = "v2") -> Router:
     exemplars = [q for q in load_questions(path) if q["split"] in splits]
-    return Router(EmbeddingClassifier(exemplars, k=k), min_score, min_margin)
+    return Router(EmbeddingClassifier(exemplars, k=k), min_score, min_margin, prompt=prompt)
 
 
 def main() -> None:

@@ -20,6 +20,7 @@ import random
 import re
 import sys
 import time
+from collections import Counter
 from pathlib import Path
 
 from . import agents, kb_ask, llm, names, router as router_mod, verifier
@@ -27,10 +28,51 @@ from .kbdefs import ROOT, RUNS, WIKI, page_body
 
 QUESTIONS = ROOT / "data" / "agent" / "questions.json"
 REFERENCE = "the asked method (reference)"
-CONDITIONS = ("kb_ask", "agent", "agent_verify", "oracle", "oracle_verify")
-RUN_FILES = {"kb_ask": "agent_eval_kb_ask.jsonl", "agent_verify": "agent_eval_agent_verify.jsonl",
-             "oracle_verify": "agent_eval_oracle_verify.jsonl"}  # agent와 oracle은 위 실행의 첫 답에서 얻음
 ANSWERED = ("answered", "partial", "unknown")
+# 질문 세트마다 질문 파일, 실행 파일, 조건, 짝지어 비교할 것. "첫 답" 조건(agent, oracle)은 Verifier 조건 실행의 첫 답에서 얻습니다.
+SUITES = {
+    "3-2": {
+        "questions": QUESTIONS,
+        "runs": {"kb_ask": "agent_eval_kb_ask.jsonl", "agent_verify": "agent_eval_agent_verify.jsonl",
+                 "oracle_verify": "agent_eval_oracle_verify.jsonl"},
+        "first": {"agent": "agent_verify", "oracle": "oracle_verify"},
+        "conditions": ("kb_ask", "agent", "agent_verify", "oracle", "oracle_verify"),
+        "pairs": (("kb_ask", "agent"), ("agent", "agent_verify"), ("kb_ask", "oracle"), ("agent", "oracle"),
+                  ("oracle", "oracle_verify")),
+        "effects": (("agent", "agent_verify"), ("oracle", "oracle_verify")),
+        "report": "agent_eval_report.json"},
+    "3-3": {
+        "questions": ROOT / "data" / "agent" / "questions_33.json",
+        "runs": {"kb_ask": "agent_eval33_kb_ask.jsonl", "agent_verify": "agent_eval33_agent_verify.jsonl",
+                 "agent_judge": "agent_eval33_agent_judge.jsonl"},
+        "first": {"agent": "agent_verify"},
+        "conditions": ("kb_ask", "agent", "agent_verify", "agent_judge"),
+        "pairs": (("kb_ask", "agent"), ("agent", "agent_verify"), ("agent", "agent_judge"), ("agent_verify", "agent_judge"),
+                  ("kb_ask", "agent_judge")),
+        "effects": (("agent", "agent_verify"), ("agent", "agent_judge")),
+        "report": "agent_eval33_report.json"},
+}
+# 3-3b: 3-3의 시험 질문으로 본 문제를 고친 규칙을 새 질문 36개로 다시 잼(판단 프롬프트는 그대로)
+SUITES["3-3b"] = {**SUITES["3-3"], "questions": ROOT / "data" / "agent" / "questions_33b.json",
+                  "runs": {"kb_ask": "agent_eval33b_kb_ask.jsonl", "agent_verify": "agent_eval33b_agent_verify.jsonl",
+                           "agent_judge": "agent_eval33b_agent_judge.jsonl"},
+                  "report": "agent_eval33b_report.json"}
+# 3-3c: Router 프롬프트(v2), 두 방법 비교 규칙, 질의 선택 안내를 3-3b까지의 에이전트(old)와 같은 새 질문 36개에서 견줌
+SUITES["3-3c"] = {
+    "questions": ROOT / "data" / "agent" / "questions_33c.json",
+    "runs": {"kb_ask": "agent_eval33c_kb_ask.jsonl", "agent_old": "agent_eval33c_agent_old.jsonl",
+             "agent_new": "agent_eval33c_agent_new.jsonl"},
+    "first": {}, "conditions": ("kb_ask", "agent_old", "agent_new"),
+    "pairs": (("kb_ask", "agent_old"), ("kb_ask", "agent_new"), ("agent_old", "agent_new")), "effects": (),
+    "report": "agent_eval33c_report.json"}
+# 3-3 / 3-3b 질문(개발용)에 고친 에이전트만 다시 돌려 같은 질문에서 전후를 짝지어 봄. kb_ask와 이전 에이전트는 저장된 실행을 씀
+for _src, _tag in (("3-3", "33"), ("3-3b", "33b")):
+    SUITES[f"{_src}-redo"] = {**SUITES["3-3c"], "questions": SUITES[_src]["questions"],
+                             "runs": {"kb_ask": SUITES[_src]["runs"]["kb_ask"], "agent_old": SUITES[_src]["runs"]["agent_verify"],
+                                      "agent_new": f"agent_eval{_tag}_agent_new.jsonl"},
+                             "report": f"agent_eval{_tag}_redo_report.json"}
+CONDITIONS = SUITES["3-2"]["conditions"]
+RUN_FILES = SUITES["3-2"]["runs"]  # 3-2의 기본값(판단 모델 점검 등이 씀)
 
 
 def load_questions(path: Path = QUESTIONS) -> list:
@@ -187,11 +229,13 @@ def read_run(path: Path) -> dict:
     return {r["id"]: r for r in (json.loads(l) for l in path.read_text(encoding="utf-8").splitlines() if l.strip())}
 
 
-async def run_all(conditions=("kb_ask", "agent_verify", "oracle_verify"), out_dir: Path = RUNS) -> None:
+async def run_all(suite: str = "3-2", conditions=None, out_dir: Path = RUNS) -> None:
     """실행하고 질문마다 한 줄씩 저장합니다(이미 한 질문은 건너뜀)."""
     from .mcp_client import KBClient
     from .mcp_server import mcp
-    entries = load_questions()
+    cfg = SUITES[suite]
+    conditions = conditions or tuple(cfg["runs"])
+    entries = load_questions(cfg["questions"])
     kb = kb_ask.KnowledgeBase()
     out_dir.mkdir(parents=True, exist_ok=True)
 
@@ -200,7 +244,7 @@ async def run_all(conditions=("kb_ask", "agent_verify", "oracle_verify"), out_di
             f.write(json.dumps(rec, ensure_ascii=False) + "\n")
 
     if "kb_ask" in conditions:
-        path = out_dir / RUN_FILES["kb_ask"]
+        path = out_dir / cfg["runs"]["kb_ask"]
         done = read_run(path)
         for e in entries:
             if e["id"] not in done:
@@ -208,13 +252,18 @@ async def run_all(conditions=("kb_ask", "agent_verify", "oracle_verify"), out_di
                 print("kb_ask", e["id"], flush=True)
     async with KBClient(mcp) as client:
         datasets = await client.datasets()
+        oracle = OracleRouter({e["question"]: e["intent"] for e in entries})
         built = {"agent_verify": lambda: agents.Agent(client, datasets, agents.load_router(), "hybrid", verify=True),
-                 "oracle_verify": lambda: agents.Agent(client, datasets, OracleRouter({e["question"]: e["intent"] for e in entries}),
-                                                       "hybrid", verify=True)}
-        for name in ("agent_verify", "oracle_verify"):
-            if name not in conditions:
+                 "agent_judge": lambda: agents.Agent(client, datasets, agents.load_router(), "hybrid", verify=True, judge=True),
+                 "agent_old": lambda: agents.Agent(client, datasets, agents.load_router(prompt="v1"), "hybrid", verify=True,
+                                                   hints=False),
+                 "agent_new": lambda: agents.Agent(client, datasets, agents.load_router(prompt="v2"), "hybrid", verify=True,
+                                                   hints=True),
+                 "oracle_verify": lambda: agents.Agent(client, datasets, oracle, "hybrid", verify=True)}
+        for name in cfg["runs"]:
+            if name == "kb_ask" or name not in conditions:
                 continue
-            path = out_dir / RUN_FILES[name]
+            path = out_dir / cfg["runs"][name]
             done = read_run(path)
             agent = built[name]()
             for e in entries:
@@ -257,26 +306,33 @@ def cost(rec: dict) -> dict:
     return {"seconds": rec["seconds"], "llm_calls": rec["llm_calls"], "tokens": rec["tokens"], "attempts": rec.get("attempts", 0)}
 
 
-def condition_rows(kb, entries: list, runs: dict) -> dict:
-    """실행 기록(실행 이름 -> 질문 id -> 기록)에서 다섯 조건의 질문별 채점 결과."""
+def condition_rows(kb, entries: list, runs: dict, suite: str = "3-2") -> dict:
+    """실행 기록(실행 이름 -> 질문 id -> 기록)에서 조건마다 질문별 채점 결과를 만듭니다."""
+    cfg = SUITES[suite]
     golds = {e["id"]: gold(kb, e) for e in entries}
-    table = {c: [] for c in CONDITIONS}
+    table = {c: [] for c in cfg["conditions"]}
     for e in entries:
         w = golds[e["id"]]
         rec = runs["kb_ask"].get(e["id"])
         if rec:
             d = rec["drafts"][0] if rec["drafts"] else None
             table["kb_ask"].append({**judge(kb, e, w, d, rec["answer"], "answered" if d else rec["status"]), **cost(rec)})
-        for first, verified in (("agent", "agent_verify"), ("oracle", "oracle_verify")):
-            rec = runs[verified].get(e["id"])
+        for name in cfg["runs"]:
+            if name == "kb_ask":
+                continue
+            rec = runs[name].get(e["id"])
             if not rec:
                 continue
             d0, d1 = (rec["drafts"][0], rec["drafts"][-1]) if rec["drafts"] else (None, None)
-            # Verifier 없는 조건은 첫 답입니다. 되묻기와 거절은 Verifier 앞에서 끝나 두 조건이 같습니다.
-            status0 = ("error" if d0.get("error") else "answered") if d0 else rec["status"]
-            table[first].append({**judge(kb, e, w, d0, d0["answer"] if d0 else rec["answer"], status0),
-                                 **(first_draft_cost(rec["trace"]) if d0 else cost(rec))})
-            table[verified].append({**judge(kb, e, w, d1, rec["answer"], rec["status"]), **cost(rec)})
+            table[name].append({**judge(kb, e, w, d1, rec["answer"], rec["status"]), **cost(rec),
+                                "reclassified": any(t["node"] == "reclassify" for t in rec["trace"])})
+            for first, source in cfg["first"].items():
+                if source != name:
+                    continue
+                # Verifier 없는 조건은 첫 답입니다. 되묻기와 거절은 Verifier 앞에서 끝나 두 조건이 같습니다.
+                status0 = ("error" if d0.get("error") else "answered") if d0 else rec["status"]
+                table[first].append({**judge(kb, e, w, d0, d0["answer"] if d0 else rec["answer"], status0),
+                                     **(first_draft_cost(rec["trace"]) if d0 else cost(rec)), "reclassified": False})
     return table
 
 
@@ -343,75 +399,114 @@ def routing(entries: list, run: dict) -> dict:
             "wrong": [r for r in rows if r["want"] != r["got"]]}
 
 
-def evaluate(out_dir: Path = RUNS) -> dict:
-    entries = load_questions()
+def judge_effect(runs: dict, first: list, final: list, run_name: str) -> dict:
+    """판단 모델이 한 일. 판단 호출 수, 판단이 낸 실패 종류, 재분류, 첫 답이 정확했는데 판단 때문에 재시도한 질문."""
+    kinds = Counter()
+    calls = 0
+    first_exact_flagged = 0
+    for a, b in zip(first, final):
+        rec = runs[run_name].get(a["id"])
+        if not rec:
+            continue
+        for v in rec["verdicts"]:
+            calls += bool(v.get("judge") and "error" not in v["judge"])
+            kinds.update(f["kind"] for f in v["failures"] if f["kind"].startswith("judge_"))
+        v0 = rec["verdicts"][0] if rec["verdicts"] else None
+        if v0 and a["score"] and a["score"]["exact"] and any(f["kind"].startswith("judge_") for f in v0["failures"]):
+            first_exact_flagged += 1
+    # 점수가 없는 설명 질문까지 포함해, 코드 Verifier만 쓸 때 답을 냈는데 판단 모델을 더하자 답이 깎인 질문
+    base = runs["agent_verify"]
+    downgraded = sorted(i for i, r in runs[run_name].items()
+                        if i in base and base[i]["status"] == "answered" and r["status"] != "answered")
+    return {"judge_calls": calls, "judge_failures": dict(kinds), "reclassified": sum(b.get("reclassified", False) for b in final),
+            "first_exact_but_judge_flagged": first_exact_flagged, "downgraded": downgraded}
+
+
+def evaluate(suite: str = "3-2", out_dir: Path = RUNS) -> dict:
+    cfg = SUITES[suite]
+    entries = load_questions(cfg["questions"])
     kb = kb_ask.KnowledgeBase()
-    runs = {name: read_run(out_dir / RUN_FILES[name]) for name in RUN_FILES}
-    table = condition_rows(kb, entries, runs)
+    runs = {name: read_run(out_dir / file) for name, file in cfg["runs"].items()}
+    table = condition_rows(kb, entries, runs, suite)
     summary = {c: summarize(rows) for c, rows in table.items() if rows}
     key = lambda r: r["score"]["f1"]
-    comparisons = {"agent - kb_ask": paired(table["kb_ask"], table["agent"], key),
-                   "agent_verify - agent": paired(table["agent"], table["agent_verify"], key),
-                   "oracle - kb_ask": paired(table["kb_ask"], table["oracle"], key),
-                   "oracle - agent": paired(table["agent"], table["oracle"], key),
-                   "oracle_verify - oracle": paired(table["oracle"], table["oracle_verify"], key)}
-    return {"summary": summary, "comparisons": comparisons,
-            "verifier": {"agent": verifier_effect(table["agent"], table["agent_verify"]),
-                         "oracle": verifier_effect(table["oracle"], table["oracle_verify"])},
-            "routing": routing(entries, runs["agent_verify"]), "rows": table}
+    comparisons = {f"{b} - {a}": paired(table[a], table[b], key) for a, b in cfg["pairs"] if table[a] and table[b]}
+    effects = {f"{first} -> {final}": verifier_effect(table[first], table[final]) for first, final in cfg["effects"]
+               if table[first] and table[final]}
+    result = {"suite": suite, "summary": summary, "comparisons": comparisons, "verifier": effects,
+              "routing": {name: routing(entries, runs[name]) for name in cfg["runs"] if name != "kb_ask" and runs[name]},
+              "rows": table}
+    if "agent_judge" in runs and runs["agent_judge"]:
+        result["judge"] = judge_effect(runs, table["agent"], table["agent_judge"], "agent_judge")
+        a = {r["id"]: r["drafts"][0]["answer"] if r["drafts"] else None for r in runs["agent_verify"].values()}
+        b = {r["id"]: r["drafts"][0]["answer"] if r["drafts"] else None for r in runs["agent_judge"].values()}
+        result["first_drafts_differ"] = sum(a.get(i) != b.get(i) for i in a if i in b)
+    return result
+
+
+NAMES_KO = {"kb_ask": "기존 단일 단계 kb_ask", "agent": "에이전트(Verifier 없음)", "agent_verify": "에이전트 + 코드 Verifier",
+            "oracle": "정답 의도로 보낸 에이전트", "oracle_verify": "정답 의도 + 코드 Verifier",
+            "agent_judge": "에이전트 + 코드 Verifier + 판단 모델/재분류",
+            "agent_old": "이전 에이전트(3-3b까지: Router v1, 질의 안내 없음) + 코드 Verifier",
+            "agent_new": "고친 에이전트(Router v2, 두 방법 비교 규칙, 질의 안내) + 코드 Verifier"}
 
 
 def report(result: dict) -> str:
     f = lambda x: f"{x:.2f}"
     ci = lambda c: f"[{c[0]:.2f}, {c[1]:.2f}]"
-    names_ko = {"kb_ask": "기존 단일 단계 kb_ask", "agent": "에이전트(Verifier 없음)", "agent_verify": "에이전트 + 코드 Verifier",
-                "oracle": "정답 의도로 보낸 에이전트", "oracle_verify": "정답 의도 + 코드 Verifier"}
     s = result["summary"]
+    first = next(iter(s.values()))
     lines = ["정답이 있는 질문(관계, 비교) 기준:", "",
              "| 조건 | F1 [95% 구간] | 정확히 맞음 [95% 구간] | 정밀도 | 재현율 | 답을 냄 | 질의 정확(이름/인자) |",
              "| --- | --- | --- | --- | --- | --- | --- |"]
-    for c in CONDITIONS:
+    for c in SUITES[result["suite"]]["conditions"]:
         if c in s:
             x = s[c]
-            lines.append(f'| {names_ko[c]} | {f(x["f1"])} {ci(x["f1_ci"])} | {f(x["exact"])} {ci(x["exact_ci"])} | '
+            lines.append(f'| {NAMES_KO[c]} | {f(x["f1"])} {ci(x["f1_ci"])} | {f(x["exact"])} {ci(x["exact_ci"])} | '
                          f'{f(x["precision"])} | {f(x["recall"])} | {x["answered"]:.2f} | {x["tool_ok"]:.2f} / {x["args_ok"]:.2f} |')
-    lines += ["", f'질문 {s["kb_ask"]["n"]}개 중 정답이 있는 것 {s["kb_ask"]["n_gold"]}개. 답을 냄과 질의 정확은 30개 전체입니다.', "",
+    lines += ["", f'질문 {first["n"]}개 중 정답이 있는 것 {first["n_gold"]}개. 답을 냄과 질의 정확은 전체 질문 기준입니다.', "",
               "짝지은 차이(앞 조건에서 뒤 조건을 뺌, F1, 정답이 있는 질문):", "",
               "| 비교 | 차이 [95% 구간] |", "| --- | --- |"]
     for name, c in result["comparisons"].items():
         lines.append(f'| {name} | {c["diff"]:+.2f} [{c["ci"][0]:+.2f}, {c["ci"][1]:+.2f}] |')
     lines += ["", "코드 점검(답 글만 보고, 모든 조건에 같은 규칙)과 비용(질문당 평균):", "",
               "| 조건 | 점검에 걸린 답 | 종류별 | 지연(초) | LLM 호출 | 토큰 | 재시도 |", "| --- | --- | --- | --- | --- | --- | --- |"]
-    for c in CONDITIONS:
+    for c in SUITES[result["suite"]]["conditions"]:
         if c in s:
             x = s[c]
             kinds = ", ".join(f"{k} {v}" for k, v in x["flag_kinds"].items() if v) or "없음"
-            lines.append(f'| {names_ko[c]} | {x["flagged"]}/{x["n_audited"]} | {kinds} | {x["seconds"]:.1f} | '
+            lines.append(f'| {NAMES_KO[c]} | {x["flagged"]}/{x["n_audited"]} | {kinds} | {x["seconds"]:.1f} | '
                          f'{x["llm_calls"]:.1f} | {x["tokens"]:.0f} | {x["attempts"]:.2f} |')
-    lines += ["", "Verifier가 첫 답을 바꾼 결과:", "",
-              "| 실행 | 재시도한 질문 | 첫 답이 정확했는데 재시도 | F1 오름 / 내림 / 그대로 | 최종 상태 | 점검 걸린 답(첫 답 -> 최종) |",
-              "| --- | --- | --- | --- | --- | --- |"]
-    for name, v in result["verifier"].items():
-        st = ", ".join(f"{k} {n}" for k, n in v["statuses"].items() if n)
-        lines.append(f'| {name} | {v["retried"]}/{v["n"]} | {v["false_rejection"]} | {v["fixed"]} / {v["worse"]} / {v["unchanged"]} | '
-                     f'{st} | {v["flagged_first"]} -> {v["flagged_final"]} |')
-    r = result["routing"]
-    lines += ["", f'Router: 정답 의도로 보낸 것 {r["correct"]}/{r["n"]}. 틀린 것: ' +
-              (", ".join(f'{w["id"]}({w["want"]}->{w["got"]})' for w in r["wrong"]) or "없음")]
+    if result["verifier"]:
+        lines += ["", "Verifier가 첫 답을 바꾼 결과:", "",
+                  "| 첫 답 -> 최종 | 재시도한 질문 | 첫 답이 정확했는데 재시도 | F1 오름 / 내림 / 그대로 | 최종 상태 | 점검 걸린 답(첫 답 -> 최종) |",
+                  "| --- | --- | --- | --- | --- | --- |"]
+        for name, v in result["verifier"].items():
+            st = ", ".join(f"{k} {n}" for k, n in v["statuses"].items() if n)
+            lines.append(f'| {name} | {v["retried"]}/{v["n"]} | {v["false_rejection"]} | {v["fixed"]} / {v["worse"]} / {v["unchanged"]} | '
+                         f'{st} | {v["flagged_first"]} -> {v["flagged_final"]} |')
+    if "judge" in result:
+        j = result["judge"]
+        lines += ["", f'판단 모델: 호출 {j["judge_calls"]}회, 낸 실패 {j["judge_failures"] or "없음"}, 재분류 {j["reclassified"]}개, '
+                      f'첫 답이 정확했는데 판단 때문에 재시도한 질문 {j["first_exact_but_judge_flagged"]}개. '
+                      f'코드 Verifier만 쓸 때는 답을 냈는데 판단 모델을 더하자 answered가 아니게 된 질문 {len(j["downgraded"])}개({", ".join(j["downgraded"]) or "없음"}). '
+                      f'(두 실행의 첫 답이 다른 질문 {result["first_drafts_differ"]}개)']
+    for name, r in result["routing"].items():
+        lines += ["", f'Router({name}): 정답 의도로 보낸 것 {r["correct"]}/{r["n"]}. 틀린 것: ' +
+                  (", ".join(f'{w["id"]}({w["want"]}->{w["got"]})' for w in r["wrong"]) or "없음")]
     return "\n".join(lines)
 
 
 def main() -> None:
     sys.stdout.reconfigure(encoding="utf-8")
     which = sys.argv[1] if len(sys.argv) > 1 else "report"
+    suite = sys.argv[2] if len(sys.argv) > 2 else "3-2"
     if which == "run":
-        asyncio.run(run_all())
+        asyncio.run(run_all(suite))
     else:
-        result = evaluate()
-        rows = result.pop("rows")
-        (RUNS / "agent_eval_report.json").write_text(json.dumps({**result, "rows": rows}, ensure_ascii=False, indent=1,
-                                                                 default=list), encoding="utf-8")
-        print(report({**result, "rows": rows}))
+        result = evaluate(suite)
+        (RUNS / SUITES[suite]["report"]).write_text(json.dumps(result, ensure_ascii=False, indent=1, default=list), encoding="utf-8")
+        print(report(result))
 
 
 if __name__ == "__main__":
