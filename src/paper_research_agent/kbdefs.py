@@ -16,6 +16,7 @@ ROOT = Path(os.environ.get("PRA_ROOT") or Path(__file__).resolve().parents[2])
 KB = ROOT / "kb"
 WIKI = ROOT / "wiki" / "text_all"
 RUNS = ROOT / "eval" / "runs"
+PARSED = ROOT / "raw" / "parsed"  # 논문 원문(마크다운). 커밋하지 않으며 표 행 대조 도구에만 필요합니다
 KBN = Namespace("https://hwan6615.github.io/ontology-llm-wiki/kb#")
 METRICS = ("R@1", "R@5", "R@10")
 

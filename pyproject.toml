@@ -5,10 +5,14 @@ description = "한국어로 물으면 로컬 모델이 논문 지식 그래프�
 readme = "README.md"
 requires-python = ">=3.12,<3.13"
 license = { file = "LICENSE" }
-dependencies = ["rdflib>=7.0"]
+dependencies = [
+    "mcp>=2.4,<3",
+    "rdflib>=7.0",
+]
 
 [project.scripts]
 kb-ask = "paper_research_agent.kb_ask:main"
+kb-mcp = "paper_research_agent.mcp_server:main"
 
 [dependency-groups]
 dev = ["pytest>=8"]

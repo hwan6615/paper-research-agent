@@ -451,15 +451,25 @@ def with_reference(answer: str, rows: list, metric: str) -> str:
     return f"{body}\n\n{block}{sep}{sources}"
 
 
+WIKI_CHARS = 12000  # 답에 주는 위키 페이지당 글자 수
+
+
 def ask(kb: KnowledgeBase, question: str) -> dict:
     p = plan(kb, question)
     rows, papers, notes = run(kb, p)
+    wiki = {a: page_body((WIKI / "papers" / f"{a}.md").read_text(encoding="utf-8"))[:WIKI_CHARS]
+            for a in papers if (WIKI / "papers" / f"{a}.md").exists()}
+    return answer_with(question, p, rows, papers, notes, wiki)
+
+
+def answer_with(question: str, p: dict, rows: list, papers: list, notes: list, wiki: dict) -> dict:
+    """질의 결과(행, 논문, 메모)와 위키 본문(논문 id -> 글)으로 답을 씁니다. ask()의 뒷부분을 떼어 낸 것으로,
+    질의 결과를 어디서 받든(직접 호출, MCP 도구) 같은 프롬프트가 만들어지게 합니다."""
     if len(rows) > MAX_ROWS:
         notes.append(f"only the first {MAX_ROWS} of {len(rows)} rows are shown")
     given = rows[:MAX_ROWS]
-    pages = {f"W{n}": a for n, a in enumerate((a for a in papers if (WIKI / "papers" / f"{a}.md").exists()), 1)}
-    texts = [f"## [{w}] wiki page of {a}\n" + page_body((WIKI / "papers" / f"{a}.md").read_text(encoding="utf-8"))[:12000]
-             for w, a in pages.items()]
+    pages = {f"W{n}": a for n, a in enumerate((a for a in papers if a in wiki), 1)}
+    texts = [f"## [{w}] wiki page of {a}\n" + wiki[a] for w, a in pages.items()]
     context = ("# Knowledge base query\n" + json.dumps(
         {"query": p, "notes": notes, "rows": [{"id": n, **r} for n, r in enumerate(given, 1)]},
         ensure_ascii=False, indent=1) + "\n\n# Wiki pages\n" + ("\n\n---\n\n".join(texts) or "(none)"))

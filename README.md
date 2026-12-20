@@ -2,7 +2,7 @@
 
 한국어로 물으면 로컬 모델이 도구를 골라 논문 지식 그래프와 위키를 조회하고, 답의 수치와 이름을 코드가 원문과 대조해 근거와 함께 답하는 리서치 에이전트입니다. 전체 설계는 [docs/DESIGN.md](docs/DESIGN.md)에 있습니다.
 
-지금은 0단계(새 레포와 재현)까지 끝난 상태입니다. [ontology-llm-wiki](https://github.com/hwan6615/ontology-llm-wiki)의 지식 베이스와 조회/점검 코드를 이 레포의 패키지로 옮겼고, 기존 판정 질문 19개로 같은 답이 나오는지 확인했습니다.
+지금은 1단계(MCP 도구 서버)까지 끝난 상태입니다. 0단계에서 [ontology-llm-wiki](https://github.com/hwan6615/ontology-llm-wiki)의 지식 베이스와 조회/점검 코드를 이 레포의 패키지로 옮겼고, 1단계에서 그 조회 함수를 MCP 도구 5개로 노출했습니다. 각 단계의 결과는 아래 절에 있습니다.
 
 ## 0단계 결과
 
@@ -63,11 +63,54 @@ m01, m04, m07은 파일 시각으로도 확인됩니다. main 답은 20:07에 �
 
 기존 답과의 비교와 차이 12개의 원인은 위에 그대로 두었습니다. 사람 판정과 LLM 판정 중 무엇을 쓸지는 정하지 않았습니다. 원본에서도 LLM 판정이 더 정확하다고 입증되지 않았고(사람과 일치율 0.49~0.55, 너그러움 미보정), 판정은 이 서명 기준과 별개로 둡니다. 판정을 쓸 때는 SPARQL로 정답을 계산한 질문과 틀린 항목을 섞은 답으로 판정자의 정확도를 먼저 잽니다.
 
+## 1단계 결과: MCP 도구 서버
+
+조회 함수를 MCP 도구 5개로 노출했습니다(`src/paper_research_agent/mcp_server.py`). 반환은 Pydantic 모델이라 출력 스키마가 자동으로 만들어지고 결과가 검증됩니다. 앞의 네 도구는 0단계의 `kb_ask.run`을 그대로 부르므로 조회 로직을 새로 쓰지 않았고, `check_table_row`만 새로 만들었습니다.
+
+| 도구 | 하는 일 | kb_ask의 질의 이름 |
+| --- | --- | --- |
+| `find_relations` | 방법 사이의 builds_on/compared_with 관계와 근거(들어오는/나가는 방향) | methods_built_on_method, bases_of_method, papers_using_method_as_baseline, baselines_of_method |
+| `rank_results` | 데이터셋에서 지표 순위(분할별), `than_method`를 주면 그 방법보다 높은 방법 | best, higher_than |
+| `compare_methods` | 방법 하나의 결과, `other_method`를 주면 두 방법의 결과 | results |
+| `read_wiki` | 논문 id나 방법 이름으로 위키 페이지 읽기 | describe |
+| `check_table_row` | 원문 표에서 방법의 행을 찾고 수치가 그 행에 있는지 확인(새로 만듦) | 없음 |
+
+리소스 `kb://datasets`는 지식 베이스의 데이터셋 이름 목록입니다. 질의 고르기(plan)는 아직 모델이 도구 하나를 고르는 0단계 방식이고, `plan_to_call`이 그 plan을 도구 호출로 바꿉니다. 답 쓰기는 직접 호출과 MCP 경로가 `kb_ask.answer_with`를 함께 씁니다.
+
+| 검사 | 모델 호출 | 결과 |
+| --- | --- | --- |
+| 도구가 `kb_ask.run`과 같은 행(키 순서까지), 논문, 메모를 냄. 질문 19개의 기존 plan과 0단계 실행 plan, 38개 | 없음 | 38/38 같음 |
+| 직접 호출과 MCP 경로가 모델에 보내는 프롬프트(질의 고르기, 답 쓰기)가 글자 하나까지 같음, 38개 | 없음 | 38/38 같음 |
+| 서버를 별도 프로세스로 띄워 stdio로 호출 | 없음 | 통과 |
+| MCP를 거쳐 질문 19개에 실제로 답하게 해 0단계 서명과 비교 | qwen3.5:9b | 19/19 같음 |
+| 리팩터링 뒤 직접 호출 경로의 라이브 테스트(0단계 기준 서명, 기존 답과의 알려진 차이) | qwen3.5:9b | 2/2 통과 |
+
+완료 기준(MCP를 거쳐도 0단계와 같은 답)을 채웠습니다. 키 순서를 일부러 바꿔 넣으면 앞의 두 검사가 실패하는 것도 확인했습니다.
+
+### 한계
+
+- `check_table_row`는 행 이름 일치(같음/접두사)와 수치 일치만 봅니다. 정확도를 따로 재지 않았고, 단위 테스트는 Cap4Video 논문 한 편으로 합니다. 표 오독 점검은 아직 Verifier에 붙지 않았습니다(3단계).
+- plan을 도구 호출로 바꿀 때 두 가지 경우는 원본 `run()`과 다르게 동작합니다. 질의 이름이 higher_than인데 방법이 비어 있으면 `rank_results`가 best로 처리하고, 관계 질문의 plan에 데이터셋이 들어 있어도 그 데이터셋을 못 찾았다는 메모는 만들지 않습니다. 질문 19개에서는 영향이 없었습니다(위 38/38).
+- 도구는 질문 하나에 하나만 부릅니다. 여러 번 부르는 흐름은 3단계(에이전트)에서 만듭니다.
+- 사용한 MCP SDK는 2.4입니다. 설계 문서의 FastMCP는 2.x에서 `MCPServer`로 이름이 바뀌었습니다.
+
+### 원문 준비
+
+`check_table_row`는 논문 원문(`raw/parsed/<arXiv id>.md`)이 있어야 하고, 없으면 원문이 없다는 오류를 냅니다. 원문은 저작권과 용량 때문에 커밋하지 않습니다(`raw/`는 `.gitignore`). 이 레포에서는 ontology-llm-wiki 작업 디렉토리의 `raw/parsed`(마크다운 59개 파일, 3.1MB, 코퍼스 33편 포함)를 복사해 썼고, 그 파일은 원본의 `parse_papers.py`가 만든 것입니다. 원문이 없으면 이 도구를 시험하는 테스트만 건너뛰고 나머지는 그대로 돕니다.
+
+### 실행
+
+```bash
+uv run python -m paper_research_agent.mcp_server      # stdio 서버(또는 kb-mcp)
+```
+
+MCP 클라이언트에 붙일 때는 명령을 `uv run --directory <이 레포> kb-mcp`로 등록합니다. 이 명령으로 서버를 띄워 도구 5개가 보이는 것까지 확인했습니다.
+
 ## 회귀 테스트
 
 ```bash
-uv run pytest                 # 모델 없이 도는 56개
-uv run pytest -m ollama       # Ollama로 질문 19개를 다시 묻는 테스트 2개(각 약 2분 30초)
+uv run pytest                 # 모델 없이 도는 63개
+uv run pytest -m ollama       # Ollama로 질문 19개를 다시 묻는 테스트 3개(직접 호출 2개, MCP 1개, 각 2~4분)
 ```
 
 - `tests/test_regression.py`는 이식 코드가 원본 HEAD와 같은 행을 내는지(`tests/golden/rows_original_1906a95.json`), 기존 답과 달라지는 질문이 `known_drift.json`에 적힌 것과 정확히 같은지 확인합니다. 새로 깨지거나 몰래 고쳐지면 실패합니다.
