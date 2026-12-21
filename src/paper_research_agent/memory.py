@@ -1,6 +1,6 @@
 """피드백 메모리(4단계). Verifier가 잡은 실패를 SQLite에 저장하고, 비슷한 질문에서 다시 쓰도록 꺼내 줍니다.
 
-이 파일은 저장소와 시드 만들기, 집계까지입니다(모델을 부르지 않음). 꺼내서 프롬프트에 넣는 부분은 따로 둡니다.
+저장소, 시드 만들기, 집계는 모델을 부르지 않습니다. 꺼내서 프롬프트에 넣는 부분(Lessons)만 질문 임베딩(bge-m3)을 씁니다.
 
 저장하는 것은 실패 한 건입니다(질문, 의도, 질의, 실패 종류, Verifier가 만든 설명, 재시도로 고쳐졌는지, 고친 뒤의 질의).
 같은 질문의 같은 실패는 한 줄로 합칩니다(조건마다 같은 질문이 들어 있으므로). 고쳐지지 않은 실패(같은 실패가
@@ -40,6 +40,35 @@ SEED_SOURCES = {
     "agent_eval34b_agent_chain.jsonl": "questions_34b.json",
 }
 
+PLAN_FIELDS = ("tool", "method", "other_method", "dataset", "metric", "direction")
+# 질의 선택이 틀려서 생긴 실패(고치는 곳이 replan)는 비슷한 질문의 사례를 꺼내 줍니다.
+# 답 쓰기가 틀려서 생긴 실패(rewrite)는 질문과 상관없이 반복되므로, 질의별로 자주 있던 종류의 규칙을 줍니다.
+# 아래 규칙 글은 시드의 실패 종류(Verifier 설명)를 보고 제가 일반화해 쓴 것입니다. 정적 규칙 조건은 이것을 항상 모두 넣습니다.
+PLAN_RULES = {
+    "direction_mismatch": ("Use direction=video-to-text only if the question asks video-to-text (비디오-텍스트) retrieval; "
+                           "otherwise text-to-video."),
+    "dataset_mismatch": ("Write the dataset exactly as the question names it. Never join two datasets with '->', and do not "
+                         "put a dataset name in the method field."),
+    "metric_mismatch": "Use the metric the question asks (R@1, R@5 or R@10); R@1 only if it names none.",
+    "method_missing": "Give the method name as written in the question when the question is about a named method.",
+}
+# 고친 내용으로 보여 주는 칸. 재시도 질의는 다른 칸이 여전히 틀렸을 수 있어(시드에서 방향은 고쳤지만 데이터셋이 틀린 사례가 있었음)
+# 그 실패 종류와 관계있는 칸의 변경만 보여 줍니다.
+KIND_FIELDS = {"direction_mismatch": ("direction",), "dataset_mismatch": ("dataset", "method"),
+               "metric_mismatch": ("metric",), "method_missing": ("method",),
+               "method_not_in_question": ("method", "other_method")}
+WRITE_RULES = {
+    "no_citation": "Put the id of the supporting row or page right after each fact.",
+    "uncited_items": "End every list item with the id of its row or page.",
+    "unsupported": "State only numbers and method names that appear in the given rows or pages. Copy numbers exactly.",
+    "number_not_in_material": "State only numbers that appear in the given rows or pages. Copy numbers exactly.",
+    "unknown_id": "Cite only the ids that were given.",
+    "answered_without_material": "If no rows or pages were given, say that you do not know.",
+    "wiki_not_cited": "Put the wiki page id (W1) after each fact taken from a page.",
+    "name_not_in_rows": "Mention only method names that appear in the given rows.",
+    "name_not_in_wiki": "Mention only names that appear in the given wiki pages.",
+}
+
 SCHEMA = """
 CREATE TABLE IF NOT EXISTS failures (
     id INTEGER PRIMARY KEY AUTOINCREMENT,
@@ -58,6 +87,7 @@ CREATE TABLE IF NOT EXISTS failures (
     UNIQUE (question, kind, fix)
 )
 """
+VECTORS = "CREATE TABLE IF NOT EXISTS vectors (question TEXT PRIMARY KEY, vec TEXT NOT NULL)"
 
 
 def failures_of(record: dict, question: str, source: str = "") -> list:
@@ -91,9 +121,10 @@ class Memory:
         self.path = str(path)
         if self.path != ":memory:":
             Path(self.path).parent.mkdir(parents=True, exist_ok=True)
-        self.db = sqlite3.connect(self.path)
+        self.db = sqlite3.connect(self.path, check_same_thread=False)  # 그래프 노드가 다른 스레드에서 읽을 수 있음
         self.db.row_factory = sqlite3.Row
         self.db.execute(SCHEMA)
+        self.db.execute(VECTORS)
 
     def close(self) -> None:
         self.db.close()
@@ -146,12 +177,100 @@ class Memory:
         sql = "SELECT * FROM failures" + (" WHERE " + " AND ".join(where) if where else "") + " ORDER BY id"
         return [dict(r) for r in self.db.execute(sql, args)]
 
+    def vectors(self, questions: list, embed) -> dict:
+        """질문마다의 임베딩. 저장된 것은 그대로 쓰고 없는 것만 한 번에 계산해 저장합니다."""
+        found = {}
+        for q in set(questions):
+            row = self.db.execute("SELECT vec FROM vectors WHERE question=?", (q,)).fetchone()
+            if row:
+                found[q] = json.loads(row["vec"])
+        missing = [q for q in dict.fromkeys(questions) if q not in found]
+        if missing:
+            for q, vec in zip(missing, embed(missing)):
+                found[q] = vec
+                self.db.execute("INSERT OR REPLACE INTO vectors (question, vec) VALUES (?,?)", (q, json.dumps(vec)))
+            self.db.commit()
+        return found
+
     def count(self) -> int:
         return self.db.execute("SELECT COUNT(*) FROM failures").fetchone()[0]
 
     def clear(self) -> None:
         self.db.execute("DELETE FROM failures")
         self.db.commit()
+
+
+def plan_change(before: Optional[dict], after: Optional[dict], fields=PLAN_FIELDS) -> dict:
+    """고치기 전과 후의 질의에서 달라진 칸. {칸: (전, 후)}"""
+    before, after = before or {}, after or {}
+    return {k: (before.get(k), after.get(k)) for k in fields if before.get(k) != after.get(k)}
+
+
+def describe_change(change: dict) -> str:
+    return "; ".join(f"{k}: {'null' if a is None else a} -> {'null' if b is None else b}" for k, (a, b) in change.items())
+
+
+def dot(a: list, b: list) -> float:
+    return sum(x * y for x, y in zip(a, b))
+
+
+class Lessons:
+    """저장소에서 프롬프트에 넣을 교훈 글을 만듭니다.
+
+    mode retrieve: 질의 선택은 비슷한 질문에서 고쳐진 실패 사례(임베딩 유사도 순, 종류와 고친 내용이 같은 것은 하나만),
+                   답 쓰기는 이 질의에서 고쳐진 적이 자주 있던 종류의 규칙(질문 수 min_count 이상, 많은 순 k_write개).
+    mode static:   같은 규칙 글을 질문과 상관없이 항상 모두. 검색이 도움이 되는지 규칙을 더해서 도움이 되는지 가르는 비교 조건.
+    exclude_same: 같은 질문 글의 기억은 쓰지 않음(저장소가 평가 질문을 이미 담고 있을 때 정답이 새지 않게).
+    for_plan/for_write는 (프롬프트에 넣을 글, 쓴 항목 이름 목록)을 돌려줍니다. 글이 없으면 빈 문자열입니다.
+    """
+
+    def __init__(self, mem: Memory, mode: str = "retrieve", embed=None, k_plan: int = 2, min_sim: float = 0.0,
+                 k_write: int = 3, min_count: int = 2, exclude_same: bool = False):
+        if mode not in ("retrieve", "static"):
+            raise ValueError(f"mode는 retrieve나 static입니다: {mode}")
+        self.mem, self.mode, self._embed = mem, mode, embed
+        self.k_plan, self.min_sim, self.k_write, self.min_count = k_plan, min_sim, k_write, min_count
+        self.exclude_same = exclude_same
+        self._asked = {}
+
+    def embed(self, texts: list) -> list:
+        if self._embed is None:
+            from . import llm
+            self._embed = llm.embed
+        return self._embed(texts)
+
+    def for_plan(self, question: str, tools) -> tuple:
+        """tools: 지금 고를 수 있는 질의 이름들. 그 질의에서 난 실패만 꺼냅니다."""
+        if self.mode == "static":
+            return "\n".join(f"- {t}" for t in PLAN_RULES.values()), [f"rule:{k}" for k in PLAN_RULES]
+        rows = [r for r in self.mem.rows(fix="replan", fixed=True) if r["tool"] in set(tools)
+                and not (self.exclude_same and r["question"] == question)]
+        if not rows:
+            return "", []
+        if question not in self._asked:
+            self._asked[question] = self.embed([question])[0]
+        vecs = self.mem.vectors([r["question"] for r in rows], self.embed)
+        scored = sorted(((dot(self._asked[question], vecs[r["question"]]), r) for r in rows), key=lambda x: -x[0])
+        lines, used, seen = [], [], set()
+        for sim, r in scored:
+            if sim < self.min_sim or len(used) >= self.k_plan:
+                break
+            change = describe_change(plan_change(json.loads(r["plan_before"] or "null"), json.loads(r["plan_after"] or "null"),
+                                                 KIND_FIELDS.get(r["kind"], PLAN_FIELDS)))
+            if (r["kind"], change) in seen:
+                continue
+            seen.add((r["kind"], change))
+            lines.append(f'- Similar question: "{r["question"]}"\n  Problem found: {r["detail"]}'
+                         + (f"\n  Fixed by: {change}" if change else ""))
+            used.append(f"row:{r['id']}")
+        return "\n".join(lines), used
+
+    def for_write(self, tool: str) -> tuple:
+        if self.mode == "static":
+            return "\n".join(f"- {t}" for t in WRITE_RULES.values()), [f"rule:{k}" for k in WRITE_RULES]
+        count = Counter(r["kind"] for r in self.mem.rows(fix="rewrite", fixed=True) if r["tool"] == tool and r["kind"] in WRITE_RULES)
+        kinds = [k for k, n in count.most_common() if n >= self.min_count][:self.k_write]
+        return "\n".join(f"- {WRITE_RULES[k]}" for k in kinds), [f"rule:{k}" for k in kinds]
 
 
 def read_run(path: Path) -> list:

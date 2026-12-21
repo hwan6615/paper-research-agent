@@ -118,3 +118,115 @@ def test_seed_from_the_saved_runs_gives_the_known_failure_kinds():
         assert {"unsupported", "no_citation", "direction_mismatch", "dataset_mismatch"} <= kinds
         assert not any(k.startswith("judge_") for k in kinds)
         assert 0 < stats(mem)["fixed"] < mem.count()
+
+
+# ---------- 교훈 꺼내기(Lessons) ----------
+
+KEYS = ("비디오-텍스트", "didemo", "비교")
+
+
+def fake_embed(texts):
+    """키워드가 있으면 1인 벡터를 길이 1로 정규화(가짜 임베딩). 호출 횟수를 셉니다."""
+    fake_embed.calls += len(texts)
+    out = []
+    for t in texts:
+        v = [1.0 if k in t.lower() else 0.0 for k in KEYS] + [0.1]
+        n = sum(x * x for x in v) ** 0.5
+        out.append([x / n for x in v])
+    return out
+
+
+fake_embed.calls = 0
+PV = {"tool": "best", "dataset": "DiDeMo", "metric": "R@1", "direction": "text-to-video", "method": None, "other_method": None}
+
+
+def seeded():
+    mem = Memory(":memory:")
+    d = lambda **kw: {**PV, **kw}  # noqa: E731
+    dir_fail = fail("direction_mismatch", "replan", "The question asks video-to-text but the query uses text-to-video.")
+    ds_fail = fail("dataset_mismatch", "replan", "The question names didemo but the query uses MSRVTT->DiDeMo.")
+    mem.add_record(record([[dir_fail], []], [d(), d(direction="video-to-text")]), "DiDeMo 비디오-텍스트 R@1 1위는?")
+    mem.add_record(record([[dir_fail], []], [d(), d(direction="video-to-text")]), "MSVD 비디오-텍스트 R@5 1위는?")
+    mem.add_record(record([[ds_fail], []], [d(dataset="MSRVTT->DiDeMo"), d()]), "DiDeMo에서 가장 높은 방법은?")
+    mem.add_record(record([[ds_fail], [ds_fail]], [d(dataset="MSRVTT->DiDeMo")] * 2), "고쳐지지 않은 질문 didemo")
+    mem.add_record(record([[fail("no_citation")], []], [d(), d()]), "답 쓰기 질문 1")
+    mem.add_record(record([[fail("no_citation")], []], [d(), d()]), "답 쓰기 질문 2")
+    mem.add_record(record([[fail("unsupported")], []], [d(), d()]), "답 쓰기 질문 3")
+    return mem
+
+
+def test_plan_lessons_are_the_most_similar_fixed_cases_with_the_fix_shown():
+    with seeded() as mem:
+        text, used = memory.Lessons(mem, "retrieve", fake_embed, k_plan=1).for_plan("LSMDC 비디오-텍스트 R@1 최고 방법은?", ["best"])
+        assert len(used) == 1 and used[0].startswith("row:")
+        assert 'Similar question: "DiDeMo 비디오-텍스트 R@1 1위는?"' in text or '"MSVD 비디오-텍스트' in text
+        assert "video-to-text but the query uses text-to-video" in text and "Fixed by: direction: text-to-video -> video-to-text" in text
+
+
+def test_plan_lessons_skip_unfixed_other_tools_and_same_question_and_duplicates():
+    with seeded() as mem:
+        les = memory.Lessons(mem, "retrieve", fake_embed, k_plan=5)
+        text, used = les.for_plan("DiDeMo 비디오-텍스트 비교", ["best"])
+        assert "고쳐지지 않은" not in text  # 고쳐지지 않은 실패는 교훈이 아님
+        assert text.count("Problem found") == 2  # direction 사례 둘은 같은 종류/같은 고침이라 하나로, dataset 하나
+        assert les.for_plan("무엇이든", ["higher_than"]) == ("", [])  # 그 질의에서 난 실패가 없음
+        same = memory.Lessons(mem, "retrieve", fake_embed, k_plan=5, exclude_same=True)
+        out = same.for_plan("DiDeMo 비디오-텍스트 R@1 1위는?", ["best"])[0]
+        assert 'Similar question: "DiDeMo 비디오-텍스트 R@1 1위는?"' not in out and "MSVD 비디오-텍스트 R@5" in out
+
+
+def test_plan_lessons_respect_the_similarity_threshold():
+    with seeded() as mem:
+        assert memory.Lessons(mem, "retrieve", fake_embed, min_sim=0.99).for_plan("전혀 다른 질문", ["best"]) == ("", [])
+
+
+def test_candidate_vectors_are_cached_in_the_store():
+    with seeded() as mem:
+        les = memory.Lessons(mem, "retrieve", fake_embed, k_plan=2)
+        fake_embed.calls = 0
+        les.for_plan("DiDeMo 비디오-텍스트", ["best"])
+        first = fake_embed.calls
+        assert first > 1
+        memory.Lessons(mem, "retrieve", fake_embed).for_plan("DiDeMo 비디오-텍스트", ["best"])
+        assert fake_embed.calls == first + 1  # 질문 하나만 새로 계산
+
+
+def test_write_lessons_pick_the_kinds_that_were_fixed_often_for_this_tool():
+    with seeded() as mem:
+        les = memory.Lessons(mem, "retrieve", fake_embed, min_count=2)
+        text, used = les.for_write("best")
+        assert used == ["rule:no_citation"] and memory.WRITE_RULES["no_citation"] in text  # unsupported는 한 번뿐이라 제외
+        assert les.for_write("results") == ("", [])
+        assert memory.Lessons(mem, "retrieve", fake_embed, min_count=1, k_write=2).for_write("best")[1] == \
+            ["rule:no_citation", "rule:unsupported"]
+
+
+def test_static_mode_always_gives_every_rule_and_never_embeds():
+    with seeded() as mem:
+        fake_embed.calls = 0
+        les = memory.Lessons(mem, "static", fake_embed)
+        pt, pu = les.for_plan("아무 질문", ["best"])
+        wt, wu = les.for_write("anything")
+        assert set(pu) == {f"rule:{k}" for k in memory.PLAN_RULES} and set(wu) == {f"rule:{k}" for k in memory.WRITE_RULES}
+        assert all(r in pt for r in memory.PLAN_RULES.values()) and all(r in wt for r in memory.WRITE_RULES.values())
+        assert fake_embed.calls == 0
+
+
+def test_unknown_mode_is_rejected():
+    with Memory(":memory:") as mem, pytest.raises(ValueError):
+        memory.Lessons(mem, "magic")
+
+
+def test_plan_change_and_description():
+    ch = memory.plan_change({"dataset": "A", "metric": "R@1"}, {"dataset": None, "metric": "R@1"})
+    assert ch == {"dataset": ("A", None)} and memory.describe_change(ch) == "dataset: A -> null"
+    assert memory.plan_change(None, None) == {}
+
+
+def test_fixed_by_shows_only_the_fields_of_the_failure_kind():
+    """방향은 고쳤지만 데이터셋을 틀리게 바꾼 재시도 질의가 교훈으로 새지 않습니다."""
+    with Memory(":memory:") as mem:
+        mem.add_record(record([[fail("direction_mismatch", "replan", "asks video-to-text")], []],
+                              [PV, {**PV, "direction": "video-to-text", "dataset": "MSRVTT->DiDeMo"}]), "DiDeMo 비디오-텍스트")
+        text, _ = memory.Lessons(mem, "retrieve", fake_embed).for_plan("DiDeMo 비디오-텍스트", ["best"])
+        assert "direction: text-to-video -> video-to-text" in text and "MSRVTT->DiDeMo" not in text

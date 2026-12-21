@@ -24,7 +24,7 @@ from typing import Annotated, Optional, TypedDict
 
 from langgraph.graph import END, START, StateGraph
 
-from . import judge as judge_mod, kb_ask, llm, names, router as router_mod, verifier
+from . import judge as judge_mod, kb_ask, llm, memory as memory_mod, names, router as router_mod, verifier
 from .kbdefs import RUNS
 from .mcp_client import KBClient
 
@@ -218,10 +218,11 @@ async def run_lookup(client: KBClient, p: dict, entities: Optional[list], chain:
     return await client.run_plan(p)
 
 
-def build_agent(intent: str, client: KBClient, datasets: dict, hints: bool = True, chain: bool = False):
+def build_agent(intent: str, client: KBClient, datasets: dict, hints: bool = True, chain: bool = False, lessons=None):
     """의도 하나의 하위 그래프: plan -> query -> write. 다시 불렸을 때 plan_feedback이 있으면 plan부터, 없으면 write부터.
     hints가 False면 3-3b까지의 질의 선택(설명과 규칙 없음)입니다. chain이 True면 3-4의 섞인 질문 처리(후보 좁히기,
-    관계 대상 넘기기, 두 방법의 관계 교집합)를 씁니다."""
+    관계 대상 넘기기, 두 방법의 관계 교집합)를 씁니다. lessons가 있으면(4단계 피드백 메모리) 질의 선택과 답 쓰기
+    프롬프트에 교훈을 덧붙이고, 없으면 프롬프트가 예전과 같습니다."""
     holder = SimpleNamespace(kb={"datasets": datasets})
     tools = tool_set(intent, hints, chain)
     narrowed_tools = tool_set(intent, hints, chain, narrowed=True) if chain else tools
@@ -231,14 +232,17 @@ def build_agent(intent: str, client: KBClient, datasets: dict, hints: bool = Tru
         narrowed = chain and s.get("among") is not None
         note = STEP_NOTES.get(("second", intent)) if chain and (narrowed or s.get("entities")) else None
         asked = s["question"] + (f"\n{note}" if note else "")
-        p = kb_ask.plan(holder, asked, tools=narrowed_tools if narrowed else tools, feedback=s.get("plan_feedback", ""))
+        chosen = narrowed_tools if narrowed else tools
+        lesson, used = lessons.for_plan(s["question"], list(chosen)) if lessons else ("", [])
+        p = kb_ask.plan(holder, asked, tools=chosen, feedback=s.get("plan_feedback", ""), memory=lesson)
         changed = False
         if hints and not narrowed:
             p, changed = normalize_plan(intent, s["question"], p)
         if narrowed:  # 후보는 앞 조회가 찾은 것입니다(모델이 정하지 않음). 질문의 다른 방법 이름은 후보와 상관없음
             p = {**p, "among": s["among"], "other_method": None, **({"method": None} if p["tool"] == "best" else {})}
         return {"plan": p, "plan_feedback": "",
-                "trace": s.get("trace", []) + [span("plan", t0, u0, tool=p["tool"], normalized=changed)]}
+                "trace": s.get("trace", []) + [span("plan", t0, u0, tool=p["tool"], normalized=changed,
+                                                    **({"memory": used} if lessons else {}))]}
 
     async def query(s: AgentState) -> dict:
         t0, u0 = time.perf_counter(), dict(llm.USAGE)
@@ -259,6 +263,11 @@ def build_agent(intent: str, client: KBClient, datasets: dict, hints: bool = Tru
                 request += f"\n\n# Lookup note\n{WRITE_NOTES['found'].format(names=', '.join(s['entities']))}"
             elif plan_["tool"] in RELATION_TOOLS and plan_.get("other_method"):
                 request += f"\n\n# Lookup note\n{WRITE_NOTES['both'].format(a=plan_['method'], b=plan_['other_method'])}"
+        used = []
+        if lessons:
+            lesson, used = lessons.for_write(s["plan"]["tool"])
+            if lesson:
+                request += f"\n\n# Lessons from earlier mistakes\n{lesson}"
         if s.get("write_feedback"):
             before = f"# Your previous answer\n{verifier.model_body(s['answer'])}\n\n" if s.get("answer") else ""
             request += (f"\n\n{before}# Check result\n{s['write_feedback']}\nWrite the answer again so that these "
@@ -269,7 +278,8 @@ def build_agent(intent: str, client: KBClient, datasets: dict, hints: bool = Tru
             result.update(answer=kb_ask.with_reference(answer, s["rows"], s["plan"]["metric"]), citations=check, error="")
         except (RuntimeError, ValueError, KeyError) as e:  # 생성 실패(반복 한도, 잘림, JSON 오류)는 Verifier가 실패로 다룹니다
             result.update(answer="", citations={}, error=f"{type(e).__name__}: {e}"[:200])
-        result["trace"] = s["trace"] + [span("write", t0, u0, rewrite=bool(s.get("write_feedback")), error=result["error"])]
+        result["trace"] = s["trace"] + [span("write", t0, u0, rewrite=bool(s.get("write_feedback")), error=result["error"],
+                                             **({"memory": used} if lessons else {}))]
         return result
 
     def entry(s: AgentState) -> str:
@@ -291,12 +301,13 @@ class Agent:
 
     def __init__(self, client: KBClient, datasets: dict, router: Optional[router_mod.Router], mode: str = "hybrid",
                  verify: bool = True, max_retries: int = MAX_RETRIES, judge: bool = False, judge_chat=None,
-                 hints: bool = True, chain: bool = False):
+                 hints: bool = True, chain: bool = False, lessons=None):
         self.client, self.datasets, self.router, self.mode = client, datasets, router, mode
+        self.lessons = lessons
         self.verify, self.max_retries = verify, max_retries
         self.use_judge, self.judge_chat = judge, judge_chat or llm.chat
         self.hints, self.chain = hints, chain
-        self.agents = {i: build_agent(i, client, datasets, hints, chain) for i in INTENT_TOOLS}
+        self.agents = {i: build_agent(i, client, datasets, hints, chain, lessons) for i in INTENT_TOOLS}
         self.graph = self._build()
 
     # ---------- 노드 ----------
@@ -312,7 +323,8 @@ class Agent:
         first, second = s["decision"]["steps"]
         holder = SimpleNamespace(kb={"datasets": self.datasets})
         tools = tool_set(first, self.hints, True, narrowed=True)  # 비교가 첫 조회면 1위를 가리는 질의(best, higher_than)만
-        p = kb_ask.plan(holder, f"{s['question']}\n{STEP_NOTES[('first', first)]}", tools=tools)
+        lesson, used = self.lessons.for_plan(s["question"], list(tools)) if self.lessons else ("", [])
+        p = kb_ask.plan(holder, f"{s['question']}\n{STEP_NOTES[('first', first)]}", tools=tools, memory=lesson)
         p, repaired = repair_relation_plan(p, self.datasets) if first == "relation" else (p, False)
         rows, papers, notes = await self.client.run_plan(p)
         if first == "relation":
@@ -322,7 +334,8 @@ class Agent:
             found = pick_entities(p, rows)
             hand = {"among": None, "entities": found}
         return {"intent": second, **hand, "chain": {"first": first, "second": second, "plan": p, "found": found},
-                "trace": [span("lookup", t0, u0, first=first, tool=p["tool"], found=len(found), repaired=repaired)]}
+                "trace": [span("lookup", t0, u0, first=first, tool=p["tool"], found=len(found), repaired=repaired,
+                               **({"memory": used} if self.lessons else {}))]}
 
     async def ask_back(self, s: State) -> dict:
         return {"final": {"status": "ask_back", "answer": s["decision"]["message"], "intent": s["intent"]}}
@@ -454,8 +467,9 @@ def load_router(mode: str = "hybrid", path: Path = RUNS / "router_dev.json", pro
 
 
 async def open_agent(client: KBClient, mode: str = "hybrid", verify: bool = True, router: Optional[router_mod.Router] = None,
-                     max_retries: int = MAX_RETRIES, chain: bool = False) -> Agent:
-    return Agent(client, await client.datasets(), router or load_router(mode), mode, verify, max_retries, chain=chain)
+                     max_retries: int = MAX_RETRIES, chain: bool = False, lessons=None) -> Agent:
+    return Agent(client, await client.datasets(), router or load_router(mode), mode, verify, max_retries, chain=chain,
+                 lessons=lessons)
 
 
 def main() -> None:
@@ -470,11 +484,13 @@ def main() -> None:
     parser.add_argument("--mode", default="hybrid", choices=["embedding", "hybrid", "llm"])
     parser.add_argument("--no-verify", action="store_true")
     parser.add_argument("--chain", action="store_true", help="3-4: 섞인 질문을 두 번 조회로 처리")
+    parser.add_argument("--memory", choices=["retrieve", "static"], help="4단계: 피드백 메모리의 교훈을 프롬프트에 넣음")
     args = parser.parse_args()
 
     async def go():
         async with KBClient(mcp) as client:
-            agent = await open_agent(client, args.mode, verify=not args.no_verify, chain=args.chain)
+            lessons = memory_mod.Lessons(memory_mod.Memory(), args.memory) if args.memory else None
+            agent = await open_agent(client, args.mode, verify=not args.no_verify, chain=args.chain, lessons=lessons)
             out = await agent.ask(args.question)
         print(f'status {out["status"]}  intent {out["intent"]}  attempts {out.get("attempts", 0)}  '
               f'{out["seconds"]}s  llm {out["llm_calls"]}')

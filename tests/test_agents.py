@@ -589,3 +589,72 @@ def test_chain_keeps_both_rule_for_relation_and_legacy_switch(monkeypatch):
     monkeypatch.setattr(agents, "LEGACY_CHAIN_HINTS", True)
     legacy = agents.tool_set("comparison", True, chain=True)
     assert legacy["best"] == agents.CHAIN_HINTS["best"] and legacy["higher_than"] == agents.CHAIN_HINTS["higher_than"]
+
+
+# ---------- 4단계: 피드백 메모리의 교훈을 프롬프트에 넣기 ----------
+
+from paper_research_agent import memory as memory_mod  # noqa: E402
+
+
+def lesson_memory():
+    mem = memory_mod.Memory(":memory:")
+    base = {"tool": "papers_using_method_as_baseline", "method": "X", "other_method": None, "dataset": None,
+            "metric": "R@1", "direction": "text-to-video"}
+    nc = {"kind": "no_citation", "detail": "d", "fix": "rewrite"}
+    for i in (1, 2):
+        mem.add_record({"id": f"q{i}", "decision": {"intent": "relation"},
+                        "verdicts": [{"passed": False, "failures": [nc]}, {"passed": True, "failures": []}],
+                        "drafts": [{"plan": base}, {"plan": base}]}, f"관계 질문 {i}")
+    wrong = {**base, "method": "Zzz"}
+    mf = {"kind": "method_not_in_question", "detail": "The method Zzz does not appear in the question.", "fix": "replan"}
+    mem.add_record({"id": "q3", "decision": {"intent": "relation"},
+                    "verdicts": [{"passed": False, "failures": [mf]}, {"passed": True, "failures": []}],
+                    "drafts": [{"plan": wrong}, {"plan": base}]}, "TeachText와 비교한 논문")
+    return mem
+
+
+def test_plan_prompt_is_unchanged_without_memory_and_has_a_lessons_block_with_it(monkeypatch):
+    seen = []
+
+    def chat(system, user, **kw):
+        seen.append(user)
+        return {"text": json.dumps(REL_PLAN)}
+    monkeypatch.setattr(llm, "chat", chat)
+    kb = type("K", (), {"kb": {"datasets": DATASETS}})()
+    kb_ask.plan(kb, Q_REL)
+    kb_ask.plan(kb, Q_REL, memory="")
+    kb_ask.plan(kb, Q_REL, feedback="f", memory="- lesson one")
+    assert seen[0] == seen[1] and "Lessons" not in seen[0]
+    assert "# Lessons from earlier mistakes on similar questions\n- lesson one" in seen[2]
+    assert seen[2].index("# Lessons") < seen[2].index("# Problems found in your previous query")
+
+
+async def test_agent_without_lessons_keeps_prompts_and_trace_as_before(monkeypatch):
+    method = await first_row_method()
+    model = FakeModel([REL_PLAN], [f"- {method} [1]"])
+    out = await run_agent(monkeypatch, model, "relation", Q_REL)
+    assert all("Lessons" not in u for _, u in model.calls)
+    assert all("memory" not in t for t in out["trace"])
+
+
+async def test_agent_with_lessons_puts_them_in_the_plan_and_answer_prompts(monkeypatch):
+    method = await first_row_method()
+    model = FakeModel([REL_PLAN], [f"- {method} [1]"])
+    with lesson_memory() as mem:
+        lessons = memory_mod.Lessons(mem, "retrieve", lambda texts: [[1.0, 0.0] for _ in texts], k_plan=2, min_count=2)
+        out = await run_agent(monkeypatch, model, "relation", Q_REL, lessons=lessons)
+    plan_prompt, answer_prompt = model.of("plan")[0], model.of("answer")[0]
+    assert "# Lessons from earlier mistakes on similar questions" in plan_prompt and "Zzz" in plan_prompt
+    assert "# Lessons from earlier mistakes\n- " + memory_mod.WRITE_RULES["no_citation"] in answer_prompt
+    spans = {t["node"]: t for t in out["trace"]}
+    assert spans["plan"]["memory"][0].startswith("row:") and spans["write"]["memory"] == ["rule:no_citation"]
+    assert out["status"] == "answered"
+
+
+async def test_static_lessons_do_not_need_the_store_to_match(monkeypatch):
+    method = await first_row_method()
+    model = FakeModel([REL_PLAN], [f"- {method} [1]"])
+    with memory_mod.Memory(":memory:") as mem:  # 빈 저장소
+        out = await run_agent(monkeypatch, model, "relation", Q_REL, lessons=memory_mod.Lessons(mem, "static"))
+    assert memory_mod.PLAN_RULES["direction_mismatch"] in model.of("plan")[0]
+    assert memory_mod.WRITE_RULES["unsupported"] in model.of("answer")[0] and out["status"] == "answered"

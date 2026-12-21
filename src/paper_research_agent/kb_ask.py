@@ -193,9 +193,9 @@ class KnowledgeBase:
                 [row(method, b, self.label(b)) for b in outgoing])
 
 
-def plan(kb: KnowledgeBase, question: str, tools: dict = None, feedback: str = "") -> dict:
+def plan(kb: KnowledgeBase, question: str, tools: dict = None, feedback: str = "", memory: str = "") -> dict:
     """tools: 고를 수 있는 질의(기본은 TOOLS 전부). feedback: 앞선 질의에서 코드가 찾은 문제(다시 고르게 할 때만).
-    둘 다 기본값이면 프롬프트는 예전과 같습니다."""
+    memory: 피드백 메모리가 꺼낸 교훈(4단계). 모두 기본값이면 프롬프트는 예전과 같습니다."""
     tools = tools or TOOLS
     schema = {"type": "object", "properties": {
         "tool": {"type": "string", "enum": list(tools)},
@@ -211,6 +211,8 @@ def plan(kb: KnowledgeBase, question: str, tools: dict = None, feedback: str = "
             "Give the tool, the method name and dataset as written in the question (null if none), "
             "a second method name only if the question compares two named methods (other_method, otherwise null), "
             "the metric (R@1 if not stated) and the retrieval direction (text-to-video if not stated).")
+    if memory:
+        user += f"\n\n# Lessons from earlier mistakes on similar questions\n{memory}\nApply a lesson only if it fits the question above."
     if feedback:
         user += f"\n\n# Problems found in your previous query\n{feedback}\nChoose the query again so that these are fixed."
     return json.loads(llm.chat(PLAN_SYSTEM, user, schema=schema, num_predict=256)["text"])
