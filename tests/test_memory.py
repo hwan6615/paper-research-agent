@@ -230,3 +230,16 @@ def test_fixed_by_shows_only_the_fields_of_the_failure_kind():
                               [PV, {**PV, "direction": "video-to-text", "dataset": "MSRVTT->DiDeMo"}]), "DiDeMo 비디오-텍스트")
         text, _ = memory.Lessons(mem, "retrieve", fake_embed).for_plan("DiDeMo 비디오-텍스트", ["best"])
         assert "direction: text-to-video -> video-to-text" in text and "MSRVTT->DiDeMo" not in text
+
+
+def test_facts_filter_keeps_direction_and_dataset_lessons_to_matching_questions():
+    datasets = {"didemo": ["DiDeMo"], "lsmdc": ["LSMDC"]}
+    with seeded() as mem:
+        les = memory.Lessons(mem, "retrieve", fake_embed, k_plan=5)
+        plain = les.for_plan("DiDeMo에서 텍스트-비디오 R@1이 가장 높은 방법은?", ["best"], datasets)[0]
+        assert "video-to-text" not in plain and "MSRVTT->DiDeMo" in plain  # 방향 교훈은 빠지고 같은 데이터셋 교훈은 남음
+        asked = les.for_plan("LSMDC 비디오-텍스트 R@1이 가장 높은 방법은?", ["best"], datasets)[0]
+        assert "video-to-text" in asked and "MSRVTT->DiDeMo" not in asked  # 다른 데이터셋의 교훈은 빠짐
+        loose = memory.Lessons(mem, "retrieve", fake_embed, k_plan=5, match_facts=False)
+        assert "video-to-text" in loose.for_plan("DiDeMo에서 텍스트-비디오 R@1이 가장 높은 방법은?", ["best"], datasets)[0]
+        assert "MSRVTT->DiDeMo" in les.for_plan("LSMDC 비디오-텍스트", ["best"])[0]  # datasets를 모르면 데이터셋은 가리지 않음

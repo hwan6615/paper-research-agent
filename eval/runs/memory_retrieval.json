@@ -1,0 +1,283 @@
+{
+ "folds": [
+  "questions.json",
+  "questions_33.json",
+  "questions_33b.json",
+  "questions_33c.json",
+  "questions_34.json",
+  "questions_34b.json"
+ ],
+ "tools": [
+  "results",
+  "higher_than",
+  "best"
+ ],
+ "embedding": {
+  "table": [
+   {
+    "t": 0.0,
+    "questions": 121,
+    "v2t_questions": 10,
+    "direction_coverage": 1.0,
+    "direction_fp": 0.955,
+    "direction_recall": 1.0,
+    "n_direction_failed": 10,
+    "dataset_recall": 1.0,
+    "n_dataset_failed": 8,
+    "dataset_shown": 1.0,
+    "dataset_on_topic": 0.262,
+    "lessons_per_question": 2.0
+   },
+   {
+    "t": 0.5,
+    "questions": 121,
+    "v2t_questions": 10,
+    "direction_coverage": 1.0,
+    "direction_fp": 0.955,
+    "direction_recall": 1.0,
+    "n_direction_failed": 10,
+    "dataset_recall": 1.0,
+    "n_dataset_failed": 8,
+    "dataset_shown": 0.959,
+    "dataset_on_topic": 0.273,
+    "lessons_per_question": 1.96
+   },
+   {
+    "t": 0.55,
+    "questions": 121,
+    "v2t_questions": 10,
+    "direction_coverage": 1.0,
+    "direction_fp": 0.946,
+    "direction_recall": 1.0,
+    "n_direction_failed": 10,
+    "dataset_recall": 1.0,
+    "n_dataset_failed": 8,
+    "dataset_shown": 0.909,
+    "dataset_on_topic": 0.287,
+    "lessons_per_question": 1.9
+   },
+   {
+    "t": 0.6,
+    "questions": 121,
+    "v2t_questions": 10,
+    "direction_coverage": 1.0,
+    "direction_fp": 0.901,
+    "direction_recall": 1.0,
+    "n_direction_failed": 10,
+    "dataset_recall": 0.875,
+    "n_dataset_failed": 8,
+    "dataset_shown": 0.802,
+    "dataset_on_topic": 0.32,
+    "lessons_per_question": 1.74
+   },
+   {
+    "t": 0.65,
+    "questions": 121,
+    "v2t_questions": 10,
+    "direction_coverage": 1.0,
+    "direction_fp": 0.766,
+    "direction_recall": 1.0,
+    "n_direction_failed": 10,
+    "dataset_recall": 0.875,
+    "n_dataset_failed": 8,
+    "dataset_shown": 0.694,
+    "dataset_on_topic": 0.368,
+    "lessons_per_question": 1.5
+   },
+   {
+    "t": 0.7,
+    "questions": 121,
+    "v2t_questions": 10,
+    "direction_coverage": 1.0,
+    "direction_fp": 0.595,
+    "direction_recall": 1.0,
+    "n_direction_failed": 10,
+    "dataset_recall": 0.625,
+    "n_dataset_failed": 8,
+    "dataset_shown": 0.43,
+    "dataset_on_topic": 0.473,
+    "lessons_per_question": 1.08
+   },
+   {
+    "t": 0.75,
+    "questions": 121,
+    "v2t_questions": 10,
+    "direction_coverage": 1.0,
+    "direction_fp": 0.378,
+    "direction_recall": 1.0,
+    "n_direction_failed": 10,
+    "dataset_recall": 0.375,
+    "n_dataset_failed": 8,
+    "dataset_shown": 0.256,
+    "dataset_on_topic": 0.516,
+    "lessons_per_question": 0.69
+   },
+   {
+    "t": 0.8,
+    "questions": 121,
+    "v2t_questions": 10,
+    "direction_coverage": 1.0,
+    "direction_fp": 0.18,
+    "direction_recall": 1.0,
+    "n_direction_failed": 10,
+    "dataset_recall": 0.0,
+    "n_dataset_failed": 8,
+    "dataset_shown": 0.116,
+    "dataset_on_topic": 0.643,
+    "lessons_per_question": 0.36
+   },
+   {
+    "t": 0.85,
+    "questions": 121,
+    "v2t_questions": 10,
+    "direction_coverage": 0.4,
+    "direction_fp": 0.072,
+    "direction_recall": 0.4,
+    "n_direction_failed": 10,
+    "dataset_recall": 0.0,
+    "n_dataset_failed": 8,
+    "dataset_shown": 0.033,
+    "dataset_on_topic": 0.75,
+    "lessons_per_question": 0.13
+   }
+  ],
+  "choice": {
+   "chosen": null,
+   "why": "방향 fp가 0.05 이하인 임계값이 없습니다"
+  }
+ },
+ "facts": {
+  "table": [
+   {
+    "t": 0.0,
+    "questions": 121,
+    "v2t_questions": 10,
+    "direction_coverage": 1.0,
+    "direction_fp": 0.0,
+    "direction_recall": 1.0,
+    "n_direction_failed": 10,
+    "dataset_recall": 0.25,
+    "n_dataset_failed": 8,
+    "dataset_shown": 0.322,
+    "dataset_on_topic": 1.0,
+    "lessons_per_question": 0.5
+   },
+   {
+    "t": 0.5,
+    "questions": 121,
+    "v2t_questions": 10,
+    "direction_coverage": 1.0,
+    "direction_fp": 0.0,
+    "direction_recall": 1.0,
+    "n_direction_failed": 10,
+    "dataset_recall": 0.25,
+    "n_dataset_failed": 8,
+    "dataset_shown": 0.314,
+    "dataset_on_topic": 1.0,
+    "lessons_per_question": 0.5
+   },
+   {
+    "t": 0.55,
+    "questions": 121,
+    "v2t_questions": 10,
+    "direction_coverage": 1.0,
+    "direction_fp": 0.0,
+    "direction_recall": 1.0,
+    "n_direction_failed": 10,
+    "dataset_recall": 0.25,
+    "n_dataset_failed": 8,
+    "dataset_shown": 0.314,
+    "dataset_on_topic": 1.0,
+    "lessons_per_question": 0.49
+   },
+   {
+    "t": 0.6,
+    "questions": 121,
+    "v2t_questions": 10,
+    "direction_coverage": 1.0,
+    "direction_fp": 0.0,
+    "direction_recall": 1.0,
+    "n_direction_failed": 10,
+    "dataset_recall": 0.25,
+    "n_dataset_failed": 8,
+    "dataset_shown": 0.289,
+    "dataset_on_topic": 1.0,
+    "lessons_per_question": 0.45
+   },
+   {
+    "t": 0.65,
+    "questions": 121,
+    "v2t_questions": 10,
+    "direction_coverage": 1.0,
+    "direction_fp": 0.0,
+    "direction_recall": 1.0,
+    "n_direction_failed": 10,
+    "dataset_recall": 0.25,
+    "n_dataset_failed": 8,
+    "dataset_shown": 0.273,
+    "dataset_on_topic": 1.0,
+    "lessons_per_question": 0.4
+   },
+   {
+    "t": 0.7,
+    "questions": 121,
+    "v2t_questions": 10,
+    "direction_coverage": 1.0,
+    "direction_fp": 0.0,
+    "direction_recall": 1.0,
+    "n_direction_failed": 10,
+    "dataset_recall": 0.25,
+    "n_dataset_failed": 8,
+    "dataset_shown": 0.215,
+    "dataset_on_topic": 1.0,
+    "lessons_per_question": 0.31
+   },
+   {
+    "t": 0.75,
+    "questions": 121,
+    "v2t_questions": 10,
+    "direction_coverage": 1.0,
+    "direction_fp": 0.0,
+    "direction_recall": 1.0,
+    "n_direction_failed": 10,
+    "dataset_recall": 0.125,
+    "n_dataset_failed": 8,
+    "dataset_shown": 0.132,
+    "dataset_on_topic": 1.0,
+    "lessons_per_question": 0.21
+   },
+   {
+    "t": 0.8,
+    "questions": 121,
+    "v2t_questions": 10,
+    "direction_coverage": 1.0,
+    "direction_fp": 0.0,
+    "direction_recall": 1.0,
+    "n_direction_failed": 10,
+    "dataset_recall": 0.0,
+    "n_dataset_failed": 8,
+    "dataset_shown": 0.074,
+    "dataset_on_topic": 1.0,
+    "lessons_per_question": 0.16
+   },
+   {
+    "t": 0.85,
+    "questions": 121,
+    "v2t_questions": 10,
+    "direction_coverage": 0.4,
+    "direction_fp": 0.0,
+    "direction_recall": 0.4,
+    "n_direction_failed": 10,
+    "dataset_recall": 0.0,
+    "n_dataset_failed": 8,
+    "dataset_shown": 0.025,
+    "dataset_on_topic": 1.0,
+    "lessons_per_question": 0.06
+   }
+  ],
+  "choice": {
+   "chosen": 0.0,
+   "why": "방향 fp 기준을 만족하는 가장 낮은 값"
+  }
+ }
+}

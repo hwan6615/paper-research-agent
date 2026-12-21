@@ -16,6 +16,7 @@ from collections import Counter
 from pathlib import Path
 from typing import Iterable, Optional
 
+from . import verifier
 from .kbdefs import ROOT, RUNS
 
 DEFAULT_DB = ROOT / "eval" / "memory" / "feedback.db"
@@ -214,10 +215,25 @@ def dot(a: list, b: list) -> float:
     return sum(x * y for x, y in zip(a, b))
 
 
+def applies(row: dict, question: str, datasets: Optional[dict] = None) -> bool:
+    """사례(row)가 이 질문에 해당하는가. 질문에서 Verifier가 이미 뽑는 사실이 사례의 질문과 같을 때만 해당합니다.
+    임베딩 유사도만으로는 텍스트-비디오와 비디오-텍스트 질문이 갈리지 않았기 때문입니다(memory_eval).
+    direction_mismatch: 묻는 방향이 같음. dataset_mismatch: 이름이 나온 데이터셋이 겹침(datasets를 모르면 가리지 않음).
+    metric_mismatch: 묻는 지표가 같음. 그 밖의 종류는 가리지 않습니다."""
+    if row["kind"] == "direction_mismatch":
+        return verifier.asked_direction(question) == verifier.asked_direction(row["question"])
+    if row["kind"] == "metric_mismatch":
+        return verifier.asked_metric(question) == verifier.asked_metric(row["question"])
+    if row["kind"] == "dataset_mismatch" and datasets is not None:
+        return bool(verifier.datasets_in(question, datasets) & verifier.datasets_in(row["question"], datasets))
+    return True
+
+
 class Lessons:
     """저장소에서 프롬프트에 넣을 교훈 글을 만듭니다.
 
-    mode retrieve: 질의 선택은 비슷한 질문에서 고쳐진 실패 사례(임베딩 유사도 순, 종류와 고친 내용이 같은 것은 하나만),
+    mode retrieve: 질의 선택은 비슷한 질문에서 고쳐진 실패 사례(질문의 사실이 사례와 같은 것만(match_facts), 임베딩 유사도 순,
+                   종류와 고친 내용이 같은 것은 하나만),
                    답 쓰기는 이 질의에서 고쳐진 적이 자주 있던 종류의 규칙(질문 수 min_count 이상, 많은 순 k_write개).
     mode static:   같은 규칙 글을 질문과 상관없이 항상 모두. 검색이 도움이 되는지 규칙을 더해서 도움이 되는지 가르는 비교 조건.
     exclude_same: 같은 질문 글의 기억은 쓰지 않음(저장소가 평가 질문을 이미 담고 있을 때 정답이 새지 않게).
@@ -225,12 +241,12 @@ class Lessons:
     """
 
     def __init__(self, mem: Memory, mode: str = "retrieve", embed=None, k_plan: int = 2, min_sim: float = 0.0,
-                 k_write: int = 3, min_count: int = 2, exclude_same: bool = False):
+                 k_write: int = 3, min_count: int = 2, exclude_same: bool = False, match_facts: bool = True):
         if mode not in ("retrieve", "static"):
             raise ValueError(f"mode는 retrieve나 static입니다: {mode}")
         self.mem, self.mode, self._embed = mem, mode, embed
         self.k_plan, self.min_sim, self.k_write, self.min_count = k_plan, min_sim, k_write, min_count
-        self.exclude_same = exclude_same
+        self.exclude_same, self.match_facts = exclude_same, match_facts
         self._asked = {}
 
     def embed(self, texts: list) -> list:
@@ -239,12 +255,13 @@ class Lessons:
             self._embed = llm.embed
         return self._embed(texts)
 
-    def for_plan(self, question: str, tools) -> tuple:
-        """tools: 지금 고를 수 있는 질의 이름들. 그 질의에서 난 실패만 꺼냅니다."""
+    def for_plan(self, question: str, tools, datasets: Optional[dict] = None) -> tuple:
+        """tools: 지금 고를 수 있는 질의 이름들. 그 질의에서 난 실패만 꺼냅니다. datasets: 데이터셋 이름 사전(kb.json)."""
         if self.mode == "static":
             return "\n".join(f"- {t}" for t in PLAN_RULES.values()), [f"rule:{k}" for k in PLAN_RULES]
         rows = [r for r in self.mem.rows(fix="replan", fixed=True) if r["tool"] in set(tools)
-                and not (self.exclude_same and r["question"] == question)]
+                and not (self.exclude_same and r["question"] == question)
+                and (not self.match_facts or applies(r, question, datasets))]
         if not rows:
             return "", []
         if question not in self._asked:

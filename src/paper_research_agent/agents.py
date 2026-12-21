@@ -233,7 +233,7 @@ def build_agent(intent: str, client: KBClient, datasets: dict, hints: bool = Tru
         note = STEP_NOTES.get(("second", intent)) if chain and (narrowed or s.get("entities")) else None
         asked = s["question"] + (f"\n{note}" if note else "")
         chosen = narrowed_tools if narrowed else tools
-        lesson, used = lessons.for_plan(s["question"], list(chosen)) if lessons else ("", [])
+        lesson, used = lessons.for_plan(s["question"], list(chosen), datasets) if lessons else ("", [])
         p = kb_ask.plan(holder, asked, tools=chosen, feedback=s.get("plan_feedback", ""), memory=lesson)
         changed = False
         if hints and not narrowed:
@@ -323,7 +323,7 @@ class Agent:
         first, second = s["decision"]["steps"]
         holder = SimpleNamespace(kb={"datasets": self.datasets})
         tools = tool_set(first, self.hints, True, narrowed=True)  # 비교가 첫 조회면 1위를 가리는 질의(best, higher_than)만
-        lesson, used = self.lessons.for_plan(s["question"], list(tools)) if self.lessons else ("", [])
+        lesson, used = self.lessons.for_plan(s["question"], list(tools), self.datasets) if self.lessons else ("", [])
         p = kb_ask.plan(holder, f"{s['question']}\n{STEP_NOTES[('first', first)]}", tools=tools, memory=lesson)
         p, repaired = repair_relation_plan(p, self.datasets) if first == "relation" else (p, False)
         rows, papers, notes = await self.client.run_plan(p)
