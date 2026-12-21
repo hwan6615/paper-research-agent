@@ -71,6 +71,19 @@ for _src, _tag in (("3-3", "33"), ("3-3b", "33b")):
                              "runs": {"kb_ask": SUITES[_src]["runs"]["kb_ask"], "agent_old": SUITES[_src]["runs"]["agent_verify"],
                                       "agent_new": f"agent_eval{_tag}_agent_new.jsonl"},
                              "report": f"agent_eval{_tag}_redo_report.json"}
+# 3-4: 섞인 질문(관계 후 비교 27, 교집합 6)과 한 단계 대조 10개의 봉인한 test 43개. 한 번만 잼.
+# single은 한 질문에 질의 하나(3-3c의 고친 에이전트와 같음), chain은 조회 순서를 판정해 두 번 조회합니다.
+SUITES["3-4"] = {
+    "questions": ROOT / "data" / "agent" / "questions_34.json",
+    "runs": {"kb_ask": "agent_eval34_kb_ask.jsonl", "agent_single": "agent_eval34_agent_single.jsonl",
+             "agent_chain": "agent_eval34_agent_chain.jsonl"},
+    "first": {"single_first": "agent_single", "chain_first": "agent_chain"},
+    "conditions": ("kb_ask", "single_first", "agent_single", "chain_first", "agent_chain"),
+    "pairs": (("kb_ask", "agent_single"), ("kb_ask", "agent_chain"), ("agent_single", "agent_chain"),
+              ("single_first", "agent_single"), ("chain_first", "agent_chain")),
+    "effects": (("single_first", "agent_single"), ("chain_first", "agent_chain")),
+    "groups": {"mixed": lambda e: e["kind"] != "control", "control": lambda e: e["kind"] == "control"},
+    "report": "agent_eval34_report.json"}
 CONDITIONS = SUITES["3-2"]["conditions"]
 RUN_FILES = SUITES["3-2"]["runs"]  # 3-2의 기본값(판단 모델 점검 등이 씀)
 
@@ -134,6 +147,33 @@ def plan_ok(kb: kb_ask.KnowledgeBase, plan: dict, want: dict) -> dict:
         args = args and kb.dataset(plan.get("dataset")) == kb.dataset(want["dataset"])
     if want["tool"] in ("results", "higher_than", "best"):
         args = args and plan["metric"] == want["metric"] and plan["direction"] == want["direction"]
+    return {"tool_ok": tool_ok, "args_ok": bool(args)}
+
+
+FINAL_TOOL = {"top": "best", "list": "best", "higher_than": "higher_than"}
+
+
+def steps_plan_ok(kb: kb_ask.KnowledgeBase, steps: list, plan: dict, chain) -> dict:
+    """여러 단계 질문의 질의가 정답 단계와 같은가. 두 질의가 모두 맞아야 합니다(한 질의만 내는 조건은 섞인 질문에서 틀림).
+    tool_ok: 첫 질의와 마지막 질의의 이름, args_ok: 이름이 같고 방법, 데이터셋, 지표, 방향(기준 방법)도 같음.
+    교집합 질문은 질의 하나로, 관계 질의의 method와 other_method가 두 방법(순서 무관)이면 맞습니다."""
+    if not plan:
+        return {"tool_ok": False, "args_ok": False}
+    first, last = steps[0], steps[-1]
+    if "tool" in last:
+        want = {kb.method(first["method"]), kb.method(last["method"])}
+        got = {kb.method(plan.get("method")), kb.method(plan.get("other_method"))}
+        tool_ok = plan["tool"] == first["tool"]
+        return {"tool_ok": tool_ok, "args_ok": bool(tool_ok and got == want)}
+    if not chain:
+        return {"tool_ok": False, "args_ok": False}
+    first_plan = chain["plan"]
+    tool_ok = first_plan["tool"] == first["tool"] and plan["tool"] == FINAL_TOOL[last["op"]]
+    args = (tool_ok and kb.method(first_plan.get("method")) == kb.method(first["method"])
+            and kb.dataset(plan.get("dataset")) == kb.dataset(last["dataset"])
+            and plan["metric"] == last["metric"] and plan["direction"] == last["direction"])
+    if last["op"] == "higher_than":
+        args = args and kb.method(plan.get("method")) == kb.method(last["method"])
     return {"tool_ok": tool_ok, "args_ok": bool(args)}
 
 
@@ -220,8 +260,8 @@ async def run_agent(agent: agents.Agent, entry: dict) -> dict:
         return error_record(entry, e, t0, u0)
     return {"id": entry["id"], "status": out["status"], "answer": out["answer"], "attempts": out.get("attempts", 0),
             "drafts": [slim(d) for d in out["drafts"]], "trace": out["trace"], "verdicts": out["verdicts"],
-            "decision": {k: out["decision"][k] for k in ("intent", "action", "source", "guess")},
-            "kept_items": out.get("kept_items"), "dropped_items": out.get("dropped_items"),
+            "decision": {k: out["decision"].get(k) for k in ("intent", "action", "source", "guess", "steps")},
+            "chain": out.get("chain"), "kept_items": out.get("kept_items"), "dropped_items": out.get("dropped_items"),
             "seconds": out["seconds"], "llm_calls": out["llm_calls"], "tokens": out["tokens"]}
 
 
@@ -254,14 +294,18 @@ async def run_all(suite: str = "3-2", conditions=None, out_dir: Path = RUNS) -> 
                 print("kb_ask", e["id"], flush=True)
     async with KBClient(mcp) as client:
         datasets = await client.datasets()
-        oracle = OracleRouter({e["question"]: e["intent"] for e in entries})
+        oracle = OracleRouter({e["question"]: e.get("intent") or e["intents"][0] for e in entries})
         built = {"agent_verify": lambda: agents.Agent(client, datasets, agents.load_router(), "hybrid", verify=True),
                  "agent_judge": lambda: agents.Agent(client, datasets, agents.load_router(), "hybrid", verify=True, judge=True),
                  "agent_old": lambda: agents.Agent(client, datasets, agents.load_router(prompt="v1"), "hybrid", verify=True,
                                                    hints=False),
                  "agent_new": lambda: agents.Agent(client, datasets, agents.load_router(prompt="v2"), "hybrid", verify=True,
                                                    hints=True),
-                 "oracle_verify": lambda: agents.Agent(client, datasets, oracle, "hybrid", verify=True)}
+                 "oracle_verify": lambda: agents.Agent(client, datasets, oracle, "hybrid", verify=True),
+                 "agent_single": lambda: agents.Agent(client, datasets, agents.load_router(prompt="v2"), "hybrid", verify=True,
+                                                      hints=True),
+                 "agent_chain": lambda: agents.Agent(client, datasets, agents.load_router(prompt="v2"), "hybrid", verify=True,
+                                                     hints=True, chain=True)}
         for name in cfg["runs"]:
             if name == "kb_ask" or name not in conditions:
                 continue
@@ -287,13 +331,14 @@ def first_draft_cost(trace: list) -> dict:
             "tokens": sum(t["prompt_tokens"] + t["output_tokens"] for t in used), "attempts": 0}
 
 
-def judge(kb, entry: dict, want, draft, answer: str, status: str) -> dict:
+def judge(kb, entry: dict, want, draft, answer: str, status: str, chain=None) -> dict:
     """한 질문의 한 조건 결과를 채점합니다. draft가 없으면(되묻기, 거절) 답을 내지 못한 것입니다."""
     out = {"id": entry["id"], "status": status, "answered": status in ANSWERED}
     if draft:
         material = rebuild_material(draft["given"], draft["pages"])
         out["plan"] = draft["plan"]
-        out.update(plan_ok(kb, draft["plan"], entry["gold_plan"]))
+        out.update(steps_plan_ok(kb, entry["gold_steps"], draft["plan"], chain) if entry.get("gold_steps")
+                   else plan_ok(kb, draft["plan"], entry["gold_plan"]))
         out["audit"] = audit(entry["question"], answer, material, draft["notes"]) if answer else None
         keys = cited_keys(answer, draft["given"], draft["pages"])
     else:
@@ -326,14 +371,14 @@ def condition_rows(kb, entries: list, runs: dict, suite: str = "3-2") -> dict:
             if not rec:
                 continue
             d0, d1 = (rec["drafts"][0], rec["drafts"][-1]) if rec["drafts"] else (None, None)
-            table[name].append({**judge(kb, e, w, d1, rec["answer"], rec["status"]), **cost(rec),
+            table[name].append({**judge(kb, e, w, d1, rec["answer"], rec["status"], rec.get("chain")), **cost(rec),
                                 "reclassified": any(t["node"] == "reclassify" for t in rec["trace"])})
             for first, source in cfg["first"].items():
                 if source != name:
                     continue
                 # Verifier 없는 조건은 첫 답입니다. 되묻기와 거절은 Verifier 앞에서 끝나 두 조건이 같습니다.
                 status0 = ("error" if d0.get("error") else "answered") if d0 else rec["status"]
-                table[first].append({**judge(kb, e, w, d0, d0["answer"] if d0 else rec["answer"], status0),
+                table[first].append({**judge(kb, e, w, d0, d0["answer"] if d0 else rec["answer"], status0, rec.get("chain")),
                                      **(first_draft_cost(rec["trace"]) if d0 else cost(rec)), "reclassified": False})
     return table
 
@@ -385,6 +430,8 @@ def verifier_effect(first: list, final: list) -> dict:
         "fixed": sum(b["score"]["f1"] > a["score"]["f1"] for a, b in pairs),
         "worse": sum(b["score"]["f1"] < a["score"]["f1"] for a, b in pairs),
         "unchanged": sum(b["score"]["f1"] == a["score"]["f1"] for a, b in pairs),
+        "wrong_first": sum(not a["score"]["exact"] for a, b in pairs),  # 첫 답이 틀렸던 질문(정답이 있는 것)
+        "wrong_first_retried": sum(not a["score"]["exact"] and b["attempts"] > 0 for a, b in pairs),
         "flagged_first": sum(bool(a["audit"] and a["audit"]["flagged"]) for a in first),
         "flagged_final": sum(bool(b["audit"] and b["audit"]["flagged"]) for b in final),
     }
@@ -396,9 +443,15 @@ def routing(entries: list, run: dict) -> dict:
     for e in entries:
         rec = run.get(e["id"])
         if rec and rec["decision"]:
-            rows.append({"id": e["id"], "want": e["intent"], "got": rec["decision"]["intent"], "action": rec["decision"]["action"]})
-    return {"correct": sum(r["want"] == r["got"] for r in rows), "n": len(rows),
-            "wrong": [r for r in rows if r["want"] != r["got"]]}
+            steps = e.get("intents") or [e["intent"]]
+            rows.append({"id": e["id"], "want": steps[0], "got": rec["decision"]["intent"], "action": rec["decision"]["action"],
+                         "want_steps": steps, "got_steps": rec["decision"].get("steps")})
+    out = {"correct": sum(r["want"] == r["got"] for r in rows), "n": len(rows),
+           "wrong": [r for r in rows if r["want"] != r["got"]]}
+    if any(r["got_steps"] for r in rows):  # 조회 순서를 판정한 실행(chain)
+        out["steps_correct"] = sum(r["got_steps"] == r["want_steps"] for r in rows)
+        out["steps_wrong"] = [r for r in rows if r["got_steps"] != r["want_steps"]]
+    return out
 
 
 def judge_effect(runs: dict, first: list, final: list, run_name: str) -> dict:
@@ -438,6 +491,15 @@ def evaluate(suite: str = "3-2", out_dir: Path = RUNS) -> dict:
     result = {"suite": suite, "summary": summary, "comparisons": comparisons, "verifier": effects,
               "routing": {name: routing(entries, runs[name]) for name in cfg["runs"] if name != "kb_ask" and runs[name]},
               "rows": table}
+    if cfg.get("groups"):  # 질문 묶음(섞인 질문, 한 단계 대조)마다 따로 집계
+        result["groups"] = {}
+        for gname, member in cfg["groups"].items():
+            ids = {e["id"] for e in entries if member(e)}
+            part = {c: [r for r in rows if r["id"] in ids] for c, rows in table.items()}
+            result["groups"][gname] = {
+                "n": len(ids), "summary": {c: summarize(rows) for c, rows in part.items() if rows},
+                "comparisons": {f"{b} - {a}": paired(part[a], part[b], key) for a, b in cfg["pairs"] if part[a] and part[b]
+                                and any(r["score"] is not None for r in part[a])}}
     if "agent_judge" in runs and runs["agent_judge"]:
         result["judge"] = judge_effect(runs, table["agent"], table["agent_judge"], "agent_judge")
         a = {r["id"]: r["drafts"][0]["answer"] if r["drafts"] else None for r in runs["agent_verify"].values()}
@@ -450,7 +512,9 @@ NAMES_KO = {"kb_ask": "기존 단일 단계 kb_ask", "agent": "에이전트(Veri
             "oracle": "정답 의도로 보낸 에이전트", "oracle_verify": "정답 의도 + 코드 Verifier",
             "agent_judge": "에이전트 + 코드 Verifier + 판단 모델/재분류",
             "agent_old": "이전 에이전트(3-3b까지: Router v1, 질의 안내 없음) + 코드 Verifier",
-            "agent_new": "고친 에이전트(Router v2, 두 방법 비교 규칙, 질의 안내) + 코드 Verifier"}
+            "agent_new": "고친 에이전트(Router v2, 두 방법 비교 규칙, 질의 안내) + 코드 Verifier",
+            "single_first": "한 질의 에이전트(Verifier 없음)", "agent_single": "한 질의 에이전트 + 코드 Verifier",
+            "chain_first": "순차 에이전트(Verifier 없음)", "agent_chain": "순차 에이전트 + 코드 Verifier"}
 
 
 def report(result: dict) -> str:
@@ -481,11 +545,12 @@ def report(result: dict) -> str:
                          f'{x["llm_calls"]:.1f} | {x["tokens"]:.0f} | {x["attempts"]:.2f} |')
     if result["verifier"]:
         lines += ["", "Verifier가 첫 답을 바꾼 결과:", "",
-                  "| 첫 답 -> 최종 | 재시도한 질문 | 첫 답이 정확했는데 재시도 | F1 오름 / 내림 / 그대로 | 최종 상태 | 점검 걸린 답(첫 답 -> 최종) |",
-                  "| --- | --- | --- | --- | --- | --- |"]
+                  "| 첫 답 -> 최종 | 재시도한 질문 | 첫 답이 틀렸던 질문 중 재시도 | 첫 답이 정확했는데 재시도 | F1 오름 / 내림 / 그대로 | 최종 상태 | 점검 걸린 답(첫 답 -> 최종) |",
+                  "| --- | --- | --- | --- | --- | --- | --- |"]
         for name, v in result["verifier"].items():
             st = ", ".join(f"{k} {n}" for k, n in v["statuses"].items() if n)
-            lines.append(f'| {name} | {v["retried"]}/{v["n"]} | {v["false_rejection"]} | {v["fixed"]} / {v["worse"]} / {v["unchanged"]} | '
+            lines.append(f'| {name} | {v["retried"]}/{v["n"]} | {v["wrong_first_retried"]}/{v["wrong_first"]} | {v["false_rejection"]} | '
+                         f'{v["fixed"]} / {v["worse"]} / {v["unchanged"]} | '
                          f'{st} | {v["flagged_first"]} -> {v["flagged_final"]} |')
     if "judge" in result:
         j = result["judge"]
@@ -493,9 +558,23 @@ def report(result: dict) -> str:
                       f'첫 답이 정확했는데 판단 때문에 재시도한 질문 {j["first_exact_but_judge_flagged"]}개. '
                       f'코드 Verifier만 쓸 때는 답을 냈는데 판단 모델을 더하자 answered가 아니게 된 질문 {len(j["downgraded"])}개({", ".join(j["downgraded"]) or "없음"}). '
                       f'(두 실행의 첫 답이 다른 질문 {result["first_drafts_differ"]}개)']
+    for gname, g in result.get("groups", {}).items():
+        lines += ["", f'묶음 {gname}({g["n"]}개): F1 [95% 구간] / 정확히 맞음 / 질의 정확(이름/인자)', "",
+                  "| 조건 | F1 [95% 구간] | 정확히 맞음 | 질의 정확 |", "| --- | --- | --- | --- |"]
+        for c in SUITES[result["suite"]]["conditions"]:
+            if c in g["summary"]:
+                x = g["summary"][c]
+                lines.append(f'| {NAMES_KO[c]} | {f(x["f1"])} {ci(x["f1_ci"])} | {f(x["exact"])} | '
+                             f'{x["tool_ok"]:.2f} / {x["args_ok"]:.2f} |')
+        lines += ["", "짝지은 차이:", "", "| 비교 | 차이 [95% 구간] |", "| --- | --- |"]
+        for name, c in g["comparisons"].items():
+            lines.append(f'| {name} | {c["diff"]:+.2f} [{c["ci"][0]:+.2f}, {c["ci"][1]:+.2f}] |')
     for name, r in result["routing"].items():
         lines += ["", f'Router({name}): 정답 의도로 보낸 것 {r["correct"]}/{r["n"]}. 틀린 것: ' +
                   (", ".join(f'{w["id"]}({w["want"]}->{w["got"]})' for w in r["wrong"]) or "없음")]
+        if "steps_correct" in r:
+            lines += [f'조회 순서가 정답과 같은 것 {r["steps_correct"]}/{r["n"]}. 다른 것: ' +
+                      (", ".join(f'{w["id"]}({w["want_steps"]}->{w["got_steps"]})' for w in r["steps_wrong"]) or "없음")]
     return "\n".join(lines)
 
 

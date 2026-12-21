@@ -285,3 +285,62 @@ def test_multistep_gold_uses_the_relation_set_not_the_whole_dataset(kb):
     assert len(higher["keys"]) == 2 and "clip4clip210408860" not in higher["keys"]
     both = multistep.gold(kb, qs["x11"]["gold_steps"])  # 두 관계 집합의 교집합
     assert len(both["keys"]) == 3
+
+
+# ---------- 3-4: 측정 설정과 여러 단계 질의 채점 ----------
+
+def test_34_suite_is_wired():
+    cfg = ev.SUITES["3-4"]
+    assert cfg["questions"] == Q34 and set(cfg["runs"]) == {"kb_ask", "agent_single", "agent_chain"}
+    assert cfg["first"] == {"single_first": "agent_single", "chain_first": "agent_chain"}
+    assert {g for g in cfg["groups"]} == {"mixed", "control"}
+    qs = ev.load_questions(Q34)
+    assert sum(cfg["groups"]["mixed"](e) for e in qs) == 33 and sum(cfg["groups"]["control"](e) for e in qs) == 10
+
+
+def test_steps_plan_ok_needs_both_queries_for_a_chain(kb):
+    steps = [{"tool": "papers_using_method_as_baseline", "method": "CLIP4Clip"},
+             {"op": "top", "dataset": "msvd", "metric": "R@5", "direction": "text-to-video"}]
+    first = {"tool": "papers_using_method_as_baseline", "method": "CLIP4Clip"}
+    final = {"tool": "best", "method": None, "other_method": None, "dataset": "MSVD", "metric": "R@5", "direction": "text-to-video"}
+    assert ev.steps_plan_ok(kb, steps, final, {"plan": first}) == {"tool_ok": True, "args_ok": True}
+    assert ev.steps_plan_ok(kb, steps, final, None) == {"tool_ok": False, "args_ok": False}  # 한 질의만 낸 조건
+    wrong_method = {"tool": "papers_using_method_as_baseline", "method": "DiDeMo"}
+    assert ev.steps_plan_ok(kb, steps, final, {"plan": wrong_method}) == {"tool_ok": True, "args_ok": False}
+    assert ev.steps_plan_ok(kb, steps, {**final, "metric": "R@1"}, {"plan": first})["args_ok"] is False
+    assert ev.steps_plan_ok(kb, steps, {**final, "tool": "higher_than"}, {"plan": first})["tool_ok"] is False
+    assert ev.steps_plan_ok(kb, steps, None, {"plan": first}) == {"tool_ok": False, "args_ok": False}
+
+
+def test_steps_plan_ok_for_higher_than_checks_the_reference_method_and_for_intersect_ignores_order(kb):
+    higher = [{"tool": "methods_built_on_method", "method": "CLIP4Clip"},
+              {"op": "higher_than", "method": "CLIP4Clip", "dataset": "didemo", "metric": "R@1", "direction": "text-to-video"}]
+    plan = {"tool": "higher_than", "method": "CLIP4Clip", "other_method": None, "dataset": "DiDeMo", "metric": "R@1",
+            "direction": "text-to-video"}
+    chain = {"plan": {"tool": "methods_built_on_method", "method": "CLIP4Clip"}}
+    assert ev.steps_plan_ok(kb, higher, plan, chain)["args_ok"] is True
+    assert ev.steps_plan_ok(kb, higher, {**plan, "method": "X-CLIP"}, chain)["args_ok"] is False
+    both = [{"tool": "papers_using_method_as_baseline", "method": "CLIP4Clip"},
+            {"tool": "papers_using_method_as_baseline", "method": "X-CLIP"}]
+    swapped = {"tool": "papers_using_method_as_baseline", "method": "X-CLIP", "other_method": "CLIP4Clip"}
+    assert ev.steps_plan_ok(kb, both, swapped, None)["args_ok"] is True
+    assert ev.steps_plan_ok(kb, both, {**swapped, "other_method": None}, None)["args_ok"] is False
+
+
+def test_routing_reads_intents_and_the_step_order():
+    entries = [{"id": "a", "intents": ["relation", "comparison"]}, {"id": "b", "intent": "relation"},
+               {"id": "c", "intents": ["relation"]}]
+    run = {"a": {"decision": {"intent": "relation", "action": "route", "steps": ["relation", "comparison"]}},
+           "b": {"decision": {"intent": "comparison", "action": "route", "steps": ["comparison"]}},
+           "c": {"decision": {"intent": "relation", "action": "route", "steps": ["relation", "comparison"]}}}
+    r = ev.routing(entries, run)
+    assert r["correct"] == 2 and r["steps_correct"] == 1 and [w["id"] for w in r["steps_wrong"]] == ["b", "c"]
+
+
+def test_verifier_effect_counts_wrong_first_answers_that_were_retried():
+    def row(exact, attempts, status="answered"):
+        return {"score": {"f1": float(exact), "exact": exact}, "attempts": attempts, "status": status, "audit": None}
+    first = [row(False, 0), row(False, 0), row(True, 0)]
+    final = [row(False, 2), row(True, 1), row(True, 1)]
+    v = ev.verifier_effect(first, final)
+    assert v["wrong_first"] == 2 and v["wrong_first_retried"] == 2 and v["false_rejection"] == 1 and v["fixed"] == 1
