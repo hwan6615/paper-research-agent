@@ -42,11 +42,13 @@ def find_relations(method: str, relation: Literal["builds_on", "compared_with"],
 @mcp.tool()
 def rank_results(dataset: Optional[str] = None, metric: Literal["R@1", "R@5", "R@10"] = "R@1",
                  direction: Literal["text-to-video", "video-to-text"] = "text-to-video",
-                 than_method: Optional[str] = None) -> ResultSet:
+                 than_method: Optional[str] = None, among: Optional[list[str]] = None) -> ResultSet:
     """Methods ranked by a metric on a dataset, within each comparable test split.
     With than_method, only methods whose reported result is higher than that method's on the same split
-    ('Which methods report a higher R@1 than X on D?'); the reference rows are marked and come first."""
-    return kbtools.rank_results(kb(), dataset, metric, direction, than_method)
+    ('Which methods report a higher R@1 than X on D?'); the reference rows are marked and come first.
+    With among (method names from an earlier lookup), only those methods are ranked ('Among the papers that compared
+    with X, which is best on D?'); an empty list means no candidates."""
+    return kbtools.rank_results(kb(), dataset, metric, direction, than_method, among)
 
 
 @mcp.tool()

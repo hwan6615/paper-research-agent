@@ -1,0 +1,356 @@
+[
+ {
+  "question": "Cap4Video가 비교한 방법 중에서 MSVD R@1이 가장 높은 방법은 어느 거야?",
+  "steps": [
+   "relation",
+   "comparison"
+  ],
+  "kind": "rc"
+ },
+ {
+  "question": "UCoFiA가 비교한 방법들 가운데 DiDeMo 텍스트-비디오 R@1이 제일 높은 방법을 알려줘.",
+  "steps": [
+   "relation",
+   "comparison"
+  ],
+  "kind": "rc"
+ },
+ {
+  "question": "VindLU를 비교 대상으로 삼은 논문 중 ActivityNet에서 R@5가 가장 높은 방법은?",
+  "steps": [
+   "relation",
+   "comparison"
+  ],
+  "kind": "rc"
+ },
+ {
+  "question": "COTS를 기반으로 한 방법들 중 MSCOCO에서 R@1이 가장 높은 건 뭐야?",
+  "steps": [
+   "relation",
+   "comparison"
+  ],
+  "kind": "rc"
+ },
+ {
+  "question": "LAFF와 비교한 논문들이 VATEX에서 낸 R@1은 얼마야?",
+  "steps": [
+   "relation",
+   "comparison"
+  ],
+  "kind": "rc"
+ },
+ {
+  "question": "Querybank Normalisation과 비교한 논문 가운데 MSVD R@1이 Querybank Normalisation보다 높은 방법은?",
+  "steps": [
+   "relation",
+   "comparison"
+  ],
+  "kind": "rc"
+ },
+ {
+  "question": "DiffusionRet이 바탕으로 삼은 방법들의 LSMDC R@1을 보여줘.",
+  "steps": [
+   "relation",
+   "comparison"
+  ],
+  "kind": "rc"
+ },
+ {
+  "question": "RoME가 비교한 방법 중 YouCook2에서 가장 높은 성능을 낸 방법을 알려줘.",
+  "steps": [
+   "relation",
+   "comparison"
+  ],
+  "kind": "rc"
+ },
+ {
+  "question": "MDMMT-2와 비교한 논문들 중 LSMDC R@10이 가장 높은 방법은?",
+  "steps": [
+   "relation",
+   "comparison"
+  ],
+  "kind": "rc"
+ },
+ {
+  "question": "S3MA를 기반으로 한 방법 중에서 ActivityNet R@1이 S3MA보다 높은 방법이 있어?",
+  "steps": [
+   "relation",
+   "comparison"
+  ],
+  "kind": "rc"
+ },
+ {
+  "question": "MSR-VTT에서 텍스트-비디오 R@5가 가장 높은 방법은 어떤 방법들과 비교했어?",
+  "steps": [
+   "comparison",
+   "relation"
+  ],
+  "kind": "cr"
+ },
+ {
+  "question": "VATEX 텍스트-비디오 R@1이 가장 높은 방법은 무엇을 기반으로 만들어졌어?",
+  "steps": [
+   "comparison",
+   "relation"
+  ],
+  "kind": "cr"
+ },
+ {
+  "question": "LSMDC에서 R@10이 가장 높은 방법과 비교한 논문은 어떤 게 있어?",
+  "steps": [
+   "comparison",
+   "relation"
+  ],
+  "kind": "cr"
+ },
+ {
+  "question": "DiDeMo에서 CLIP4Clip보다 R@1이 높은 방법들은 각각 무엇을 바탕으로 했어?",
+  "steps": [
+   "comparison",
+   "relation"
+  ],
+  "kind": "cr"
+ },
+ {
+  "question": "MSVD 텍스트-비디오 R@1 1위 방법을 기반으로 한 방법이 있는지 알려줘.",
+  "steps": [
+   "comparison",
+   "relation"
+  ],
+  "kind": "cr"
+ },
+ {
+  "question": "YouCook2에서 가장 성능이 좋은 방법이 비교한 방법들을 알려줘.",
+  "steps": [
+   "comparison",
+   "relation"
+  ],
+  "kind": "cr"
+ },
+ {
+  "question": "ActivityNet 비디오-텍스트 R@1 최고 방법은 무엇을 바탕으로 했나요?",
+  "steps": [
+   "comparison",
+   "relation"
+  ],
+  "kind": "cr"
+ },
+ {
+  "question": "MSCOCO에서 R@5가 가장 높은 방법을 비교 대상으로 삼은 논문은 뭐야?",
+  "steps": [
+   "comparison",
+   "relation"
+  ],
+  "kind": "cr"
+ },
+ {
+  "question": "LAFF를 비교 대상으로 삼은 논문이 있어?",
+  "steps": [
+   "relation"
+  ],
+  "kind": "single"
+ },
+ {
+  "question": "UCoFiA는 무엇을 기반으로 만들어졌어?",
+  "steps": [
+   "relation"
+  ],
+  "kind": "single"
+ },
+ {
+  "question": "CLIP-ViP을 기반으로 한 방법들은 어떤 게 있어?",
+  "steps": [
+   "relation"
+  ],
+  "kind": "single"
+ },
+ {
+  "question": "VLAB이 기반으로 삼은 방법은 뭐야?",
+  "steps": [
+   "relation"
+  ],
+  "kind": "single"
+ },
+ {
+  "question": "X-Pool은 어떤 방법들과 비교했나요?",
+  "steps": [
+   "relation"
+  ],
+  "kind": "single"
+ },
+ {
+  "question": "Frozen in Time과 비교한 논문은 몇 편이야?",
+  "steps": [
+   "relation"
+  ],
+  "kind": "single"
+ },
+ {
+  "question": "DiffusionRet과 비교한 논문은 무엇이 있나요?",
+  "steps": [
+   "relation"
+  ],
+  "kind": "single"
+ },
+ {
+  "question": "Hierarchical Banzhaf Interaction이 바탕으로 한 방법을 알려줘.",
+  "steps": [
+   "relation"
+  ],
+  "kind": "single"
+ },
+ {
+  "question": "MSVD에서 CAMoE와 CLIP4Clip 중 R@1이 더 높은 건?",
+  "steps": [
+   "comparison"
+  ],
+  "kind": "single"
+ },
+ {
+  "question": "ActivityNet에서 X-CLIP보다 R@5가 높은 방법은?",
+  "steps": [
+   "comparison"
+  ],
+  "kind": "single"
+ },
+ {
+  "question": "MSR-VTT에서 Frozen in Time의 R@1은 얼마야?",
+  "steps": [
+   "comparison"
+  ],
+  "kind": "single"
+ },
+ {
+  "question": "LSMDC 텍스트-비디오 R@5가 가장 높은 방법은?",
+  "steps": [
+   "comparison"
+  ],
+  "kind": "single"
+ },
+ {
+  "question": "DiDeMo에서 CLIP-ViP과 VindLU의 R@1을 비교해 줘.",
+  "steps": [
+   "comparison"
+  ],
+  "kind": "single"
+ },
+ {
+  "question": "VATEX에서 R@10 1위는 어느 방법이야?",
+  "steps": [
+   "comparison"
+  ],
+  "kind": "single"
+ },
+ {
+  "question": "MSCOCO에서 COTS보다 R@1이 높은 방법은?",
+  "steps": [
+   "comparison"
+  ],
+  "kind": "single"
+ },
+ {
+  "question": "YouCook2에서 MDMMT-2의 R@5는 얼마야?",
+  "steps": [
+   "comparison"
+  ],
+  "kind": "single"
+ },
+ {
+  "question": "ActivityNet 비디오-텍스트 R@10이 가장 높은 방법을 알려줘.",
+  "steps": [
+   "comparison"
+  ],
+  "kind": "single"
+ },
+ {
+  "question": "MSVD에서 X-Pool과 CenterCLIP 중 누가 R@5가 더 높아?",
+  "steps": [
+   "comparison"
+  ],
+  "kind": "single"
+ },
+ {
+  "question": "Cap4Video는 어떻게 동작해?",
+  "steps": [
+   "explanation"
+  ],
+  "kind": "single"
+ },
+ {
+  "question": "S3MA의 핵심 아이디어는 뭐야?",
+  "steps": [
+   "explanation"
+  ],
+  "kind": "single"
+ },
+ {
+  "question": "UCoFiA는 무엇을 해결하려는 방법이야?",
+  "steps": [
+   "explanation"
+  ],
+  "kind": "single"
+ },
+ {
+  "question": "CLIP-ViP은 어떤 데이터로 학습해?",
+  "steps": [
+   "explanation"
+  ],
+  "kind": "single"
+ },
+ {
+  "question": "VindLU는 어떤 방법이야?",
+  "steps": [
+   "explanation"
+  ],
+  "kind": "single"
+ },
+ {
+  "question": "X-Pool이 쓰는 어텐션은 어떻게 작동하는지 설명해줘.",
+  "steps": [
+   "explanation"
+  ],
+  "kind": "single"
+ },
+ {
+  "question": "MDMMT-2의 손실 함수는 뭐야?",
+  "steps": [
+   "explanation"
+  ],
+  "kind": "single"
+ },
+ {
+  "question": "DiffusionRet은 검색을 어떻게 확산 과정으로 푸는 거야?",
+  "steps": [
+   "explanation"
+  ],
+  "kind": "single"
+ },
+ {
+  "question": "Frozen in Time과 CLIP2Video를 모두 비교한 논문을 알려줘.",
+  "steps": [
+   "relation"
+  ],
+  "kind": "intersect"
+ },
+ {
+  "question": "X-Pool과 CenterCLIP을 둘 다 비교한 논문은?",
+  "steps": [
+   "relation"
+  ],
+  "kind": "intersect"
+ },
+ {
+  "question": "MDMMT와 CLIP4Clip을 함께 비교 대상으로 삼은 논문은 어떤 게 있어?",
+  "steps": [
+   "relation"
+  ],
+  "kind": "intersect"
+ },
+ {
+  "question": "CAMoE와 CLIP2TV를 모두 비교한 논문을 찾아줘.",
+  "steps": [
+   "relation"
+  ],
+  "kind": "intersect"
+ }
+]

@@ -23,7 +23,7 @@ import time
 from collections import Counter
 from pathlib import Path
 
-from . import agents, kb_ask, llm, names, router as router_mod, verifier
+from . import agents, kb_ask, llm, multistep, names, router as router_mod, verifier
 from .kbdefs import ROOT, RUNS, WIKI, page_body
 
 QUESTIONS = ROOT / "data" / "agent" / "questions.json"
@@ -89,6 +89,8 @@ def gold(kb: kb_ask.KnowledgeBase, entry: dict):
     """{'keys': 정답 방법 키 집합, 'rows': 정답 행}. 설명 질문은 None."""
     if not entry["gold_kind"]:
         return None
+    if entry.get("gold_steps"):  # 3-4: 여러 단계 질문
+        return multistep.gold(kb, entry["gold_steps"])
     rows, _, _ = kb_ask.run(kb, entry["gold_plan"])
     rows = [r for r in rows if r.get("role") != REFERENCE]
     if entry["gold_kind"] == "top" and rows:

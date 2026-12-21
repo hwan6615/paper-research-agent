@@ -163,3 +163,70 @@ def test_dev_run_files_if_present_are_consistent():
     for mode, cfg in saved["settings"].items():
         again = router_eval.evaluate(precomputed, mode, cfg["min_score"], cfg["min_margin"], ci=False)
         assert again["accuracy"] == pytest.approx(saved["dev"][mode]["accuracy"])
+
+
+# ---------- 3-4: 조회 순서(섞인 질문) ----------
+
+def steps_router(steps):
+    """분류는 임베딩이 하고(relation), 단계 판정 호출은 steps를 돌려주는 가짜 모델."""
+    def chat(system, user, schema=None, **k):
+        return {"text": json.dumps({"steps": steps})}
+    return Router(EmbeddingClassifier(EXEMPLARS, embed=fake_embed), 0.5, 0.1, chat=chat)
+
+
+def test_chain_of_reads_only_two_different_intents_as_mixed():
+    assert router.chain_of(["relation", "comparison"]) == ["relation", "comparison"]
+    assert router.chain_of(["relation", "relation"]) is None and router.chain_of(["comparison"]) is None
+
+
+def test_route_without_split_does_not_call_the_steps_model():
+    calls = []
+    r = Router(EmbeddingClassifier(EXEMPLARS, embed=fake_embed), 0.5, 0.1, chat=lambda *a, **k: calls.append(1))
+    d = r.route("B와 비교한 논문", "hybrid")
+    assert d.steps == [] and d.steps_calls == 0 and not calls
+
+
+def test_split_reads_a_chain_and_makes_its_first_step_the_intent():
+    d = steps_router(["comparison", "relation"]).route("B와 비교한 논문", "hybrid", split=True)
+    assert d.action == "route" and d.steps == ["comparison", "relation"] and d.intent == "comparison"
+    assert d.guess == "relation" and d.steps_calls == 1 and d.steps_raw == ["comparison", "relation"]
+
+
+def test_split_keeps_the_classifier_intent_for_a_single_lookup():
+    # 단계 판정이 한 단계를 다른 의도로 말해도(explanation) 분류기의 의도를 바꾸지 않습니다. 같은 의도 둘도 한 단계입니다.
+    for raw in (["explanation"], ["relation", "relation"]):
+        d = steps_router(raw).route("B와 비교한 논문", "hybrid", split=True)
+        assert d.steps == ["relation"] and d.intent == "relation" and d.steps_raw == raw
+
+
+def test_split_is_skipped_when_the_router_does_not_route():
+    d = steps_router(["relation", "comparison"]).route("날씨 코드", "hybrid", split=True)
+    assert d.action == "reject" and d.steps == [] and d.steps_calls == 0
+
+
+def test_steps_files_and_shots_are_new_and_shaped():
+    dev = json.loads(router_eval.STEPS_DEV.read_text(encoding="utf-8"))
+    test = json.loads(router_eval.STEPS_TEST3.read_text(encoding="utf-8"))
+    assert len(dev) == 10 and len(test) == 48
+    assert Counter(q["kind"] for q in test) == {"rc": 10, "cr": 8, "single": 26, "intersect": 4}
+    assert all(q["steps"] in (["relation", "comparison"], ["comparison", "relation"]) for q in dev + test if q["kind"] in ("rc", "cr"))
+    assert all(len(q["steps"]) == 1 for q in test if q["kind"] in ("single", "intersect"))
+    assert Counter(q["steps"][0] for q in test if q["kind"] == "single") == {"relation": 8, "comparison": 10, "explanation": 8}
+    seen = {q["question"] for q in router.load_questions()} | {q["question"] for q in router.load_questions(router.TEST)}
+    seen |= {q["question"] for q in router.load_questions(router.TEST2)}
+    mine = [q["question"] for q in dev + test]
+    assert len(set(mine)) == len(mine) and not set(mine) & seen
+    assert not {q for q, _ in router.STEPS_SHOTS} & (seen | set(mine))
+
+
+def test_steps_metrics_counts_mixed_order_and_false_mixed():
+    rc, cr = ["relation", "comparison"], ["comparison", "relation"]
+    rows = [{"kind": "rc", "want": rc, "got": rc, "seconds": 1.0, "steps_calls": 1},
+            {"kind": "rc", "want": rc, "got": cr, "seconds": 1.0, "steps_calls": 1},        # 섞인 줄은 알았지만 순서가 반대
+            {"kind": "cr", "want": cr, "got": ["comparison"], "seconds": 1.0, "steps_calls": 1},  # 놓침
+            {"kind": "single", "want": ["relation"], "got": ["relation"], "seconds": 1.0, "steps_calls": 1},
+            {"kind": "single", "want": ["relation"], "got": rc, "seconds": 1.0, "steps_calls": 1}]  # 잘못 섞임
+    m = router_eval.steps_metrics(rows)
+    assert m["accuracy"] == pytest.approx(2 / 5) and m["mixed_exact"] == pytest.approx(1 / 3)
+    assert m["mixed_detected"] == pytest.approx(2 / 3) and m["order_correct_of_detected"] == pytest.approx(1 / 2)
+    assert m["single_exact"] == pytest.approx(1 / 2) and m["false_mixed"] == pytest.approx(1 / 2)

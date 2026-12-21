@@ -7,11 +7,16 @@
 - 답 쓰기 프롬프트(ANSWER_SYSTEM)는 기존 kb_ask와 같습니다. 근거 번호는 코드가 붙입니다.
 - 재시도는 두 가지입니다. 질의가 질문과 어긋나면(replan) 질의부터, 답만 문제면(rewrite) 같은 질의 결과로 답을 다시 씁니다.
   합쳐 MAX_RETRIES번까지. 그래도 실패하면 확인된 항목만 남기고 모른다고 답합니다(status partial/unknown).
-- 도구 호출은 MCP 클라이언트(KBClient)를 거칩니다. 한 질문에 도구는 한 번 부릅니다(여러 번 부르는 흐름은 섞인 질문과 함께).
+- 도구 호출은 MCP 클라이언트(KBClient)를 거칩니다. 기본은 한 질문에 한 번 부릅니다.
+- chain=True(3-4)이면 Router가 조회 순서를 판정하고, 섞인 질문은 첫 조회(lookup)의 결과를 둘째 에이전트에 넘깁니다.
+  관계 후 비교: 첫 조회가 찾은 방법 목록(among)으로 둘째 질의의 후보를 좁힙니다.
+  비교 후 관계: 첫 조회의 1위(또는 기준보다 높은 방법 몇 개)를 방법 이름(entities)으로 넘겨 관계를 조회합니다.
+  같은 관계를 두 방법에 묻는 질문(둘 다 비교한 논문)은 관계 에이전트가 두 번 조회해 겹치는 방법만 남깁니다.
 - 되묻기는 지금은 되묻는 문장을 답으로 돌려줍니다(status ask_back). LangGraph의 interrupt는 화면 단계에서 붙입니다.
 """
 import json
 import operator
+import re
 import time
 from pathlib import Path
 from types import SimpleNamespace
@@ -49,6 +54,8 @@ class AgentState(TypedDict, total=False):
     error: str
     citations: dict
     trace: list
+    among: Optional[list]      # 3-4: 앞 조회가 찾은 방법 이름(둘째 질의의 후보). 없으면 좁히지 않음
+    entities: Optional[list]   # 3-4: 앞 조회가 고른 방법 이름(관계를 조회할 대상)
 
 
 class State(TypedDict, total=False):
@@ -73,12 +80,15 @@ class State(TypedDict, total=False):
     drafts: Annotated[list, operator.add]  # 시도마다 쓴 답(첫 답이 Verifier 없는 조건의 답)
     attempts: int
     reclassified: bool
+    among: Optional[list]
+    entities: Optional[list]
+    chain: dict                # 3-4: 첫 조회가 한 일(질의, 찾은 수)
     final: dict
     trace: Annotated[list, operator.add]
 
 
 AGENT_FIELDS = ("plan", "plan_feedback", "write_feedback", "rows", "papers", "notes", "wiki", "given", "pages",
-                "material", "answer", "error", "citations")
+                "material", "answer", "error", "citations", "among", "entities")
 
 
 def span(name: str, started: float, usage: dict, **info) -> dict:
@@ -103,6 +113,75 @@ TOOL_HINTS = {
 }
 
 
+# 3-4: 앞 조회의 결과로 후보를 좁히는 둘째 질의가 쓸 수 있는 질의와 그 설명(among을 받는 것은 best와 higher_than)
+CHAIN_TOOLS = {"comparison": ["best", "higher_than"]}
+CHAIN_HINTS = {
+    "best": ("ranks the candidate methods found by the earlier lookup on a dataset. Use it also to list the candidates' "
+             "results on a dataset (e.g. 'what R@1 did they report on D?')"),
+    "higher_than": ("candidates of the earlier lookup that are higher than ONE named method (e.g. 'Among them, which are "
+                    "higher than X on D?')"),
+    "papers_using_method_as_baseline": (kb_ask.TOOLS["papers_using_method_as_baseline"] + ". If the question asks for papers "
+                                        "that compared with BOTH X and Y, set method=X and other_method=Y"),
+}
+RELATION_TOOLS = set(INTENT_TOOLS["relation"])
+# 섞인 질문은 질의를 두 번 고릅니다. 질문 전체를 보여 주면 모델이 두 부분을 한 질의에 섞으므로, 지금 고를 부분을 질문 뒤에 적습니다.
+STEP_NOTES = {
+    ("first", "relation"): ("(Plan only the FIRST lookup now: the relation of the named method. Ignore the dataset and the "
+                            "ranking part of the question; the dataset is not the method.)"),
+    ("first", "comparison"): ("(Plan only the FIRST lookup now: the ranking on the dataset. Ignore the relation part of the "
+                              "question.)"),
+    ("second", "comparison"): ("(The candidate methods were already found by an earlier lookup. Plan only the numbers part: "
+                               "dataset, metric, direction. Use best for 'the highest' or for listing results. Use higher_than "
+                               "only if the question asks for methods higher than a named method.)"),
+    ("second", "relation"): ("(The method was already found by an earlier lookup. Plan only the relation part: choose the "
+                             "lookup that matches the relation asked.)"),
+}
+# 답 쓰기에 덧붙이는 안내(질문과 근거 행은 그대로)
+WRITE_NOTES = {
+    "candidates": ("The rows are only the candidate methods found by an earlier lookup, ranked by value, highest first. If the "
+                   "question asks only for the highest (best, first place), answer with that method (and ties) alone. If it "
+                   "asks for the numbers or a list, give every row."),
+    "both": ("Every row is a method whose paper compared against BOTH {a} and {b}; the rows were already filtered by code. "
+             "Answer by listing the rows."),
+    "found": ("The rows are the relations of {names}, the method found by an earlier lookup. Answer about that method."),
+}
+REFERENCE_ROLE = kb_ask.REFERENCE_ROLE
+
+
+def tool_set(intent: str, hints: bool = True, chain: bool = False, narrowed: bool = False) -> dict:
+    """에이전트가 고를 수 있는 질의와 설명. narrowed(앞 조회의 후보가 있는 둘째 질의)면 후보를 받는 질의만 줍니다."""
+    base = {name: (TOOL_HINTS.get(name, kb_ask.TOOLS[name]) if hints else kb_ask.TOOLS[name]) for name in INTENT_TOOLS[intent]}
+    if chain:
+        base = {name: CHAIN_HINTS.get(name, text) for name, text in base.items()}
+        if narrowed and intent in CHAIN_TOOLS:
+            base = {name: CHAIN_HINTS.get(name, kb_ask.TOOLS[name]) for name in CHAIN_TOOLS[intent]}
+    return base
+
+
+def repair_relation_plan(plan: dict, datasets: dict) -> tuple:
+    """관계 질의의 method 칸에 데이터셋 이름이 들어갔으면(질문에 방법과 데이터셋이 함께 있을 때 나온 오류) other_method의 방법과
+    바꿉니다. 바꿨는지를 함께 돌려줍니다."""
+    labels = {names.key(x) for v in datasets.values() for x in v} | {names.key(k) for k in datasets}
+    method, other = plan.get("method"), plan.get("other_method")
+    if method and other and names.key(method) in labels and names.key(other) not in labels:
+        return {**plan, "method": other, "other_method": None}, True
+    return plan, False
+
+
+def entity_name(label: str) -> str:
+    """'CLIP-ViP (2209.06430)' -> 'CLIP-ViP'. 관계 조회에는 이름만 넘깁니다."""
+    return re.sub(r"\s*\(\d{4}\.\d{4,5}\)\s*$", "", label)
+
+
+def pick_entities(plan: dict, rows: list, limit: int = 3) -> list:
+    """비교 조회의 결과에서 관계를 물을 방법: best면 1위(공동 1위 포함), higher_than이면 기준보다 높은 방법 위에서부터."""
+    rows = [r for r in rows if r.get("role") != REFERENCE_ROLE and r.get(plan["metric"]) is not None]
+    if plan["tool"] == "best" and rows:
+        top = max(r[plan["metric"]] for r in rows)
+        rows = [r for r in rows if r[plan["metric"]] == top]
+    return list(dict.fromkeys(entity_name(r["method"]) for r in rows))[:limit]
+
+
 def normalize_plan(intent: str, question: str, plan: dict) -> tuple:
     """두 방법을 비교하는 질문인데 results가 아닌 도구를 골랐으면 results로 바꿉니다. 두 이름이 모두 질문에 있어야 합니다
     (other_method를 잘못 채운 경우를 걸러냄). 바꿨는지를 함께 돌려줍니다."""
@@ -114,24 +193,52 @@ def normalize_plan(intent: str, question: str, plan: dict) -> tuple:
     return plan, False
 
 
-def build_agent(intent: str, client: KBClient, datasets: dict, hints: bool = True):
+async def run_lookup(client: KBClient, p: dict, entities: Optional[list], chain: bool) -> tuple:
+    """plan 하나를 실행합니다. chain일 때만 둘을 다룹니다: 앞 조회가 고른 방법(entities)마다 관계를 조회하고 이어 붙임,
+    관계 질의에 other_method가 있으면 두 방법에 모두 나오는 방법만 남김."""
+    if chain and entities and p["tool"] in RELATION_TOOLS:
+        rows, papers, notes = [], [], []
+        for name in entities:
+            r, pp, nn = await client.run_plan({**p, "method": name, "other_method": None})
+            rows += r
+            papers += [x for x in pp if x not in papers]
+            notes += nn
+        return rows, papers[:3], notes + [f"relations of the methods found by the earlier lookup: {', '.join(entities)}"]
+    if chain and p["tool"] in RELATION_TOOLS and p.get("method") and p.get("other_method"):
+        first, papers, notes1 = await client.run_plan({**p, "other_method": None})
+        second, _, notes2 = await client.run_plan({**p, "method": p["other_method"], "other_method": None})
+        both = {names.key(r["method"]) for r in second}
+        rows = [r for r in first if names.key(r["method"]) in both]
+        return rows, papers, notes1 + notes2 + [f"only methods that appear in the relations of both {p['method']} and "
+                                                f"{p['other_method']} are listed ({len(rows)} of {len(first)})"]
+    return await client.run_plan(p)
+
+
+def build_agent(intent: str, client: KBClient, datasets: dict, hints: bool = True, chain: bool = False):
     """의도 하나의 하위 그래프: plan -> query -> write. 다시 불렸을 때 plan_feedback이 있으면 plan부터, 없으면 write부터.
-    hints가 False면 3-3b까지의 질의 선택(설명과 규칙 없음)입니다."""
+    hints가 False면 3-3b까지의 질의 선택(설명과 규칙 없음)입니다. chain이 True면 3-4의 섞인 질문 처리(후보 좁히기,
+    관계 대상 넘기기, 두 방법의 관계 교집합)를 씁니다."""
     holder = SimpleNamespace(kb={"datasets": datasets})
-    tools = {name: (TOOL_HINTS.get(name, kb_ask.TOOLS[name]) if hints else kb_ask.TOOLS[name]) for name in INTENT_TOOLS[intent]}
+    tools = tool_set(intent, hints, chain)
+    narrowed_tools = tool_set(intent, hints, chain, narrowed=True) if chain else tools
 
     async def plan(s: AgentState) -> dict:
         t0, u0 = time.perf_counter(), dict(llm.USAGE)
-        p = kb_ask.plan(holder, s["question"], tools=tools, feedback=s.get("plan_feedback", ""))
+        narrowed = chain and s.get("among") is not None
+        note = STEP_NOTES.get(("second", intent)) if chain and (narrowed or s.get("entities")) else None
+        asked = s["question"] + (f"\n{note}" if note else "")
+        p = kb_ask.plan(holder, asked, tools=narrowed_tools if narrowed else tools, feedback=s.get("plan_feedback", ""))
         changed = False
-        if hints:
+        if hints and not narrowed:
             p, changed = normalize_plan(intent, s["question"], p)
+        if narrowed:  # 후보는 앞 조회가 찾은 것입니다(모델이 정하지 않음). 질문의 다른 방법 이름은 후보와 상관없음
+            p = {**p, "among": s["among"], "other_method": None, **({"method": None} if p["tool"] == "best" else {})}
         return {"plan": p, "plan_feedback": "",
                 "trace": s.get("trace", []) + [span("plan", t0, u0, tool=p["tool"], normalized=changed)]}
 
     async def query(s: AgentState) -> dict:
         t0, u0 = time.perf_counter(), dict(llm.USAGE)
-        rows, papers, notes = await client.run_plan(s["plan"])
+        rows, papers, notes = await run_lookup(client, s["plan"], s.get("entities"), chain)
         wiki = await client.wiki(papers)
         return {"rows": rows, "papers": papers, "notes": notes, "wiki": wiki,
                 "trace": s["trace"] + [span("query", t0, u0, rows=len(rows), papers=len(papers))]}
@@ -140,6 +247,14 @@ def build_agent(intent: str, client: KBClient, datasets: dict, hints: bool = Tru
         t0, u0 = time.perf_counter(), dict(llm.USAGE)
         a = kb_ask.answer_request(s["question"], s["plan"], s["rows"], s["papers"], list(s["notes"]), s["wiki"])
         request = a["request"]
+        if chain:
+            plan_ = s["plan"]
+            if s.get("among") is not None:
+                request += f"\n\n# Lookup note\n{WRITE_NOTES['candidates']}"
+            elif s.get("entities"):
+                request += f"\n\n# Lookup note\n{WRITE_NOTES['found'].format(names=', '.join(s['entities']))}"
+            elif plan_["tool"] in RELATION_TOOLS and plan_.get("other_method"):
+                request += f"\n\n# Lookup note\n{WRITE_NOTES['both'].format(a=plan_['method'], b=plan_['other_method'])}"
         if s.get("write_feedback"):
             before = f"# Your previous answer\n{verifier.model_body(s['answer'])}\n\n" if s.get("answer") else ""
             request += (f"\n\n{before}# Check result\n{s['write_feedback']}\nWrite the answer again so that these "
@@ -172,19 +287,38 @@ class Agent:
 
     def __init__(self, client: KBClient, datasets: dict, router: Optional[router_mod.Router], mode: str = "hybrid",
                  verify: bool = True, max_retries: int = MAX_RETRIES, judge: bool = False, judge_chat=None,
-                 hints: bool = True):
+                 hints: bool = True, chain: bool = False):
         self.client, self.datasets, self.router, self.mode = client, datasets, router, mode
         self.verify, self.max_retries = verify, max_retries
         self.use_judge, self.judge_chat = judge, judge_chat or llm.chat
-        self.agents = {i: build_agent(i, client, datasets, hints) for i in INTENT_TOOLS}
+        self.hints, self.chain = hints, chain
+        self.agents = {i: build_agent(i, client, datasets, hints, chain) for i in INTENT_TOOLS}
         self.graph = self._build()
 
     # ---------- 노드 ----------
     async def route(self, s: State) -> dict:
         t0, u0 = time.perf_counter(), dict(llm.USAGE)
-        d = self.router.route(s["question"], self.mode)
+        d = self.router.route(s["question"], self.mode, split=True) if self.chain else self.router.route(s["question"], self.mode)
         return {"decision": d.as_dict(), "intent": d.intent,
-                "trace": [span("route", t0, u0, intent=d.intent, action=d.action, source=d.source)]}
+                "trace": [span("route", t0, u0, intent=d.intent, action=d.action, source=d.source, steps=d.steps)]}
+
+    async def lookup(self, s: State) -> dict:
+        """섞인 질문의 첫 조회(plan -> query, 답은 쓰지 않음). 결과를 둘째 에이전트가 쓸 수 있게 넘기고 의도를 둘째로 바꿉니다."""
+        t0, u0 = time.perf_counter(), dict(llm.USAGE)
+        first, second = s["decision"]["steps"]
+        holder = SimpleNamespace(kb={"datasets": self.datasets})
+        tools = tool_set(first, self.hints, True, narrowed=True)  # 비교가 첫 조회면 1위를 가리는 질의(best, higher_than)만
+        p = kb_ask.plan(holder, f"{s['question']}\n{STEP_NOTES[('first', first)]}", tools=tools)
+        p, repaired = repair_relation_plan(p, self.datasets) if first == "relation" else (p, False)
+        rows, papers, notes = await self.client.run_plan(p)
+        if first == "relation":
+            found = list(dict.fromkeys(r["method"] for r in rows if r.get("role") != REFERENCE_ROLE))
+            hand = {"among": found, "entities": None}
+        else:
+            found = pick_entities(p, rows)
+            hand = {"among": None, "entities": found}
+        return {"intent": second, **hand, "chain": {"first": first, "second": second, "plan": p, "found": found},
+                "trace": [span("lookup", t0, u0, first=first, tool=p["tool"], found=len(found), repaired=repaired)]}
 
     async def ask_back(self, s: State) -> dict:
         return {"final": {"status": "ask_back", "answer": s["decision"]["message"], "intent": s["intent"]}}
@@ -243,7 +377,7 @@ class Agent:
         new = verifier.Verdict([verifier.Failure(**f) for f in s["verdicts"][-1]["failures"]]).new_intent
         return {"intent": new, "reclassified": True, "plan": None, "plan_feedback": "", "write_feedback": "", "rows": [],
                 "papers": [], "notes": [], "wiki": {}, "given": [], "pages": {}, "material": {}, "answer": "", "error": "",
-                "citations": {}, "trace": [span("reclassify", t0, u0, from_intent=s["intent"], to_intent=new)]}
+                "citations": {}, "among": None, "entities": None, "trace": [span("reclassify", t0, u0, from_intent=s["intent"], to_intent=new)]}
 
     async def finish(self, s: State) -> dict:
         return {"final": {"status": "answered", "answer": s["answer"], "intent": s["intent"],
@@ -261,7 +395,7 @@ class Agent:
     # ---------- 그래프 ----------
     def _build(self):
         g = StateGraph(State)
-        for name, fn in (("route", self.route), ("ask_back", self.ask_back), ("reject", self.reject),
+        for name, fn in (("route", self.route), ("lookup", self.lookup), ("ask_back", self.ask_back), ("reject", self.reject),
                          ("verify", self.verify_node), ("retry", self.retry), ("reclassify", self.reclassify),
                          ("finish", self.finish), ("give_up", self.give_up)):
             g.add_node(name, fn)
@@ -272,6 +406,8 @@ class Agent:
 
         def after_route(s: State) -> str:
             action = s["decision"]["action"]
+            if self.chain and action == "route" and len(s["decision"].get("steps") or []) == 2:
+                return "lookup"
             return {"ask_back": "ask_back", "reject": "reject"}.get(action, f"agent_{s['intent']}")
 
         def after_verify(s: State) -> str:
@@ -283,7 +419,9 @@ class Agent:
             return "retry" if s.get("attempts", 0) < self.max_retries else "give_up"
 
         g.add_edge(START, "route")
-        g.add_conditional_edges("route", after_route, {"ask_back": "ask_back", "reject": "reject", **agent_nodes})
+        g.add_conditional_edges("route", after_route, {"ask_back": "ask_back", "reject": "reject", "lookup": "lookup",
+                                                       **agent_nodes})
+        g.add_conditional_edges("lookup", lambda s: f"agent_{s['intent']}", agent_nodes)
         g.add_conditional_edges("verify", after_verify, {"finish": "finish", "retry": "retry", "give_up": "give_up",
                                                          "reclassify": "reclassify"})
         g.add_conditional_edges("retry", lambda s: f"agent_{s['intent']}", agent_nodes)
@@ -297,7 +435,7 @@ class Agent:
         out = await self.graph.ainvoke({"question": question, "attempts": 0})
         trace = out["trace"]
         return {"question": question, "reclassified": False, **out["final"], "decision": out["decision"], "plan": out.get("plan"),
-                "citations": out.get("citations"), "verdicts": out.get("verdicts", []),
+                "chain": out.get("chain"), "citations": out.get("citations"), "verdicts": out.get("verdicts", []),
                 "drafts": out.get("drafts", []), "trace": trace,
                 "seconds": round(time.perf_counter() - began, 3),
                 "llm_calls": sum(t["llm_calls"] for t in trace),
@@ -312,8 +450,8 @@ def load_router(mode: str = "hybrid", path: Path = RUNS / "router_dev.json", pro
 
 
 async def open_agent(client: KBClient, mode: str = "hybrid", verify: bool = True, router: Optional[router_mod.Router] = None,
-                     max_retries: int = MAX_RETRIES) -> Agent:
-    return Agent(client, await client.datasets(), router or load_router(mode), mode, verify, max_retries)
+                     max_retries: int = MAX_RETRIES, chain: bool = False) -> Agent:
+    return Agent(client, await client.datasets(), router or load_router(mode), mode, verify, max_retries, chain=chain)
 
 
 def main() -> None:
@@ -327,11 +465,12 @@ def main() -> None:
     parser.add_argument("question")
     parser.add_argument("--mode", default="hybrid", choices=["embedding", "hybrid", "llm"])
     parser.add_argument("--no-verify", action="store_true")
+    parser.add_argument("--chain", action="store_true", help="3-4: 섞인 질문을 두 번 조회로 처리")
     args = parser.parse_args()
 
     async def go():
         async with KBClient(mcp) as client:
-            agent = await open_agent(client, args.mode, verify=not args.no_verify)
+            agent = await open_agent(client, args.mode, verify=not args.no_verify, chain=args.chain)
             out = await agent.ask(args.question)
         print(f'status {out["status"]}  intent {out["intent"]}  attempts {out.get("attempts", 0)}  '
               f'{out["seconds"]}s  llm {out["llm_calls"]}')

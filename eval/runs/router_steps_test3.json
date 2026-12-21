@@ -1,0 +1,1058 @@
+{
+ "name": "steps_test3",
+ "settings": {
+  "min_score": 0.52,
+  "min_margin": 0.03
+ },
+ "metrics": {
+  "n": 48,
+  "accuracy": 0.9583333333333334,
+  "accuracy_ci95": [
+   0.8958333333333334,
+   1.0
+  ],
+  "mixed_n": 18,
+  "mixed_exact": 0.8888888888888888,
+  "mixed_detected": 0.9444444444444444,
+  "order_correct_of_detected": 0.9411764705882353,
+  "single_n": 30,
+  "single_exact": 1.0,
+  "false_mixed": 0.0,
+  "by_kind": {
+   "cr": 0.875,
+   "intersect": 1.0,
+   "rc": 0.9,
+   "single": 1.0
+  },
+  "mean_seconds": 0.7798353464583343,
+  "steps_calls_per_question": 0.9791666666666666
+ },
+ "rows": [
+  {
+   "question": "Cap4Video가 비교한 방법 중에서 MSVD R@1이 가장 높은 방법은 어느 거야?",
+   "steps": [
+    "relation",
+    "comparison"
+   ],
+   "kind": "rc",
+   "want": [
+    "relation",
+    "comparison"
+   ],
+   "got": [
+    "relation",
+    "comparison"
+   ],
+   "raw": [
+    "relation",
+    "comparison"
+   ],
+   "action": "route",
+   "guess": "comparison",
+   "seconds": 0.6676265950000015,
+   "steps_calls": 1
+  },
+  {
+   "question": "UCoFiA가 비교한 방법들 가운데 DiDeMo 텍스트-비디오 R@1이 제일 높은 방법을 알려줘.",
+   "steps": [
+    "relation",
+    "comparison"
+   ],
+   "kind": "rc",
+   "want": [
+    "relation",
+    "comparison"
+   ],
+   "got": [
+    "relation",
+    "comparison"
+   ],
+   "raw": [
+    "relation",
+    "comparison"
+   ],
+   "action": "route",
+   "guess": "comparison",
+   "seconds": 0.6606337060000129,
+   "steps_calls": 1
+  },
+  {
+   "question": "VindLU를 비교 대상으로 삼은 논문 중 ActivityNet에서 R@5가 가장 높은 방법은?",
+   "steps": [
+    "relation",
+    "comparison"
+   ],
+   "kind": "rc",
+   "want": [
+    "relation",
+    "comparison"
+   ],
+   "got": [
+    "relation",
+    "comparison"
+   ],
+   "raw": [
+    "relation",
+    "comparison"
+   ],
+   "action": "route",
+   "guess": "comparison",
+   "seconds": 0.655865102000007,
+   "steps_calls": 1
+  },
+  {
+   "question": "COTS를 기반으로 한 방법들 중 MSCOCO에서 R@1이 가장 높은 건 뭐야?",
+   "steps": [
+    "relation",
+    "comparison"
+   ],
+   "kind": "rc",
+   "want": [
+    "relation",
+    "comparison"
+   ],
+   "got": [
+    "relation",
+    "comparison"
+   ],
+   "raw": [
+    "relation",
+    "comparison"
+   ],
+   "action": "route",
+   "guess": "comparison",
+   "seconds": 0.651561639999997,
+   "steps_calls": 1
+  },
+  {
+   "question": "LAFF와 비교한 논문들이 VATEX에서 낸 R@1은 얼마야?",
+   "steps": [
+    "relation",
+    "comparison"
+   ],
+   "kind": "rc",
+   "want": [
+    "relation",
+    "comparison"
+   ],
+   "got": [
+    "relation",
+    "comparison"
+   ],
+   "raw": [
+    "relation",
+    "comparison"
+   ],
+   "action": "route",
+   "guess": "comparison",
+   "seconds": 0.6424274500000138,
+   "steps_calls": 1
+  },
+  {
+   "question": "Querybank Normalisation과 비교한 논문 가운데 MSVD R@1이 Querybank Normalisation보다 높은 방법은?",
+   "steps": [
+    "relation",
+    "comparison"
+   ],
+   "kind": "rc",
+   "want": [
+    "relation",
+    "comparison"
+   ],
+   "got": [
+    "relation",
+    "comparison"
+   ],
+   "raw": [
+    "relation",
+    "comparison"
+   ],
+   "action": "route",
+   "guess": "comparison",
+   "seconds": 0.6518983969999965,
+   "steps_calls": 1
+  },
+  {
+   "question": "DiffusionRet이 바탕으로 삼은 방법들의 LSMDC R@1을 보여줘.",
+   "steps": [
+    "relation",
+    "comparison"
+   ],
+   "kind": "rc",
+   "want": [
+    "relation",
+    "comparison"
+   ],
+   "got": [
+    "explanation",
+    "comparison"
+   ],
+   "raw": [
+    "explanation",
+    "comparison"
+   ],
+   "action": "route",
+   "guess": "comparison",
+   "seconds": 0.6725097300000016,
+   "steps_calls": 1
+  },
+  {
+   "question": "RoME가 비교한 방법 중 YouCook2에서 가장 높은 성능을 낸 방법을 알려줘.",
+   "steps": [
+    "relation",
+    "comparison"
+   ],
+   "kind": "rc",
+   "want": [
+    "relation",
+    "comparison"
+   ],
+   "got": [
+    "relation",
+    "comparison"
+   ],
+   "raw": [
+    "relation",
+    "comparison"
+   ],
+   "action": "route",
+   "guess": "comparison",
+   "seconds": 0.6522759609999866,
+   "steps_calls": 1
+  },
+  {
+   "question": "MDMMT-2와 비교한 논문들 중 LSMDC R@10이 가장 높은 방법은?",
+   "steps": [
+    "relation",
+    "comparison"
+   ],
+   "kind": "rc",
+   "want": [
+    "relation",
+    "comparison"
+   ],
+   "got": [
+    "relation",
+    "comparison"
+   ],
+   "raw": [
+    "relation",
+    "comparison"
+   ],
+   "action": "route",
+   "guess": "comparison",
+   "seconds": 0.6496040730000061,
+   "steps_calls": 1
+  },
+  {
+   "question": "S3MA를 기반으로 한 방법 중에서 ActivityNet R@1이 S3MA보다 높은 방법이 있어?",
+   "steps": [
+    "relation",
+    "comparison"
+   ],
+   "kind": "rc",
+   "want": [
+    "relation",
+    "comparison"
+   ],
+   "got": [
+    "relation",
+    "comparison"
+   ],
+   "raw": [
+    "relation",
+    "comparison"
+   ],
+   "action": "route",
+   "guess": "comparison",
+   "seconds": 0.6507260479999957,
+   "steps_calls": 1
+  },
+  {
+   "question": "MSR-VTT에서 텍스트-비디오 R@5가 가장 높은 방법은 어떤 방법들과 비교했어?",
+   "steps": [
+    "comparison",
+    "relation"
+   ],
+   "kind": "cr",
+   "want": [
+    "comparison",
+    "relation"
+   ],
+   "got": [
+    "comparison",
+    "relation"
+   ],
+   "raw": [
+    "comparison",
+    "relation"
+   ],
+   "action": "route",
+   "guess": "comparison",
+   "seconds": 0.651267267999998,
+   "steps_calls": 1
+  },
+  {
+   "question": "VATEX 텍스트-비디오 R@1이 가장 높은 방법은 무엇을 기반으로 만들어졌어?",
+   "steps": [
+    "comparison",
+    "relation"
+   ],
+   "kind": "cr",
+   "want": [
+    "comparison",
+    "relation"
+   ],
+   "got": [
+    "comparison",
+    "relation"
+   ],
+   "raw": [
+    "comparison",
+    "relation"
+   ],
+   "action": "route",
+   "guess": "comparison",
+   "seconds": 0.6652920049999977,
+   "steps_calls": 1
+  },
+  {
+   "question": "LSMDC에서 R@10이 가장 높은 방법과 비교한 논문은 어떤 게 있어?",
+   "steps": [
+    "comparison",
+    "relation"
+   ],
+   "kind": "cr",
+   "want": [
+    "comparison",
+    "relation"
+   ],
+   "got": [
+    "comparison",
+    "relation"
+   ],
+   "raw": [
+    "comparison",
+    "relation"
+   ],
+   "action": "route",
+   "guess": "comparison",
+   "seconds": 0.6831552789999762,
+   "steps_calls": 1
+  },
+  {
+   "question": "DiDeMo에서 CLIP4Clip보다 R@1이 높은 방법들은 각각 무엇을 바탕으로 했어?",
+   "steps": [
+    "comparison",
+    "relation"
+   ],
+   "kind": "cr",
+   "want": [
+    "comparison",
+    "relation"
+   ],
+   "got": [
+    "comparison",
+    "relation"
+   ],
+   "raw": [
+    "comparison",
+    "relation"
+   ],
+   "action": "route",
+   "guess": "comparison",
+   "seconds": 0.6685812530000135,
+   "steps_calls": 1
+  },
+  {
+   "question": "MSVD 텍스트-비디오 R@1 1위 방법을 기반으로 한 방법이 있는지 알려줘.",
+   "steps": [
+    "comparison",
+    "relation"
+   ],
+   "kind": "cr",
+   "want": [
+    "comparison",
+    "relation"
+   ],
+   "got": [
+    "comparison",
+    "relation"
+   ],
+   "raw": [
+    "comparison",
+    "relation"
+   ],
+   "action": "route",
+   "guess": "comparison",
+   "seconds": 0.6321815459999982,
+   "steps_calls": 1
+  },
+  {
+   "question": "YouCook2에서 가장 성능이 좋은 방법이 비교한 방법들을 알려줘.",
+   "steps": [
+    "comparison",
+    "relation"
+   ],
+   "kind": "cr",
+   "want": [
+    "comparison",
+    "relation"
+   ],
+   "got": [],
+   "raw": null,
+   "action": "ask_back",
+   "guess": "ambiguous",
+   "seconds": 0.7474379329999863,
+   "steps_calls": 0
+  },
+  {
+   "question": "ActivityNet 비디오-텍스트 R@1 최고 방법은 무엇을 바탕으로 했나요?",
+   "steps": [
+    "comparison",
+    "relation"
+   ],
+   "kind": "cr",
+   "want": [
+    "comparison",
+    "relation"
+   ],
+   "got": [
+    "comparison",
+    "relation"
+   ],
+   "raw": [
+    "comparison",
+    "relation"
+   ],
+   "action": "route",
+   "guess": "comparison",
+   "seconds": 0.6826531419999924,
+   "steps_calls": 1
+  },
+  {
+   "question": "MSCOCO에서 R@5가 가장 높은 방법을 비교 대상으로 삼은 논문은 뭐야?",
+   "steps": [
+    "comparison",
+    "relation"
+   ],
+   "kind": "cr",
+   "want": [
+    "comparison",
+    "relation"
+   ],
+   "got": [
+    "comparison",
+    "relation"
+   ],
+   "raw": [
+    "comparison",
+    "relation"
+   ],
+   "action": "route",
+   "guess": "comparison",
+   "seconds": 0.6594523070000093,
+   "steps_calls": 1
+  },
+  {
+   "question": "LAFF를 비교 대상으로 삼은 논문이 있어?",
+   "steps": [
+    "relation"
+   ],
+   "kind": "single",
+   "want": [
+    "relation"
+   ],
+   "got": [
+    "relation"
+   ],
+   "raw": [
+    "relation"
+   ],
+   "action": "route",
+   "guess": "relation",
+   "seconds": 0.6014423990000068,
+   "steps_calls": 1
+  },
+  {
+   "question": "UCoFiA는 무엇을 기반으로 만들어졌어?",
+   "steps": [
+    "relation"
+   ],
+   "kind": "single",
+   "want": [
+    "relation"
+   ],
+   "got": [
+    "relation"
+   ],
+   "raw": [
+    "explanation"
+   ],
+   "action": "route",
+   "guess": "relation",
+   "seconds": 1.278753633000008,
+   "steps_calls": 1
+  },
+  {
+   "question": "CLIP-ViP을 기반으로 한 방법들은 어떤 게 있어?",
+   "steps": [
+    "relation"
+   ],
+   "kind": "single",
+   "want": [
+    "relation"
+   ],
+   "got": [
+    "relation"
+   ],
+   "raw": [
+    "explanation"
+   ],
+   "action": "route",
+   "guess": "relation",
+   "seconds": 0.6225108140000088,
+   "steps_calls": 1
+  },
+  {
+   "question": "VLAB이 기반으로 삼은 방법은 뭐야?",
+   "steps": [
+    "relation"
+   ],
+   "kind": "single",
+   "want": [
+    "relation"
+   ],
+   "got": [
+    "relation"
+   ],
+   "raw": [
+    "explanation"
+   ],
+   "action": "route",
+   "guess": "relation",
+   "seconds": 0.626518845999982,
+   "steps_calls": 1
+  },
+  {
+   "question": "X-Pool은 어떤 방법들과 비교했나요?",
+   "steps": [
+    "relation"
+   ],
+   "kind": "single",
+   "want": [
+    "relation"
+   ],
+   "got": [
+    "relation"
+   ],
+   "raw": [
+    "explanation"
+   ],
+   "action": "route",
+   "guess": "relation",
+   "seconds": 1.2677085329999898,
+   "steps_calls": 1
+  },
+  {
+   "question": "Frozen in Time과 비교한 논문은 몇 편이야?",
+   "steps": [
+    "relation"
+   ],
+   "kind": "single",
+   "want": [
+    "relation"
+   ],
+   "got": [
+    "relation"
+   ],
+   "raw": [
+    "relation"
+   ],
+   "action": "route",
+   "guess": "relation",
+   "seconds": 1.3686348840000164,
+   "steps_calls": 1
+  },
+  {
+   "question": "DiffusionRet과 비교한 논문은 무엇이 있나요?",
+   "steps": [
+    "relation"
+   ],
+   "kind": "single",
+   "want": [
+    "relation"
+   ],
+   "got": [
+    "relation"
+   ],
+   "raw": [
+    "relation"
+   ],
+   "action": "route",
+   "guess": "relation",
+   "seconds": 0.6350911410000037,
+   "steps_calls": 1
+  },
+  {
+   "question": "Hierarchical Banzhaf Interaction이 바탕으로 한 방법을 알려줘.",
+   "steps": [
+    "relation"
+   ],
+   "kind": "single",
+   "want": [
+    "relation"
+   ],
+   "got": [
+    "relation"
+   ],
+   "raw": [
+    "relation"
+   ],
+   "action": "route",
+   "guess": "relation",
+   "seconds": 1.3648321350000003,
+   "steps_calls": 1
+  },
+  {
+   "question": "MSVD에서 CAMoE와 CLIP4Clip 중 R@1이 더 높은 건?",
+   "steps": [
+    "comparison"
+   ],
+   "kind": "single",
+   "want": [
+    "comparison"
+   ],
+   "got": [
+    "comparison"
+   ],
+   "raw": [
+    "comparison"
+   ],
+   "action": "route",
+   "guess": "comparison",
+   "seconds": 0.5998674999999878,
+   "steps_calls": 1
+  },
+  {
+   "question": "ActivityNet에서 X-CLIP보다 R@5가 높은 방법은?",
+   "steps": [
+    "comparison"
+   ],
+   "kind": "single",
+   "want": [
+    "comparison"
+   ],
+   "got": [
+    "comparison"
+   ],
+   "raw": [
+    "comparison"
+   ],
+   "action": "route",
+   "guess": "comparison",
+   "seconds": 0.6503330179999978,
+   "steps_calls": 1
+  },
+  {
+   "question": "MSR-VTT에서 Frozen in Time의 R@1은 얼마야?",
+   "steps": [
+    "comparison"
+   ],
+   "kind": "single",
+   "want": [
+    "comparison"
+   ],
+   "got": [
+    "comparison"
+   ],
+   "raw": [
+    "comparison"
+   ],
+   "action": "route",
+   "guess": "comparison",
+   "seconds": 0.6062032180000188,
+   "steps_calls": 1
+  },
+  {
+   "question": "LSMDC 텍스트-비디오 R@5가 가장 높은 방법은?",
+   "steps": [
+    "comparison"
+   ],
+   "kind": "single",
+   "want": [
+    "comparison"
+   ],
+   "got": [
+    "comparison"
+   ],
+   "raw": [
+    "comparison"
+   ],
+   "action": "route",
+   "guess": "comparison",
+   "seconds": 0.5920471940000027,
+   "steps_calls": 1
+  },
+  {
+   "question": "DiDeMo에서 CLIP-ViP과 VindLU의 R@1을 비교해 줘.",
+   "steps": [
+    "comparison"
+   ],
+   "kind": "single",
+   "want": [
+    "comparison"
+   ],
+   "got": [
+    "comparison"
+   ],
+   "raw": [
+    "comparison"
+   ],
+   "action": "route",
+   "guess": "comparison",
+   "seconds": 0.5969705320000003,
+   "steps_calls": 1
+  },
+  {
+   "question": "VATEX에서 R@10 1위는 어느 방법이야?",
+   "steps": [
+    "comparison"
+   ],
+   "kind": "single",
+   "want": [
+    "comparison"
+   ],
+   "got": [
+    "comparison"
+   ],
+   "raw": [
+    "comparison"
+   ],
+   "action": "route",
+   "guess": "comparison",
+   "seconds": 0.6235046079999904,
+   "steps_calls": 1
+  },
+  {
+   "question": "MSCOCO에서 COTS보다 R@1이 높은 방법은?",
+   "steps": [
+    "comparison"
+   ],
+   "kind": "single",
+   "want": [
+    "comparison"
+   ],
+   "got": [
+    "comparison"
+   ],
+   "raw": [
+    "comparison"
+   ],
+   "action": "route",
+   "guess": "comparison",
+   "seconds": 0.6021441510000045,
+   "steps_calls": 1
+  },
+  {
+   "question": "YouCook2에서 MDMMT-2의 R@5는 얼마야?",
+   "steps": [
+    "comparison"
+   ],
+   "kind": "single",
+   "want": [
+    "comparison"
+   ],
+   "got": [
+    "comparison"
+   ],
+   "raw": [
+    "comparison"
+   ],
+   "action": "route",
+   "guess": "comparison",
+   "seconds": 0.6096350159999986,
+   "steps_calls": 1
+  },
+  {
+   "question": "ActivityNet 비디오-텍스트 R@10이 가장 높은 방법을 알려줘.",
+   "steps": [
+    "comparison"
+   ],
+   "kind": "single",
+   "want": [
+    "comparison"
+   ],
+   "got": [
+    "comparison"
+   ],
+   "raw": [
+    "comparison"
+   ],
+   "action": "route",
+   "guess": "comparison",
+   "seconds": 0.5956382299999916,
+   "steps_calls": 1
+  },
+  {
+   "question": "MSVD에서 X-Pool과 CenterCLIP 중 누가 R@5가 더 높아?",
+   "steps": [
+    "comparison"
+   ],
+   "kind": "single",
+   "want": [
+    "comparison"
+   ],
+   "got": [
+    "comparison"
+   ],
+   "raw": [
+    "comparison"
+   ],
+   "action": "route",
+   "guess": "comparison",
+   "seconds": 0.6005687100000046,
+   "steps_calls": 1
+  },
+  {
+   "question": "Cap4Video는 어떻게 동작해?",
+   "steps": [
+    "explanation"
+   ],
+   "kind": "single",
+   "want": [
+    "explanation"
+   ],
+   "got": [
+    "explanation"
+   ],
+   "raw": [
+    "explanation"
+   ],
+   "action": "route",
+   "guess": "explanation",
+   "seconds": 0.6494845130000044,
+   "steps_calls": 1
+  },
+  {
+   "question": "S3MA의 핵심 아이디어는 뭐야?",
+   "steps": [
+    "explanation"
+   ],
+   "kind": "single",
+   "want": [
+    "explanation"
+   ],
+   "got": [
+    "explanation"
+   ],
+   "raw": [
+    "explanation"
+   ],
+   "action": "route",
+   "guess": "explanation",
+   "seconds": 1.3009825279999916,
+   "steps_calls": 1
+  },
+  {
+   "question": "UCoFiA는 무엇을 해결하려는 방법이야?",
+   "steps": [
+    "explanation"
+   ],
+   "kind": "single",
+   "want": [
+    "explanation"
+   ],
+   "got": [
+    "explanation"
+   ],
+   "raw": [
+    "explanation"
+   ],
+   "action": "route",
+   "guess": "explanation",
+   "seconds": 0.6488383440000121,
+   "steps_calls": 1
+  },
+  {
+   "question": "CLIP-ViP은 어떤 데이터로 학습해?",
+   "steps": [
+    "explanation"
+   ],
+   "kind": "single",
+   "want": [
+    "explanation"
+   ],
+   "got": [
+    "explanation"
+   ],
+   "raw": [
+    "explanation"
+   ],
+   "action": "route",
+   "guess": "explanation",
+   "seconds": 1.4494292779999967,
+   "steps_calls": 1
+  },
+  {
+   "question": "VindLU는 어떤 방법이야?",
+   "steps": [
+    "explanation"
+   ],
+   "kind": "single",
+   "want": [
+    "explanation"
+   ],
+   "got": [
+    "explanation"
+   ],
+   "raw": [
+    "explanation"
+   ],
+   "action": "route",
+   "guess": "explanation",
+   "seconds": 1.3097538220000047,
+   "steps_calls": 1
+  },
+  {
+   "question": "X-Pool이 쓰는 어텐션은 어떻게 작동하는지 설명해줘.",
+   "steps": [
+    "explanation"
+   ],
+   "kind": "single",
+   "want": [
+    "explanation"
+   ],
+   "got": [
+    "explanation"
+   ],
+   "raw": [
+    "explanation"
+   ],
+   "action": "route",
+   "guess": "explanation",
+   "seconds": 1.3991013710000004,
+   "steps_calls": 1
+  },
+  {
+   "question": "MDMMT-2의 손실 함수는 뭐야?",
+   "steps": [
+    "explanation"
+   ],
+   "kind": "single",
+   "want": [
+    "explanation"
+   ],
+   "got": [
+    "explanation"
+   ],
+   "raw": [
+    "explanation"
+   ],
+   "action": "route",
+   "guess": "explanation",
+   "seconds": 1.252258476999998,
+   "steps_calls": 1
+  },
+  {
+   "question": "DiffusionRet은 검색을 어떻게 확산 과정으로 푸는 거야?",
+   "steps": [
+    "explanation"
+   ],
+   "kind": "single",
+   "want": [
+    "explanation"
+   ],
+   "got": [
+    "explanation"
+   ],
+   "raw": [
+    "explanation"
+   ],
+   "action": "route",
+   "guess": "explanation",
+   "seconds": 1.2558855590000064,
+   "steps_calls": 1
+  },
+  {
+   "question": "Frozen in Time과 CLIP2Video를 모두 비교한 논문을 알려줘.",
+   "steps": [
+    "relation"
+   ],
+   "kind": "intersect",
+   "want": [
+    "relation"
+   ],
+   "got": [
+    "relation"
+   ],
+   "raw": [
+    "relation"
+   ],
+   "action": "route",
+   "guess": "relation",
+   "seconds": 0.5889404740000259,
+   "steps_calls": 1
+  },
+  {
+   "question": "X-Pool과 CenterCLIP을 둘 다 비교한 논문은?",
+   "steps": [
+    "relation"
+   ],
+   "kind": "intersect",
+   "want": [
+    "relation"
+   ],
+   "got": [
+    "relation"
+   ],
+   "raw": [
+    "relation"
+   ],
+   "action": "route",
+   "guess": "relation",
+   "seconds": 0.5992144140000164,
+   "steps_calls": 1
+  },
+  {
+   "question": "MDMMT와 CLIP4Clip을 함께 비교 대상으로 삼은 논문은 어떤 게 있어?",
+   "steps": [
+    "relation"
+   ],
+   "kind": "intersect",
+   "want": [
+    "relation"
+   ],
+   "got": [
+    "relation"
+   ],
+   "raw": [
+    "relation"
+   ],
+   "action": "route",
+   "guess": "relation",
+   "seconds": 0.5982756420000044,
+   "steps_calls": 1
+  },
+  {
+   "question": "CAMoE와 CLIP2TV를 모두 비교한 논문을 찾아줘.",
+   "steps": [
+    "relation"
+   ],
+   "kind": "intersect",
+   "want": [
+    "relation"
+   ],
+   "got": [
+    "relation"
+   ],
+   "raw": [
+    "relation"
+   ],
+   "action": "route",
+   "guess": "relation",
+   "seconds": 0.592378210999982,
+   "steps_calls": 1
+  }
+ ]
+}

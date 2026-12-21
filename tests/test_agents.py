@@ -164,11 +164,13 @@ def test_model_body_cuts_code_added_blocks():
 # ---------- 그래프의 흐름 ----------
 
 class FakeRouter:
-    def __init__(self, intent, action="route"):
+    def __init__(self, intent, action="route", steps=None):
         self.decision = router_mod.Decision(intent=intent, action=action, source="embedding", guess=intent,
-                                            message="안내" if action != "route" else None)
+                                            message="안내" if action != "route" else None, steps=steps or [])
+        self.splits = []
 
-    def route(self, question, mode="hybrid"):
+    def route(self, question, mode="hybrid", split=False):
+        self.splits.append(split)
         return self.decision
 
 
@@ -201,7 +203,8 @@ Q_REL = "TeachText와 비교한 논문은 어떤 것들이야?"
 async def run_agent(monkeypatch, model, intent, question, **kw):
     monkeypatch.setattr(llm, "chat", model)
     async with KBClient(mcp) as client:
-        agent = agents.Agent(client, await client.datasets(), FakeRouter(intent, kw.pop("action", "route")), **kw)
+        agent = agents.Agent(client, await client.datasets(),
+                             FakeRouter(intent, kw.pop("action", "route"), kw.pop("steps", None)), **kw)
         return await agent.ask(question)
 
 
@@ -451,3 +454,120 @@ def test_router_prompt_versions_differ_only_in_the_based_on_direction():
     v1, v2 = router.PROMPTS["v1"], router.PROMPTS["v2"]
     assert "is based on" not in v1[0] and "is based on" in v2[0]
     assert len(v2[1]) == len(v1[1]) + 1 and ("ClipBERT는 무엇을 바탕으로 만들어졌어?", "relation") in v2[1]
+
+
+# ---------- 3-4: 섞인 질문(앞 조회의 결과를 뒤 조회가 씀) ----------
+
+from paper_research_agent import multistep, names  # noqa: E402
+
+
+@pytest.fixture(scope="module")
+def kb34():
+    return kb_ask.KnowledgeBase()
+
+
+def chain_plan(tool, method=None, dataset=None, metric="R@1", other=None):
+    return {"tool": tool, "method": method, "other_method": other, "dataset": dataset, "metric": metric,
+            "direction": "text-to-video"}
+
+
+Q_TOP = "CLIP4Clip과 비교한 방법 중 MSVD 텍스트-비디오 R@5가 가장 높은 건 어느 거야?"
+STEPS_TOP = [{"tool": "papers_using_method_as_baseline", "method": "CLIP4Clip"},
+             {"op": "top", "dataset": "msvd", "metric": "R@5", "direction": "text-to-video"}]
+
+
+async def test_relation_then_comparison_ranks_only_the_methods_the_first_lookup_found(monkeypatch, kb34):
+    model = FakeModel([chain_plan("papers_using_method_as_baseline", "CLIP4Clip"),
+                       chain_plan("best", None, "MSVD", "R@5")], ["답 [1]."])
+    out = await run_agent(monkeypatch, model, "relation", Q_TOP, steps=["relation", "comparison"], chain=True, verify=False)
+    pool = {multistep.key_of(r) for r in multistep.relation_rows(kb34, STEPS_TOP[0])}
+    assert [t["node"] for t in out["trace"]] == ["route", "lookup", "plan", "query", "write", "verify"]
+    assert out["intent"] == "comparison" and out["chain"]["first"] == "relation" and len(out["chain"]["found"]) == len(pool)
+    assert out["plan"]["tool"] == "best" and {names.key(m) for m in out["plan"]["among"]} == pool
+    keys = {multistep.key_of(r) for r in out["drafts"][0]["given"]}
+    assert keys and keys <= pool
+    top = max(out["drafts"][0]["given"], key=lambda r: r["R@5"])
+    assert {multistep.key_of(top)} == multistep.gold(kb34, STEPS_TOP)["keys"]
+    first_prompt, second_prompt = model.of("plan")
+    assert "papers_using_method_as_baseline" in first_prompt.split("# Datasets")[0]
+    listing = second_prompt.split("# Datasets")[0]  # 둘째 질의는 후보를 받는 질의만 고름
+    assert "best" in listing and "higher_than" in listing and "papers_using_method_as_baseline" not in listing
+
+
+async def test_relation_then_higher_than_keeps_the_reference_rows_and_only_candidates(monkeypatch, kb34):
+    q = "CLIP4Clip을 기반으로 한 방법 중 DiDeMo에서 CLIP4Clip보다 R@1이 높은 방법은?"
+    steps = [{"tool": "methods_built_on_method", "method": "CLIP4Clip"},
+             {"op": "higher_than", "method": "CLIP4Clip", "dataset": "didemo", "metric": "R@1", "direction": "text-to-video"}]
+    model = FakeModel([chain_plan("methods_built_on_method", "CLIP4Clip"),
+                       chain_plan("higher_than", "CLIP4Clip", "DiDeMo")], ["답 [1]."])
+    out = await run_agent(monkeypatch, model, "relation", q, steps=["relation", "comparison"], chain=True, verify=False)
+    rows = out["drafts"][0]["given"]
+    shown = {multistep.key_of(r) for r in rows if r.get("role") != multistep.REFERENCE}
+    assert shown == multistep.gold(kb34, steps)["keys"] and any(r.get("role") == multistep.REFERENCE for r in rows)
+
+
+async def test_comparison_then_relation_asks_the_relation_of_the_top_method(monkeypatch, kb34):
+    q = "ActivityNet R@1 1위 방법이 무엇을 기반으로 만들어졌는지 알려줘."
+    best, _, _ = kb_ask.run(kb34, chain_plan("best", None, "ActivityNet"))
+    want = agents.entity_name(best[0]["method"])
+    model = FakeModel([chain_plan("best", None, "ActivityNet"), chain_plan("bases_of_method", "아무 방법")], ["답 [1]."])
+    out = await run_agent(monkeypatch, model, "comparison", q, steps=["comparison", "relation"], chain=True, verify=False)
+    assert out["intent"] == "relation" and out["chain"]["found"] == [want]
+    assert out["plan"]["tool"] == "bases_of_method" and out["plan"].get("among") is None
+    rows = out["drafts"][0]["given"]
+    assert rows and all(want in r["relation"] for r in rows)  # 모델이 정한 방법 대신 첫 조회가 고른 방법으로 조회함
+
+
+async def test_two_methods_in_one_relation_question_keep_only_the_shared_methods(monkeypatch, kb34):
+    q = "CLIP4Clip과 X-CLIP을 둘 다 비교한 논문은 어떤 게 있어?"
+    steps = [{"tool": "papers_using_method_as_baseline", "method": "CLIP4Clip"},
+             {"tool": "papers_using_method_as_baseline", "method": "X-CLIP"}]
+    model = FakeModel([chain_plan("papers_using_method_as_baseline", "CLIP4Clip", other="X-CLIP")], ["답 [1]."])
+    out = await run_agent(monkeypatch, model, "relation", q, steps=["relation"], chain=True, verify=False)
+    assert {multistep.key_of(r) for r in out["drafts"][0]["given"]} == multistep.gold(kb34, steps)["keys"]
+    assert "both CLIP4Clip and X-CLIP" in " ".join(out["drafts"][0]["notes"])
+    assert "BOTH X and Y" in model.of("plan")[0]
+
+
+async def test_a_first_lookup_with_no_methods_leaves_no_candidates(monkeypatch):
+    model = FakeModel([chain_plan("papers_using_method_as_baseline", "없는방법Zz"), chain_plan("best", None, "MSVD")], ["모릅니다."])
+    out = await run_agent(monkeypatch, model, "relation", "없는방법Zz와 비교한 논문 중 MSVD R@1 1위는?",
+                          steps=["relation", "comparison"], chain=True, verify=False)
+    assert out["plan"]["among"] == [] and out["drafts"][0]["given"] == []
+    assert any("no candidates" in n for n in out["drafts"][0]["notes"])
+
+
+async def test_without_the_chain_flag_a_mixed_decision_is_run_as_one_lookup(monkeypatch):
+    model = FakeModel([chain_plan("best", None, "MSVD")], ["답 [1]."])
+    out = await run_agent(monkeypatch, model, "comparison", Q_TOP, steps=["relation", "comparison"], verify=False)
+    assert [t["node"] for t in out["trace"]][:3] == ["route", "plan", "query"] and out["chain"] is None
+    assert "among" not in out["plan"] and len(model.of("plan")) == 1
+
+
+def test_repair_relation_plan_swaps_a_dataset_name_out_of_the_method_field():
+    ds = {"didemo": ["DiDeMo"], "msvd": ["MSVD"]}
+    bad = chain_plan("papers_using_method_as_baseline", "DiDeMo", other="MDMMT")
+    fixed, changed = agents.repair_relation_plan(bad, ds)
+    assert changed and fixed["method"] == "MDMMT" and fixed["other_method"] is None
+    ok = chain_plan("papers_using_method_as_baseline", "MDMMT", other="X-CLIP")  # 두 방법이면 그대로
+    assert agents.repair_relation_plan(ok, ds) == (ok, False)
+    assert agents.repair_relation_plan(chain_plan("papers_using_method_as_baseline", "DiDeMo"), ds)[1] is False
+
+
+async def test_the_second_plan_gets_a_note_and_drops_names_that_are_not_candidates(monkeypatch):
+    # 모델이 둘째 질의에 질문의 방법(CLIP4Clip)을 other_method로 넣고 method에 데이터셋을 넣어도, 후보를 좁힌 best는 그 칸을 비움
+    messy = chain_plan("best", "MSVD", "MSVD", "R@5", other="CLIP4Clip")
+    model = FakeModel([chain_plan("papers_using_method_as_baseline", "CLIP4Clip"), messy], ["답 [1]."])
+    out = await run_agent(monkeypatch, model, "relation", Q_TOP, steps=["relation", "comparison"], chain=True, verify=False)
+    assert out["plan"]["tool"] == "best" and out["plan"]["method"] is None and out["plan"]["other_method"] is None
+    assert not any(t.get("normalized") for t in out["trace"] if t["node"] == "plan")  # 두 방법 비교 규칙을 쓰지 않음
+    first, second = model.of("plan")
+    assert "Plan only the FIRST lookup" in first and "already found by an earlier lookup" in second
+    assert "# Lookup note" in model.of("answer")[0] and "candidate methods" in model.of("answer")[0]
+
+
+async def test_a_relation_question_about_two_methods_tells_the_writer_the_rows_are_already_filtered(monkeypatch):
+    model = FakeModel([chain_plan("papers_using_method_as_baseline", "CLIP4Clip", other="X-CLIP")], ["답 [1]."])
+    await run_agent(monkeypatch, model, "relation", "CLIP4Clip과 X-CLIP을 둘 다 비교한 논문은?", steps=["relation"], chain=True,
+                    verify=False)
+    assert "BOTH CLIP4Clip and X-CLIP" in model.of("answer")[0]

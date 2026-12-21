@@ -28,7 +28,8 @@ def plan_to_call(p: dict) -> Optional[tuple]:
     common = {"metric": p["metric"], "direction": p["direction"]}
     if tool in ("best", "higher_than"):
         return "rank_results", {"dataset": p.get("dataset"), **common,
-                                "than_method": p.get("method") if tool == "higher_than" else None}
+                                "than_method": p.get("method") if tool == "higher_than" else None,
+                                **({"among": p["among"]} if p.get("among") is not None else {})}
     if tool == "results":
         return "compare_methods", {"method": p.get("method"), "other_method": p.get("other_method"),
                                    "dataset": p.get("dataset"), **common}

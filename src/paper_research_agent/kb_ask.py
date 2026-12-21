@@ -272,6 +272,27 @@ def higher_than(rows: list, own: list, metric: str, notes: list) -> list:
     return mine + higher
 
 
+REFERENCE_ROLE = "the asked method (reference)"
+
+
+PAPER_SUFFIX = re.compile(r"\s*\(\d{4}\.\d{4,5}\)\s*$")
+
+
+def is_candidate(row: dict, among: set) -> bool:
+    """행의 방법이 후보인가. among이 '이름 (논문 id)' 그대로면 그 키로, 이름만 주면 이름 키로 맞춥니다."""
+    return names.key(row["method"]) in among or names.key(PAPER_SUFFIX.sub("", row["method"])) in among
+
+
+def candidate_keys(p: dict, notes: list):
+    """plan의 among(앞 조회가 찾은 방법 이름 목록)을 이름 키 집합으로. among이 없으면 None(후보를 좁히지 않음)."""
+    if p.get("among") is None:
+        return None
+    keys = {names.key(x) for x in p["among"] if names.key(x)}
+    notes.append(f"only the {len(keys)} methods found by the earlier lookup are considered" if keys else
+                 "the earlier lookup found no methods, so there are no candidates")
+    return keys
+
+
 def run(kb: KnowledgeBase, p: dict) -> tuple:
     """(질의 결과, 위키를 읽을 논문 목록, 메모)."""
     mid, dataset = kb.method(p["method"]), kb.dataset(p["dataset"])
@@ -308,11 +329,19 @@ def run(kb: KnowledgeBase, p: dict) -> tuple:
     elif tool in ("higher_than", "best"):
         rows = sorted([r for r in kb.results(None, dataset, direction) if r[metric] is not None],
                       key=lambda r: -r[metric]) if dataset else []
+        among = candidate_keys(p, notes)  # 3-4: 앞 조회가 찾은 방법으로 후보를 좁힘(없으면 None이고 동작은 그대로)
         if tool == "best":
+            if among is not None:
+                rows, dropped = one_per_paper([r for r in rows if is_candidate(r, among)])
+                if dropped:
+                    notes.append(f"{dropped} more rows are other settings of papers already listed; only the highest "
+                                 f"row of each paper is shown")
             rows, more = rank_by_split(rows, metric)
             notes += more
         elif tool == "higher_than" and mid:
             rows = higher_than(rows, own, metric, notes)
+            if among is not None:  # 기준 행은 남기고, 나머지는 후보인 방법만
+                rows = [r for r in rows if r.get("role") == REFERENCE_ROLE or is_candidate(r, among)]
             if len(rows) > 15:
                 notes.append(f"only the first 15 of {len(rows)} rows (reference rows and the highest results) are shown")
         rows = rows[:15]

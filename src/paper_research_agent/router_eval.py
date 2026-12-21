@@ -9,6 +9,8 @@
 사용:
   uv run python -m paper_research_agent.router_eval dev      예시(exemplar)로 분류기를 만들고 dev에서 임계값을 정함
   uv run python -m paper_research_agent.router_eval test     dev에서 정한 설정으로 data/router/test.txt를 한 번 평가
+  uv run python -m paper_research_agent.router_eval steps_dev    3-4: 조회 순서(섞인 질문) 판정을 dev에서 확인
+  uv run python -m paper_research_agent.router_eval steps_test3  3-4: 같은 설정으로 새 질문 data/router/steps_test3.json을 한 번 평가
 """
 import json
 import random
@@ -201,10 +203,87 @@ def run_test2(out_dir: Path = RUNS) -> dict:
     return out
 
 
+# ---------- 3-4: 조회 순서(섞인 질문) 판정 ----------
+
+STEPS_DEV = router.ROOT / "data" / "router" / "steps_dev.json"
+STEPS_TEST3 = router.ROOT / "data" / "router" / "steps_test3.json"
+AGENT_DEV = router.ROOT / "data" / "agent" / "questions_34_dev.json"
+
+
+def steps_dev_items() -> list:
+    """dev: 새로 쓴 섞인 질문 10개 + 에이전트 dev 질문 12개 + 2단계 dev 질문 중 관계/비교/설명(한 단계)."""
+    items = json.loads(STEPS_DEV.read_text(encoding="utf-8"))
+    for e in json.loads(AGENT_DEV.read_text(encoding="utf-8")):
+        items.append({"question": e["question"], "steps": e["intents"], "kind": "rc" if len(e["intents"]) == 2 else "intersect"})
+    for q in router.load_questions():
+        if q["split"] == "dev" and q["intent"] in router.STEP_INTENTS:
+            items.append({"question": q["question"], "steps": [q["intent"]], "kind": "single"})
+    return items
+
+
+def steps_metrics(rows: list) -> dict:
+    """rows: [{'kind', 'want', 'got', ...}]. got는 최종 조회 순서(route가 아니면 빈 목록)."""
+    ok = [int(r["got"] == r["want"]) for r in rows]
+    mixed = [r for r in rows if len(r["want"]) == 2]
+    single = [r for r in rows if len(r["want"]) == 1]
+    detected = [r for r in mixed if len(r["got"]) == 2]
+    out = {"n": len(rows), "accuracy": sum(ok) / len(ok), "accuracy_ci95": bootstrap_ci(ok),
+           "mixed_n": len(mixed), "mixed_exact": sum(r["got"] == r["want"] for r in mixed) / len(mixed) if mixed else None,
+           "mixed_detected": len(detected) / len(mixed) if mixed else None,
+           "order_correct_of_detected": sum(r["got"] == r["want"] for r in detected) / len(detected) if detected else None,
+           "single_n": len(single), "single_exact": sum(r["got"] == r["want"] for r in single) / len(single) if single else None,
+           "false_mixed": sum(len(r["got"]) == 2 for r in single) / len(single) if single else None,
+           "by_kind": {k: sum(r["got"] == r["want"] for r in rows if r["kind"] == k) / sum(r["kind"] == k for r in rows)
+                       for k in sorted({r["kind"] for r in rows})},
+           "mean_seconds": sum(r["seconds"] for r in rows) / len(rows),
+           "steps_calls_per_question": sum(r["steps_calls"] for r in rows) / len(rows)}
+    return out
+
+
+def run_steps(items: list, name: str, out_dir: Path = RUNS) -> dict:
+    """2단계 dev에서 정한 설정(hybrid)으로 route(split=True)를 질문마다 한 번 돌립니다."""
+    cfg = json.loads((out_dir / "router_dev.json").read_text(encoding="utf-8"))
+    s = cfg["settings"]["hybrid"]
+    r = router.build_router(s["min_score"], s["min_margin"], k=cfg["k"])
+    rows = []
+    for i, it in enumerate(items, 1):
+        try:
+            d = r.route(it["question"], "hybrid", split=True)
+            rows.append({**it, "want": it["steps"], "got": d.steps, "raw": d.steps_raw, "action": d.action,
+                         "guess": d.guess, "seconds": d.seconds, "steps_calls": d.steps_calls})
+        except Exception as e:  # 모델 호출이 끊기면 그 질문은 틀린 것으로 기록
+            rows.append({**it, "want": it["steps"], "got": [], "raw": None, "action": "error", "error": str(e)[:200],
+                         "guess": "", "seconds": 0.0, "steps_calls": 0})
+        if i % 10 == 0:
+            print(f"{i}/{len(items)}", flush=True)
+    result = {"name": name, "settings": s, "metrics": steps_metrics(rows), "rows": rows}
+    (out_dir / f"router_{name}.json").write_text(json.dumps(result, ensure_ascii=False, indent=1), encoding="utf-8")
+    m = result["metrics"]
+    lo, hi = m["accuracy_ci95"]
+    print(f"\n{name}: 정확 일치 {m['accuracy']:.3f} [{lo:.3f}, {hi:.3f}] (n={m['n']}); 섞인 질문 {m['mixed_n']}개 중 "
+          f"순서까지 맞음 {m['mixed_exact']:.2f}, 섞였다고 봄 {m['mixed_detected']:.2f}; 한 단계 질문 {m['single_n']}개 중 "
+          f"맞음 {m['single_exact']:.2f}, 잘못 섞였다고 봄 {m['false_mixed']:.2f}")
+    print("종류별:", {k: round(v, 2) for k, v in m["by_kind"].items()})
+    print(f"질문당 {m['mean_seconds']:.2f}초, 단계 판정 호출 {m['steps_calls_per_question']:.2f}회")
+    for x in rows:
+        if x["got"] != x["want"]:
+            print(f"  틀림 [{x['kind']}] {x['question']} / 정답 {x['want']} / 결과 {x['got']} (원래 {x['raw']}, {x['action']})")
+    return result
+
+
+def run_steps_dev() -> dict:
+    return run_steps(steps_dev_items(), "steps_dev")
+
+
+def run_steps_test3() -> dict:
+    return run_steps(json.loads(STEPS_TEST3.read_text(encoding="utf-8")), "steps_test3")
+
+
 def main() -> None:
     sys.stdout.reconfigure(encoding="utf-8")
     which = sys.argv[1] if len(sys.argv) > 1 else "dev"
-    {"dev": run_dev, "test": run_test, "test2": run_test2}[which]()
+    {"dev": run_dev, "test": run_test, "test2": run_test2, "steps_dev": run_steps_dev,
+     "steps_test3": run_steps_test3}[which]()
 
 
 if __name__ == "__main__":

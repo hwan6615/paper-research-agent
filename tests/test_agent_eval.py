@@ -5,7 +5,7 @@ from collections import Counter
 
 import pytest
 
-from paper_research_agent import agent_eval as ev, kb_ask, llm, router as router_mod
+from paper_research_agent import agent_eval as ev, kb_ask, llm, multistep, router as router_mod
 
 pytestmark = pytest.mark.anyio
 
@@ -231,3 +231,57 @@ def test_33c_questions_and_router_test2_are_new(kb):
     golds = {e["id"]: ev.gold(kb, e) for e in qs}
     assert [e["id"] for e in qs if e["gold_kind"] and not golds[e["id"]]["keys"]] == ["w07", "w14"]
     assert all(len(golds[e["id"]]["keys"]) == 1 for e in qs if e["gold_kind"] == "top")
+
+
+# ---------- 3-4 질문 세트(여러 단계) ----------
+
+Q34 = ev.ROOT / "data" / "agent" / "questions_34.json"
+Q34_DEV = ev.ROOT / "data" / "agent" / "questions_34_dev.json"
+
+
+def _signature(e):
+    return json.dumps(e.get("gold_steps") or e["gold_plan"], sort_keys=True, ensure_ascii=False)
+
+
+def test_34_questions_shape_and_independence():
+    dev, test = ev.load_questions(Q34_DEV), ev.load_questions(Q34)
+    assert len(dev) == 12 and len(test) == 43
+    assert Counter(e["kind"] for e in dev) == {"chain_top": 5, "chain_higher": 3, "chain_list": 2, "intersect": 2}
+    assert Counter(e["kind"] for e in test) == {"chain_top": 13, "chain_higher": 8, "chain_list": 6, "intersect": 6, "control": 10}
+    both = dev + test
+    assert len({e["id"] for e in both}) == len(both) and not any(e["judged"] for e in both)
+    assert all(re.search(r"[가-힣]", e["question"]) for e in both)
+    mixed = [e for e in both if e["kind"] != "control"]
+    assert all(len(e["intents"]) == (1 if e["kind"] == "intersect" else 2) and e["gold_steps"] and not e.get("gold_plan") for e in mixed)
+    assert all(e["intent"] in ("relation", "comparison") and e["gold_plan"] for e in both if e["kind"] == "control")
+    old = [e for s in ("3-2", "3-3", "3-3b", "3-3c") for e in ev.load_questions(ev.SUITES[s]["questions"])]
+    seen = {e["question"] for e in old} | {q["question"] for q in router_mod.load_questions()}
+    seen |= {q["question"] for q in router_mod.load_questions(router_mod.TEST)}
+    seen |= {q["question"] for q in router_mod.load_questions(router_mod.TEST2)}
+    assert not [e["id"] for e in both if e["question"] in seen]
+    old_plans = {_signature(e) for e in old if e.get("gold_plan")}
+    assert not [e["id"] for e in both if e["kind"] == "control" and _signature(e) in old_plans]
+    assert not {e["question"] for e in dev} & {e["question"] for e in test}
+    assert not {_signature(e) for e in dev} & {_signature(e) for e in test}
+
+
+def test_34_gold_is_computed_and_never_empty(kb):
+    for path in (Q34_DEV, Q34):
+        qs = ev.load_questions(path)
+        golds = {e["id"]: ev.gold(kb, e) for e in qs}
+        assert all(golds[e["id"]]["keys"] for e in qs)
+        assert all(len(golds[e["id"]]["keys"]) == 1 for e in qs if e["kind"] == "chain_top")
+
+
+def test_multistep_gold_uses_the_relation_set_not_the_whole_dataset(kb):
+    # 같은 데이터셋에서 가장 높은 방법과 달라야 연결이 필요한 질문입니다(DiDeMo: CLIP 기반 방법 중 1위는 VLAB).
+    qs = {e["id"]: e for e in ev.load_questions(Q34_DEV)}
+    g = multistep.gold(kb, qs["x01"]["gold_steps"])
+    assert g["keys"] == {"vlab230513167"} and g["keys"] <= g["pool"] and len(g["pool"]) == 20
+    best, _, _ = kb_ask.run(kb, {"tool": "best", "method": None, "other_method": None, "dataset": "didemo",
+                                 "metric": "R@1", "direction": "text-to-video"})
+    assert ev.method_key(best[0]) not in g["keys"]
+    higher = multistep.gold(kb, qs["x06"]["gold_steps"])  # 기준 방법 자신의 행은 정답에서 제외
+    assert len(higher["keys"]) == 2 and "clip4clip210408860" not in higher["keys"]
+    both = multistep.gold(kb, qs["x11"]["gold_steps"])  # 두 관계 집합의 교집합
+    assert len(both["keys"]) == 3

@@ -1,0 +1,275 @@
+[
+ {
+  "id": "x01",
+  "question": "CLIP을 기반으로 한 방법 중 DiDeMo에서 텍스트-비디오 R@1이 가장 높은 방법은?",
+  "intents": [
+   "relation",
+   "comparison"
+  ],
+  "kind": "chain_top",
+  "gold_kind": "top",
+  "gold_steps": [
+   {
+    "tool": "methods_built_on_method",
+    "method": "CLIP"
+   },
+   {
+    "op": "top",
+    "dataset": "didemo",
+    "metric": "R@1",
+    "direction": "text-to-video"
+   }
+  ],
+  "judged": false
+ },
+ {
+  "id": "x02",
+  "question": "MDMMT와 비교한 논문 중 DiDeMo에서 R@1이 가장 높은 방법은 뭐야?",
+  "intents": [
+   "relation",
+   "comparison"
+  ],
+  "kind": "chain_top",
+  "gold_kind": "top",
+  "gold_steps": [
+   {
+    "tool": "papers_using_method_as_baseline",
+    "method": "MDMMT"
+   },
+   {
+    "op": "top",
+    "dataset": "didemo",
+    "metric": "R@1",
+    "direction": "text-to-video"
+   }
+  ],
+  "judged": false
+ },
+ {
+  "id": "x03",
+  "question": "CLIP4Clip과 비교한 방법 중 MSVD 텍스트-비디오 R@5가 가장 높은 건 어느 거야?",
+  "intents": [
+   "relation",
+   "comparison"
+  ],
+  "kind": "chain_top",
+  "gold_kind": "top",
+  "gold_steps": [
+   {
+    "tool": "papers_using_method_as_baseline",
+    "method": "CLIP4Clip"
+   },
+   {
+    "op": "top",
+    "dataset": "msvd",
+    "metric": "R@5",
+    "direction": "text-to-video"
+   }
+  ],
+  "judged": false
+ },
+ {
+  "id": "x04",
+  "question": "CAMoE와 비교한 논문 가운데 LSMDC에서 R@5가 제일 높은 방법을 알려줘.",
+  "intents": [
+   "relation",
+   "comparison"
+  ],
+  "kind": "chain_top",
+  "gold_kind": "top",
+  "gold_steps": [
+   {
+    "tool": "papers_using_method_as_baseline",
+    "method": "CAMoE"
+   },
+   {
+    "op": "top",
+    "dataset": "lsmdc",
+    "metric": "R@5",
+    "direction": "text-to-video"
+   }
+  ],
+  "judged": false
+ },
+ {
+  "id": "x05",
+  "question": "X-CLIP과 비교한 논문 중 ActivityNet 텍스트-비디오 R@1 1위 방법은?",
+  "intents": [
+   "relation",
+   "comparison"
+  ],
+  "kind": "chain_top",
+  "gold_kind": "top",
+  "gold_steps": [
+   {
+    "tool": "papers_using_method_as_baseline",
+    "method": "X-CLIP"
+   },
+   {
+    "op": "top",
+    "dataset": "activitynet",
+    "metric": "R@1",
+    "direction": "text-to-video"
+   }
+  ],
+  "judged": false
+ },
+ {
+  "id": "x06",
+  "question": "CLIP4Clip을 기반으로 한 방법 중 DiDeMo에서 CLIP4Clip보다 R@1이 높은 방법은?",
+  "intents": [
+   "relation",
+   "comparison"
+  ],
+  "kind": "chain_higher",
+  "gold_kind": "set",
+  "gold_steps": [
+   {
+    "tool": "methods_built_on_method",
+    "method": "CLIP4Clip"
+   },
+   {
+    "op": "higher_than",
+    "method": "CLIP4Clip",
+    "dataset": "didemo",
+    "metric": "R@1",
+    "direction": "text-to-video"
+   }
+  ],
+  "judged": false
+ },
+ {
+  "id": "x07",
+  "question": "CAMoE와 비교한 논문 중 LSMDC에서 CAMoE보다 텍스트-비디오 R@1이 높은 방법을 알려줘.",
+  "intents": [
+   "relation",
+   "comparison"
+  ],
+  "kind": "chain_higher",
+  "gold_kind": "set",
+  "gold_steps": [
+   {
+    "tool": "papers_using_method_as_baseline",
+    "method": "CAMoE"
+   },
+   {
+    "op": "higher_than",
+    "method": "CAMoE",
+    "dataset": "lsmdc",
+    "metric": "R@1",
+    "direction": "text-to-video"
+   }
+  ],
+  "judged": false
+ },
+ {
+  "id": "x08",
+  "question": "X-Pool과 비교한 방법 중 LSMDC에서 X-Pool보다 R@1이 높은 건 뭐야?",
+  "intents": [
+   "relation",
+   "comparison"
+  ],
+  "kind": "chain_higher",
+  "gold_kind": "set",
+  "gold_steps": [
+   {
+    "tool": "papers_using_method_as_baseline",
+    "method": "X-Pool"
+   },
+   {
+    "op": "higher_than",
+    "method": "X-Pool",
+    "dataset": "lsmdc",
+    "metric": "R@1",
+    "direction": "text-to-video"
+   }
+  ],
+  "judged": false
+ },
+ {
+  "id": "x09",
+  "question": "CLIP4Clip을 기반으로 한 방법들의 LSMDC 텍스트-비디오 R@1을 보여줘.",
+  "intents": [
+   "relation",
+   "comparison"
+  ],
+  "kind": "chain_list",
+  "gold_kind": "set",
+  "gold_steps": [
+   {
+    "tool": "methods_built_on_method",
+    "method": "CLIP4Clip"
+   },
+   {
+    "op": "list",
+    "dataset": "lsmdc",
+    "metric": "R@1",
+    "direction": "text-to-video"
+   }
+  ],
+  "judged": false
+ },
+ {
+  "id": "x10",
+  "question": "X-CLIP과 비교한 논문들이 DiDeMo에서 낸 텍스트-비디오 R@1은 얼마야?",
+  "intents": [
+   "relation",
+   "comparison"
+  ],
+  "kind": "chain_list",
+  "gold_kind": "set",
+  "gold_steps": [
+   {
+    "tool": "papers_using_method_as_baseline",
+    "method": "X-CLIP"
+   },
+   {
+    "op": "list",
+    "dataset": "didemo",
+    "metric": "R@1",
+    "direction": "text-to-video"
+   }
+  ],
+  "judged": false
+ },
+ {
+  "id": "x11",
+  "question": "CLIP4Clip과 X-CLIP을 둘 다 비교한 논문은 어떤 게 있어?",
+  "intents": [
+   "relation"
+  ],
+  "kind": "intersect",
+  "gold_kind": "set",
+  "gold_steps": [
+   {
+    "tool": "papers_using_method_as_baseline",
+    "method": "CLIP4Clip"
+   },
+   {
+    "tool": "papers_using_method_as_baseline",
+    "method": "X-CLIP"
+   }
+  ],
+  "judged": false
+ },
+ {
+  "id": "x12",
+  "question": "CAMoE와 X-Pool을 모두 비교 대상으로 삼은 논문을 알려줘.",
+  "intents": [
+   "relation"
+  ],
+  "kind": "intersect",
+  "gold_kind": "set",
+  "gold_steps": [
+   {
+    "tool": "papers_using_method_as_baseline",
+    "method": "CAMoE"
+   },
+   {
+    "tool": "papers_using_method_as_baseline",
+    "method": "X-Pool"
+   }
+  ],
+  "judged": false
+ }
+]

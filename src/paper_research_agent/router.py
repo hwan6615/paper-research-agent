@@ -141,6 +141,49 @@ def llm_classify(question: str, chat: Callable = llm.chat, prompt: str = "v2") -
     return json.loads(chat(system, user, schema=LLM_SCHEMA, num_predict=64)["text"])
 
 
+# 3-4: 두 번 조회해야 하는 질문(앞 조회의 결과를 뒤 조회가 씀)인지 보고, 그렇다면 실행 순서의 의도를 냅니다.
+# 의도 분류와 따로 한 번 더 부릅니다(분류 결과와 2단계의 평가는 그대로 둠).
+STEP_INTENTS = ("relation", "comparison", "explanation")
+STEPS_SYSTEM = (
+    "A Korean question to a system about 33 video retrieval papers may need one lookup or two lookups in order, where the "
+    "second lookup uses the result of the first. Give the lookups in the order they must run.\n"
+    "Lookup kinds:\n"
+    "- relation: which methods or papers compare against or build on a NAMED method, or what a named method compares against "
+    "or is based on.\n"
+    "- comparison: experimental numbers (R@1, R@5, R@10), a ranking on a dataset, or which methods score higher than a named "
+    "method.\n"
+    "- explanation: how a method works or what a paper does.\n"
+    "Two lookups happen only when the answer of one lookup is the input of the other:\n"
+    "- relation then comparison: first find a set of methods by relation to a named method, then ask about numbers or "
+    "ranking among them (e.g. 'Among the papers that compared with X, which has the highest R@1 on D?').\n"
+    "- comparison then relation: first find a method by numbers or ranking, then ask about its relations (e.g. 'What is the "
+    "method with the highest R@1 on D based on?').\n"
+    "Everything else is ONE lookup, including: papers that compared with BOTH X and Y (one relation), the numbers of two named "
+    "methods side by side (one comparison), and any explanation question.")
+STEPS_SHOTS = (
+    ("MDMMT-2와 비교한 논문 중 YouCook2에서 R@1이 가장 높은 방법은?", ["relation", "comparison"]),
+    ("TGIF에서 R@5가 가장 높은 방법은 무엇을 기반으로 만들어졌어?", ["comparison", "relation"]),
+    ("Cap4Video와 비교한 논문에는 뭐가 있어?", ["relation"]),
+    ("LSMDC에서 CLIP2TV보다 R@5가 높은 방법은?", ["comparison"]),
+    ("CLIP4Clip과 VindLU를 둘 다 비교한 논문은 어떤 게 있어?", ["relation"]),
+    ("VLAB은 어떻게 동작하는 방법이야?", ["explanation"]))
+STEPS_SCHEMA = {"type": "object", "properties": {"steps": {"type": "array", "minItems": 1, "maxItems": 2,
+                                                           "items": {"type": "string", "enum": list(STEP_INTENTS)}}},
+                "required": ["steps"]}
+
+
+def llm_steps(question: str, chat: Callable = llm.chat) -> list:
+    """모델이 낸 조회 순서(길이 1이나 2)."""
+    shots = "\n".join(f"Question: {q}\nLookups: {json.dumps(i)}" for q, i in STEPS_SHOTS)
+    user = f"# Examples\n{shots}\n\n# Question\n{question}"
+    return json.loads(chat(STEPS_SYSTEM, user, schema=STEPS_SCHEMA, num_predict=48)["text"])["steps"]
+
+
+def chain_of(steps: list) -> Optional[list]:
+    """서로 다른 두 의도가 이어질 때만 섞인 질문으로 읽습니다(같은 의도 둘이나 한 단계는 하나의 조회 질문)."""
+    return list(steps) if len(steps) == 2 and steps[0] != steps[1] else None
+
+
 @dataclass
 class Decision:
     intent: str                  # 최종 의도(되묻기로 끝나면 ambiguous)
@@ -152,6 +195,9 @@ class Decision:
     llm_calls: int = 0
     seconds: float = 0.0
     message: Optional[str] = None  # 되묻는 말이나 거절하는 말(코드가 만듦)
+    steps: list = field(default_factory=list)      # 조회 순서의 의도(route일 때만. 섞인 질문이면 둘, 아니면 [intent])
+    steps_raw: Optional[list] = None               # 단계 판정 모델의 원래 출력
+    steps_calls: int = 0
 
     def as_dict(self) -> dict:
         return asdict(self)
@@ -189,11 +235,17 @@ class Router:
     chat: Callable = field(default=llm.chat)
     prompt: str = "v2"           # LLM 분류 프롬프트 판(v1은 2단계 때 것)
 
-    def route(self, question: str, mode: str = "hybrid") -> Decision:
+    def route(self, question: str, mode: str = "hybrid", split: bool = False) -> Decision:
+        """split=True면 route로 끝난 질문에 한해 조회 순서를 한 번 더 판정합니다(섞인 질문이면 intent는 첫 단계)."""
         began = time.perf_counter()
         emb = None if mode == "llm" else self.classifier.classify(question)
         llm_out = llm_classify(question, self.chat, self.prompt) if needs_llm(mode, emb, self.min_score, self.min_margin) else None
         d = decide(mode, emb, llm_out, self.min_score, self.min_margin)
+        if split and d.action == "route":
+            d.steps_raw, d.steps_calls = llm_steps(question, self.chat), 1
+            chain = chain_of(d.steps_raw)
+            d.steps = chain or [d.intent]  # 한 단계로 읽으면 의도는 분류기가 낸 것을 그대로 씀
+            d.intent = d.steps[0]
         d.seconds = time.perf_counter() - began
         return d
 

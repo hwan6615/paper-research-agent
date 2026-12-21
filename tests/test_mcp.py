@@ -54,6 +54,49 @@ async def test_tools_return_the_same_rows_as_kb_ask_run(kb):
     assert not different, different
 
 
+# ---------- 3-4: rank_results의 among(앞 조회가 찾은 방법으로 후보를 좁힘) ----------
+
+DIDEMO = {"tool": "best", "method": None, "other_method": None, "dataset": "didemo", "metric": "R@1",
+          "direction": "text-to-video"}
+
+
+async def test_among_is_optional_and_the_default_call_is_unchanged(kb):
+    async with Client(mcp) as c:
+        tool = next(t for t in (await c.list_tools()).tools if t.name == "rank_results")
+        assert "among" in tool.input_schema["properties"] and "among" not in tool.input_schema.get("required", [])
+    async with mcp_client.KBClient(mcp) as client:
+        for p in (DIDEMO, {**DIDEMO, "tool": "higher_than", "method": "CLIP4Clip"}):
+            assert await client.run_plan(p) == kb_ask.run(kb, p)  # among이 없으면 질의에도 넣지 않음
+            assert mcp_client.plan_to_call(p)[1].get("among", "없음") == "없음"
+
+
+async def test_among_narrows_best_to_the_given_methods(kb):
+    names = ["VLAB", "CLIP-ViP", "Cap4Video"]
+    p = {**DIDEMO, "among": names}
+    want = kb_ask.run(kb, p)
+    async with mcp_client.KBClient(mcp) as client:
+        rows, papers, notes = await client.run_plan(p)
+    assert (rows, papers, notes) == want
+    assert {r["method"].split(" (")[0] for r in rows} <= set(names) and len(rows) == len({r["paper"] for r in rows})
+    assert rows[0]["R@1"] == max(r["R@1"] for r in rows) and any("3 methods" in n for n in notes)
+
+
+async def test_among_keeps_the_reference_rows_of_higher_than(kb):
+    p = {**DIDEMO, "tool": "higher_than", "method": "CLIP4Clip", "among": ["VLAB", "Cap4Video", "UCoFiA"]}
+    rows, _, notes = kb_ask.run(kb, p)
+    refs = [r for r in rows if r.get("role") == kb_ask.REFERENCE_ROLE]
+    others = [r for r in rows if r.get("role") != kb_ask.REFERENCE_ROLE]
+    assert refs and others and {r["method"].split(" (")[0] for r in others} <= {"VLAB", "Cap4Video", "UCoFiA"}
+    assert all(r["R@1"] > max(x["R@1"] for x in refs) for r in others)
+
+
+async def test_an_empty_among_means_no_candidates(kb):
+    rows, papers, notes = kb_ask.run(kb, {**DIDEMO, "among": []})
+    assert rows == [] and any("no candidates" in n for n in notes)
+    rows, _, _ = kb_ask.run(kb, {**DIDEMO, "tool": "higher_than", "method": "CLIP4Clip", "among": []})
+    assert all(r.get("role") == kb_ask.REFERENCE_ROLE for r in rows)
+
+
 async def test_same_prompts_as_direct_call(kb, monkeypatch):
     """직접 호출(kb_ask.ask)과 MCP 경로(mcp_client.ask)가 모델에 보내는 두 프롬프트가 같다."""
     seen = []
