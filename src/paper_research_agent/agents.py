@@ -124,6 +124,8 @@ CHAIN_HINTS = {
                                         "that compared with BOTH X and Y, set method=X and other_method=Y"),
 }
 RELATION_TOOLS = set(INTENT_TOOLS["relation"])
+# True면 3-4 측정 때의 동작(한 단계 질문에도 chain 설명)입니다. 고치기 전후를 같은 질문에서 견주는 평가만 켭니다.
+LEGACY_CHAIN_HINTS = False
 # 섞인 질문은 질의를 두 번 고릅니다. 질문 전체를 보여 주면 모델이 두 부분을 한 질의에 섞으므로, 지금 고를 부분을 질문 뒤에 적습니다.
 STEP_NOTES = {
     ("first", "relation"): ("(Plan only the FIRST lookup now: the relation of the named method. Ignore the dataset and the "
@@ -152,7 +154,9 @@ def tool_set(intent: str, hints: bool = True, chain: bool = False, narrowed: boo
     """에이전트가 고를 수 있는 질의와 설명. narrowed(앞 조회의 후보가 있는 둘째 질의)면 후보를 받는 질의만 줍니다."""
     base = {name: (TOOL_HINTS.get(name, kb_ask.TOOLS[name]) if hints else kb_ask.TOOLS[name]) for name in INTENT_TOOLS[intent]}
     if chain:
-        base = {name: CHAIN_HINTS.get(name, text) for name, text in base.items()}
+        # best/higher_than의 chain 설명은 후보가 있을 때(둘째 질의)만 씁니다. 한 단계 질문에 쓰면 results 질문이 best로 갑니다(3-4 측정).
+        base = {name: (CHAIN_HINTS[name] if name in CHAIN_HINTS and (name in RELATION_TOOLS or LEGACY_CHAIN_HINTS) else text)
+                for name, text in base.items()}
         if narrowed and intent in CHAIN_TOOLS:
             base = {name: CHAIN_HINTS.get(name, kb_ask.TOOLS[name]) for name in CHAIN_TOOLS[intent]}
     return base

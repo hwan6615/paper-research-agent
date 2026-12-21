@@ -344,3 +344,16 @@ def test_verifier_effect_counts_wrong_first_answers_that_were_retried():
     final = [row(False, 2), row(True, 1), row(True, 1)]
     v = ev.verifier_effect(first, final)
     assert v["wrong_first"] == 2 and v["wrong_first_retried"] == 2 and v["false_rejection"] == 1 and v["fixed"] == 1
+
+
+Q34B = ev.ROOT / "data" / "agent" / "questions_34b.json"
+
+
+def test_34b_suite_is_wired_and_questions_are_new():
+    cfg = ev.SUITES["3-4b"]
+    assert cfg["questions"] == Q34B and set(cfg["runs"]) == {"kb_ask", "agent_single", "agent_chain", "chain_old"}
+    assert "chain_old" in cfg["conditions"] and ("chain_old", "agent_chain") in cfg["pairs"]
+    qs = ev.load_questions(Q34B)
+    assert sum(cfg["groups"]["mixed"](e) for e in qs) == 12 and sum(cfg["groups"]["control"](e) for e in qs) == 26
+    old = {q["question"] for f in ev.ROOT.glob("data/agent/questions*.json") if f != Q34B for q in ev.load_questions(f)}
+    assert not old & {q["question"] for q in qs} and len({q["id"] for q in qs}) == len(qs)

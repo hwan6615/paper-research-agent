@@ -84,6 +84,20 @@ SUITES["3-4"] = {
     "effects": (("single_first", "agent_single"), ("chain_first", "agent_chain")),
     "groups": {"mixed": lambda e: e["kind"] != "control", "control": lambda e: e["kind"] == "control"},
     "report": "agent_eval34_report.json"}
+# 3-4b: 3-4에서 한 단계 대조가 낮아진 원인(chain 설명이 한 단계 질문에도 쓰임)을 고친 뒤 새 질문 38개(섞인 12, 한 단계 26)에서 잼.
+# chain_old는 고치기 전 동작(agents.LEGACY_CHAIN_HINTS)이라 같은 질문에서 전후를 짝지어 봅니다. 질문은 한 번만 잼.
+SUITES["3-4b"] = {
+    "questions": ROOT / "data" / "agent" / "questions_34b.json",
+    "runs": {"kb_ask": "agent_eval34b_kb_ask.jsonl", "agent_single": "agent_eval34b_agent_single.jsonl",
+             "agent_chain": "agent_eval34b_agent_chain.jsonl", "chain_old": "agent_eval34b_chain_old.jsonl"},
+    "first": {"single_first": "agent_single", "chain_first": "agent_chain"},
+    "conditions": ("kb_ask", "single_first", "agent_single", "chain_first", "agent_chain", "chain_old"),
+    "pairs": (("chain_old", "agent_chain"), ("agent_single", "agent_chain"), ("agent_single", "chain_old"),
+              ("kb_ask", "agent_single"), ("kb_ask", "agent_chain"), ("single_first", "agent_single"),
+              ("chain_first", "agent_chain")),
+    "effects": (("single_first", "agent_single"), ("chain_first", "agent_chain")),
+    "groups": SUITES["3-4"]["groups"],
+    "report": "agent_eval34b_report.json"}
 CONDITIONS = SUITES["3-2"]["conditions"]
 RUN_FILES = SUITES["3-2"]["runs"]  # 3-2의 기본값(판단 모델 점검 등이 씀)
 
@@ -306,16 +320,21 @@ async def run_all(suite: str = "3-2", conditions=None, out_dir: Path = RUNS) -> 
                                                       hints=True),
                  "agent_chain": lambda: agents.Agent(client, datasets, agents.load_router(prompt="v2"), "hybrid", verify=True,
                                                      hints=True, chain=True)}
+        built["chain_old"] = built["agent_chain"]
         for name in cfg["runs"]:
             if name == "kb_ask" or name not in conditions:
                 continue
             path = out_dir / cfg["runs"][name]
             done = read_run(path)
-            agent = built[name]()
-            for e in entries:
-                if e["id"] not in done:
-                    append(path, await run_agent(agent, e))
-                    print(name, e["id"], flush=True)
+            agents.LEGACY_CHAIN_HINTS = name == "chain_old"  # 고치기 전 동작은 이 조건만
+            try:
+                agent = built[name]()
+                for e in entries:
+                    if e["id"] not in done:
+                        append(path, await run_agent(agent, e))
+                        print(name, e["id"], flush=True)
+            finally:
+                agents.LEGACY_CHAIN_HINTS = False
 
 
 # ---------- 채점과 집계 ----------
@@ -514,7 +533,8 @@ NAMES_KO = {"kb_ask": "기존 단일 단계 kb_ask", "agent": "에이전트(Veri
             "agent_old": "이전 에이전트(3-3b까지: Router v1, 질의 안내 없음) + 코드 Verifier",
             "agent_new": "고친 에이전트(Router v2, 두 방법 비교 규칙, 질의 안내) + 코드 Verifier",
             "single_first": "한 질의 에이전트(Verifier 없음)", "agent_single": "한 질의 에이전트 + 코드 Verifier",
-            "chain_first": "순차 에이전트(Verifier 없음)", "agent_chain": "순차 에이전트 + 코드 Verifier"}
+            "chain_first": "순차 에이전트(Verifier 없음)", "agent_chain": "순차 에이전트 + 코드 Verifier",
+            "chain_old": "순차 에이전트 고치기 전 + 코드 Verifier"}
 
 
 def report(result: dict) -> str:

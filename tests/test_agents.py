@@ -571,3 +571,21 @@ async def test_a_relation_question_about_two_methods_tells_the_writer_the_rows_a
     await run_agent(monkeypatch, model, "relation", "CLIP4Clip과 X-CLIP을 둘 다 비교한 논문은?", steps=["relation"], chain=True,
                     verify=False)
     assert "BOTH CLIP4Clip and X-CLIP" in model.of("answer")[0]
+
+
+# 3-4b: chain 설명(best/higher_than)은 후보가 있는 둘째 질의에만 씁니다. 한 단계 질문에 쓰면 results 질문이 best로 갔습니다.
+def test_chain_hints_for_best_apply_only_to_narrowed_second_step():
+    single = agents.tool_set("comparison", True, chain=False)
+    plain = agents.tool_set("comparison", True, chain=True)
+    narrowed = agents.tool_set("comparison", True, chain=True, narrowed=True)
+    assert plain == single  # 한 단계 질문의 질의 선택은 chain 여부와 상관없음
+    assert set(narrowed) == {"best", "higher_than"}
+    assert narrowed["best"] == agents.CHAIN_HINTS["best"] and plain["best"] != agents.CHAIN_HINTS["best"]
+
+
+def test_chain_keeps_both_rule_for_relation_and_legacy_switch(monkeypatch):
+    rel = agents.tool_set("relation", True, chain=True)
+    assert rel["papers_using_method_as_baseline"] == agents.CHAIN_HINTS["papers_using_method_as_baseline"]
+    monkeypatch.setattr(agents, "LEGACY_CHAIN_HINTS", True)
+    legacy = agents.tool_set("comparison", True, chain=True)
+    assert legacy["best"] == agents.CHAIN_HINTS["best"] and legacy["higher_than"] == agents.CHAIN_HINTS["higher_than"]

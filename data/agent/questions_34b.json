@@ -1,0 +1,691 @@
+[
+ {
+  "id": "z01",
+  "question": "Frozen in Time과 비교한 논문 중 MSRVTT 텍스트-비디오 R@1이 가장 높은 방법은?",
+  "intents": [
+   "relation",
+   "comparison"
+  ],
+  "kind": "chain_top",
+  "gold_kind": "top",
+  "gold_steps": [
+   {
+    "tool": "papers_using_method_as_baseline",
+    "method": "Frozen in Time"
+   },
+   {
+    "op": "top",
+    "dataset": "msrvtt",
+    "metric": "R@1",
+    "direction": "text-to-video"
+   }
+  ],
+  "judged": false
+ },
+ {
+  "id": "z02",
+  "question": "CLIP4Clip과 비교한 논문 가운데 VATEX에서 R@1이 가장 높은 방법은 뭐야?",
+  "intents": [
+   "relation",
+   "comparison"
+  ],
+  "kind": "chain_top",
+  "gold_kind": "top",
+  "gold_steps": [
+   {
+    "tool": "papers_using_method_as_baseline",
+    "method": "CLIP4Clip"
+   },
+   {
+    "op": "top",
+    "dataset": "vatex",
+    "metric": "R@1",
+    "direction": "text-to-video"
+   }
+  ],
+  "judged": false
+ },
+ {
+  "id": "z03",
+  "question": "X-Pool과 비교한 논문 중 DiDeMo에서 R@1 1위 방법을 알려줘.",
+  "intents": [
+   "relation",
+   "comparison"
+  ],
+  "kind": "chain_top",
+  "gold_kind": "top",
+  "gold_steps": [
+   {
+    "tool": "papers_using_method_as_baseline",
+    "method": "X-Pool"
+   },
+   {
+    "op": "top",
+    "dataset": "didemo",
+    "metric": "R@1",
+    "direction": "text-to-video"
+   }
+  ],
+  "judged": false
+ },
+ {
+  "id": "z04",
+  "question": "CLIP2TV와 비교한 논문 중 ActivityNet 텍스트-비디오 R@1이 가장 높은 방법은?",
+  "intents": [
+   "relation",
+   "comparison"
+  ],
+  "kind": "chain_top",
+  "gold_kind": "top",
+  "gold_steps": [
+   {
+    "tool": "papers_using_method_as_baseline",
+    "method": "CLIP2TV"
+   },
+   {
+    "op": "top",
+    "dataset": "activitynet",
+    "metric": "R@1",
+    "direction": "text-to-video"
+   }
+  ],
+  "judged": false
+ },
+ {
+  "id": "z05",
+  "question": "CLIP2Video와 비교한 논문 중 MSRVTT에서 CLIP2Video보다 R@1이 높은 방법은?",
+  "intents": [
+   "relation",
+   "comparison"
+  ],
+  "kind": "chain_higher",
+  "gold_kind": "set",
+  "gold_steps": [
+   {
+    "tool": "papers_using_method_as_baseline",
+    "method": "CLIP2Video"
+   },
+   {
+    "op": "higher_than",
+    "method": "CLIP2Video",
+    "dataset": "msrvtt",
+    "metric": "R@1",
+    "direction": "text-to-video"
+   }
+  ],
+  "judged": false
+ },
+ {
+  "id": "z06",
+  "question": "CAMoE와 비교한 논문 중 MSRVTT에서 CAMoE보다 텍스트-비디오 R@1이 높은 방법을 알려줘.",
+  "intents": [
+   "relation",
+   "comparison"
+  ],
+  "kind": "chain_higher",
+  "gold_kind": "set",
+  "gold_steps": [
+   {
+    "tool": "papers_using_method_as_baseline",
+    "method": "CAMoE"
+   },
+   {
+    "op": "higher_than",
+    "method": "CAMoE",
+    "dataset": "msrvtt",
+    "metric": "R@1",
+    "direction": "text-to-video"
+   }
+  ],
+  "judged": false
+ },
+ {
+  "id": "z07",
+  "question": "Frozen in Time과 비교한 논문 가운데 LSMDC에서 그보다 R@1이 높은 방법은?",
+  "intents": [
+   "relation",
+   "comparison"
+  ],
+  "kind": "chain_higher",
+  "gold_kind": "set",
+  "gold_steps": [
+   {
+    "tool": "papers_using_method_as_baseline",
+    "method": "Frozen in Time"
+   },
+   {
+    "op": "higher_than",
+    "method": "Frozen in Time",
+    "dataset": "lsmdc",
+    "metric": "R@1",
+    "direction": "text-to-video"
+   }
+  ],
+  "judged": false
+ },
+ {
+  "id": "z08",
+  "question": "CLIP2Video와 비교한 논문들이 VATEX에서 낸 텍스트-비디오 R@1은?",
+  "intents": [
+   "relation",
+   "comparison"
+  ],
+  "kind": "chain_list",
+  "gold_kind": "set",
+  "gold_steps": [
+   {
+    "tool": "papers_using_method_as_baseline",
+    "method": "CLIP2Video"
+   },
+   {
+    "op": "list",
+    "dataset": "vatex",
+    "metric": "R@1",
+    "direction": "text-to-video"
+   }
+  ],
+  "judged": false
+ },
+ {
+  "id": "z09",
+  "question": "X-Pool과 비교한 방법들의 ActivityNet R@1을 알려줘.",
+  "intents": [
+   "relation",
+   "comparison"
+  ],
+  "kind": "chain_list",
+  "gold_kind": "set",
+  "gold_steps": [
+   {
+    "tool": "papers_using_method_as_baseline",
+    "method": "X-Pool"
+   },
+   {
+    "op": "list",
+    "dataset": "activitynet",
+    "metric": "R@1",
+    "direction": "text-to-video"
+   }
+  ],
+  "judged": false
+ },
+ {
+  "id": "z10",
+  "question": "CAMoE와 비교한 논문들이 ActivityNet에서 낸 R@1을 보여줘.",
+  "intents": [
+   "relation",
+   "comparison"
+  ],
+  "kind": "chain_list",
+  "gold_kind": "set",
+  "gold_steps": [
+   {
+    "tool": "papers_using_method_as_baseline",
+    "method": "CAMoE"
+   },
+   {
+    "op": "list",
+    "dataset": "activitynet",
+    "metric": "R@1",
+    "direction": "text-to-video"
+   }
+  ],
+  "judged": false
+ },
+ {
+  "id": "z11",
+  "question": "Frozen in Time과 CLIP2Video를 둘 다 비교한 논문은 무엇인가요?",
+  "intents": [
+   "relation"
+  ],
+  "kind": "intersect",
+  "gold_kind": "set",
+  "gold_steps": [
+   {
+    "tool": "papers_using_method_as_baseline",
+    "method": "Frozen in Time"
+   },
+   {
+    "tool": "papers_using_method_as_baseline",
+    "method": "CLIP2Video"
+   }
+  ],
+  "judged": false
+ },
+ {
+  "id": "z12",
+  "question": "X-Pool과 CenterCLIP을 모두 비교 대상으로 삼은 논문을 알려줘.",
+  "intents": [
+   "relation"
+  ],
+  "kind": "intersect",
+  "gold_kind": "set",
+  "gold_steps": [
+   {
+    "tool": "papers_using_method_as_baseline",
+    "method": "X-Pool"
+   },
+   {
+    "tool": "papers_using_method_as_baseline",
+    "method": "CenterCLIP"
+   }
+  ],
+  "judged": false
+ },
+ {
+  "id": "z13",
+  "question": "CLIP-ViP와 VindLU의 DiDeMo 텍스트-비디오 R@1을 비교해 줘.",
+  "intent": "comparison",
+  "kind": "control",
+  "gold_kind": "top",
+  "gold_plan": {
+   "tool": "results",
+   "method": "CLIP-ViP",
+   "other_method": "VindLU",
+   "dataset": "didemo",
+   "metric": "R@1",
+   "direction": "text-to-video"
+  },
+  "judged": false
+ },
+ {
+  "id": "z14",
+  "question": "ActivityNet에서 CLIP-ViP와 UCoFiA 중 텍스트-비디오 R@1이 더 높은 쪽은?",
+  "intent": "comparison",
+  "kind": "control",
+  "gold_kind": "top",
+  "gold_plan": {
+   "tool": "results",
+   "method": "CLIP-ViP",
+   "other_method": "UCoFiA",
+   "dataset": "activitynet",
+   "metric": "R@1",
+   "direction": "text-to-video"
+  },
+  "judged": false
+ },
+ {
+  "id": "z15",
+  "question": "MSVD에서 VLAB와 Cap4Video 중 R@1이 높은 방법은?",
+  "intent": "comparison",
+  "kind": "control",
+  "gold_kind": "top",
+  "gold_plan": {
+   "tool": "results",
+   "method": "VLAB",
+   "other_method": "Cap4Video",
+   "dataset": "msvd",
+   "metric": "R@1",
+   "direction": "text-to-video"
+  },
+  "judged": false
+ },
+ {
+  "id": "z16",
+  "question": "VATEX에서 Cap4Video와 UCoFiA의 텍스트-비디오 R@1을 비교해 줘.",
+  "intent": "comparison",
+  "kind": "control",
+  "gold_kind": "top",
+  "gold_plan": {
+   "tool": "results",
+   "method": "Cap4Video",
+   "other_method": "UCoFiA",
+   "dataset": "vatex",
+   "metric": "R@1",
+   "direction": "text-to-video"
+  },
+  "judged": false
+ },
+ {
+  "id": "z17",
+  "question": "LSMDC에서 MDMMT-2와 X-CLIP 중 R@1이 더 높은 건 뭐야?",
+  "intent": "comparison",
+  "kind": "control",
+  "gold_kind": "top",
+  "gold_plan": {
+   "tool": "results",
+   "method": "MDMMT-2",
+   "other_method": "X-CLIP",
+   "dataset": "lsmdc",
+   "metric": "R@1",
+   "direction": "text-to-video"
+  },
+  "judged": false
+ },
+ {
+  "id": "z18",
+  "question": "MSRVTT에서 S3MA와 CLIP2TV의 텍스트-비디오 R@1을 비교해 줘.",
+  "intent": "comparison",
+  "kind": "control",
+  "gold_kind": "top",
+  "gold_plan": {
+   "tool": "results",
+   "method": "S3MA",
+   "other_method": "CLIP2TV",
+   "dataset": "msrvtt",
+   "metric": "R@1",
+   "direction": "text-to-video"
+  },
+  "judged": false
+ },
+ {
+  "id": "z19",
+  "question": "VindLU의 DiDeMo 텍스트-비디오 R@1은 얼마야?",
+  "intent": "comparison",
+  "kind": "control",
+  "gold_kind": "set",
+  "gold_plan": {
+   "tool": "results",
+   "method": "VindLU",
+   "other_method": null,
+   "dataset": "didemo",
+   "metric": "R@1",
+   "direction": "text-to-video"
+  },
+  "judged": false
+ },
+ {
+  "id": "z20",
+  "question": "UCoFiA의 ActivityNet 텍스트-비디오 R@1을 알려줘.",
+  "intent": "comparison",
+  "kind": "control",
+  "gold_kind": "set",
+  "gold_plan": {
+   "tool": "results",
+   "method": "UCoFiA",
+   "other_method": null,
+   "dataset": "activitynet",
+   "metric": "R@1",
+   "direction": "text-to-video"
+  },
+  "judged": false
+ },
+ {
+  "id": "z21",
+  "question": "Cap4Video의 VATEX R@1은 몇이야?",
+  "intent": "comparison",
+  "kind": "control",
+  "gold_kind": "set",
+  "gold_plan": {
+   "tool": "results",
+   "method": "Cap4Video",
+   "other_method": null,
+   "dataset": "vatex",
+   "metric": "R@1",
+   "direction": "text-to-video"
+  },
+  "judged": false
+ },
+ {
+  "id": "z22",
+  "question": "VLAB의 MSVD 텍스트-비디오 R@5는 얼마야?",
+  "intent": "comparison",
+  "kind": "control",
+  "gold_kind": "set",
+  "gold_plan": {
+   "tool": "results",
+   "method": "VLAB",
+   "other_method": null,
+   "dataset": "msvd",
+   "metric": "R@5",
+   "direction": "text-to-video"
+  },
+  "judged": false
+ },
+ {
+  "id": "z23",
+  "question": "X-CLIP의 LSMDC 텍스트-비디오 R@1을 알려줘.",
+  "intent": "comparison",
+  "kind": "control",
+  "gold_kind": "set",
+  "gold_plan": {
+   "tool": "results",
+   "method": "X-CLIP",
+   "other_method": null,
+   "dataset": "lsmdc",
+   "metric": "R@1",
+   "direction": "text-to-video"
+  },
+  "judged": false
+ },
+ {
+  "id": "z24",
+  "question": "S3MA의 MSRVTT 텍스트-비디오 R@1은 얼마야?",
+  "intent": "comparison",
+  "kind": "control",
+  "gold_kind": "set",
+  "gold_plan": {
+   "tool": "results",
+   "method": "S3MA",
+   "other_method": null,
+   "dataset": "msrvtt",
+   "metric": "R@1",
+   "direction": "text-to-video"
+  },
+  "judged": false
+ },
+ {
+  "id": "z25",
+  "question": "MSVD 텍스트-비디오 R@5가 가장 높은 방법은?",
+  "intent": "comparison",
+  "kind": "control",
+  "gold_kind": "top",
+  "gold_plan": {
+   "tool": "best",
+   "method": null,
+   "other_method": null,
+   "dataset": "msvd",
+   "metric": "R@5",
+   "direction": "text-to-video"
+  },
+  "judged": false
+ },
+ {
+  "id": "z26",
+  "question": "DiDeMo에서 R@1 최고 성능을 낸 방법을 알려줘.",
+  "intent": "comparison",
+  "kind": "control",
+  "gold_kind": "top",
+  "gold_plan": {
+   "tool": "best",
+   "method": null,
+   "other_method": null,
+   "dataset": "didemo",
+   "metric": "R@1",
+   "direction": "text-to-video"
+  },
+  "judged": false
+ },
+ {
+  "id": "z27",
+  "question": "VATEX 텍스트-비디오 R@1이 제일 높은 방법은 뭐야?",
+  "intent": "comparison",
+  "kind": "control",
+  "gold_kind": "top",
+  "gold_plan": {
+   "tool": "best",
+   "method": null,
+   "other_method": null,
+   "dataset": "vatex",
+   "metric": "R@1",
+   "direction": "text-to-video"
+  },
+  "judged": false
+ },
+ {
+  "id": "z28",
+  "question": "MSRVTT 텍스트-비디오 R@5 1위 방법은?",
+  "intent": "comparison",
+  "kind": "control",
+  "gold_kind": "top",
+  "gold_plan": {
+   "tool": "best",
+   "method": null,
+   "other_method": null,
+   "dataset": "msrvtt",
+   "metric": "R@5",
+   "direction": "text-to-video"
+  },
+  "judged": false
+ },
+ {
+  "id": "z29",
+  "question": "DiDeMo에서 CLIP-ViP보다 텍스트-비디오 R@1이 높은 방법은?",
+  "intent": "comparison",
+  "kind": "control",
+  "gold_kind": "set",
+  "gold_plan": {
+   "tool": "higher_than",
+   "method": "CLIP-ViP",
+   "other_method": null,
+   "dataset": "didemo",
+   "metric": "R@1",
+   "direction": "text-to-video"
+  },
+  "judged": false
+ },
+ {
+  "id": "z30",
+  "question": "ActivityNet에서 X-CLIP보다 R@1이 높은 방법을 알려줘.",
+  "intent": "comparison",
+  "kind": "control",
+  "gold_kind": "set",
+  "gold_plan": {
+   "tool": "higher_than",
+   "method": "X-CLIP",
+   "other_method": null,
+   "dataset": "activitynet",
+   "metric": "R@1",
+   "direction": "text-to-video"
+  },
+  "judged": false
+ },
+ {
+  "id": "z31",
+  "question": "VATEX에서 UCoFiA보다 텍스트-비디오 R@1이 높은 방법은?",
+  "intent": "comparison",
+  "kind": "control",
+  "gold_kind": "set",
+  "gold_plan": {
+   "tool": "higher_than",
+   "method": "UCoFiA",
+   "other_method": null,
+   "dataset": "vatex",
+   "metric": "R@1",
+   "direction": "text-to-video"
+  },
+  "judged": false
+ },
+ {
+  "id": "z32",
+  "question": "MSRVTT에서 CLIP2TV보다 R@1이 높은 방법은 뭐야?",
+  "intent": "comparison",
+  "kind": "control",
+  "gold_kind": "set",
+  "gold_plan": {
+   "tool": "higher_than",
+   "method": "CLIP2TV",
+   "other_method": null,
+   "dataset": "msrvtt",
+   "metric": "R@1",
+   "direction": "text-to-video"
+  },
+  "judged": false
+ },
+ {
+  "id": "z33",
+  "question": "UCoFiA는 무엇을 기반으로 했어?",
+  "intent": "relation",
+  "kind": "control",
+  "gold_kind": "set",
+  "gold_plan": {
+   "tool": "bases_of_method",
+   "method": "UCoFiA",
+   "other_method": null,
+   "dataset": null,
+   "metric": "R@1",
+   "direction": "text-to-video"
+  },
+  "judged": false
+ },
+ {
+  "id": "z34",
+  "question": "X-Pool은 어떤 방법을 바탕으로 만들어졌어?",
+  "intent": "relation",
+  "kind": "control",
+  "gold_kind": "set",
+  "gold_plan": {
+   "tool": "bases_of_method",
+   "method": "X-Pool",
+   "other_method": null,
+   "dataset": null,
+   "metric": "R@1",
+   "direction": "text-to-video"
+  },
+  "judged": false
+ },
+ {
+  "id": "z35",
+  "question": "Frozen in Time은 무엇을 기반으로 했는지 알려줘.",
+  "intent": "relation",
+  "kind": "control",
+  "gold_kind": "set",
+  "gold_plan": {
+   "tool": "bases_of_method",
+   "method": "Frozen in Time",
+   "other_method": null,
+   "dataset": null,
+   "metric": "R@1",
+   "direction": "text-to-video"
+  },
+  "judged": false
+ },
+ {
+  "id": "z36",
+  "question": "VindLU가 비교한 방법을 알려줘.",
+  "intent": "relation",
+  "kind": "control",
+  "gold_kind": "set",
+  "gold_plan": {
+   "tool": "baselines_of_method",
+   "method": "VindLU",
+   "other_method": null,
+   "dataset": null,
+   "metric": "R@1",
+   "direction": "text-to-video"
+  },
+  "judged": false
+ },
+ {
+  "id": "z37",
+  "question": "CLIP-ViP는 어떤 방법들과 비교했어?",
+  "intent": "relation",
+  "kind": "control",
+  "gold_kind": "set",
+  "gold_plan": {
+   "tool": "baselines_of_method",
+   "method": "CLIP-ViP",
+   "other_method": null,
+   "dataset": null,
+   "metric": "R@1",
+   "direction": "text-to-video"
+  },
+  "judged": false
+ },
+ {
+  "id": "z38",
+  "question": "X-CLIP과 비교한 논문은 어떤 게 있어?",
+  "intent": "relation",
+  "kind": "control",
+  "gold_kind": "set",
+  "gold_plan": {
+   "tool": "papers_using_method_as_baseline",
+   "method": "X-CLIP",
+   "other_method": null,
+   "dataset": null,
+   "metric": "R@1",
+   "direction": "text-to-video"
+  },
+  "judged": false
+ }
+]
