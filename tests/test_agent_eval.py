@@ -400,7 +400,9 @@ def test_4_sealed_questions_are_new_and_include_video_to_text():
     assert len(qs) == 71 and len({q["id"] for q in qs}) == 71
     assert sum(cfg["groups"]["video_to_text"](q) for q in qs) == 16
     assert len({_norm_signature(q) for q in qs}) == 71 and len({q["question"] for q in qs}) == 71
-    others = [q for f in ev.ROOT.glob("data/agent/questions*.json") if f != Q4 for q in ev.load_questions(f)]
+    # 4단계 뒤에 만든 질문(5단계)은 비교하지 않습니다. 겹치면 안 되는 것은 4단계 당시에 본 질문입니다.
+    others = [q for f in ev.ROOT.glob("data/agent/questions*.json") if f != Q4 and not f.name.startswith("questions_5")
+              for q in ev.load_questions(f)]
     assert not {q["question"] for q in others} & {q["question"] for q in qs}
     assert not {_norm_signature(q) for q in others} & {_norm_signature(q) for q in qs}
 

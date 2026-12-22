@@ -1,0 +1,276 @@
+"""질문에서 코드가 읽는 것: 지표, 검색 방향, 방법과 데이터셋 이름(한글 표기 포함).
+
+코드 보정(correct)과 Verifier의 질의 검사가 같은 판독을 씁니다. 규칙은 5단계의 dev 질문에서 왔습니다(README 5단계).
+이름 잇기에 필요한 것은 지식 베이스의 이름 표뿐이라, 에이전트는 MCP 리소스(kb://methods, kb://datasets)로 받아 만듭니다.
+"""
+import difflib
+import json
+import re
+import unicodedata
+
+from . import names
+from .kbdefs import ROOT
+
+ALIASES = ROOT / "data" / "aliases_ko.json"
+HANGUL = re.compile("[가-힣]")
+METRIC_LIKE = re.compile(r"(?:top|recall|r)\s*[-@]?\s*\d+", re.I)
+FUZZY_MIN_SYLLABLES = 3   # 짧은 이름(클립)은 비슷한 낱말이 많아 글자 그대로만 찾습니다.
+FUZZY_RATIO = 0.82        # 자모로 풀어 견준 비율. 엑스풀/액스풀 0.875, 디디모/디데모 0.83, 베이텍스/베이스 0.80
+
+
+def ko_key(text: str) -> str:
+    return re.sub(r"[\s\-_]", "", (text or "").lower())
+
+
+def jamo(text: str) -> str:
+    return unicodedata.normalize("NFD", text)
+
+
+# ---------- 지표와 방향 ----------
+
+NUMBER = {"1": 1, "5": 5, "10": 10, "한": 1, "하나": 1, "다섯": 5, "열": 10}
+N = r"(10|5|1|다섯|열|한|하나)(?!\d)"
+# 지표나 순위를 말했을 수 있는 낱말. 하나도 없으면 질문은 지표를 말하지 않은 것입니다(R@1).
+RANK_WORDS = r"R\s*@|recall|top|톱|상위|개|위|순위|등|번|첫|맨|다섯|열|하나|한\s*방|손가락"
+
+
+def stated_metric(question: str):
+    """질문이 말한 지표. 읽지 못하면 None."""
+    explicit = {x for x in re.findall(r"(?:R|recall)\s*(?:@|at)?\s*(10|5|1)(?!\d)", question, re.I)}
+    if explicit:
+        return f"R@{explicit.pop()}" if len(explicit) == 1 else None
+    for rx in (rf"(?:상위|top|톱)\s*-?\s*{N}",
+               rf"{N}\s*(?:번째)?\s*(?:개|건|위|순위|등|손가락)\s*(?:순위)?\s*(?:를|을)?\s*(?:안|까지|이내|권|내놓|뽑)"):
+        found = {NUMBER[x] for x in re.findall(rx, question, re.I)}
+        if len(found) == 1:
+            return f"R@{found.pop()}"
+    if re.search(r"단번에|한\s*번에|첫\s*(?:번째|줄|순위)|1\s*순위|최상위", question):
+        return "R@1"
+    return None
+
+
+def expected_metric(question: str):
+    """질의가 써야 하는 지표. 말했으면 그것, 지표를 말하는 낱말이 없으면 R@1, 알 수 없으면 None(검사하지 않음)."""
+    return stated_metric(question) or (None if re.search(RANK_WORDS, question, re.I) else "R@1")
+
+
+V = r"(?:영상|비디오|동영상|화면|장면)"
+T = r"(?:문장|캡션|글|자막|설명|텍스트|말)"
+VIDEO_QUERY = (rf"{V}[^,.?]{{0,10}}(?:질의|쿼리|입력)", rf"(?:질의|쿼리|입력)(?:가|는)\s*{V}",
+               rf"{V}(?:만)?\s*(?:을|를)?\s*(?:보고|보여|주고|넣)",
+               rf"{V}(?:에서|으로|로)?\s*(?:→|->)?\s*{T}", rf"{V}(?:에서|으로|로)[^,.?]{{0,12}}{T}")
+TEXT_QUERY = (rf"{T}[^,.?]{{0,6}}(?:질의|쿼리|입력)", rf"{T}(?:만)?\s*(?:한 줄)?\s*(?:을|를)?\s*(?:보고|주고|넣|치)",
+              rf"{T}(?:문)?(?:에서|으로|로)[^.?]{{0,16}}{V}", rf"{T}[^,.?]{{0,10}}맞는\s*{V}")
+V2T_EXPLICIT = r"video[\s-]*to[\s-]*text|v2t|비디오\s*[-→]?\s*(?:to\s*)?텍스트|비디오에서\s*텍스트"
+T2V_EXPLICIT = r"text[\s-]*to[\s-]*video|t2v|텍스트\s*[-→]?\s*(?:to\s*)?비디오|텍스트에서\s*비디오"
+
+
+def stated_direction(question: str):
+    """질문이 말한 검색 방향. 말하지 않았거나 두 방향이 함께 잡히면 None."""
+    v2t, t2v = (bool(re.search(rx, question, re.I)) for rx in (V2T_EXPLICIT, T2V_EXPLICIT))
+    if not (v2t or t2v):
+        v2t = any(re.search(rx, question) for rx in VIDEO_QUERY)
+        t2v = any(re.search(rx, question) for rx in TEXT_QUERY)
+    if v2t == t2v:
+        return None
+    return "video-to-text" if v2t else "text-to-video"
+
+
+def expected_direction(question: str):
+    """질의가 써야 하는 방향. 말했으면 그것, 영상이나 글을 말하는 낱말이 없으면 text-to-video, 알 수 없으면 None."""
+    stated = stated_direction(question)
+    mentions = re.search(rf"{V}|{T}|질의|쿼리|입력|v2t|t2v|video|text", question, re.I)
+    return stated or (None if mentions else "text-to-video")
+
+
+# ---------- 이름 ----------
+
+def pattern(surface: str) -> re.Pattern:
+    """질문에서 이름을 찾는 정규식. 띄어쓰기와 -는 무시합니다. 짧은 영어 이름(CE, PO 등)은 대소문자를 가립니다.
+    한글 이름은 낱말 첫머리에서만 찾습니다. 그렇지 않으면 '액스클립' 안의 '클립'이 CLIP으로 잡혔습니다."""
+    if HANGUL.search(surface):
+        return re.compile(r"(?<![가-힣])" + r"[\s\-]*".join(map(re.escape, ko_key(surface))), re.I)
+    parts = re.findall(r"[A-Za-z]+|\d+|\+", surface)
+    body = r"[\s\-]*".join(map(re.escape, parts))
+    return re.compile(rf"(?<![A-Za-z0-9]){body}(?![A-Za-z0-9+])", re.I if len(surface) > 4 else 0)
+
+
+def method_table(kb) -> dict:
+    """지식 베이스의 방법 이름 표(MCP kb://methods가 주는 것). alias는 KnowledgeBase.method와 같은 잇기입니다."""
+    surfaces = {n: kb.method(n) for m in kb.kb["methods"].values() for n in [m["label"]] + m["aliases"] if len(n) > 1}
+    return {"alias": kb.alias, "surfaces": surfaces,
+            "labels": {mid: m["label"] for mid, m in kb.kb["methods"].items()},
+            "reported": sorted({kb.kb["methods"][r["method"]]["label"] for r in kb.kb["results"]})}
+
+
+class Catalog:
+    """이름 잇기와 질문 속 이름 찾기. korean=False면 한글 별칭표를 쓰지 않고, fuzzy=False면 표의 표기만 찾습니다."""
+
+    def __init__(self, table: dict, datasets: dict, korean: bool = True, fuzzy: bool = True):
+        self.alias, self.labels, self.reported = table["alias"], table["labels"], table["reported"]
+        self.datasets, self.korean, self.fuzzy = datasets, korean, fuzzy and korean
+        self.dataset_alias = {names.key(label): k for k, labels in datasets.items() for label in labels}
+        self.dataset_alias.update({k: k for k in datasets})
+        ko = json.loads(ALIASES.read_text(encoding="utf-8")) if korean else {"methods": {}, "datasets": {}}
+        self.ko_method = {ko_key(a): self._method_id(n) for n, more in ko["methods"].items() if self._method_id(n) for a in more}
+        self.ko_dataset = {ko_key(a): self._dataset_id(n) for n, more in ko["datasets"].items() if self._dataset_id(n)
+                           for a in more}
+        # 추출 때 'Top-5' 같은 지표 표현이 방법 별칭으로 들어갔습니다. 질문에서는 이름으로 찾지 않습니다.
+        surfaces = {s: i for s, i in table["surfaces"].items() if not METRIC_LIKE.fullmatch(s.strip())}
+        self.method_surfaces = self._surfaces({**surfaces, **self.ko_method})
+        self.dataset_surfaces = self._surfaces({**{label: k for k, labels in datasets.items() for label in labels},
+                                                **self.ko_dataset})
+
+    @staticmethod
+    def _surfaces(table: dict) -> list:
+        """긴 이름부터 찾아, CLIP4Clip 안의 CLIP이 따로 잡히지 않게 합니다."""
+        return [(pattern(s), i) for s, i in sorted(table.items(), key=lambda kv: -len(kv[0])) if i]
+
+    def _method_id(self, name):
+        if not name or not names.key(name):
+            return None
+        k = names.key(name)
+        if k in self.alias:
+            return self.alias[k]
+        close = difflib.get_close_matches(k, self.alias, n=1, cutoff=0.85)
+        return self.alias[close[0]] if close else None
+
+    def _dataset_id(self, name):
+        if not name or not names.key(name):
+            return None
+        k = names.key(name)
+        if k in self.dataset_alias:
+            return self.dataset_alias[k]
+        prefix = [d for d in self.datasets if k.startswith(d) or d.startswith(k)]
+        return min(prefix, key=len) if prefix else None
+
+    def _korean(self, name: str, table: dict):
+        key = ko_key(name)
+        if key in table or not self.fuzzy:
+            return table.get(key)
+        best = max(((self._similar(a, key), i) for a, i in table.items() if len(a) >= FUZZY_MIN_SYLLABLES),
+                   key=lambda x: x[0], default=(0, None))
+        return best[1] if best[0] >= FUZZY_RATIO else None
+
+    @staticmethod
+    def _similar(a: str, b: str) -> float:
+        return difflib.SequenceMatcher(None, jamo(a), jamo(b), autojunk=False).ratio()
+
+    def method(self, name):
+        if name and self.korean and HANGUL.search(name):
+            return self._korean(name, self.ko_method)
+        return self._method_id(name)
+
+    def dataset(self, name):
+        if name and self.korean and HANGUL.search(name):
+            return self._korean(name, self.ko_dataset)
+        return self._dataset_id(name)
+
+    def method_label(self, mid: str) -> str:
+        return self.labels[mid]
+
+    def dataset_label(self, key: str) -> str:
+        return self.datasets[key][0]
+
+    def _mentions(self, question: str, surfaces: list, table: dict) -> list:
+        """질문에 이름이 나온 곳 (시작, 끝, id)를 나온 순서로."""
+        hits, masked = [], question
+        for rx, ident in surfaces:
+            for m in rx.finditer(masked):
+                hits.append((m.start(), m.end(), ident))
+                masked = masked[:m.start()] + "\0" * (m.end() - m.start()) + masked[m.end():]
+        if self.fuzzy:
+            hits += self._fuzzy_find(masked, table)
+        return sorted(hits)
+
+    def _fuzzy_find(self, masked: str, table: dict) -> list:
+        """표의 표기와 자모가 조금 다른 한글 표기(액스풀, 디데모). 이미 찾은 곳은 보지 않습니다.
+        낱말 첫머리에서 시작하고 첫 자음이 같아야 합니다. 조건이 없으면 '비디오-텍스트'가 베이텍스로 잡혔습니다."""
+        chars = [(i, c.lower()) for i, c in enumerate(masked) if not re.match(r"[\s\-_]", c)]
+        text = "".join(c for _, c in chars)
+        starts = [n for n, (i, _) in enumerate(chars) if i == 0 or not masked[i - 1].isalnum()]
+        aliases = [(a, i) for a, i in table.items() if len(a) >= FUZZY_MIN_SYLLABLES]
+        found = []
+        for alias, ident in aliases:
+            for size in (len(alias) - 1, len(alias), len(alias) + 1):
+                for start in starts:
+                    window = text[start:start + size]
+                    if not (len(window) == size and HANGUL.match(window[0]) and "\0" not in window
+                            and jamo(window[0])[0] == jamo(alias[0])[0]):
+                        continue
+                    ratio = self._similar(alias, window)
+                    if ratio >= FUZZY_RATIO:
+                        found.append((ratio, start, start + size, ident))
+        out, taken = [], set()
+        for ratio, start, end, ident in sorted(found, key=lambda x: -x[0]):  # 겹치는 곳은 가장 비슷한 이름만
+            if not taken & set(range(start, end)):
+                taken |= set(range(start, end))
+                out.append((chars[start][0], chars[end - 1][0] + 1, ident))
+        return out
+
+    def method_mentions(self, question: str) -> list:
+        return self._mentions(question, self.method_surfaces, self.ko_method)
+
+    def methods_in(self, question: str) -> list:
+        return list(dict.fromkeys(i for _, _, i in self.method_mentions(question)))
+
+    def datasets_in(self, question: str) -> list:
+        return list(dict.fromkeys(i for _, _, i in self._mentions(question, self.dataset_surfaces, self.ko_dataset)))
+
+
+# ---------- 코드 보정 ----------
+
+# 이름 바로 뒤의 비교 표현: 'X보다', 'X를 ... 넘는/앞선/이기는', 'X 이상'. "그 이름을 넘는 방법"을 묻는 꼴입니다.
+EXCEEDS = (r"\s*보다", r"\s*(?:을|를|의)[^?.,]{0,25}?(?:넘|웃도|앞서|앞선|앞지|이기|이겨|상회)", r"\s*이상")
+ASKS_METHODS = r"방법|모델|누가|누구|어느|뭐|있[어나지]"
+ANY_COMPARISON = r"보다|넘|웃도|앞서|앞선|앞지|이기|이겨|이상|상회"
+NOT_ABOVE = r"낮|못|뒤지|뒤처|뒤진|떨어지|작은|밑도|지\s*않"  # '보다 낮은', '넘지 못한': 도구를 바꾸지 않음
+THAN_THAT = r"그\s*보다"  # 앞에서 말한 방법을 가리킴: 'X와 비교한 논문 중 그보다 높은 방법'
+
+
+def exceeded(catalog: Catalog, question: str) -> list:
+    """질문이 '이 방법보다 높은 것'을 묻는 방법 id."""
+    if not re.search(ASKS_METHODS, question) or re.search(NOT_ABOVE, question):
+        return []
+    return list(dict.fromkeys(i for _, end, i in catalog.method_mentions(question)
+                              if any(re.match(rx, question[end:]) for rx in EXCEEDS)))
+
+
+def correct(catalog: Catalog, intent: str, question: str, plan: dict, compare: bool = True,
+            narrowed: bool = False) -> dict:
+    """모델의 질의에서 코드가 더 확실히 아는 칸을 덮어씁니다. 이름은 질문에서 찾은 것으로, 지표와 방향은 질문이 말한 것만.
+    compare=False(섞인 질문의 한 단계)면 두 이름이 있어도 비교 질의로 바꾸지 않습니다.
+    narrowed(후보를 좁힌 질의라 best와 higher_than만 있음)면 비교 표현이 있는지로 둘 중 하나를 정합니다."""
+    p = dict(plan)
+    found = catalog.methods_in(question)
+    if found:
+        if catalog.method(p.get("method")) not in found and p["tool"] != "best":  # best는 method를 쓰지 않습니다.
+            p["method"] = catalog.method_label(found[0])
+        other = catalog.method(p.get("other_method"))
+        if other and (other not in found or other == catalog.method(p.get("method"))):
+            p["other_method"] = None
+    if intent == "comparison":
+        if compare and len(found) == 2 and re.search(r"(?:랑|과|와)\s|중|비교|견", question):
+            p.update(tool="results", method=catalog.method_label(found[0]), other_method=catalog.method_label(found[1]))
+        datasets = catalog.datasets_in(question)
+        if len(datasets) == 1:
+            p["dataset"] = catalog.dataset_label(datasets[0])
+        p["metric"] = stated_metric(question) or p.get("metric")
+        p["direction"] = stated_direction(question) or p.get("direction")
+        # 새 프롬프트가 'X보다 좋은 방법'에 results를, 둘째 질의의 목록 질문에 higher_than을 고르던 것을 막습니다.
+        target = exceeded(catalog, question)
+        if (narrowed and not target and len(found) == 1 and re.search(THAN_THAT, question)
+                and not re.search(NOT_ABOVE, question)):
+            target = found
+        if len(target) == 1 and (narrowed or len(found) == 1):
+            p.update(tool="higher_than", method=catalog.method_label(target[0]), other_method=None)
+        elif narrowed and p["tool"] == "higher_than" and not re.search(ANY_COMPARISON, question):
+            p.update(tool="best", method=None)
+    # 지식 베이스는 한글 이름을 모릅니다. 표로 이은 한글 이름은 KB의 이름으로 바꿉니다.
+    for field, resolve, label in (("method", catalog.method, catalog.method_label),
+                                  ("other_method", catalog.method, catalog.method_label),
+                                  ("dataset", catalog.dataset, catalog.dataset_label)):
+        name = p.get(field)
+        if name and HANGUL.search(name) and resolve(name):
+            p[field] = label(resolve(name))
+    return p

@@ -24,7 +24,7 @@ from typing import Annotated, Optional, TypedDict
 
 from langgraph.graph import END, START, StateGraph
 
-from . import judge as judge_mod, kb_ask, llm, memory as memory_mod, names, router as router_mod, verifier
+from . import judge as judge_mod, kb_ask, llm, memory as memory_mod, names, reading, router as router_mod, verifier
 from .kbdefs import RUNS
 from .mcp_client import KBClient
 
@@ -218,11 +218,18 @@ async def run_lookup(client: KBClient, p: dict, entities: Optional[list], chain:
     return await client.run_plan(p)
 
 
-def build_agent(intent: str, client: KBClient, datasets: dict, hints: bool = True, chain: bool = False, lessons=None):
+def plan_extra(catalog) -> dict:
+    """catalog가 있으면 질의 고르기에 읽는 법과 방법 이름 목록을 덧붙입니다(5단계). 없으면 프롬프트가 예전과 같습니다."""
+    return {"guide": kb_ask.reading_guide(catalog.reported)} if catalog else {}
+
+
+def build_agent(intent: str, client: KBClient, datasets: dict, hints: bool = True, chain: bool = False, lessons=None,
+                catalog=None):
     """의도 하나의 하위 그래프: plan -> query -> write. 다시 불렸을 때 plan_feedback이 있으면 plan부터, 없으면 write부터.
     hints가 False면 3-3b까지의 질의 선택(설명과 규칙 없음)입니다. chain이 True면 3-4의 섞인 질문 처리(후보 좁히기,
     관계 대상 넘기기, 두 방법의 관계 교집합)를 씁니다. lessons가 있으면(4단계 피드백 메모리) 질의 선택과 답 쓰기
-    프롬프트에 교훈을 덧붙이고, 없으면 프롬프트가 예전과 같습니다."""
+    프롬프트에 교훈을 덧붙이고, 없으면 프롬프트가 예전과 같습니다. catalog(reading.Catalog)가 있으면 5단계의 질의 고르기
+    (읽는 법을 덧붙인 프롬프트와 코드 보정)를 씁니다."""
     holder = SimpleNamespace(kb={"datasets": datasets})
     tools = tool_set(intent, hints, chain)
     narrowed_tools = tool_set(intent, hints, chain, narrowed=True) if chain else tools
@@ -234,14 +241,22 @@ def build_agent(intent: str, client: KBClient, datasets: dict, hints: bool = Tru
         asked = s["question"] + (f"\n{note}" if note else "")
         chosen = narrowed_tools if narrowed else tools
         lesson, used = lessons.for_plan(s["question"], list(chosen), datasets) if lessons else ("", [])
-        p = kb_ask.plan(holder, asked, tools=chosen, feedback=s.get("plan_feedback", ""), memory=lesson)
-        changed = False
+        p = kb_ask.plan(holder, asked, tools=chosen, feedback=s.get("plan_feedback", ""), memory=lesson, **plan_extra(catalog))
+        changed, corrected, model_tool = False, [], None
         if hints and not narrowed:
             p, changed = normalize_plan(intent, s["question"], p)
+        if catalog:  # 섞인 질문의 둘째 질의에서는 도구를 바꾸지 않습니다.
+            before = p
+            p = reading.correct(catalog, intent, s["question"], p, compare=not (narrowed or s.get("entities")),
+                                narrowed=narrowed)
+            corrected = sorted(k for k in p if p[k] != before.get(k))
+            model_tool = before["tool"] if before["tool"] != p["tool"] else None
         if narrowed:  # 후보는 앞 조회가 찾은 것입니다(모델이 정하지 않음). 질문의 다른 방법 이름은 후보와 상관없음
             p = {**p, "among": s["among"], "other_method": None, **({"method": None} if p["tool"] == "best" else {})}
         return {"plan": p, "plan_feedback": "",
                 "trace": s.get("trace", []) + [span("plan", t0, u0, tool=p["tool"], normalized=changed,
+                                                    **({"corrected": corrected} if catalog else {}),
+                                                    **({"model_tool": model_tool} if model_tool else {}),
                                                     **({"memory": used} if lessons else {}))]}
 
     async def query(s: AgentState) -> dict:
@@ -301,13 +316,14 @@ class Agent:
 
     def __init__(self, client: KBClient, datasets: dict, router: Optional[router_mod.Router], mode: str = "hybrid",
                  verify: bool = True, max_retries: int = MAX_RETRIES, judge: bool = False, judge_chat=None,
-                 hints: bool = True, chain: bool = False, lessons=None):
+                 hints: bool = True, chain: bool = False, lessons=None, catalog=None):
+        self.catalog = catalog
         self.client, self.datasets, self.router, self.mode = client, datasets, router, mode
         self.lessons = lessons
         self.verify, self.max_retries = verify, max_retries
         self.use_judge, self.judge_chat = judge, judge_chat or llm.chat
         self.hints, self.chain = hints, chain
-        self.agents = {i: build_agent(i, client, datasets, hints, chain, lessons) for i in INTENT_TOOLS}
+        self.agents = {i: build_agent(i, client, datasets, hints, chain, lessons, catalog) for i in INTENT_TOOLS}
         self.graph = self._build()
 
     # ---------- 노드 ----------
@@ -324,7 +340,10 @@ class Agent:
         holder = SimpleNamespace(kb={"datasets": self.datasets})
         tools = tool_set(first, self.hints, True, narrowed=True)  # 비교가 첫 조회면 1위를 가리는 질의(best, higher_than)만
         lesson, used = self.lessons.for_plan(s["question"], list(tools), self.datasets) if self.lessons else ("", [])
-        p = kb_ask.plan(holder, f"{s['question']}\n{STEP_NOTES[('first', first)]}", tools=tools, memory=lesson)
+        p = kb_ask.plan(holder, f"{s['question']}\n{STEP_NOTES[('first', first)]}", tools=tools, memory=lesson,
+                        **plan_extra(self.catalog))
+        if self.catalog:
+            p = reading.correct(self.catalog, first, s["question"], p, compare=False, narrowed=first == "comparison")
         p, repaired = repair_relation_plan(p, self.datasets) if first == "relation" else (p, False)
         rows, papers, notes = await self.client.run_plan(p)
         if first == "relation":
@@ -363,7 +382,8 @@ class Agent:
                                        if self.verify else [])
         else:
             verdict = (verifier.check(s["intent"], s["question"], s["plan"], s["given"], s["notes"], s["answer"],
-                                      s["citations"], s["material"], self.datasets) if self.verify else verifier.Verdict())
+                                      s["citations"], s["material"], self.datasets, self.catalog)
+                       if self.verify else verifier.Verdict())
         if self.verify and self.use_judge and verdict.passed and not s.get("error"):
             # 코드 검사를 통과한 답에만 판단 모델을 부릅니다. 판단 호출이 실패하면 코드 검사 결과를 따릅니다.
             try:
@@ -467,9 +487,12 @@ def load_router(mode: str = "hybrid", path: Path = RUNS / "router_dev.json", pro
 
 
 async def open_agent(client: KBClient, mode: str = "hybrid", verify: bool = True, router: Optional[router_mod.Router] = None,
-                     max_retries: int = MAX_RETRIES, chain: bool = False, lessons=None) -> Agent:
-    return Agent(client, await client.datasets(), router or load_router(mode), mode, verify, max_retries, chain=chain,
-                 lessons=lessons)
+                     max_retries: int = MAX_RETRIES, chain: bool = False, lessons=None, read: bool = True) -> Agent:
+    """read=False면 4단계까지의 질의 고르기와 검사를 씁니다(비교 조건)."""
+    datasets = await client.datasets()
+    catalog = reading.Catalog(await client.methods(), datasets) if read else None
+    return Agent(client, datasets, router or load_router(mode), mode, verify, max_retries, chain=chain,
+                 lessons=lessons, catalog=catalog)
 
 
 def main() -> None:
@@ -485,12 +508,14 @@ def main() -> None:
     parser.add_argument("--no-verify", action="store_true")
     parser.add_argument("--chain", action="store_true", help="3-4: 섞인 질문을 두 번 조회로 처리")
     parser.add_argument("--memory", choices=["retrieve", "static"], help="4단계: 피드백 메모리의 교훈을 프롬프트에 넣음")
+    parser.add_argument("--old-reading", action="store_true", help="4단계까지의 질의 고르기와 검사(5단계 전 동작)")
     args = parser.parse_args()
 
     async def go():
         async with KBClient(mcp) as client:
             lessons = memory_mod.Lessons(memory_mod.Memory(), args.memory) if args.memory else None
-            agent = await open_agent(client, args.mode, verify=not args.no_verify, chain=args.chain, lessons=lessons)
+            agent = await open_agent(client, args.mode, verify=not args.no_verify, chain=args.chain, lessons=lessons,
+                                     read=not args.old_reading)
             out = await agent.ask(args.question)
         print(f'status {out["status"]}  intent {out["intent"]}  attempts {out.get("attempts", 0)}  '
               f'{out["seconds"]}s  llm {out["llm_calls"]}')

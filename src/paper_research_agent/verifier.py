@@ -13,7 +13,7 @@ import re
 from dataclasses import asdict, dataclass, field
 from typing import Optional
 
-from . import kb_ask, names
+from . import kb_ask, names, reading
 
 CJK = re.compile(r"[\u3400-\u4dbf\u4e00-\u9fff\uf900-\ufaff]")  # 한자
 # 같은 덩어리의 반복: 8자 이상은 4번, 3자 이상은 6번 이어짐. 단어 문자로 시작해야 해서 표 구분선(|---|)은 걸리지 않음
@@ -120,27 +120,53 @@ def asked_direction(question: str) -> str:
     return "video-to-text" if v2t else "text-to-video"
 
 
-def plan_failures(intent: str, question: str, plan: dict, datasets: dict) -> list:
-    """질의(plan)가 질문과 어긋난 곳. 모두 질의부터 다시 고르면 고쳐질 수 있는 것입니다."""
+def name_in_question(catalog, question: str, name: str) -> bool:
+    """영어로 옮긴 이름도 질문이 부른 방법이면 통과. 질문에서 아는 이름을 하나도 찾지 못했고 지식 베이스에 있는 이름이면
+    (표에 없는 한글 표기) 모델을 믿습니다. 단, 질문에 코드가 모르는 영어 방법 이름이 있으면 믿지 않습니다."""
+    if reading.HANGUL.search(name) and reading.ko_key(name) in reading.ko_key(question):
+        return True
+    ident = catalog.method(name)
+    if ident is None:
+        return False
+    found = catalog.methods_in(question)
+    if found:
+        return ident in found
+    return all(catalog.dataset(token) for token in NAME_TOKEN.findall(question))
+
+
+def plan_failures(intent: str, question: str, plan: dict, datasets: dict, catalog=None) -> list:
+    """질의(plan)가 질문과 어긋난 곳. 모두 질의부터 다시 고르면 고쳐질 수 있는 것입니다.
+    catalog(reading.Catalog)가 있으면 풀어 쓴 지표와 방향, 한글 이름을 읽습니다(5단계). 없으면 4단계까지의 검사입니다."""
     out, qk = [], names.key(question)
     needs_method = intent in ("relation", "explanation") or plan["tool"] == "higher_than"
     if needs_method and not plan.get("method"):
+        how = "as written in the question" if catalog is None else "the question names"
         out.append(Failure("method_missing", "The query has no method name, but this question is about a named method. "
-                           "Give the method name as written in the question.", "replan"))
+                           f"Give the method name {how}.", "replan"))
     for field_name in ("method", "other_method"):
         name = plan.get(field_name)
-        if name and names.key(name) and names.key(name) not in qk:
+        if not name or (names.key(name) and names.key(name) in qk):
+            continue
+        if catalog is None and names.key(name):
             out.append(Failure("method_not_in_question", f'The {field_name} "{name}" does not appear in the question. '
                                "Use a name as written in the question.", "replan"))
+        elif catalog is not None and not name_in_question(catalog, question, name):
+            out.append(Failure("method_not_in_question", f'The {field_name} "{name}" is not a method the question names. '
+                               "Give the method the question names.", "replan"))
     if intent == "comparison":
-        metric, direction = asked_metric(question), asked_direction(question)
+        if catalog is None:
+            metric, direction = asked_metric(question), asked_direction(question)
+        else:
+            metric, direction = reading.expected_metric(question), reading.expected_direction(question)
         if metric and plan["metric"] != metric:
             out.append(Failure("metric_mismatch", f'The question asks {metric} but the query uses {plan["metric"]}.', "replan"))
         if direction and plan["direction"] != direction:
             out.append(Failure("direction_mismatch", f'The question asks {direction} but the query uses {plan["direction"]}.',
                                "replan"))
-        asked = datasets_in(question, datasets)
-        chosen = dataset_resolver(datasets)(plan.get("dataset"))
+        if catalog is None:
+            asked, chosen = datasets_in(question, datasets), dataset_resolver(datasets)(plan.get("dataset"))
+        else:
+            asked, chosen = set(catalog.datasets_in(question)), catalog.dataset(plan.get("dataset"))
         if asked and chosen not in asked:
             out.append(Failure("dataset_mismatch", f'The question names {", ".join(sorted(asked))} but the query uses '
                                f'{plan.get("dataset") or "no dataset"}.', "replan"))
@@ -224,9 +250,9 @@ def answer_failures(intent: str, question: str, plan: dict, rows: list, notes: l
 
 
 def check(intent: str, question: str, plan: dict, rows: list, notes: list, answer: str, citations: dict,
-          material: dict, datasets: dict) -> Verdict:
+          material: dict, datasets: dict, catalog=None) -> Verdict:
     """질의와 답을 검사합니다. rows는 모델에게 준 행(MAX_ROWS 이내), material은 id -> 근거 글."""
-    failures = plan_failures(intent, question, plan, datasets)
+    failures = plan_failures(intent, question, plan, datasets, catalog)
     failures += answer_failures(intent, question, plan, rows, notes, answer, citations, material)
     return Verdict(failures)
 

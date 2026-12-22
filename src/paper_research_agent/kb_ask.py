@@ -193,10 +193,36 @@ class KnowledgeBase:
                 [row(method, b, self.label(b)) for b in outgoing])
 
 
-def plan_prompt(kb: KnowledgeBase, question: str, tools: dict = None, feedback: str = "", memory: str = "") -> tuple:
+# 질의 고르기에 덧붙이는 읽는 법(5단계의 프롬프트 기준선). dev 질문의 오류에서 왔습니다(README 5단계).
+READING_RULES = """- The search direction is decided by what the search starts from. text-to-video: a text (sentence, caption, description) \
+is the query and videos are retrieved. video-to-text: a video (clip, footage, scene, screen) is the query and texts are \
+retrieved. Find which side is given and which side is searched for. Use text-to-video only if the question says nothing about it.
+- R@K is how often the correct item is within the top K results. Correct at the very first result means R@1, within the \
+top five means R@5, within the top ten means R@10. Words such as "best" or "first place among methods" rank the methods \
+and do not set K.
+- results asks the value of a named method, even if the value is a first-rank accuracy. higher_than asks which methods \
+exceed one named method. best asks which method is highest when no method is named.
+- papers_using_method_as_baseline: other papers put X in their comparison tables. baselines_of_method: X's own paper is \
+the one comparing, and the question asks what it compared with."""
+NAMES_AS_WRITTEN = "- Copy method and dataset names exactly as written in the question, without Korean particles."
+NAMES_IN_ENGLISH = ("- A method or dataset name written in Korean letters is a transliteration of an English name (the spelling "
+                    "can vary). Give the original English name, for example 엑스클립 is X-CLIP.")
+AS_ASKED = "the method name and dataset as written in the question (null if none)"
+
+
+def reading_guide(method_names: list = None, english_names: bool = True) -> str:
+    """plan_prompt의 guide로 넘기는 글. method_names를 주면 방법 이름 목록을 함께 적습니다."""
+    text = f"# How to read the question\n{READING_RULES}\n{NAMES_IN_ENGLISH if english_names else NAMES_AS_WRITTEN}"
+    if method_names:
+        text += f"\n\n# Method names in the knowledge base\n{', '.join(method_names)}"
+    return text
+
+
+def plan_prompt(kb: KnowledgeBase, question: str, tools: dict = None, feedback: str = "", memory: str = "",
+                guide: str = "") -> tuple:
     """질의 고르기에 보내는 (system, user, 출력 schema). finetuning 데이터도 이 함수로 만들어 프롬프트가 같게 합니다.
     tools: 고를 수 있는 질의(기본은 TOOLS 전부). feedback: 앞선 질의에서 코드가 찾은 문제(다시 고르게 할 때만).
-    memory: 피드백 메모리가 꺼낸 교훈(4단계). 모두 기본값이면 프롬프트는 예전과 같습니다."""
+    memory: 피드백 메모리가 꺼낸 교훈(4단계). guide: reading_guide의 글(5단계). 모두 기본값이면 프롬프트는 예전과 같습니다."""
     tools = tools or TOOLS
     schema = {"type": "object", "properties": {
         "tool": {"type": "string", "enum": list(tools)},
@@ -212,6 +238,10 @@ def plan_prompt(kb: KnowledgeBase, question: str, tools: dict = None, feedback: 
             "Give the tool, the method name and dataset as written in the question (null if none), "
             "a second method name only if the question compares two named methods (other_method, otherwise null), "
             "the metric (R@1 if not stated) and the retrieval direction (text-to-video if not stated).")
+    if guide:
+        user = user.replace("# Question\n", f"{guide}\n\n# Question\n", 1)
+        if NAMES_IN_ENGLISH in guide:  # 영어 이름을 내라는 설명과 "적힌 그대로"가 어긋나지 않게
+            user = user.replace(AS_ASKED, "the method name and dataset (null if none)")
     if memory:
         user += f"\n\n# Lessons from earlier mistakes on similar questions\n{memory}\nApply a lesson only if it fits the question above."
     if feedback:
@@ -219,9 +249,10 @@ def plan_prompt(kb: KnowledgeBase, question: str, tools: dict = None, feedback: 
     return PLAN_SYSTEM, user, schema
 
 
-def plan(kb: KnowledgeBase, question: str, tools: dict = None, feedback: str = "", memory: str = "") -> dict:
+def plan(kb: KnowledgeBase, question: str, tools: dict = None, feedback: str = "", memory: str = "",
+         guide: str = "") -> dict:
     """질문에 맞는 질의를 모델이 고릅니다. 인자는 plan_prompt와 같습니다."""
-    system, user, schema = plan_prompt(kb, question, tools, feedback, memory)
+    system, user, schema = plan_prompt(kb, question, tools, feedback, memory, guide)
     return json.loads(llm.chat(system, user, schema=schema, num_predict=256)["text"])
 
 

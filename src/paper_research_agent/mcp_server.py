@@ -1,6 +1,6 @@
 """지식 베이스 MCP 도구 서버(stdio). 실행: uv run python -m paper_research_agent.mcp_server
 
-도구 5개와 리소스 하나(kb://datasets)를 노출합니다. 반환은 Pydantic 모델이라 스키마가 자동으로 만들어집니다.
+도구 5개와 리소스 둘(kb://datasets, kb://methods)을 노출합니다. 반환은 Pydantic 모델이라 스키마가 자동으로 만들어집니다.
 설명(docstring)은 모델이 도구를 고를 때 읽으므로 질문 예와 함께 영어로 적습니다(기존 kb_ask.TOOLS와 같은 방식).
 """
 import json
@@ -9,7 +9,7 @@ from typing import Literal, Optional
 
 from mcp.server.mcpserver import MCPServer
 
-from . import kb_ask, kbtools
+from . import kb_ask, kbtools, reading
 from .models import RelationSet, ResultSet, TableRowCheck, WikiPage
 
 mcp = MCPServer("paper-research-agent", instructions=(
@@ -26,6 +26,13 @@ def kb() -> kb_ask.KnowledgeBase:
 def datasets() -> str:
     """Datasets in the knowledge base: {key: [labels]} as JSON. The first label is the display name."""
     return json.dumps(kb().kb["datasets"], ensure_ascii=False)
+
+
+@mcp.resource("kb://methods")
+def methods() -> str:
+    """Method names in the knowledge base as JSON: alias {key: id}, surfaces {name: id}, labels {id: label}, and
+    reported (labels of methods with results). The agent uses them to read method names in questions."""
+    return json.dumps(reading.method_table(kb()), ensure_ascii=False)
 
 
 @mcp.tool()

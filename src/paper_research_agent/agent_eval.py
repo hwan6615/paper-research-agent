@@ -24,7 +24,7 @@ from collections import Counter
 from pathlib import Path
 from typing import Optional
 
-from . import agents, kb_ask, llm, memory as memory_mod, multistep, names, router as router_mod, verifier
+from . import agents, kb_ask, llm, memory as memory_mod, multistep, names, reading, router as router_mod, verifier
 from .kbdefs import ROOT, RUNS, WIKI, page_body
 
 QUESTIONS = ROOT / "data" / "agent" / "questions.json"
@@ -119,6 +119,29 @@ SUITES["4"] = {**_MEMORY_SUITE, "questions": ROOT / "data" / "agent" / "question
                "runs": {"base": "agent_eval4_base.jsonl", "memory": "agent_eval4_memory.jsonl",
                         "static": "agent_eval4_static.jsonl"},
                "report": "agent_eval4_report.json"}
+# 5단계: 질의 고르기를 고치기 전(4단계까지의 순차 에이전트 + 코드 Verifier)과 후(읽는 법을 덧붙인 프롬프트, 코드 보정,
+# 풀어 쓴 표현과 한글 이름을 읽는 Verifier). 5는 코드를 고정한 뒤 쓴 새 질문 96개, 5-reg는 4단계 질문 71개(전은 저장된 실행).
+_READING_SUITE = {
+    "first": {"before_first": "before", "after_first": "after"},
+    "conditions": ("before_first", "before", "after_first", "after"),
+    "pairs": (("before", "after"), ("before_first", "after_first"), ("before_first", "before"), ("after_first", "after")),
+    "effects": (("before_first", "before"), ("after_first", "after"))}
+SUITES["5"] = {**_READING_SUITE, "questions": ROOT / "data" / "agent" / "questions_5.json",
+               "runs": {"before": "agent_eval5_before.jsonl", "after": "agent_eval5_after.jsonl"},
+               "groups": {"paraphrase": lambda e: e["kind"] in ("dir", "met", "mix"),
+                          "korean": lambda e: e["kind"] == "ko", "control": lambda e: e["kind"] == "ctl"},
+               "report": "agent_eval5_report.json"}
+SUITES["5-reg"] = {**_READING_SUITE, "questions": ROOT / "data" / "agent" / "questions_4.json",
+                   "runs": {"before": "agent_eval4_base.jsonl", "after": "agent_eval5reg_after.jsonl"},
+                   "report": "agent_eval5reg_report.json"}
+# 5b: 고친 뒤 도구 선택이 나빠진 두 경우에 코드 규칙을 넣고 쓴 새 질문 66개. 5b-reg는 4단계 질문 71개를 다시 실행(전은 저장된 실행).
+SUITES["5b"] = {**_READING_SUITE, "questions": ROOT / "data" / "agent" / "questions_5b.json",
+                "runs": {"before": "agent_eval5b_before.jsonl", "after": "agent_eval5b_after.jsonl"},
+                "groups": {"higher": lambda e: e["kind"] == "higher", "control": lambda e: e["kind"] == "control",
+                           "chain": lambda e: e["kind"].startswith("chain")},
+                "report": "agent_eval5b_report.json"}
+SUITES["5b-reg"] = {**SUITES["5-reg"], "runs": {"before": "agent_eval4_base.jsonl", "after": "agent_eval5breg_after.jsonl"},
+                    "report": "agent_eval5breg_report.json"}
 CONDITIONS = SUITES["3-2"]["conditions"]
 RUN_FILES = SUITES["3-2"]["runs"]  # 3-2의 기본값(판단 모델 점검 등이 씀)
 
@@ -329,6 +352,7 @@ async def run_all(suite: str = "3-2", conditions=None, out_dir: Path = RUNS) -> 
                 print("kb_ask", e["id"], flush=True)
     async with KBClient(mcp) as client:
         datasets = await client.datasets()
+        catalog = reading.Catalog(await client.methods(), datasets)
         oracle = OracleRouter({e["question"]: e.get("intent") or e["intents"][0] for e in entries})
         built = {"agent_verify": lambda: agents.Agent(client, datasets, agents.load_router(), "hybrid", verify=True),
                  "agent_judge": lambda: agents.Agent(client, datasets, agents.load_router(), "hybrid", verify=True, judge=True),
@@ -341,7 +365,9 @@ async def run_all(suite: str = "3-2", conditions=None, out_dir: Path = RUNS) -> 
                                                       hints=True),
                  "agent_chain": lambda: agents.Agent(client, datasets, agents.load_router(prompt="v2"), "hybrid", verify=True,
                                                      hints=True, chain=True)}
-        built["chain_old"] = built["agent_chain"]
+        built["chain_old"] = built["before"] = built["agent_chain"]
+        built["after"] = lambda: agents.Agent(client, datasets, agents.load_router(prompt="v2"), "hybrid", verify=True,
+                                              hints=True, chain=True, catalog=catalog)
 
         def with_lessons(mode):
             if not memory_mod.DEFAULT_DB.exists():
@@ -623,7 +649,9 @@ NAMES_KO = {"kb_ask": "기존 단일 단계 kb_ask", "agent": "에이전트(Veri
             "chain_old": "순차 에이전트 고치기 전 + 코드 Verifier",
             "base_first": "교훈 없음(Verifier 없음)", "base": "교훈 없음 + 코드 Verifier",
             "memory_first": "검색한 교훈(Verifier 없음)", "memory": "검색한 교훈 + 코드 Verifier",
-            "static_first": "정적 규칙(Verifier 없음)", "static": "정적 규칙 + 코드 Verifier"}
+            "static_first": "정적 규칙(Verifier 없음)", "static": "정적 규칙 + 코드 Verifier",
+            "before_first": "고치기 전(Verifier 없음)", "before": "고치기 전 + 코드 Verifier",
+            "after_first": "고친 뒤(Verifier 없음)", "after": "고친 뒤 + 코드 Verifier"}
 
 
 def memory_report(m: dict, rows) -> str:

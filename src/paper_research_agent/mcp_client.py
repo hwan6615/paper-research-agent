@@ -60,6 +60,10 @@ class KBClient:
         res = await self.client.read_resource("kb://datasets")
         return json.loads(res.contents[0].text)
 
+    async def methods(self) -> dict:
+        res = await self.client.read_resource("kb://methods")
+        return json.loads(res.contents[0].text)
+
     async def run_plan(self, p: dict) -> tuple:
         """(행 dict 목록, 논문 목록, 메모 목록). kb_ask.run(kb, p)와 같은 형태입니다."""
         call = plan_to_call(p)

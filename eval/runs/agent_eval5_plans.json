@@ -1,0 +1,1885 @@
+{
+ "n": 96,
+ "before": {
+  "first": {
+   "value": 0.4791666666666667,
+   "ci": [
+    0.375,
+    0.5729166666666666
+   ]
+  },
+  "final": {
+   "value": 0.3958333333333333,
+   "ci": [
+    0.3020833333333333,
+    0.5
+   ]
+  },
+  "replan_questions": 36,
+  "right_queries_rejected": 21,
+  "no_draft": 1,
+  "categories": {
+   "comparison/dir": {
+    "n": 14,
+    "first": 0.21428571428571427,
+    "final": 0.21428571428571427
+   },
+   "comparison/met": {
+    "n": 14,
+    "first": 0.7142857142857143,
+    "final": 0.7142857142857143
+   },
+   "comparison/ko": {
+    "n": 14,
+    "first": 0.42857142857142855,
+    "final": 0.21428571428571427
+   },
+   "comparison/mix": {
+    "n": 8,
+    "first": 0.0,
+    "final": 0.0
+   },
+   "comparison/ctl": {
+    "n": 10,
+    "first": 0.9,
+    "final": 1.0
+   },
+   "relation/ko": {
+    "n": 16,
+    "first": 0.1875,
+    "final": 0.0
+   },
+   "relation/ctl": {
+    "n": 8,
+    "first": 0.875,
+    "final": 0.875
+   },
+   "explanation/ko": {
+    "n": 9,
+    "first": 0.5555555555555556,
+    "final": 0.2222222222222222
+   },
+   "explanation/ctl": {
+    "n": 3,
+    "first": 1.0,
+    "final": 1.0
+   }
+  }
+ },
+ "after": {
+  "first": {
+   "value": 0.84375,
+   "ci": [
+    0.7708333333333334,
+    0.90625
+   ]
+  },
+  "final": {
+   "value": 0.84375,
+   "ci": [
+    0.7708333333333334,
+    0.90625
+   ]
+  },
+  "replan_questions": 1,
+  "right_queries_rejected": 1,
+  "no_draft": 1,
+  "categories": {
+   "comparison/dir": {
+    "n": 14,
+    "first": 0.5,
+    "final": 0.5
+   },
+   "comparison/met": {
+    "n": 14,
+    "first": 1.0,
+    "final": 1.0
+   },
+   "comparison/ko": {
+    "n": 14,
+    "first": 0.9285714285714286,
+    "final": 0.9285714285714286
+   },
+   "comparison/mix": {
+    "n": 8,
+    "first": 0.75,
+    "final": 0.75
+   },
+   "comparison/ctl": {
+    "n": 10,
+    "first": 1.0,
+    "final": 1.0
+   },
+   "relation/ko": {
+    "n": 16,
+    "first": 0.8125,
+    "final": 0.8125
+   },
+   "relation/ctl": {
+    "n": 8,
+    "first": 0.875,
+    "final": 0.875
+   },
+   "explanation/ko": {
+    "n": 9,
+    "first": 0.8888888888888888,
+    "final": 0.8888888888888888
+   },
+   "explanation/ctl": {
+    "n": 3,
+    "first": 1.0,
+    "final": 1.0
+   }
+  }
+ },
+ "after - before": {
+  "first": {
+   "diff": 0.3645833333333333,
+   "ci": [
+    0.25,
+    0.46875
+   ]
+  },
+  "final": {
+   "diff": 0.4479166666666667,
+   "ci": [
+    0.34375,
+    0.5520833333333334
+   ]
+  }
+ },
+ "graded": {
+  "before": [
+   {
+    "id": "s001",
+    "category": "comparison/dir",
+    "first": 0.0,
+    "final": 0.0,
+    "replan": false,
+    "rejected_right": false,
+    "status": "answered"
+   },
+   {
+    "id": "s002",
+    "category": "comparison/dir",
+    "first": 0.0,
+    "final": 0.0,
+    "replan": false,
+    "rejected_right": false,
+    "status": "answered"
+   },
+   {
+    "id": "s003",
+    "category": "comparison/dir",
+    "first": 0.0,
+    "final": 0.0,
+    "replan": false,
+    "rejected_right": false,
+    "status": "answered"
+   },
+   {
+    "id": "s004",
+    "category": "comparison/dir",
+    "first": 0.0,
+    "final": 0.0,
+    "replan": false,
+    "rejected_right": false,
+    "status": "answered"
+   },
+   {
+    "id": "s005",
+    "category": "comparison/dir",
+    "first": 0.0,
+    "final": 0.0,
+    "replan": false,
+    "rejected_right": false,
+    "status": "answered"
+   },
+   {
+    "id": "s006",
+    "category": "comparison/dir",
+    "first": 1.0,
+    "final": 1.0,
+    "replan": true,
+    "rejected_right": true,
+    "status": "partial"
+   },
+   {
+    "id": "s007",
+    "category": "comparison/dir",
+    "first": 0.0,
+    "final": 0.0,
+    "replan": false,
+    "rejected_right": false,
+    "status": "answered"
+   },
+   {
+    "id": "s008",
+    "category": "comparison/dir",
+    "first": 0.0,
+    "final": 0.0,
+    "replan": false,
+    "rejected_right": false,
+    "status": "answered"
+   },
+   {
+    "id": "s009",
+    "category": "comparison/dir",
+    "first": 0.0,
+    "final": 0.0,
+    "replan": false,
+    "rejected_right": false,
+    "status": "answered"
+   },
+   {
+    "id": "s010",
+    "category": "comparison/dir",
+    "first": 1.0,
+    "final": 1.0,
+    "replan": false,
+    "rejected_right": false,
+    "status": "answered"
+   },
+   {
+    "id": "s011",
+    "category": "comparison/dir",
+    "first": 0.0,
+    "final": 0.0,
+    "replan": false,
+    "rejected_right": false,
+    "status": "answered"
+   },
+   {
+    "id": "s012",
+    "category": "comparison/dir",
+    "first": 1.0,
+    "final": 1.0,
+    "replan": false,
+    "rejected_right": false,
+    "status": "answered"
+   },
+   {
+    "id": "s013",
+    "category": "comparison/dir",
+    "first": 0.0,
+    "final": 0.0,
+    "replan": true,
+    "rejected_right": false,
+    "status": "partial"
+   },
+   {
+    "id": "s014",
+    "category": "comparison/dir",
+    "first": 0.0,
+    "final": 0.0,
+    "replan": false,
+    "rejected_right": false,
+    "status": "answered"
+   },
+   {
+    "id": "s015",
+    "category": "comparison/met",
+    "first": 1.0,
+    "final": 1.0,
+    "replan": true,
+    "rejected_right": true,
+    "status": "partial"
+   },
+   {
+    "id": "s016",
+    "category": "comparison/met",
+    "first": 1.0,
+    "final": 1.0,
+    "replan": true,
+    "rejected_right": true,
+    "status": "partial"
+   },
+   {
+    "id": "s017",
+    "category": "comparison/met",
+    "first": 0.0,
+    "final": 0.0,
+    "replan": false,
+    "rejected_right": false,
+    "status": "answered"
+   },
+   {
+    "id": "s018",
+    "category": "comparison/met",
+    "first": 1.0,
+    "final": 1.0,
+    "replan": true,
+    "rejected_right": true,
+    "status": "partial"
+   },
+   {
+    "id": "s019",
+    "category": "comparison/met",
+    "first": 0.0,
+    "final": 0.0,
+    "replan": true,
+    "rejected_right": false,
+    "status": "partial"
+   },
+   {
+    "id": "s020",
+    "category": "comparison/met",
+    "first": 1.0,
+    "final": 1.0,
+    "replan": true,
+    "rejected_right": true,
+    "status": "partial"
+   },
+   {
+    "id": "s021",
+    "category": "comparison/met",
+    "first": 1.0,
+    "final": 1.0,
+    "replan": false,
+    "rejected_right": false,
+    "status": "answered"
+   },
+   {
+    "id": "s022",
+    "category": "comparison/met",
+    "first": 0.0,
+    "final": 1.0,
+    "replan": true,
+    "rejected_right": false,
+    "status": "answered"
+   },
+   {
+    "id": "s023",
+    "category": "comparison/met",
+    "first": 1.0,
+    "final": 1.0,
+    "replan": true,
+    "rejected_right": true,
+    "status": "unknown"
+   },
+   {
+    "id": "s024",
+    "category": "comparison/met",
+    "first": 1.0,
+    "final": 1.0,
+    "replan": true,
+    "rejected_right": true,
+    "status": "partial"
+   },
+   {
+    "id": "s025",
+    "category": "comparison/met",
+    "first": 0.0,
+    "final": 0.0,
+    "replan": true,
+    "rejected_right": false,
+    "status": "partial"
+   },
+   {
+    "id": "s026",
+    "category": "comparison/met",
+    "first": 1.0,
+    "final": 1.0,
+    "replan": true,
+    "rejected_right": true,
+    "status": "partial"
+   },
+   {
+    "id": "s027",
+    "category": "comparison/met",
+    "first": 1.0,
+    "final": 0.0,
+    "replan": true,
+    "rejected_right": true,
+    "status": "answered"
+   },
+   {
+    "id": "s028",
+    "category": "comparison/met",
+    "first": 1.0,
+    "final": 1.0,
+    "replan": false,
+    "rejected_right": false,
+    "status": "answered"
+   },
+   {
+    "id": "s029",
+    "category": "comparison/ko",
+    "first": 0.0,
+    "final": 0.0,
+    "replan": false,
+    "rejected_right": false,
+    "status": "unknown"
+   },
+   {
+    "id": "s030",
+    "category": "comparison/ko",
+    "first": 1.0,
+    "final": 1.0,
+    "replan": false,
+    "rejected_right": false,
+    "status": "answered"
+   },
+   {
+    "id": "s031",
+    "category": "comparison/ko",
+    "first": 1.0,
+    "final": 0.0,
+    "replan": true,
+    "rejected_right": true,
+    "status": "answered"
+   },
+   {
+    "id": "s032",
+    "category": "comparison/ko",
+    "first": 0.0,
+    "final": 0.0,
+    "replan": false,
+    "rejected_right": false,
+    "status": "answered"
+   },
+   {
+    "id": "s033",
+    "category": "comparison/ko",
+    "first": 0.0,
+    "final": 0.0,
+    "replan": false,
+    "rejected_right": false,
+    "status": "answered"
+   },
+   {
+    "id": "s034",
+    "category": "comparison/ko",
+    "first": 0.0,
+    "final": 0.0,
+    "replan": false,
+    "rejected_right": false,
+    "status": "answered"
+   },
+   {
+    "id": "s035",
+    "category": "comparison/ko",
+    "first": 1.0,
+    "final": 0.0,
+    "replan": true,
+    "rejected_right": true,
+    "status": "answered"
+   },
+   {
+    "id": "s036",
+    "category": "comparison/ko",
+    "first": 1.0,
+    "final": 1.0,
+    "replan": true,
+    "rejected_right": true,
+    "status": "partial"
+   },
+   {
+    "id": "s037",
+    "category": "comparison/ko",
+    "first": 0.0,
+    "final": 0.0,
+    "replan": false,
+    "rejected_right": false,
+    "status": "answered"
+   },
+   {
+    "id": "s038",
+    "category": "comparison/ko",
+    "first": 1.0,
+    "final": 0.0,
+    "replan": true,
+    "rejected_right": true,
+    "status": "answered"
+   },
+   {
+    "id": "s039",
+    "category": "comparison/ko",
+    "first": 1.0,
+    "final": 1.0,
+    "replan": false,
+    "rejected_right": false,
+    "status": "answered"
+   },
+   {
+    "id": "s040",
+    "category": "comparison/ko",
+    "first": 0.0,
+    "final": 0.0,
+    "replan": false,
+    "rejected_right": false,
+    "status": "unknown"
+   },
+   {
+    "id": "s041",
+    "category": "comparison/ko",
+    "first": 0.0,
+    "final": 0.0,
+    "replan": false,
+    "rejected_right": false,
+    "status": "partial"
+   },
+   {
+    "id": "s042",
+    "category": "comparison/ko",
+    "first": 0.0,
+    "final": 0.0,
+    "replan": false,
+    "rejected_right": false,
+    "status": "unknown"
+   },
+   {
+    "id": "s043",
+    "category": "comparison/mix",
+    "first": 0.0,
+    "final": 0.0,
+    "replan": true,
+    "rejected_right": false,
+    "status": "unknown"
+   },
+   {
+    "id": "s044",
+    "category": "comparison/mix",
+    "first": 0.0,
+    "final": 0.0,
+    "replan": false,
+    "rejected_right": false,
+    "status": "answered"
+   },
+   {
+    "id": "s045",
+    "category": "comparison/mix",
+    "first": 0.0,
+    "final": 0.0,
+    "replan": false,
+    "rejected_right": false,
+    "status": "answered"
+   },
+   {
+    "id": "s046",
+    "category": "comparison/mix",
+    "first": 0.0,
+    "final": 0.0,
+    "replan": true,
+    "rejected_right": false,
+    "status": "unknown"
+   },
+   {
+    "id": "s047",
+    "category": "comparison/mix",
+    "first": 0.0,
+    "final": 0.0,
+    "replan": true,
+    "rejected_right": false,
+    "status": "unknown"
+   },
+   {
+    "id": "s048",
+    "category": "comparison/mix",
+    "first": 0.0,
+    "final": 0.0,
+    "replan": false,
+    "rejected_right": false,
+    "status": "answered"
+   },
+   {
+    "id": "s049",
+    "category": "comparison/mix",
+    "first": 0.0,
+    "final": 0.0,
+    "replan": true,
+    "rejected_right": false,
+    "status": "unknown"
+   },
+   {
+    "id": "s050",
+    "category": "comparison/mix",
+    "first": 0.0,
+    "final": 0.0,
+    "replan": true,
+    "rejected_right": false,
+    "status": "partial"
+   },
+   {
+    "id": "s051",
+    "category": "comparison/ctl",
+    "first": 1.0,
+    "final": 1.0,
+    "replan": false,
+    "rejected_right": false,
+    "status": "answered"
+   },
+   {
+    "id": "s052",
+    "category": "comparison/ctl",
+    "first": 1.0,
+    "final": 1.0,
+    "replan": false,
+    "rejected_right": false,
+    "status": "answered"
+   },
+   {
+    "id": "s053",
+    "category": "comparison/ctl",
+    "first": 1.0,
+    "final": 1.0,
+    "replan": false,
+    "rejected_right": false,
+    "status": "answered"
+   },
+   {
+    "id": "s054",
+    "category": "comparison/ctl",
+    "first": 1.0,
+    "final": 1.0,
+    "replan": false,
+    "rejected_right": false,
+    "status": "partial"
+   },
+   {
+    "id": "s055",
+    "category": "comparison/ctl",
+    "first": 1.0,
+    "final": 1.0,
+    "replan": false,
+    "rejected_right": false,
+    "status": "answered"
+   },
+   {
+    "id": "s056",
+    "category": "comparison/ctl",
+    "first": 0.0,
+    "final": 1.0,
+    "replan": true,
+    "rejected_right": false,
+    "status": "answered"
+   },
+   {
+    "id": "s057",
+    "category": "comparison/ctl",
+    "first": 1.0,
+    "final": 1.0,
+    "replan": false,
+    "rejected_right": false,
+    "status": "answered"
+   },
+   {
+    "id": "s058",
+    "category": "comparison/ctl",
+    "first": 1.0,
+    "final": 1.0,
+    "replan": false,
+    "rejected_right": false,
+    "status": "answered"
+   },
+   {
+    "id": "s059",
+    "category": "comparison/ctl",
+    "first": 1.0,
+    "final": 1.0,
+    "replan": false,
+    "rejected_right": false,
+    "status": "answered"
+   },
+   {
+    "id": "s060",
+    "category": "comparison/ctl",
+    "first": 1.0,
+    "final": 1.0,
+    "replan": false,
+    "rejected_right": false,
+    "status": "answered"
+   },
+   {
+    "id": "s061",
+    "category": "relation/ko",
+    "first": 0.0,
+    "final": 0.0,
+    "replan": false,
+    "rejected_right": false,
+    "status": "answered"
+   },
+   {
+    "id": "s062",
+    "category": "relation/ko",
+    "first": 0.0,
+    "final": 0.0,
+    "replan": false,
+    "rejected_right": false,
+    "status": "ask_back"
+   },
+   {
+    "id": "s063",
+    "category": "relation/ko",
+    "first": 0.0,
+    "final": 0.0,
+    "replan": false,
+    "rejected_right": false,
+    "status": "answered"
+   },
+   {
+    "id": "s064",
+    "category": "relation/ko",
+    "first": 0.0,
+    "final": 0.0,
+    "replan": false,
+    "rejected_right": false,
+    "status": "answered"
+   },
+   {
+    "id": "s065",
+    "category": "relation/ko",
+    "first": 0.0,
+    "final": 0.0,
+    "replan": false,
+    "rejected_right": false,
+    "status": "answered"
+   },
+   {
+    "id": "s066",
+    "category": "relation/ko",
+    "first": 0.0,
+    "final": 0.0,
+    "replan": false,
+    "rejected_right": false,
+    "status": "answered"
+   },
+   {
+    "id": "s067",
+    "category": "relation/ko",
+    "first": 0.0,
+    "final": 0.0,
+    "replan": true,
+    "rejected_right": false,
+    "status": "answered"
+   },
+   {
+    "id": "s068",
+    "category": "relation/ko",
+    "first": 1.0,
+    "final": 0.0,
+    "replan": true,
+    "rejected_right": true,
+    "status": "answered"
+   },
+   {
+    "id": "s069",
+    "category": "relation/ko",
+    "first": 0.0,
+    "final": 0.0,
+    "replan": true,
+    "rejected_right": false,
+    "status": "answered"
+   },
+   {
+    "id": "s070",
+    "category": "relation/ko",
+    "first": 0.0,
+    "final": 0.0,
+    "replan": false,
+    "rejected_right": false,
+    "status": "answered"
+   },
+   {
+    "id": "s071",
+    "category": "relation/ko",
+    "first": 0.0,
+    "final": 0.0,
+    "replan": false,
+    "rejected_right": false,
+    "status": "answered"
+   },
+   {
+    "id": "s072",
+    "category": "relation/ko",
+    "first": 0.0,
+    "final": 0.0,
+    "replan": false,
+    "rejected_right": false,
+    "status": "answered"
+   },
+   {
+    "id": "s073",
+    "category": "relation/ko",
+    "first": 1.0,
+    "final": 0.0,
+    "replan": true,
+    "rejected_right": true,
+    "status": "unknown"
+   },
+   {
+    "id": "s074",
+    "category": "relation/ko",
+    "first": 0.0,
+    "final": 0.0,
+    "replan": false,
+    "rejected_right": false,
+    "status": "answered"
+   },
+   {
+    "id": "s075",
+    "category": "relation/ko",
+    "first": 0.0,
+    "final": 0.0,
+    "replan": true,
+    "rejected_right": false,
+    "status": "answered"
+   },
+   {
+    "id": "s076",
+    "category": "relation/ko",
+    "first": 1.0,
+    "final": 0.0,
+    "replan": true,
+    "rejected_right": true,
+    "status": "unknown"
+   },
+   {
+    "id": "s077",
+    "category": "relation/ctl",
+    "first": 1.0,
+    "final": 1.0,
+    "replan": false,
+    "rejected_right": false,
+    "status": "answered"
+   },
+   {
+    "id": "s078",
+    "category": "relation/ctl",
+    "first": 1.0,
+    "final": 1.0,
+    "replan": false,
+    "rejected_right": false,
+    "status": "answered"
+   },
+   {
+    "id": "s079",
+    "category": "relation/ctl",
+    "first": 1.0,
+    "final": 1.0,
+    "replan": false,
+    "rejected_right": false,
+    "status": "answered"
+   },
+   {
+    "id": "s080",
+    "category": "relation/ctl",
+    "first": 1.0,
+    "final": 1.0,
+    "replan": false,
+    "rejected_right": false,
+    "status": "answered"
+   },
+   {
+    "id": "s081",
+    "category": "relation/ctl",
+    "first": 1.0,
+    "final": 1.0,
+    "replan": false,
+    "rejected_right": false,
+    "status": "answered"
+   },
+   {
+    "id": "s082",
+    "category": "relation/ctl",
+    "first": 0.0,
+    "final": 0.0,
+    "replan": false,
+    "rejected_right": false,
+    "status": "partial"
+   },
+   {
+    "id": "s083",
+    "category": "relation/ctl",
+    "first": 1.0,
+    "final": 1.0,
+    "replan": false,
+    "rejected_right": false,
+    "status": "answered"
+   },
+   {
+    "id": "s084",
+    "category": "relation/ctl",
+    "first": 1.0,
+    "final": 1.0,
+    "replan": false,
+    "rejected_right": false,
+    "status": "answered"
+   },
+   {
+    "id": "s085",
+    "category": "explanation/ko",
+    "first": 1.0,
+    "final": 0.0,
+    "replan": true,
+    "rejected_right": true,
+    "status": "answered"
+   },
+   {
+    "id": "s086",
+    "category": "explanation/ko",
+    "first": 1.0,
+    "final": 0.0,
+    "replan": true,
+    "rejected_right": true,
+    "status": "answered"
+   },
+   {
+    "id": "s087",
+    "category": "explanation/ko",
+    "first": 1.0,
+    "final": 1.0,
+    "replan": true,
+    "rejected_right": true,
+    "status": "partial"
+   },
+   {
+    "id": "s088",
+    "category": "explanation/ko",
+    "first": 0.0,
+    "final": 0.0,
+    "replan": false,
+    "rejected_right": false,
+    "status": "unknown"
+   },
+   {
+    "id": "s089",
+    "category": "explanation/ko",
+    "first": 0.0,
+    "final": 0.0,
+    "replan": true,
+    "rejected_right": false,
+    "status": "answered"
+   },
+   {
+    "id": "s090",
+    "category": "explanation/ko",
+    "first": 0.0,
+    "final": 0.0,
+    "replan": true,
+    "rejected_right": false,
+    "status": "answered"
+   },
+   {
+    "id": "s091",
+    "category": "explanation/ko",
+    "first": 1.0,
+    "final": 0.0,
+    "replan": true,
+    "rejected_right": true,
+    "status": "answered"
+   },
+   {
+    "id": "s092",
+    "category": "explanation/ko",
+    "first": 0.0,
+    "final": 0.0,
+    "replan": false,
+    "rejected_right": false,
+    "status": "answered"
+   },
+   {
+    "id": "s093",
+    "category": "explanation/ko",
+    "first": 1.0,
+    "final": 1.0,
+    "replan": false,
+    "rejected_right": false,
+    "status": "partial"
+   },
+   {
+    "id": "s094",
+    "category": "explanation/ctl",
+    "first": 1.0,
+    "final": 1.0,
+    "replan": false,
+    "rejected_right": false,
+    "status": "answered"
+   },
+   {
+    "id": "s095",
+    "category": "explanation/ctl",
+    "first": 1.0,
+    "final": 1.0,
+    "replan": true,
+    "rejected_right": true,
+    "status": "answered"
+   },
+   {
+    "id": "s096",
+    "category": "explanation/ctl",
+    "first": 1.0,
+    "final": 1.0,
+    "replan": false,
+    "rejected_right": false,
+    "status": "answered"
+   }
+  ],
+  "after": [
+   {
+    "id": "s001",
+    "category": "comparison/dir",
+    "first": 0.0,
+    "final": 0.0,
+    "replan": false,
+    "rejected_right": false,
+    "status": "answered"
+   },
+   {
+    "id": "s002",
+    "category": "comparison/dir",
+    "first": 0.0,
+    "final": 0.0,
+    "replan": false,
+    "rejected_right": false,
+    "status": "answered"
+   },
+   {
+    "id": "s003",
+    "category": "comparison/dir",
+    "first": 1.0,
+    "final": 1.0,
+    "replan": false,
+    "rejected_right": false,
+    "status": "answered"
+   },
+   {
+    "id": "s004",
+    "category": "comparison/dir",
+    "first": 1.0,
+    "final": 1.0,
+    "replan": false,
+    "rejected_right": false,
+    "status": "answered"
+   },
+   {
+    "id": "s005",
+    "category": "comparison/dir",
+    "first": 0.0,
+    "final": 0.0,
+    "replan": false,
+    "rejected_right": false,
+    "status": "answered"
+   },
+   {
+    "id": "s006",
+    "category": "comparison/dir",
+    "first": 1.0,
+    "final": 1.0,
+    "replan": false,
+    "rejected_right": false,
+    "status": "answered"
+   },
+   {
+    "id": "s007",
+    "category": "comparison/dir",
+    "first": 1.0,
+    "final": 1.0,
+    "replan": false,
+    "rejected_right": false,
+    "status": "answered"
+   },
+   {
+    "id": "s008",
+    "category": "comparison/dir",
+    "first": 0.0,
+    "final": 0.0,
+    "replan": false,
+    "rejected_right": false,
+    "status": "answered"
+   },
+   {
+    "id": "s009",
+    "category": "comparison/dir",
+    "first": 0.0,
+    "final": 0.0,
+    "replan": false,
+    "rejected_right": false,
+    "status": "answered"
+   },
+   {
+    "id": "s010",
+    "category": "comparison/dir",
+    "first": 1.0,
+    "final": 1.0,
+    "replan": false,
+    "rejected_right": false,
+    "status": "answered"
+   },
+   {
+    "id": "s011",
+    "category": "comparison/dir",
+    "first": 0.0,
+    "final": 0.0,
+    "replan": false,
+    "rejected_right": false,
+    "status": "answered"
+   },
+   {
+    "id": "s012",
+    "category": "comparison/dir",
+    "first": 1.0,
+    "final": 1.0,
+    "replan": false,
+    "rejected_right": false,
+    "status": "answered"
+   },
+   {
+    "id": "s013",
+    "category": "comparison/dir",
+    "first": 1.0,
+    "final": 1.0,
+    "replan": false,
+    "rejected_right": false,
+    "status": "answered"
+   },
+   {
+    "id": "s014",
+    "category": "comparison/dir",
+    "first": 0.0,
+    "final": 0.0,
+    "replan": false,
+    "rejected_right": false,
+    "status": "answered"
+   },
+   {
+    "id": "s015",
+    "category": "comparison/met",
+    "first": 1.0,
+    "final": 1.0,
+    "replan": false,
+    "rejected_right": false,
+    "status": "answered"
+   },
+   {
+    "id": "s016",
+    "category": "comparison/met",
+    "first": 1.0,
+    "final": 1.0,
+    "replan": false,
+    "rejected_right": false,
+    "status": "answered"
+   },
+   {
+    "id": "s017",
+    "category": "comparison/met",
+    "first": 1.0,
+    "final": 1.0,
+    "replan": false,
+    "rejected_right": false,
+    "status": "answered"
+   },
+   {
+    "id": "s018",
+    "category": "comparison/met",
+    "first": 1.0,
+    "final": 1.0,
+    "replan": false,
+    "rejected_right": false,
+    "status": "answered"
+   },
+   {
+    "id": "s019",
+    "category": "comparison/met",
+    "first": 1.0,
+    "final": 1.0,
+    "replan": false,
+    "rejected_right": false,
+    "status": "answered"
+   },
+   {
+    "id": "s020",
+    "category": "comparison/met",
+    "first": 1.0,
+    "final": 1.0,
+    "replan": false,
+    "rejected_right": false,
+    "status": "answered"
+   },
+   {
+    "id": "s021",
+    "category": "comparison/met",
+    "first": 1.0,
+    "final": 1.0,
+    "replan": false,
+    "rejected_right": false,
+    "status": "answered"
+   },
+   {
+    "id": "s022",
+    "category": "comparison/met",
+    "first": 1.0,
+    "final": 1.0,
+    "replan": false,
+    "rejected_right": false,
+    "status": "answered"
+   },
+   {
+    "id": "s023",
+    "category": "comparison/met",
+    "first": 1.0,
+    "final": 1.0,
+    "replan": false,
+    "rejected_right": false,
+    "status": "answered"
+   },
+   {
+    "id": "s024",
+    "category": "comparison/met",
+    "first": 1.0,
+    "final": 1.0,
+    "replan": false,
+    "rejected_right": false,
+    "status": "answered"
+   },
+   {
+    "id": "s025",
+    "category": "comparison/met",
+    "first": 1.0,
+    "final": 1.0,
+    "replan": false,
+    "rejected_right": false,
+    "status": "answered"
+   },
+   {
+    "id": "s026",
+    "category": "comparison/met",
+    "first": 1.0,
+    "final": 1.0,
+    "replan": false,
+    "rejected_right": false,
+    "status": "answered"
+   },
+   {
+    "id": "s027",
+    "category": "comparison/met",
+    "first": 1.0,
+    "final": 1.0,
+    "replan": false,
+    "rejected_right": false,
+    "status": "answered"
+   },
+   {
+    "id": "s028",
+    "category": "comparison/met",
+    "first": 1.0,
+    "final": 1.0,
+    "replan": false,
+    "rejected_right": false,
+    "status": "answered"
+   },
+   {
+    "id": "s029",
+    "category": "comparison/ko",
+    "first": 1.0,
+    "final": 1.0,
+    "replan": false,
+    "rejected_right": false,
+    "status": "answered"
+   },
+   {
+    "id": "s030",
+    "category": "comparison/ko",
+    "first": 1.0,
+    "final": 1.0,
+    "replan": false,
+    "rejected_right": false,
+    "status": "answered"
+   },
+   {
+    "id": "s031",
+    "category": "comparison/ko",
+    "first": 1.0,
+    "final": 1.0,
+    "replan": false,
+    "rejected_right": false,
+    "status": "answered"
+   },
+   {
+    "id": "s032",
+    "category": "comparison/ko",
+    "first": 1.0,
+    "final": 1.0,
+    "replan": false,
+    "rejected_right": false,
+    "status": "answered"
+   },
+   {
+    "id": "s033",
+    "category": "comparison/ko",
+    "first": 1.0,
+    "final": 1.0,
+    "replan": false,
+    "rejected_right": false,
+    "status": "answered"
+   },
+   {
+    "id": "s034",
+    "category": "comparison/ko",
+    "first": 1.0,
+    "final": 1.0,
+    "replan": false,
+    "rejected_right": false,
+    "status": "answered"
+   },
+   {
+    "id": "s035",
+    "category": "comparison/ko",
+    "first": 1.0,
+    "final": 1.0,
+    "replan": false,
+    "rejected_right": false,
+    "status": "answered"
+   },
+   {
+    "id": "s036",
+    "category": "comparison/ko",
+    "first": 1.0,
+    "final": 1.0,
+    "replan": false,
+    "rejected_right": false,
+    "status": "answered"
+   },
+   {
+    "id": "s037",
+    "category": "comparison/ko",
+    "first": 1.0,
+    "final": 1.0,
+    "replan": false,
+    "rejected_right": false,
+    "status": "answered"
+   },
+   {
+    "id": "s038",
+    "category": "comparison/ko",
+    "first": 0.0,
+    "final": 0.0,
+    "replan": false,
+    "rejected_right": false,
+    "status": "answered"
+   },
+   {
+    "id": "s039",
+    "category": "comparison/ko",
+    "first": 1.0,
+    "final": 1.0,
+    "replan": false,
+    "rejected_right": false,
+    "status": "answered"
+   },
+   {
+    "id": "s040",
+    "category": "comparison/ko",
+    "first": 1.0,
+    "final": 1.0,
+    "replan": false,
+    "rejected_right": false,
+    "status": "answered"
+   },
+   {
+    "id": "s041",
+    "category": "comparison/ko",
+    "first": 1.0,
+    "final": 1.0,
+    "replan": false,
+    "rejected_right": false,
+    "status": "answered"
+   },
+   {
+    "id": "s042",
+    "category": "comparison/ko",
+    "first": 1.0,
+    "final": 1.0,
+    "replan": false,
+    "rejected_right": false,
+    "status": "partial"
+   },
+   {
+    "id": "s043",
+    "category": "comparison/mix",
+    "first": 1.0,
+    "final": 1.0,
+    "replan": false,
+    "rejected_right": false,
+    "status": "answered"
+   },
+   {
+    "id": "s044",
+    "category": "comparison/mix",
+    "first": 1.0,
+    "final": 1.0,
+    "replan": false,
+    "rejected_right": false,
+    "status": "answered"
+   },
+   {
+    "id": "s045",
+    "category": "comparison/mix",
+    "first": 1.0,
+    "final": 1.0,
+    "replan": false,
+    "rejected_right": false,
+    "status": "answered"
+   },
+   {
+    "id": "s046",
+    "category": "comparison/mix",
+    "first": 0.0,
+    "final": 0.0,
+    "replan": false,
+    "rejected_right": false,
+    "status": "answered"
+   },
+   {
+    "id": "s047",
+    "category": "comparison/mix",
+    "first": 1.0,
+    "final": 1.0,
+    "replan": false,
+    "rejected_right": false,
+    "status": "unknown"
+   },
+   {
+    "id": "s048",
+    "category": "comparison/mix",
+    "first": 1.0,
+    "final": 1.0,
+    "replan": false,
+    "rejected_right": false,
+    "status": "answered"
+   },
+   {
+    "id": "s049",
+    "category": "comparison/mix",
+    "first": 1.0,
+    "final": 1.0,
+    "replan": false,
+    "rejected_right": false,
+    "status": "answered"
+   },
+   {
+    "id": "s050",
+    "category": "comparison/mix",
+    "first": 0.0,
+    "final": 0.0,
+    "replan": false,
+    "rejected_right": false,
+    "status": "answered"
+   },
+   {
+    "id": "s051",
+    "category": "comparison/ctl",
+    "first": 1.0,
+    "final": 1.0,
+    "replan": false,
+    "rejected_right": false,
+    "status": "answered"
+   },
+   {
+    "id": "s052",
+    "category": "comparison/ctl",
+    "first": 1.0,
+    "final": 1.0,
+    "replan": false,
+    "rejected_right": false,
+    "status": "answered"
+   },
+   {
+    "id": "s053",
+    "category": "comparison/ctl",
+    "first": 1.0,
+    "final": 1.0,
+    "replan": false,
+    "rejected_right": false,
+    "status": "answered"
+   },
+   {
+    "id": "s054",
+    "category": "comparison/ctl",
+    "first": 1.0,
+    "final": 1.0,
+    "replan": false,
+    "rejected_right": false,
+    "status": "partial"
+   },
+   {
+    "id": "s055",
+    "category": "comparison/ctl",
+    "first": 1.0,
+    "final": 1.0,
+    "replan": false,
+    "rejected_right": false,
+    "status": "answered"
+   },
+   {
+    "id": "s056",
+    "category": "comparison/ctl",
+    "first": 1.0,
+    "final": 1.0,
+    "replan": false,
+    "rejected_right": false,
+    "status": "answered"
+   },
+   {
+    "id": "s057",
+    "category": "comparison/ctl",
+    "first": 1.0,
+    "final": 1.0,
+    "replan": false,
+    "rejected_right": false,
+    "status": "answered"
+   },
+   {
+    "id": "s058",
+    "category": "comparison/ctl",
+    "first": 1.0,
+    "final": 1.0,
+    "replan": false,
+    "rejected_right": false,
+    "status": "answered"
+   },
+   {
+    "id": "s059",
+    "category": "comparison/ctl",
+    "first": 1.0,
+    "final": 1.0,
+    "replan": false,
+    "rejected_right": false,
+    "status": "answered"
+   },
+   {
+    "id": "s060",
+    "category": "comparison/ctl",
+    "first": 1.0,
+    "final": 1.0,
+    "replan": false,
+    "rejected_right": false,
+    "status": "answered"
+   },
+   {
+    "id": "s061",
+    "category": "relation/ko",
+    "first": 1.0,
+    "final": 1.0,
+    "replan": false,
+    "rejected_right": false,
+    "status": "answered"
+   },
+   {
+    "id": "s062",
+    "category": "relation/ko",
+    "first": 0.0,
+    "final": 0.0,
+    "replan": false,
+    "rejected_right": false,
+    "status": "ask_back"
+   },
+   {
+    "id": "s063",
+    "category": "relation/ko",
+    "first": 1.0,
+    "final": 1.0,
+    "replan": false,
+    "rejected_right": false,
+    "status": "answered"
+   },
+   {
+    "id": "s064",
+    "category": "relation/ko",
+    "first": 1.0,
+    "final": 1.0,
+    "replan": false,
+    "rejected_right": false,
+    "status": "answered"
+   },
+   {
+    "id": "s065",
+    "category": "relation/ko",
+    "first": 1.0,
+    "final": 1.0,
+    "replan": false,
+    "rejected_right": false,
+    "status": "answered"
+   },
+   {
+    "id": "s066",
+    "category": "relation/ko",
+    "first": 1.0,
+    "final": 1.0,
+    "replan": false,
+    "rejected_right": false,
+    "status": "answered"
+   },
+   {
+    "id": "s067",
+    "category": "relation/ko",
+    "first": 1.0,
+    "final": 1.0,
+    "replan": false,
+    "rejected_right": false,
+    "status": "answered"
+   },
+   {
+    "id": "s068",
+    "category": "relation/ko",
+    "first": 1.0,
+    "final": 1.0,
+    "replan": false,
+    "rejected_right": false,
+    "status": "answered"
+   },
+   {
+    "id": "s069",
+    "category": "relation/ko",
+    "first": 0.0,
+    "final": 0.0,
+    "replan": false,
+    "rejected_right": false,
+    "status": "answered"
+   },
+   {
+    "id": "s070",
+    "category": "relation/ko",
+    "first": 1.0,
+    "final": 1.0,
+    "replan": false,
+    "rejected_right": false,
+    "status": "answered"
+   },
+   {
+    "id": "s071",
+    "category": "relation/ko",
+    "first": 1.0,
+    "final": 1.0,
+    "replan": false,
+    "rejected_right": false,
+    "status": "answered"
+   },
+   {
+    "id": "s072",
+    "category": "relation/ko",
+    "first": 1.0,
+    "final": 1.0,
+    "replan": false,
+    "rejected_right": false,
+    "status": "answered"
+   },
+   {
+    "id": "s073",
+    "category": "relation/ko",
+    "first": 1.0,
+    "final": 1.0,
+    "replan": false,
+    "rejected_right": false,
+    "status": "answered"
+   },
+   {
+    "id": "s074",
+    "category": "relation/ko",
+    "first": 1.0,
+    "final": 1.0,
+    "replan": false,
+    "rejected_right": false,
+    "status": "answered"
+   },
+   {
+    "id": "s075",
+    "category": "relation/ko",
+    "first": 1.0,
+    "final": 1.0,
+    "replan": false,
+    "rejected_right": false,
+    "status": "answered"
+   },
+   {
+    "id": "s076",
+    "category": "relation/ko",
+    "first": 0.0,
+    "final": 0.0,
+    "replan": false,
+    "rejected_right": false,
+    "status": "answered"
+   },
+   {
+    "id": "s077",
+    "category": "relation/ctl",
+    "first": 1.0,
+    "final": 1.0,
+    "replan": false,
+    "rejected_right": false,
+    "status": "answered"
+   },
+   {
+    "id": "s078",
+    "category": "relation/ctl",
+    "first": 1.0,
+    "final": 1.0,
+    "replan": false,
+    "rejected_right": false,
+    "status": "answered"
+   },
+   {
+    "id": "s079",
+    "category": "relation/ctl",
+    "first": 1.0,
+    "final": 1.0,
+    "replan": false,
+    "rejected_right": false,
+    "status": "answered"
+   },
+   {
+    "id": "s080",
+    "category": "relation/ctl",
+    "first": 1.0,
+    "final": 1.0,
+    "replan": false,
+    "rejected_right": false,
+    "status": "answered"
+   },
+   {
+    "id": "s081",
+    "category": "relation/ctl",
+    "first": 1.0,
+    "final": 1.0,
+    "replan": false,
+    "rejected_right": false,
+    "status": "answered"
+   },
+   {
+    "id": "s082",
+    "category": "relation/ctl",
+    "first": 0.0,
+    "final": 0.0,
+    "replan": false,
+    "rejected_right": false,
+    "status": "answered"
+   },
+   {
+    "id": "s083",
+    "category": "relation/ctl",
+    "first": 1.0,
+    "final": 1.0,
+    "replan": false,
+    "rejected_right": false,
+    "status": "answered"
+   },
+   {
+    "id": "s084",
+    "category": "relation/ctl",
+    "first": 1.0,
+    "final": 1.0,
+    "replan": false,
+    "rejected_right": false,
+    "status": "answered"
+   },
+   {
+    "id": "s085",
+    "category": "explanation/ko",
+    "first": 1.0,
+    "final": 1.0,
+    "replan": false,
+    "rejected_right": false,
+    "status": "answered"
+   },
+   {
+    "id": "s086",
+    "category": "explanation/ko",
+    "first": 0.0,
+    "final": 0.0,
+    "replan": false,
+    "rejected_right": false,
+    "status": "answered"
+   },
+   {
+    "id": "s087",
+    "category": "explanation/ko",
+    "first": 1.0,
+    "final": 1.0,
+    "replan": false,
+    "rejected_right": false,
+    "status": "answered"
+   },
+   {
+    "id": "s088",
+    "category": "explanation/ko",
+    "first": 1.0,
+    "final": 1.0,
+    "replan": false,
+    "rejected_right": false,
+    "status": "answered"
+   },
+   {
+    "id": "s089",
+    "category": "explanation/ko",
+    "first": 1.0,
+    "final": 1.0,
+    "replan": false,
+    "rejected_right": false,
+    "status": "answered"
+   },
+   {
+    "id": "s090",
+    "category": "explanation/ko",
+    "first": 1.0,
+    "final": 1.0,
+    "replan": false,
+    "rejected_right": false,
+    "status": "answered"
+   },
+   {
+    "id": "s091",
+    "category": "explanation/ko",
+    "first": 1.0,
+    "final": 1.0,
+    "replan": false,
+    "rejected_right": false,
+    "status": "answered"
+   },
+   {
+    "id": "s092",
+    "category": "explanation/ko",
+    "first": 1.0,
+    "final": 1.0,
+    "replan": false,
+    "rejected_right": false,
+    "status": "answered"
+   },
+   {
+    "id": "s093",
+    "category": "explanation/ko",
+    "first": 1.0,
+    "final": 1.0,
+    "replan": false,
+    "rejected_right": false,
+    "status": "answered"
+   },
+   {
+    "id": "s094",
+    "category": "explanation/ctl",
+    "first": 1.0,
+    "final": 1.0,
+    "replan": false,
+    "rejected_right": false,
+    "status": "answered"
+   },
+   {
+    "id": "s095",
+    "category": "explanation/ctl",
+    "first": 1.0,
+    "final": 1.0,
+    "replan": true,
+    "rejected_right": true,
+    "status": "answered"
+   },
+   {
+    "id": "s096",
+    "category": "explanation/ctl",
+    "first": 1.0,
+    "final": 1.0,
+    "replan": false,
+    "rejected_right": false,
+    "status": "answered"
+   }
+  ]
+ }
+}

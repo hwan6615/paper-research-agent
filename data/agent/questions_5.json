@@ -1,0 +1,1538 @@
+[
+ {
+  "id": "s001",
+  "question": "ActivityNet에서 X-Pool이 동영상 한 편을 받고 그 설명문을 골라낼 때의 R@1은?",
+  "intent": "comparison",
+  "kind": "dir",
+  "gold_kind": "set",
+  "gold_plan": {
+   "tool": "results",
+   "method": "X-Pool",
+   "other_method": null,
+   "dataset": "activitynet",
+   "metric": "R@1",
+   "direction": "video-to-text"
+  },
+  "judged": false
+ },
+ {
+  "id": "s002",
+  "question": "LSMDC의 영상 조각을 가지고 알맞은 문장을 뒤지는 실험에서 CLIP4Clip R@5는?",
+  "intent": "comparison",
+  "kind": "dir",
+  "gold_kind": "set",
+  "gold_plan": {
+   "tool": "results",
+   "method": "CLIP4Clip",
+   "other_method": null,
+   "dataset": "lsmdc",
+   "metric": "R@5",
+   "direction": "video-to-text"
+  },
+  "judged": false
+ },
+ {
+  "id": "s003",
+  "question": "MSVD에서 화면이 주어지고 글을 맞혀야 할 때 R@10이 가장 높은 방법은?",
+  "intent": "comparison",
+  "kind": "dir",
+  "gold_kind": "top",
+  "gold_plan": {
+   "tool": "best",
+   "method": null,
+   "other_method": null,
+   "dataset": "msvd",
+   "metric": "R@10",
+   "direction": "video-to-text"
+  },
+  "judged": false
+ },
+ {
+  "id": "s004",
+  "question": "MSR-VTT에서 비디오로부터 캡션을 되찾는 R@5가 X-CLIP보다 높은 방법은?",
+  "intent": "comparison",
+  "kind": "dir",
+  "gold_kind": "set",
+  "gold_plan": {
+   "tool": "higher_than",
+   "method": "X-CLIP",
+   "other_method": null,
+   "dataset": "msrvtt",
+   "metric": "R@5",
+   "direction": "video-to-text"
+  },
+  "judged": false
+ },
+ {
+  "id": "s005",
+  "question": "VATEX에서 CAMoE가 영상의 설명을 찾아 주는 과제의 R@1은 얼마였지?",
+  "intent": "comparison",
+  "kind": "dir",
+  "gold_kind": "set",
+  "gold_plan": {
+   "tool": "results",
+   "method": "CAMoE",
+   "other_method": null,
+   "dataset": "vatex",
+   "metric": "R@1",
+   "direction": "video-to-text"
+  },
+  "judged": false
+ },
+ {
+  "id": "s006",
+  "question": "DiDeMo에서 반대로 비디오를 던지고 문장을 받는 R@1 1위는?",
+  "intent": "comparison",
+  "kind": "dir",
+  "gold_kind": "top",
+  "gold_plan": {
+   "tool": "best",
+   "method": null,
+   "other_method": null,
+   "dataset": "didemo",
+   "metric": "R@1",
+   "direction": "video-to-text"
+  },
+  "judged": false
+ },
+ {
+  "id": "s007",
+  "question": "UCoFiA의 MSR-VTT 영상 질의 R@1 알려줘.",
+  "intent": "comparison",
+  "kind": "dir",
+  "gold_kind": "set",
+  "gold_plan": {
+   "tool": "results",
+   "method": "UCoFiA",
+   "other_method": null,
+   "dataset": "msrvtt",
+   "metric": "R@1",
+   "direction": "video-to-text"
+  },
+  "judged": false
+ },
+ {
+  "id": "s008",
+  "question": "ActivityNet에서 장면에 어울리는 글을 고르는 R@1이 CLIP2Video를 넘는 방법은?",
+  "intent": "comparison",
+  "kind": "dir",
+  "gold_kind": "set",
+  "gold_plan": {
+   "tool": "higher_than",
+   "method": "CLIP2Video",
+   "other_method": null,
+   "dataset": "activitynet",
+   "metric": "R@1",
+   "direction": "video-to-text"
+  },
+  "judged": false
+ },
+ {
+  "id": "s009",
+  "question": "DiDeMo에서 누군가 글을 적어 내면 X-CLIP이 영상을 골라 주는데, 그 R@5가 얼마야?",
+  "intent": "comparison",
+  "kind": "dir",
+  "gold_kind": "set",
+  "gold_plan": {
+   "tool": "results",
+   "method": "X-CLIP",
+   "other_method": null,
+   "dataset": "didemo",
+   "metric": "R@5",
+   "direction": "text-to-video"
+  },
+  "judged": false
+ },
+ {
+  "id": "s010",
+  "question": "MSR-VTT에서 캡션을 가지고 원본 동영상을 되찾는 R@1이 제일 높은 건?",
+  "intent": "comparison",
+  "kind": "dir",
+  "gold_kind": "top",
+  "gold_plan": {
+   "tool": "best",
+   "method": null,
+   "other_method": null,
+   "dataset": "msrvtt",
+   "metric": "R@1",
+   "direction": "text-to-video"
+  },
+  "judged": false
+ },
+ {
+  "id": "s011",
+  "question": "DiDeMo에서 설명 문장만 가지고 비디오를 찾는 R@1이 CLIP4Clip보다 나은 방법은?",
+  "intent": "comparison",
+  "kind": "dir",
+  "gold_kind": "set",
+  "gold_plan": {
+   "tool": "higher_than",
+   "method": "CLIP4Clip",
+   "other_method": null,
+   "dataset": "didemo",
+   "metric": "R@1",
+   "direction": "text-to-video"
+  },
+  "judged": false
+ },
+ {
+  "id": "s012",
+  "question": "MSVD에서 텍스트 질의에 대한 Cap4Video의 R@1은?",
+  "intent": "comparison",
+  "kind": "dir",
+  "gold_kind": "set",
+  "gold_plan": {
+   "tool": "results",
+   "method": "Cap4Video",
+   "other_method": null,
+   "dataset": "msvd",
+   "metric": "R@1",
+   "direction": "text-to-video"
+  },
+  "judged": false
+ },
+ {
+  "id": "s013",
+  "question": "CenterCLIP을 MSR-VTT의 v2t 설정으로 평가한 R@10은?",
+  "intent": "comparison",
+  "kind": "dir",
+  "gold_kind": "set",
+  "gold_plan": {
+   "tool": "results",
+   "method": "CenterCLIP",
+   "other_method": null,
+   "dataset": "msrvtt",
+   "metric": "R@10",
+   "direction": "video-to-text"
+  },
+  "judged": false
+ },
+ {
+  "id": "s014",
+  "question": "LSMDC에서 클립만 보여 주고 대사를 알아맞히게 하면 R@1은 누가 제일 잘해?",
+  "intent": "comparison",
+  "kind": "dir",
+  "gold_kind": "top",
+  "gold_plan": {
+   "tool": "best",
+   "method": null,
+   "other_method": null,
+   "dataset": "lsmdc",
+   "metric": "R@1",
+   "direction": "video-to-text"
+  },
+  "judged": false
+ },
+ {
+  "id": "s015",
+  "question": "LSMDC에서 X-Pool이 다섯 번째 안쪽에 정답을 두는 경우의 비율은?",
+  "intent": "comparison",
+  "kind": "met",
+  "gold_kind": "set",
+  "gold_plan": {
+   "tool": "results",
+   "method": "X-Pool",
+   "other_method": null,
+   "dataset": "lsmdc",
+   "metric": "R@5",
+   "direction": "text-to-video"
+  },
+  "judged": false
+ },
+ {
+  "id": "s016",
+  "question": "DiDeMo에서 정답이 열 순위 밖으로 밀리는 일이 가장 적은 방법은?",
+  "intent": "comparison",
+  "kind": "met",
+  "gold_kind": "top",
+  "gold_plan": {
+   "tool": "best",
+   "method": null,
+   "other_method": null,
+   "dataset": "didemo",
+   "metric": "R@10",
+   "direction": "text-to-video"
+  },
+  "judged": false
+ },
+ {
+  "id": "s017",
+  "question": "CLIP4Clip의 MSVD 1위 적중률을 알려줘.",
+  "intent": "comparison",
+  "kind": "met",
+  "gold_kind": "set",
+  "gold_plan": {
+   "tool": "results",
+   "method": "CLIP4Clip",
+   "other_method": null,
+   "dataset": "msvd",
+   "metric": "R@1",
+   "direction": "text-to-video"
+  },
+  "judged": false
+ },
+ {
+  "id": "s018",
+  "question": "MSR-VTT에서 상위 10위권 재현율이 CAMoE를 웃도는 방법은?",
+  "intent": "comparison",
+  "kind": "met",
+  "gold_kind": "set",
+  "gold_plan": {
+   "tool": "higher_than",
+   "method": "CAMoE",
+   "other_method": null,
+   "dataset": "msrvtt",
+   "metric": "R@10",
+   "direction": "text-to-video"
+  },
+  "judged": false
+ },
+ {
+  "id": "s019",
+  "question": "VATEX에서 X-CLIP의 톱 5 성적은?",
+  "intent": "comparison",
+  "kind": "met",
+  "gold_kind": "set",
+  "gold_plan": {
+   "tool": "results",
+   "method": "X-CLIP",
+   "other_method": null,
+   "dataset": "vatex",
+   "metric": "R@5",
+   "direction": "text-to-video"
+  },
+  "judged": false
+ },
+ {
+  "id": "s020",
+  "question": "ActivityNet에서 다섯 건을 돌려줬을 때 정답이 포함될 가능성이 제일 높은 방법은?",
+  "intent": "comparison",
+  "kind": "met",
+  "gold_kind": "top",
+  "gold_plan": {
+   "tool": "best",
+   "method": null,
+   "other_method": null,
+   "dataset": "activitynet",
+   "metric": "R@5",
+   "direction": "text-to-video"
+  },
+  "judged": false
+ },
+ {
+  "id": "s021",
+  "question": "DiffusionRet이 MSVD에서 첫 번째로 내놓은 영상이 맞을 확률은?",
+  "intent": "comparison",
+  "kind": "met",
+  "gold_kind": "set",
+  "gold_plan": {
+   "tool": "results",
+   "method": "DiffusionRet",
+   "other_method": null,
+   "dataset": "msvd",
+   "metric": "R@1",
+   "direction": "text-to-video"
+  },
+  "judged": false
+ },
+ {
+  "id": "s022",
+  "question": "LSMDC에서 맨 앞 결과의 정확도가 X-Pool보다 높은 방법 있어?",
+  "intent": "comparison",
+  "kind": "met",
+  "gold_kind": "set",
+  "gold_plan": {
+   "tool": "higher_than",
+   "method": "X-Pool",
+   "other_method": null,
+   "dataset": "lsmdc",
+   "metric": "R@1",
+   "direction": "text-to-video"
+  },
+  "judged": false
+ },
+ {
+  "id": "s023",
+  "question": "CLIP2Video의 ActivityNet Recall@10 값은?",
+  "intent": "comparison",
+  "kind": "met",
+  "gold_kind": "set",
+  "gold_plan": {
+   "tool": "results",
+   "method": "CLIP2Video",
+   "other_method": null,
+   "dataset": "activitynet",
+   "metric": "R@10",
+   "direction": "text-to-video"
+  },
+  "judged": false
+ },
+ {
+  "id": "s024",
+  "question": "VATEX에서 앞쪽 다섯 자리 적중이 최고인 방법은?",
+  "intent": "comparison",
+  "kind": "met",
+  "gold_kind": "top",
+  "gold_plan": {
+   "tool": "best",
+   "method": null,
+   "other_method": null,
+   "dataset": "vatex",
+   "metric": "R@5",
+   "direction": "text-to-video"
+  },
+  "judged": false
+ },
+ {
+  "id": "s025",
+  "question": "UCoFiA가 MSVD에서 5위 이내로 맞히는 비율은?",
+  "intent": "comparison",
+  "kind": "met",
+  "gold_kind": "set",
+  "gold_plan": {
+   "tool": "results",
+   "method": "UCoFiA",
+   "other_method": null,
+   "dataset": "msvd",
+   "metric": "R@5",
+   "direction": "text-to-video"
+  },
+  "judged": false
+ },
+ {
+  "id": "s026",
+  "question": "MSR-VTT에서 top-5 정확도가 CLIP2TV보다 높은 방법은?",
+  "intent": "comparison",
+  "kind": "met",
+  "gold_kind": "set",
+  "gold_plan": {
+   "tool": "higher_than",
+   "method": "CLIP2TV",
+   "other_method": null,
+   "dataset": "msrvtt",
+   "metric": "R@5",
+   "direction": "text-to-video"
+  },
+  "judged": false
+ },
+ {
+  "id": "s027",
+  "question": "Cap4Video의 DiDeMo 열 개 기준 재현율은?",
+  "intent": "comparison",
+  "kind": "met",
+  "gold_kind": "set",
+  "gold_plan": {
+   "tool": "results",
+   "method": "Cap4Video",
+   "other_method": null,
+   "dataset": "didemo",
+   "metric": "R@10",
+   "direction": "text-to-video"
+  },
+  "judged": false
+ },
+ {
+  "id": "s028",
+  "question": "MSR-VTT에서 R@10 챔피언은 어느 방법이야?",
+  "intent": "comparison",
+  "kind": "met",
+  "gold_kind": "top",
+  "gold_plan": {
+   "tool": "best",
+   "method": null,
+   "other_method": null,
+   "dataset": "msrvtt",
+   "metric": "R@10",
+   "direction": "text-to-video"
+  },
+  "judged": false
+ },
+ {
+  "id": "s029",
+  "question": "클립포클립이 엘에스엠디씨에서 기록한 R@1은?",
+  "intent": "comparison",
+  "kind": "ko",
+  "gold_kind": "set",
+  "gold_plan": {
+   "tool": "results",
+   "method": "CLIP4Clip",
+   "other_method": null,
+   "dataset": "lsmdc",
+   "metric": "R@1",
+   "direction": "text-to-video"
+  },
+  "judged": false
+ },
+ {
+  "id": "s030",
+  "question": "디디모 벤치마크의 R@1 선두는 어느 방법이야?",
+  "intent": "comparison",
+  "kind": "ko",
+  "gold_kind": "top",
+  "gold_plan": {
+   "tool": "best",
+   "method": null,
+   "other_method": null,
+   "dataset": "didemo",
+   "metric": "R@1",
+   "direction": "text-to-video"
+  },
+  "judged": false
+ },
+ {
+  "id": "s031",
+  "question": "엠에스알브이티티에서 엑스클립의 R@1을 넘어선 방법은?",
+  "intent": "comparison",
+  "kind": "ko",
+  "gold_kind": "set",
+  "gold_plan": {
+   "tool": "higher_than",
+   "method": "X-CLIP",
+   "other_method": null,
+   "dataset": "msrvtt",
+   "metric": "R@1",
+   "direction": "text-to-video"
+  },
+  "judged": false
+ },
+ {
+  "id": "s032",
+  "question": "엑스풀의 LSMDC R@10 수치 알려 줄래?",
+  "intent": "comparison",
+  "kind": "ko",
+  "gold_kind": "set",
+  "gold_plan": {
+   "tool": "results",
+   "method": "X-Pool",
+   "other_method": null,
+   "dataset": "lsmdc",
+   "metric": "R@10",
+   "direction": "text-to-video"
+  },
+  "judged": false
+ },
+ {
+  "id": "s033",
+  "question": "센터클립은 액티비티넷 R@1이 몇이야?",
+  "intent": "comparison",
+  "kind": "ko",
+  "gold_kind": "set",
+  "gold_plan": {
+   "tool": "results",
+   "method": "CenterCLIP",
+   "other_method": null,
+   "dataset": "activitynet",
+   "metric": "R@1",
+   "direction": "text-to-video"
+  },
+  "judged": false
+ },
+ {
+  "id": "s034",
+  "question": "카모이랑 클립4클립 중 MSVD R@1은 누가 더 높아?",
+  "intent": "comparison",
+  "kind": "ko",
+  "gold_kind": "top",
+  "gold_plan": {
+   "tool": "results",
+   "method": "CAMoE",
+   "other_method": "CLIP4Clip",
+   "dataset": "msvd",
+   "metric": "R@1",
+   "direction": "text-to-video"
+  },
+  "judged": false
+ },
+ {
+  "id": "s035",
+  "question": "디디모에서 디퓨전렛의 R@1 좀 알려줘.",
+  "intent": "comparison",
+  "kind": "ko",
+  "gold_kind": "set",
+  "gold_plan": {
+   "tool": "results",
+   "method": "DiffusionRet",
+   "other_method": null,
+   "dataset": "didemo",
+   "metric": "R@1",
+   "direction": "text-to-video"
+  },
+  "judged": false
+ },
+ {
+  "id": "s036",
+  "question": "엠에스브이디 R@5에서 클립투비디오보다 앞선 방법은?",
+  "intent": "comparison",
+  "kind": "ko",
+  "gold_kind": "set",
+  "gold_plan": {
+   "tool": "higher_than",
+   "method": "CLIP2Video",
+   "other_method": null,
+   "dataset": "msvd",
+   "metric": "R@5",
+   "direction": "text-to-video"
+  },
+  "judged": false
+ },
+ {
+  "id": "s037",
+  "question": "액스풀의 MSVD R@1은?",
+  "intent": "comparison",
+  "kind": "ko",
+  "gold_kind": "set",
+  "gold_plan": {
+   "tool": "results",
+   "method": "X-Pool",
+   "other_method": null,
+   "dataset": "msvd",
+   "metric": "R@1",
+   "direction": "text-to-video"
+  },
+  "judged": false
+ },
+ {
+  "id": "s038",
+  "question": "ActivityNet R@5에서 액스클립은 몇 점이야?",
+  "intent": "comparison",
+  "kind": "ko",
+  "gold_kind": "set",
+  "gold_plan": {
+   "tool": "results",
+   "method": "X-CLIP",
+   "other_method": null,
+   "dataset": "activitynet",
+   "metric": "R@5",
+   "direction": "text-to-video"
+  },
+  "judged": false
+ },
+ {
+  "id": "s039",
+  "question": "디데모 R@10 최고 기록을 가진 방법은?",
+  "intent": "comparison",
+  "kind": "ko",
+  "gold_kind": "top",
+  "gold_plan": {
+   "tool": "best",
+   "method": null,
+   "other_method": null,
+   "dataset": "didemo",
+   "metric": "R@10",
+   "direction": "text-to-video"
+  },
+  "judged": false
+ },
+ {
+  "id": "s040",
+  "question": "바텍스에서 우코피아가 얻은 R@1을 알려줘.",
+  "intent": "comparison",
+  "kind": "ko",
+  "gold_kind": "set",
+  "gold_plan": {
+   "tool": "results",
+   "method": "UCoFiA",
+   "other_method": null,
+   "dataset": "vatex",
+   "metric": "R@1",
+   "direction": "text-to-video"
+  },
+  "judged": false
+ },
+ {
+  "id": "s041",
+  "question": "LSMDC R@1이 카모에보다 높은 방법은 뭐가 있지?",
+  "intent": "comparison",
+  "kind": "ko",
+  "gold_kind": "set",
+  "gold_plan": {
+   "tool": "higher_than",
+   "method": "CAMoE",
+   "other_method": null,
+   "dataset": "lsmdc",
+   "metric": "R@1",
+   "direction": "text-to-video"
+  },
+  "judged": false
+ },
+ {
+  "id": "s042",
+  "question": "MSR-VTT R@1로 캡4비디오와 엑스클립을 비교해 줘.",
+  "intent": "comparison",
+  "kind": "ko",
+  "gold_kind": "set",
+  "gold_plan": {
+   "tool": "results",
+   "method": "Cap4Video",
+   "other_method": "X-CLIP",
+   "dataset": "msrvtt",
+   "metric": "R@1",
+   "direction": "text-to-video"
+  },
+  "judged": false
+ },
+ {
+  "id": "s043",
+  "question": "액티비티넷에서 동영상을 질의로 한 클립4클립의 다섯 순위 안 적중률은?",
+  "intent": "comparison",
+  "kind": "mix",
+  "gold_kind": "set",
+  "gold_plan": {
+   "tool": "results",
+   "method": "CLIP4Clip",
+   "other_method": null,
+   "dataset": "activitynet",
+   "metric": "R@5",
+   "direction": "video-to-text"
+  },
+  "judged": false
+ },
+ {
+  "id": "s044",
+  "question": "엠에스브이디에서 영상 보고 설명 맞히기를 첫 번째로 가장 많이 성공한 방법은?",
+  "intent": "comparison",
+  "kind": "mix",
+  "gold_kind": "top",
+  "gold_plan": {
+   "tool": "best",
+   "method": null,
+   "other_method": null,
+   "dataset": "msvd",
+   "metric": "R@1",
+   "direction": "video-to-text"
+  },
+  "judged": false
+ },
+ {
+  "id": "s045",
+  "question": "MSR-VTT에서 비디오로 글을 검색하는 톱10이 엑스풀보다 좋은 방법은?",
+  "intent": "comparison",
+  "kind": "mix",
+  "gold_kind": "set",
+  "gold_plan": {
+   "tool": "higher_than",
+   "method": "X-Pool",
+   "other_method": null,
+   "dataset": "msrvtt",
+   "metric": "R@10",
+   "direction": "video-to-text"
+  },
+  "judged": false
+ },
+ {
+  "id": "s046",
+  "question": "엘에스엠디씨의 화면에서 대사 찾기에서 엑스클립이 상위 5개에 넣는 비율은?",
+  "intent": "comparison",
+  "kind": "mix",
+  "gold_kind": "set",
+  "gold_plan": {
+   "tool": "results",
+   "method": "X-CLIP",
+   "other_method": null,
+   "dataset": "lsmdc",
+   "metric": "R@5",
+   "direction": "video-to-text"
+  },
+  "judged": false
+ },
+ {
+  "id": "s047",
+  "question": "MSVD에서 영상 입력에 대한 유코피아의 열 개 안 적중률은?",
+  "intent": "comparison",
+  "kind": "mix",
+  "gold_kind": "set",
+  "gold_plan": {
+   "tool": "results",
+   "method": "UCoFiA",
+   "other_method": null,
+   "dataset": "msvd",
+   "metric": "R@10",
+   "direction": "video-to-text"
+  },
+  "judged": false
+ },
+ {
+  "id": "s048",
+  "question": "디데모에서 비디오에서 문장 방향의 R@5 일등은?",
+  "intent": "comparison",
+  "kind": "mix",
+  "gold_kind": "top",
+  "gold_plan": {
+   "tool": "best",
+   "method": null,
+   "other_method": null,
+   "dataset": "didemo",
+   "metric": "R@5",
+   "direction": "video-to-text"
+  },
+  "judged": false
+ },
+ {
+  "id": "s049",
+  "question": "MSR-VTT에서 액스풀의 영상 → 텍스트 톱5는?",
+  "intent": "comparison",
+  "kind": "mix",
+  "gold_kind": "set",
+  "gold_plan": {
+   "tool": "results",
+   "method": "X-Pool",
+   "other_method": null,
+   "dataset": "msrvtt",
+   "metric": "R@5",
+   "direction": "video-to-text"
+  },
+  "judged": false
+ },
+ {
+  "id": "s050",
+  "question": "디디모에서 장면을 주고 캡션을 고르는 1위 적중률이 클립2비디오보다 높은 방법은?",
+  "intent": "comparison",
+  "kind": "mix",
+  "gold_kind": "set",
+  "gold_plan": {
+   "tool": "higher_than",
+   "method": "CLIP2Video",
+   "other_method": null,
+   "dataset": "didemo",
+   "metric": "R@1",
+   "direction": "video-to-text"
+  },
+  "judged": false
+ },
+ {
+  "id": "s051",
+  "question": "CAMoE의 MSR-VTT R@1 값을 알려줘.",
+  "intent": "comparison",
+  "kind": "ctl",
+  "gold_kind": "set",
+  "gold_plan": {
+   "tool": "results",
+   "method": "CAMoE",
+   "other_method": null,
+   "dataset": "msrvtt",
+   "metric": "R@1",
+   "direction": "text-to-video"
+  },
+  "judged": false
+ },
+ {
+  "id": "s052",
+  "question": "MSVD R@5가 가장 높은 방법은 뭐야?",
+  "intent": "comparison",
+  "kind": "ctl",
+  "gold_kind": "top",
+  "gold_plan": {
+   "tool": "best",
+   "method": null,
+   "other_method": null,
+   "dataset": "msvd",
+   "metric": "R@5",
+   "direction": "text-to-video"
+  },
+  "judged": false
+ },
+ {
+  "id": "s053",
+  "question": "X-CLIP의 ActivityNet R@1을 앞지른 방법에는 뭐가 있지?",
+  "intent": "comparison",
+  "kind": "ctl",
+  "gold_kind": "set",
+  "gold_plan": {
+   "tool": "higher_than",
+   "method": "X-CLIP",
+   "other_method": null,
+   "dataset": "activitynet",
+   "metric": "R@1",
+   "direction": "text-to-video"
+  },
+  "judged": false
+ },
+ {
+  "id": "s054",
+  "question": "MSR-VTT R@5에서 CLIP4Clip과 X-CLIP을 비교해 줘.",
+  "intent": "comparison",
+  "kind": "ctl",
+  "gold_kind": "set",
+  "gold_plan": {
+   "tool": "results",
+   "method": "CLIP4Clip",
+   "other_method": "X-CLIP",
+   "dataset": "msrvtt",
+   "metric": "R@5",
+   "direction": "text-to-video"
+  },
+  "judged": false
+ },
+ {
+  "id": "s055",
+  "question": "MSVD video-to-text R@10에서 X-Pool은 얼마야?",
+  "intent": "comparison",
+  "kind": "ctl",
+  "gold_kind": "set",
+  "gold_plan": {
+   "tool": "results",
+   "method": "X-Pool",
+   "other_method": null,
+   "dataset": "msvd",
+   "metric": "R@10",
+   "direction": "video-to-text"
+  },
+  "judged": false
+ },
+ {
+  "id": "s056",
+  "question": "VATEX v2t R@10 1위 방법은?",
+  "intent": "comparison",
+  "kind": "ctl",
+  "gold_kind": "top",
+  "gold_plan": {
+   "tool": "best",
+   "method": null,
+   "other_method": null,
+   "dataset": "vatex",
+   "metric": "R@10",
+   "direction": "video-to-text"
+  },
+  "judged": false
+ },
+ {
+  "id": "s057",
+  "question": "LSMDC R@5가 UCoFiA보다 높은 방법은?",
+  "intent": "comparison",
+  "kind": "ctl",
+  "gold_kind": "set",
+  "gold_plan": {
+   "tool": "higher_than",
+   "method": "UCoFiA",
+   "other_method": null,
+   "dataset": "lsmdc",
+   "metric": "R@5",
+   "direction": "text-to-video"
+  },
+  "judged": false
+ },
+ {
+  "id": "s058",
+  "question": "CenterCLIP의 LSMDC R@1은?",
+  "intent": "comparison",
+  "kind": "ctl",
+  "gold_kind": "set",
+  "gold_plan": {
+   "tool": "results",
+   "method": "CenterCLIP",
+   "other_method": null,
+   "dataset": "lsmdc",
+   "metric": "R@1",
+   "direction": "text-to-video"
+  },
+  "judged": false
+ },
+ {
+  "id": "s059",
+  "question": "ActivityNet R@1 최고 방법을 알려줘.",
+  "intent": "comparison",
+  "kind": "ctl",
+  "gold_kind": "top",
+  "gold_plan": {
+   "tool": "best",
+   "method": null,
+   "other_method": null,
+   "dataset": "activitynet",
+   "metric": "R@1",
+   "direction": "text-to-video"
+  },
+  "judged": false
+ },
+ {
+  "id": "s060",
+  "question": "MSR-VTT에서 Cap4Video와 CLIP2Video 중 R@1이 더 높은 쪽은?",
+  "intent": "comparison",
+  "kind": "ctl",
+  "gold_kind": "top",
+  "gold_plan": {
+   "tool": "results",
+   "method": "Cap4Video",
+   "other_method": "CLIP2Video",
+   "dataset": "msrvtt",
+   "metric": "R@1",
+   "direction": "text-to-video"
+  },
+  "judged": false
+ },
+ {
+  "id": "s061",
+  "question": "엑스풀에서 가지를 친 방법들이 궁금해.",
+  "intent": "relation",
+  "kind": "ko",
+  "gold_kind": "set",
+  "gold_plan": {
+   "tool": "methods_built_on_method",
+   "method": "X-Pool",
+   "other_method": null,
+   "dataset": null,
+   "metric": "R@1",
+   "direction": "text-to-video"
+  },
+  "judged": false
+ },
+ {
+  "id": "s062",
+  "question": "엑스클립을 확장한 방법에는 어떤 게 있지?",
+  "intent": "relation",
+  "kind": "ko",
+  "gold_kind": "set",
+  "gold_plan": {
+   "tool": "methods_built_on_method",
+   "method": "X-CLIP",
+   "other_method": null,
+   "dataset": null,
+   "metric": "R@1",
+   "direction": "text-to-video"
+  },
+  "judged": false
+ },
+ {
+  "id": "s063",
+  "question": "클립포클립을 밑바탕으로 만든 방법 목록 줘.",
+  "intent": "relation",
+  "kind": "ko",
+  "gold_kind": "set",
+  "gold_plan": {
+   "tool": "methods_built_on_method",
+   "method": "CLIP4Clip",
+   "other_method": null,
+   "dataset": null,
+   "metric": "R@1",
+   "direction": "text-to-video"
+  },
+  "judged": false
+ },
+ {
+  "id": "s064",
+  "question": "디퓨전렛의 뿌리가 되는 방법은 뭐야?",
+  "intent": "relation",
+  "kind": "ko",
+  "gold_kind": "set",
+  "gold_plan": {
+   "tool": "bases_of_method",
+   "method": "DiffusionRet",
+   "other_method": null,
+   "dataset": null,
+   "metric": "R@1",
+   "direction": "text-to-video"
+  },
+  "judged": false
+ },
+ {
+  "id": "s065",
+  "question": "카모에는 무엇에서 발전한 방법이야?",
+  "intent": "relation",
+  "kind": "ko",
+  "gold_kind": "set",
+  "gold_plan": {
+   "tool": "bases_of_method",
+   "method": "CAMoE",
+   "other_method": null,
+   "dataset": null,
+   "metric": "R@1",
+   "direction": "text-to-video"
+  },
+  "judged": false
+ },
+ {
+  "id": "s066",
+  "question": "클립투비디오는 어떤 것을 바탕으로 만들어졌어?",
+  "intent": "relation",
+  "kind": "ko",
+  "gold_kind": "set",
+  "gold_plan": {
+   "tool": "bases_of_method",
+   "method": "CLIP2Video",
+   "other_method": null,
+   "dataset": null,
+   "metric": "R@1",
+   "direction": "text-to-video"
+  },
+  "judged": false
+ },
+ {
+  "id": "s067",
+  "question": "액스풀은 뭘 기초로 했어?",
+  "intent": "relation",
+  "kind": "ko",
+  "gold_kind": "set",
+  "gold_plan": {
+   "tool": "bases_of_method",
+   "method": "X-Pool",
+   "other_method": null,
+   "dataset": null,
+   "metric": "R@1",
+   "direction": "text-to-video"
+  },
+  "judged": false
+ },
+ {
+  "id": "s068",
+  "question": "클립을 비교 기준으로 잡은 논문들 알려줘.",
+  "intent": "relation",
+  "kind": "ko",
+  "gold_kind": "set",
+  "gold_plan": {
+   "tool": "papers_using_method_as_baseline",
+   "method": "CLIP",
+   "other_method": null,
+   "dataset": null,
+   "metric": "R@1",
+   "direction": "text-to-video"
+  },
+  "judged": false
+ },
+ {
+  "id": "s069",
+  "question": "티치텍스트랑 성능을 견준 논문이 뭐야?",
+  "intent": "relation",
+  "kind": "ko",
+  "gold_kind": "set",
+  "gold_plan": {
+   "tool": "papers_using_method_as_baseline",
+   "method": "TT-CE+v",
+   "other_method": null,
+   "dataset": null,
+   "metric": "R@1",
+   "direction": "text-to-video"
+  },
+  "judged": false
+ },
+ {
+  "id": "s070",
+  "question": "히어로를 표에 비교 대상으로 올린 논문은?",
+  "intent": "relation",
+  "kind": "ko",
+  "gold_kind": "set",
+  "gold_plan": {
+   "tool": "papers_using_method_as_baseline",
+   "method": "HERO",
+   "other_method": null,
+   "dataset": null,
+   "metric": "R@1",
+   "direction": "text-to-video"
+  },
+  "judged": false
+ },
+ {
+  "id": "s071",
+  "question": "엑스클립을 이겼다고 비교한 논문에는 뭐가 있어?",
+  "intent": "relation",
+  "kind": "ko",
+  "gold_kind": "set",
+  "gold_plan": {
+   "tool": "papers_using_method_as_baseline",
+   "method": "X-CLIP",
+   "other_method": null,
+   "dataset": null,
+   "metric": "R@1",
+   "direction": "text-to-video"
+  },
+  "judged": false
+ },
+ {
+  "id": "s072",
+  "question": "카모이 논문은 누구를 비교 상대로 세웠어?",
+  "intent": "relation",
+  "kind": "ko",
+  "gold_kind": "set",
+  "gold_plan": {
+   "tool": "baselines_of_method",
+   "method": "CAMoE",
+   "other_method": null,
+   "dataset": null,
+   "metric": "R@1",
+   "direction": "text-to-video"
+  },
+  "judged": false
+ },
+ {
+  "id": "s073",
+  "question": "센터클립이 성능을 견준 방법들을 나열해 줘.",
+  "intent": "relation",
+  "kind": "ko",
+  "gold_kind": "set",
+  "gold_plan": {
+   "tool": "baselines_of_method",
+   "method": "CenterCLIP",
+   "other_method": null,
+   "dataset": null,
+   "metric": "R@1",
+   "direction": "text-to-video"
+  },
+  "judged": false
+ },
+ {
+  "id": "s074",
+  "question": "캡포비디오의 비교 실험에 등장하는 방법은?",
+  "intent": "relation",
+  "kind": "ko",
+  "gold_kind": "set",
+  "gold_plan": {
+   "tool": "baselines_of_method",
+   "method": "Cap4Video",
+   "other_method": null,
+   "dataset": null,
+   "metric": "R@1",
+   "direction": "text-to-video"
+  },
+  "judged": false
+ },
+ {
+  "id": "s075",
+  "question": "우코피아는 어떤 방법들과 맞붙였어?",
+  "intent": "relation",
+  "kind": "ko",
+  "gold_kind": "set",
+  "gold_plan": {
+   "tool": "baselines_of_method",
+   "method": "UCoFiA",
+   "other_method": null,
+   "dataset": null,
+   "metric": "R@1",
+   "direction": "text-to-video"
+  },
+  "judged": false
+ },
+ {
+  "id": "s076",
+  "question": "액스클립의 비교 대상은 뭐였지?",
+  "intent": "relation",
+  "kind": "ko",
+  "gold_kind": "set",
+  "gold_plan": {
+   "tool": "baselines_of_method",
+   "method": "X-CLIP",
+   "other_method": null,
+   "dataset": null,
+   "metric": "R@1",
+   "direction": "text-to-video"
+  },
+  "judged": false
+ },
+ {
+  "id": "s077",
+  "question": "CLIP을 기반으로 만든 방법들을 알려줘.",
+  "intent": "relation",
+  "kind": "ctl",
+  "gold_kind": "set",
+  "gold_plan": {
+   "tool": "methods_built_on_method",
+   "method": "CLIP",
+   "other_method": null,
+   "dataset": null,
+   "metric": "R@1",
+   "direction": "text-to-video"
+  },
+  "judged": false
+ },
+ {
+  "id": "s078",
+  "question": "CLIP2Video의 기반이 된 방법은?",
+  "intent": "relation",
+  "kind": "ctl",
+  "gold_kind": "set",
+  "gold_plan": {
+   "tool": "bases_of_method",
+   "method": "CLIP2Video",
+   "other_method": null,
+   "dataset": null,
+   "metric": "R@1",
+   "direction": "text-to-video"
+  },
+  "judged": false
+ },
+ {
+  "id": "s079",
+  "question": "X-CLIP은 무엇을 바탕으로 만들었어?",
+  "intent": "relation",
+  "kind": "ctl",
+  "gold_kind": "set",
+  "gold_plan": {
+   "tool": "bases_of_method",
+   "method": "X-CLIP",
+   "other_method": null,
+   "dataset": null,
+   "metric": "R@1",
+   "direction": "text-to-video"
+  },
+  "judged": false
+ },
+ {
+  "id": "s080",
+  "question": "CLIP4Clip을 비교 대상으로 쓴 논문 목록은?",
+  "intent": "relation",
+  "kind": "ctl",
+  "gold_kind": "set",
+  "gold_plan": {
+   "tool": "papers_using_method_as_baseline",
+   "method": "CLIP4Clip",
+   "other_method": null,
+   "dataset": null,
+   "metric": "R@1",
+   "direction": "text-to-video"
+  },
+  "judged": false
+ },
+ {
+  "id": "s081",
+  "question": "X-Pool과 성능을 비교한 논문을 알려줘.",
+  "intent": "relation",
+  "kind": "ctl",
+  "gold_kind": "set",
+  "gold_plan": {
+   "tool": "papers_using_method_as_baseline",
+   "method": "X-Pool",
+   "other_method": null,
+   "dataset": null,
+   "metric": "R@1",
+   "direction": "text-to-video"
+  },
+  "judged": false
+ },
+ {
+  "id": "s082",
+  "question": "X-Pool은 어떤 방법들과 성능을 견줬어?",
+  "intent": "relation",
+  "kind": "ctl",
+  "gold_kind": "set",
+  "gold_plan": {
+   "tool": "baselines_of_method",
+   "method": "X-Pool",
+   "other_method": null,
+   "dataset": null,
+   "metric": "R@1",
+   "direction": "text-to-video"
+  },
+  "judged": false
+ },
+ {
+  "id": "s083",
+  "question": "CenterCLIP의 비교 대상을 알려줘.",
+  "intent": "relation",
+  "kind": "ctl",
+  "gold_kind": "set",
+  "gold_plan": {
+   "tool": "baselines_of_method",
+   "method": "CenterCLIP",
+   "other_method": null,
+   "dataset": null,
+   "metric": "R@1",
+   "direction": "text-to-video"
+  },
+  "judged": false
+ },
+ {
+  "id": "s084",
+  "question": "CAMoE를 바탕으로 한 후속 방법이 있어?",
+  "intent": "relation",
+  "kind": "ctl",
+  "gold_kind": "set",
+  "gold_plan": {
+   "tool": "methods_built_on_method",
+   "method": "CAMoE",
+   "other_method": null,
+   "dataset": null,
+   "metric": "R@1",
+   "direction": "text-to-video"
+  },
+  "judged": false
+ },
+ {
+  "id": "s085",
+  "question": "엑스풀의 핵심 아이디어를 요약해 줘.",
+  "intent": "explanation",
+  "kind": "ko",
+  "gold_kind": null,
+  "gold_plan": {
+   "tool": "describe",
+   "method": "X-Pool",
+   "other_method": null,
+   "dataset": null,
+   "metric": "R@1",
+   "direction": "text-to-video"
+  },
+  "judged": false
+ },
+ {
+  "id": "s086",
+  "question": "액스클립은 거친 특징과 세밀한 특징을 어떻게 같이 써?",
+  "intent": "explanation",
+  "kind": "ko",
+  "gold_kind": null,
+  "gold_plan": {
+   "tool": "describe",
+   "method": "X-CLIP",
+   "other_method": null,
+   "dataset": null,
+   "metric": "R@1",
+   "direction": "text-to-video"
+  },
+  "judged": false
+ },
+ {
+  "id": "s087",
+  "question": "클립4클립이 프레임을 합치는 방식들을 알려줘.",
+  "intent": "explanation",
+  "kind": "ko",
+  "gold_kind": null,
+  "gold_plan": {
+   "tool": "describe",
+   "method": "CLIP4Clip",
+   "other_method": null,
+   "dataset": null,
+   "metric": "R@1",
+   "direction": "text-to-video"
+  },
+  "judged": false
+ },
+ {
+  "id": "s088",
+  "question": "카모이의 학습 손실은 어떻게 생겼어?",
+  "intent": "explanation",
+  "kind": "ko",
+  "gold_kind": null,
+  "gold_plan": {
+   "tool": "describe",
+   "method": "CAMoE",
+   "other_method": null,
+   "dataset": null,
+   "metric": "R@1",
+   "direction": "text-to-video"
+  },
+  "judged": false
+ },
+ {
+  "id": "s089",
+  "question": "디퓨전레트가 생성 모델을 쓰는 이유가 뭐야?",
+  "intent": "explanation",
+  "kind": "ko",
+  "gold_kind": null,
+  "gold_plan": {
+   "tool": "describe",
+   "method": "DiffusionRet",
+   "other_method": null,
+   "dataset": null,
+   "metric": "R@1",
+   "direction": "text-to-video"
+  },
+  "judged": false
+ },
+ {
+  "id": "s090",
+  "question": "유코피아의 전체 구조를 알려줘.",
+  "intent": "explanation",
+  "kind": "ko",
+  "gold_kind": null,
+  "gold_plan": {
+   "tool": "describe",
+   "method": "UCoFiA",
+   "other_method": null,
+   "dataset": null,
+   "metric": "R@1",
+   "direction": "text-to-video"
+  },
+  "judged": false
+ },
+ {
+  "id": "s091",
+  "question": "센터클립은 어떻게 계산량을 줄여?",
+  "intent": "explanation",
+  "kind": "ko",
+  "gold_kind": null,
+  "gold_plan": {
+   "tool": "describe",
+   "method": "CenterCLIP",
+   "other_method": null,
+   "dataset": null,
+   "metric": "R@1",
+   "direction": "text-to-video"
+  },
+  "judged": false
+ },
+ {
+  "id": "s092",
+  "question": "캡포비디오가 생성한 캡션을 쓰는 방법은?",
+  "intent": "explanation",
+  "kind": "ko",
+  "gold_kind": null,
+  "gold_plan": {
+   "tool": "describe",
+   "method": "Cap4Video",
+   "other_method": null,
+   "dataset": null,
+   "metric": "R@1",
+   "direction": "text-to-video"
+  },
+  "judged": false
+ },
+ {
+  "id": "s093",
+  "question": "클립2비디오의 핵심 모듈 두 가지를 설명해 줘.",
+  "intent": "explanation",
+  "kind": "ko",
+  "gold_kind": null,
+  "gold_plan": {
+   "tool": "describe",
+   "method": "CLIP2Video",
+   "other_method": null,
+   "dataset": null,
+   "metric": "R@1",
+   "direction": "text-to-video"
+  },
+  "judged": false
+ },
+ {
+  "id": "s094",
+  "question": "X-CLIP은 유사도를 어떻게 모아?",
+  "intent": "explanation",
+  "kind": "ctl",
+  "gold_kind": null,
+  "gold_plan": {
+   "tool": "describe",
+   "method": "X-CLIP",
+   "other_method": null,
+   "dataset": null,
+   "metric": "R@1",
+   "direction": "text-to-video"
+  },
+  "judged": false
+ },
+ {
+  "id": "s095",
+  "question": "X-Pool이 왜 평균 풀링보다 나은지 설명해 줘.",
+  "intent": "explanation",
+  "kind": "ctl",
+  "gold_kind": null,
+  "gold_plan": {
+   "tool": "describe",
+   "method": "X-Pool",
+   "other_method": null,
+   "dataset": null,
+   "metric": "R@1",
+   "direction": "text-to-video"
+  },
+  "judged": false
+ },
+ {
+  "id": "s096",
+  "question": "Cap4Video의 핵심 아이디어는?",
+  "intent": "explanation",
+  "kind": "ctl",
+  "gold_kind": null,
+  "gold_plan": {
+   "tool": "describe",
+   "method": "Cap4Video",
+   "other_method": null,
+   "dataset": null,
+   "metric": "R@1",
+   "direction": "text-to-video"
+  },
+  "judged": false
+ }
+]
