@@ -1,0 +1,67 @@
+{
+ "cases_per_type": 5,
+ "seed": 0,
+ "triples": 6114,
+ "baseline": {
+  "shapes": 0,
+  "shapes_vocab": 0,
+  "closed": 0
+ },
+ "detected": {
+  "지어낸 술어": {
+   "shapes": 0,
+   "shapes_vocab": 5,
+   "closed": 5
+  },
+  "지어낸 클래스": {
+   "shapes": 0,
+   "shapes_vocab": 5,
+   "closed": 0
+  },
+  "선택 술어 오타(buildOn)": {
+   "shapes": 0,
+   "shapes_vocab": 5,
+   "closed": 5
+  },
+  "필수 술어 오타(onDataSet)": {
+   "shapes": 5,
+   "shapes_vocab": 5,
+   "closed": 5
+  },
+  "다른 네임스페이스 술어": {
+   "shapes": 0,
+   "shapes_vocab": 0,
+   "closed": 5
+  },
+  "잘못된 대상 타입": {
+   "shapes": 5,
+   "shapes_vocab": 5,
+   "closed": 5
+  },
+  "근거 누락": {
+   "shapes": 5,
+   "shapes_vocab": 5,
+   "closed": 5
+  },
+  "범위를 벗어난 수치": {
+   "shapes": 5,
+   "shapes_vocab": 5,
+   "closed": 5
+  },
+  "수치가 문자열": {
+   "shapes": 5,
+   "shapes_vocab": 5,
+   "closed": 5
+  },
+  "모르는 방향 값": {
+   "shapes": 5,
+   "shapes_vocab": 5,
+   "closed": 5
+  },
+  "R@1 > R@5": {
+   "shapes": 5,
+   "shapes_vocab": 5,
+   "closed": 5
+  }
+ }
+}

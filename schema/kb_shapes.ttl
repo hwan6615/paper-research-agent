@@ -1,0 +1,55 @@
+@prefix kb:   <https://hwan6615.github.io/ontology-llm-wiki/kb#> .
+@prefix sh:   <http://www.w3.org/ns/shacl#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix xsd:  <http://www.w3.org/2001/XMLSchema#> .
+
+# kb/graph.ttl의 SHACL shapes입니다. ontology-llm-wiki의 kb_build가 만들 때 지키는 규칙을 적었습니다.
+
+kb:PaperShape a sh:NodeShape ;
+    sh:targetClass kb:Paper ;
+    sh:property [ sh:path rdfs:label ; sh:minCount 1 ; sh:maxCount 1 ; sh:datatype xsd:string ; sh:minLength 1 ] ;
+    sh:property [ sh:path kb:arxiv ; sh:minCount 1 ; sh:maxCount 1 ; sh:datatype xsd:string ;
+                  sh:pattern "^[0-9]{4}\\.[0-9]{4,5}$" ] ;
+    sh:property [ sh:path kb:proposes ; sh:minCount 1 ; sh:maxCount 1 ; sh:class kb:Method ] .
+
+kb:MethodShape a sh:NodeShape ;
+    sh:targetClass kb:Method ;
+    sh:property [ sh:path rdfs:label ; sh:minCount 1 ; sh:maxCount 1 ; sh:datatype xsd:string ; sh:minLength 1 ] ;
+    sh:property [ sh:path kb:alias ; sh:minCount 1 ; sh:datatype xsd:string ; sh:minLength 1 ] ;
+    sh:property [ sh:path kb:reference ; sh:maxCount 1 ; sh:datatype xsd:string ] ;
+    sh:property [ sh:path kb:comparedWith ; sh:class kb:Method ] ;
+    sh:property [ sh:path kb:buildsOn ; sh:class kb:Method ] .
+
+kb:DatasetShape a sh:NodeShape ;
+    sh:targetClass kb:Dataset ;
+    sh:property [ sh:path rdfs:label ; sh:minCount 1 ; sh:datatype xsd:string ; sh:minLength 1 ] .
+
+kb:ResultShape a sh:NodeShape ;
+    sh:targetClass kb:Result ;
+    sh:property [ sh:path kb:ofMethod ; sh:minCount 1 ; sh:maxCount 1 ; sh:class kb:Method ] ;
+    sh:property [ sh:path kb:onDataset ; sh:minCount 1 ; sh:maxCount 1 ; sh:class kb:Dataset ] ;
+    sh:property [ sh:path kb:split ; sh:minCount 1 ; sh:maxCount 1 ; sh:datatype xsd:string ] ;
+    sh:property [ sh:path kb:datasetName ; sh:minCount 1 ; sh:maxCount 1 ; sh:datatype xsd:string ; sh:minLength 1 ] ;
+    sh:property [ sh:path kb:direction ; sh:minCount 1 ; sh:maxCount 1 ; sh:in ( "text-to-video" "video-to-text" ) ] ;
+    sh:property [ sh:path kb:setting ; sh:minCount 1 ; sh:maxCount 1 ; sh:datatype xsd:string ] ;
+    # 근거는 "논문 번호 + 표"입니다. 표 이름이 비면 안 됩니다.
+    sh:property [ sh:path kb:evidence ; sh:minCount 1 ; sh:maxCount 1 ; sh:datatype xsd:string ;
+                  sh:pattern "^[0-9]{4}\\.[0-9]{4,5} [^ ]" ] ;
+    sh:property [ sh:path kb:warning ; sh:maxCount 1 ; sh:datatype xsd:string ] ;
+    sh:property [ sh:path kb:Rat1 ; sh:maxCount 1 ; sh:datatype xsd:decimal ; sh:minInclusive 0 ; sh:maxInclusive 100 ] ;
+    sh:property [ sh:path kb:Rat5 ; sh:maxCount 1 ; sh:datatype xsd:decimal ; sh:minInclusive 0 ; sh:maxInclusive 100 ] ;
+    sh:property [ sh:path kb:Rat10 ; sh:maxCount 1 ; sh:datatype xsd:decimal ; sh:minInclusive 0 ; sh:maxInclusive 100 ] ;
+    sh:or ( [ sh:property [ sh:path kb:Rat1 ; sh:minCount 1 ] ]
+            [ sh:property [ sh:path kb:Rat5 ; sh:minCount 1 ] ]
+            [ sh:property [ sh:path kb:Rat10 ; sh:minCount 1 ] ] ) ;
+    # recall은 K가 커질수록 작아질 수 없습니다.
+    sh:sparql [
+        a sh:SPARQLConstraint ;
+        sh:message "R@1 <= R@5 <= R@10 순서가 아닙니다."@ko ;
+        sh:select """PREFIX kb: <https://hwan6615.github.io/ontology-llm-wiki/kb#>
+            SELECT $this WHERE {
+              { $this kb:Rat1 ?a ; kb:Rat5 ?b } UNION { $this kb:Rat5 ?a ; kb:Rat10 ?b }
+              UNION { $this kb:Rat1 ?a ; kb:Rat10 ?b }
+              FILTER (?a > ?b)
+            }""" ;
+    ] .

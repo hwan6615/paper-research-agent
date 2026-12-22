@@ -38,7 +38,7 @@
 - 의사결정 모델: Jev와 비슷한 공개 모델(Decision 1.0 소형 우선). bge-m3 임베딩 분류와 로컬 LLM 분류를 비교 조건으로 둠
 - finetuning: Qwen3.5 9B를 한국어 tool calling으로 QLoRA 학습. 12GB에 맞는 작은 Qwen4가 나오면 같은 데이터로 교체
 - 답 작성: 어려운 다단계 질문만 Qwen4-35B 생각 모드
-- 온톨로지 도구 (2026-12-22): Open Ontologies는 5단계 전에 추가 작업으로 graph.ttl 검사(SHACL + 닫힌 세계 어휘 검사 onto_vocab_check)로 붙이고, Ontology Anything은 6단계에서 로컬 9B로 33편을 다시 추출해 kb_build와 비교하는 실험으로 씀. 둘 다 Ollama만으로 돌게 설정
+- 온톨로지 도구 (2026-12-22): Open Ontologies의 graph.ttl 검사(닫힌 SHACL + 닫힌 세계 어휘 검사 vocab_check, `kb_check.py`)는 5단계 전 추가 작업으로 완료(결과는 README의 KB 검사). Ontology Anything은 6단계에서 로컬 9B로 33편을 다시 추출해 kb_build와 비교하는 실험으로 씀. 둘 다 Ollama만으로 돌게 설정
 - 아직 정하지 않음: 웹/arXiv 검색 도구 허용 여부
 
 ## 원칙

@@ -746,10 +746,50 @@ uv run python -m paper_research_agent.memory seed            # 실행 기록에�
 uv run python -m paper_research_agent.memory_eval            # 검색 점검(Ollama의 bge-m3 필요)
 ```
 
+## KB 검사: SHACL과 닫힌 세계 어휘 검사
+
+`kb/graph.ttl`에는 검사가 없었습니다. `schema/tbox.ttl`과 `shapes.ttl`은 원본 레포의 초안이라 네임스페이스(`ns#`)가 그래프(`kb#`)와 다릅니다. 이 shapes를 돌리면 검사 대상이 0개라 통과로 나옵니다. 그래서 그래프를 만든 `kb_build.graph()` 코드를 보고 `schema/kb_tbox.ttl`과 `kb_shapes.ttl`을 새로 썼습니다(그래프에서 뽑아 만들지 않음). 코드에 없는 규칙은 R@1 <= R@5 <= R@10 하나입니다.
+
+검사(`kb_check.py`)는 세 가지입니다. shape에 적지 않은 속성도 위반으로 보는 닫힌 shapes(pyshacl), [open-ontologies-lite](https://pypi.org/project/open-ontologies-lite/) 0.5.0의 `vocab_check`(T-box에 없는 술어와 클래스), 대상이 0개인 shape 확인입니다. LLM은 쓰지 않습니다. `uv run pytest`에 들어 있어 그래프가 바뀌면 걸립니다. 지금 `graph.ttl`(6,114 트리플)은 위반이 0건입니다.
+
+### 오류 주입 비교
+
+그래프 사본에 오류를 하나씩 넣고 잡는지 셌습니다(유형마다 대상 5개, 시드 0). 결과는 `eval/runs/kb_check.json`입니다.
+
+| 넣은 오류 | shapes | shapes + vocab_check | 닫힌 shapes |
+| --- | --- | --- | --- |
+| 지어낸 술어 | 0/5 | 5/5 | 5/5 |
+| 지어낸 클래스 | 0/5 | 5/5 | 0/5 |
+| 선택 술어 오타(buildOn) | 0/5 | 5/5 | 5/5 |
+| 필수 술어 오타(onDataSet) | 5/5 | 5/5 | 5/5 |
+| 다른 네임스페이스 술어 | 0/5 | 0/5 | 5/5 |
+| 잘못된 대상 타입 | 5/5 | 5/5 | 5/5 |
+| 근거 누락 | 5/5 | 5/5 | 5/5 |
+| 범위를 벗어난 수치 | 5/5 | 5/5 | 5/5 |
+| 수치가 문자열 | 5/5 | 5/5 | 5/5 |
+| 모르는 방향 값 | 5/5 | 5/5 | 5/5 |
+| R@1 > R@5 | 5/5 | 5/5 | 5/5 |
+| 합계 | 35/55 | 50/55 | 50/55 |
+
+- `vocab_check`를 더하면 일반 shapes가 놓치던 지어낸 술어, 클래스, 선택 술어 오타를 잡습니다.
+- 다만 술어 쪽은 pyshacl만으로도 `sh:closed`를 켜면 잡습니다. 닫힌 shapes와 비교해 `vocab_check`가 더 잡은 것은 지어낸 클래스 하나입니다. 이것도 SHACL 규칙이나 짧은 코드로 만들 수 있을 것으로 보지만 재지 않았습니다.
+- `vocab_check`는 T-box의 네임스페이스만 봐서, 옛 `ns#`처럼 다른 네임스페이스로 쓴 술어는 지나칩니다(네임스페이스를 따로 지정하면 검사할 수 있음). 닫힌 shapes는 반대로 타입이 선언 밖인 대상은 보지 않습니다. 저장소의 검사는 둘을 함께 써서 위 11개 유형을 모두 잡습니다.
+
+한계:
+
+- 오류 유형은 제가 골라서 합계는 유형 구성에 따라 달라집니다. 유형별 검출 여부만 보면 됩니다. 검사는 결정적이라 부트스트랩 구간은 내지 않았습니다.
+- 실제 추출에서 나온 오류가 아니라 넣은 오류입니다. 6단계에서 Ontology Anything의 추출 결과에 같은 검사를 돌리면 실제 오류로 볼 수 있습니다.
+- 타입이 아예 없는 대상이 가진 잘못된 값은 shapes가 보지 않습니다. 값이 원문 표와 같은지도 이 검사의 범위가 아닙니다.
+
+```bash
+uv run python -m paper_research_agent.kb_check         # 검사. 문제가 있으면 종료 코드 1
+uv run python -m paper_research_agent.kb_check_eval    # 오류 주입 비교(약 5분)
+```
+
 ## 회귀 테스트
 
 ```bash
-uv run pytest                 # 모델 없이 도는 222개
+uv run pytest                 # 모델 없이 도는 226개
 uv run pytest -m ollama       # Ollama로 질문 19개를 다시 묻는 테스트 3개(직접 호출 2개, MCP 1개, 각 2~4분)
 ```
 
@@ -774,6 +814,8 @@ src/paper_research_agent/
   verifier.py Verifier의 코드 검사와 예산 소진 뒤 확인된 항목만 남기기
   judge.py    판단 모델(qwen3.5:9b 구조화 출력)과 개발용 점검
   agent_eval.py  3-2/3-3 평가 (정답 계산, 채점, 조건 비교, 표 출력)
+  kb_check.py    graph.ttl 검사(SHACL, 어휘 검사), kb_check_eval.py는 오류 주입 비교
+schema/       kb_tbox.ttl, kb_shapes.ttl (tbox.ttl, shapes.ttl은 원본의 초안이라 쓰지 않음)
 data/router/  Router 예시/dev/test/test2 질문
 data/agent/   3-2 질문 30개, 3-3/3-3b/3-3c 질문 각 36개와 정답 질의
 kb/           graph.ttl, kb.json, 추출 결과 (원본 HEAD)

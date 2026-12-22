@@ -16,7 +16,11 @@ kb-ask = "paper_research_agent.kb_ask:main"
 kb-mcp = "paper_research_agent.mcp_server:main"
 
 [dependency-groups]
-dev = ["pytest>=8"]
+dev = [
+    "open-ontologies-lite==0.5.0",
+    "pyshacl>=0.40.2",
+    "pytest>=8",
+]
 
 [build-system]
 requires = ["hatchling"]

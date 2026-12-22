@@ -1,0 +1,32 @@
+@prefix kb:   <https://hwan6615.github.io/ontology-llm-wiki/kb#> .
+@prefix owl:  <http://www.w3.org/2002/07/owl#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix xsd:  <http://www.w3.org/2001/XMLSchema#> .
+
+# kb/graph.ttl의 T-box입니다. 그래프를 만든 ontology-llm-wiki의 kb_build.graph() 코드를 보고 썼습니다.
+# 그래프에서 뽑아 만들지 않습니다(뽑으면 틀린 용어까지 선언돼 어휘 검사가 의미 없어집니다).
+<https://hwan6615.github.io/ontology-llm-wiki/kb> a owl:Ontology .
+
+kb:Paper   a owl:Class ; rdfs:comment "논문 한 편"@ko .
+kb:Method  a owl:Class ; rdfs:comment "방법. 논문이 제안한 것과 비교 대상으로 언급한 것"@ko .
+kb:Dataset a owl:Class ; rdfs:comment "평가 데이터셋(분할은 Result에 둠)"@ko .
+kb:Result  a owl:Class ; rdfs:comment "표의 한 줄에서 읽은 검색 성능"@ko .
+
+kb:proposes     a owl:ObjectProperty ; rdfs:domain kb:Paper  ; rdfs:range kb:Method .
+kb:comparedWith a owl:ObjectProperty ; rdfs:domain kb:Method ; rdfs:range kb:Method .
+kb:buildsOn     a owl:ObjectProperty ; rdfs:domain kb:Method ; rdfs:range kb:Method .
+kb:ofMethod     a owl:ObjectProperty ; rdfs:domain kb:Result ; rdfs:range kb:Method .
+kb:onDataset    a owl:ObjectProperty ; rdfs:domain kb:Result ; rdfs:range kb:Dataset .
+
+kb:arxiv       a owl:DatatypeProperty ; rdfs:domain kb:Paper  ; rdfs:range xsd:string .
+kb:alias       a owl:DatatypeProperty ; rdfs:domain kb:Method ; rdfs:range xsd:string .
+kb:reference   a owl:DatatypeProperty ; rdfs:domain kb:Method ; rdfs:range xsd:string .
+kb:split       a owl:DatatypeProperty ; rdfs:domain kb:Result ; rdfs:range xsd:string .
+kb:datasetName a owl:DatatypeProperty ; rdfs:domain kb:Result ; rdfs:range xsd:string .
+kb:direction   a owl:DatatypeProperty ; rdfs:domain kb:Result ; rdfs:range xsd:string .
+kb:setting     a owl:DatatypeProperty ; rdfs:domain kb:Result ; rdfs:range xsd:string .
+kb:evidence    a owl:DatatypeProperty ; rdfs:domain kb:Result ; rdfs:range xsd:string .
+kb:warning     a owl:DatatypeProperty ; rdfs:domain kb:Result ; rdfs:range xsd:string .
+kb:Rat1        a owl:DatatypeProperty ; rdfs:domain kb:Result ; rdfs:range xsd:decimal .
+kb:Rat5        a owl:DatatypeProperty ; rdfs:domain kb:Result ; rdfs:range xsd:decimal .
+kb:Rat10       a owl:DatatypeProperty ; rdfs:domain kb:Result ; rdfs:range xsd:decimal .
