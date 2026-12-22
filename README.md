@@ -618,7 +618,7 @@ uv run python -m paper_research_agent.agent_eval run 3-4b     # 새 질문 38개
 uv run python -m paper_research_agent.agent_eval report 3-4b
 ```
 
-## 4단계 진행: 피드백 메모리
+## 4단계: 피드백 메모리
 
 Verifier가 잡은 실패를 SQLite(`eval/memory/feedback.db`, 실행 기록에서 다시 만들 수 있어 커밋하지 않음)에 저장하고, 비슷한 질문의 질의 선택과 답 쓰기 프롬프트에 교훈으로 넣습니다. 지금까지 저장소, 검색과 주입, 개발용 검색 점검, 개발용 소규모 실행, 봉인한 질문 71개에서의 측정을 했습니다.
 
