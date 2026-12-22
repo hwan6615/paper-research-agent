@@ -1,0 +1,4342 @@
+{
+ "set": "dev",
+ "n": 80,
+ "conditions": {
+  "base": {
+   "n": 80,
+   "query_ok": {
+    "value": 0.5,
+    "ci": [
+     0.3875,
+     0.6125
+    ]
+   },
+   "same_rows": {
+    "value": 0.55,
+    "ci": [
+     0.4375,
+     0.6625
+    ]
+   },
+   "json_errors": 0,
+   "fields": {
+    "tool": {
+     "value": 0.9571428571428572,
+     "n": 70
+    },
+    "method": {
+     "value": 0.65,
+     "n": 80
+    },
+    "other_method": {
+     "value": 0.975,
+     "n": 80
+    },
+    "dataset": {
+     "value": 0.94,
+     "n": 50
+    },
+    "metric": {
+     "value": 0.98,
+     "n": 50
+    },
+    "direction": {
+     "value": 0.76,
+     "n": 50
+    }
+   },
+   "categories": {
+    "comparison/dir": {
+     "n": 12,
+     "query_ok": 0.4166666666666667,
+     "same_rows": 0.6666666666666666
+    },
+    "comparison/met": {
+     "n": 12,
+     "query_ok": 0.8333333333333334,
+     "same_rows": 0.8333333333333334
+    },
+    "comparison/ko": {
+     "n": 14,
+     "query_ok": 0.35714285714285715,
+     "same_rows": 0.35714285714285715
+    },
+    "comparison/mix": {
+     "n": 4,
+     "query_ok": 0.0,
+     "same_rows": 0.25
+    },
+    "comparison/ctl": {
+     "n": 8,
+     "query_ok": 0.875,
+     "same_rows": 0.875
+    },
+    "relation/ko": {
+     "n": 12,
+     "query_ok": 0.08333333333333333,
+     "same_rows": 0.08333333333333333
+    },
+    "relation/ctl": {
+     "n": 8,
+     "query_ok": 1.0,
+     "same_rows": 1.0
+    },
+    "explanation/ko": {
+     "n": 7,
+     "query_ok": 0.14285714285714285,
+     "same_rows": 0.14285714285714285
+    },
+    "explanation/ctl": {
+     "n": 3,
+     "query_ok": 1.0,
+     "same_rows": 1.0
+    }
+   },
+   "korean_preserved": {
+    "value": 0.46511627906976744,
+    "n": 43
+   },
+   "seconds": 1.35235
+  },
+  "base+code": {
+   "n": 80,
+   "query_ok": {
+    "value": 0.9,
+    "ci": [
+     0.825,
+     0.9625
+    ]
+   },
+   "same_rows": {
+    "value": 0.9,
+    "ci": [
+     0.825,
+     0.9625
+    ]
+   },
+   "json_errors": 0,
+   "fields": {
+    "tool": {
+     "value": 0.9571428571428572,
+     "n": 70
+    },
+    "method": {
+     "value": 0.9375,
+     "n": 80
+    },
+    "other_method": {
+     "value": 0.9875,
+     "n": 80
+    },
+    "dataset": {
+     "value": 1.0,
+     "n": 50
+    },
+    "metric": {
+     "value": 1.0,
+     "n": 50
+    },
+    "direction": {
+     "value": 1.0,
+     "n": 50
+    }
+   },
+   "categories": {
+    "comparison/dir": {
+     "n": 12,
+     "query_ok": 1.0,
+     "same_rows": 1.0
+    },
+    "comparison/met": {
+     "n": 12,
+     "query_ok": 0.8333333333333334,
+     "same_rows": 0.8333333333333334
+    },
+    "comparison/ko": {
+     "n": 14,
+     "query_ok": 0.7857142857142857,
+     "same_rows": 0.7857142857142857
+    },
+    "comparison/mix": {
+     "n": 4,
+     "query_ok": 1.0,
+     "same_rows": 1.0
+    },
+    "comparison/ctl": {
+     "n": 8,
+     "query_ok": 1.0,
+     "same_rows": 1.0
+    },
+    "relation/ko": {
+     "n": 12,
+     "query_ok": 0.8333333333333334,
+     "same_rows": 0.8333333333333334
+    },
+    "relation/ctl": {
+     "n": 8,
+     "query_ok": 1.0,
+     "same_rows": 1.0
+    },
+    "explanation/ko": {
+     "n": 7,
+     "query_ok": 0.8571428571428571,
+     "same_rows": 0.8571428571428571
+    },
+    "explanation/ctl": {
+     "n": 3,
+     "query_ok": 1.0,
+     "same_rows": 1.0
+    }
+   },
+   "korean_preserved": {
+    "value": 0.46511627906976744,
+    "n": 43
+   },
+   "seconds": 1.35235
+  }
+ },
+ "differences": {
+  "base+code - base": {
+   "ok": {
+    "diff": 0.4,
+    "ci": [
+     0.2875,
+     0.5125
+    ]
+   },
+   "same_rows": {
+    "diff": 0.35,
+    "ci": [
+     0.25,
+     0.45
+    ]
+   }
+  }
+ },
+ "graded": {
+  "base": [
+   {
+    "id": "d001",
+    "intent": "comparison",
+    "category": "dir",
+    "fields": {
+     "tool": true,
+     "method": true,
+     "other_method": true,
+     "dataset": true,
+     "metric": true,
+     "direction": true
+    },
+    "ok": 1.0,
+    "same_rows": 1.0,
+    "json": 1.0,
+    "korean": [],
+    "seconds": 1.034,
+    "plan": {
+     "tool": "results",
+     "method": "X-Pool",
+     "other_method": null,
+     "dataset": "LSMDC",
+     "metric": "R@10",
+     "direction": "video-to-text"
+    }
+   },
+   {
+    "id": "d002",
+    "intent": "comparison",
+    "category": "dir",
+    "fields": {
+     "tool": true,
+     "method": true,
+     "other_method": true,
+     "dataset": true,
+     "metric": true,
+     "direction": false
+    },
+    "ok": 0.0,
+    "same_rows": 1.0,
+    "json": 1.0,
+    "korean": [],
+    "seconds": 1.538,
+    "plan": {
+     "tool": "results",
+     "method": "CLIP4Clip",
+     "other_method": null,
+     "dataset": "MSRVTT",
+     "metric": "R@1",
+     "direction": "text-to-video"
+    }
+   },
+   {
+    "id": "d003",
+    "intent": "comparison",
+    "category": "dir",
+    "fields": {
+     "tool": true,
+     "method": true,
+     "other_method": true,
+     "dataset": true,
+     "metric": true,
+     "direction": true
+    },
+    "ok": 1.0,
+    "same_rows": 1.0,
+    "json": 1.0,
+    "korean": [],
+    "seconds": 1.164,
+    "plan": {
+     "tool": "best",
+     "method": null,
+     "other_method": null,
+     "dataset": "DiDeMo",
+     "metric": "R@1",
+     "direction": "video-to-text"
+    }
+   },
+   {
+    "id": "d004",
+    "intent": "comparison",
+    "category": "dir",
+    "fields": {
+     "tool": true,
+     "method": true,
+     "other_method": true,
+     "dataset": true,
+     "metric": true,
+     "direction": false
+    },
+    "ok": 0.0,
+    "same_rows": 0.0,
+    "json": 1.0,
+    "korean": [],
+    "seconds": 1.516,
+    "plan": {
+     "tool": "higher_than",
+     "method": "CAMoE",
+     "other_method": null,
+     "dataset": "MSVD",
+     "metric": "R@5",
+     "direction": "text-to-video"
+    }
+   },
+   {
+    "id": "d005",
+    "intent": "comparison",
+    "category": "dir",
+    "fields": {
+     "tool": true,
+     "method": true,
+     "other_method": true,
+     "dataset": true,
+     "metric": true,
+     "direction": true
+    },
+    "ok": 1.0,
+    "same_rows": 1.0,
+    "json": 1.0,
+    "korean": [],
+    "seconds": 1.174,
+    "plan": {
+     "tool": "results",
+     "method": "X-CLIP",
+     "other_method": null,
+     "dataset": "ActivityNet",
+     "metric": "R@1",
+     "direction": "text-to-video"
+    }
+   },
+   {
+    "id": "d006",
+    "intent": "comparison",
+    "category": "dir",
+    "fields": {
+     "tool": true,
+     "method": true,
+     "other_method": true,
+     "dataset": true,
+     "metric": true,
+     "direction": false
+    },
+    "ok": 0.0,
+    "same_rows": 0.0,
+    "json": 1.0,
+    "korean": [],
+    "seconds": 1.108,
+    "plan": {
+     "tool": "best",
+     "method": null,
+     "other_method": null,
+     "dataset": "VATEX",
+     "metric": "R@1",
+     "direction": "text-to-video"
+    }
+   },
+   {
+    "id": "d007",
+    "intent": "comparison",
+    "category": "dir",
+    "fields": {
+     "tool": true,
+     "method": true,
+     "other_method": true,
+     "dataset": true,
+     "metric": true,
+     "direction": false
+    },
+    "ok": 0.0,
+    "same_rows": 0.0,
+    "json": 1.0,
+    "korean": [],
+    "seconds": 1.539,
+    "plan": {
+     "tool": "higher_than",
+     "method": "CLIP2Video",
+     "other_method": null,
+     "dataset": "MSRVTT",
+     "metric": "R@1",
+     "direction": "text-to-video"
+    }
+   },
+   {
+    "id": "d008",
+    "intent": "comparison",
+    "category": "dir",
+    "fields": {
+     "tool": true,
+     "method": true,
+     "other_method": true,
+     "dataset": true,
+     "metric": true,
+     "direction": true
+    },
+    "ok": 1.0,
+    "same_rows": 1.0,
+    "json": 1.0,
+    "korean": [],
+    "seconds": 1.229,
+    "plan": {
+     "tool": "results",
+     "method": "UCoFiA",
+     "other_method": "DiDeMo",
+     "dataset": "DiDeMo",
+     "metric": "R@5",
+     "direction": "text-to-video"
+    }
+   },
+   {
+    "id": "d009",
+    "intent": "comparison",
+    "category": "dir",
+    "fields": {
+     "tool": true,
+     "method": true,
+     "other_method": true,
+     "dataset": true,
+     "metric": true,
+     "direction": false
+    },
+    "ok": 0.0,
+    "same_rows": 1.0,
+    "json": 1.0,
+    "korean": [],
+    "seconds": 1.223,
+    "plan": {
+     "tool": "results",
+     "method": "CenterCLIP",
+     "other_method": null,
+     "dataset": "LSMDC",
+     "metric": "R@1",
+     "direction": "text-to-video"
+    }
+   },
+   {
+    "id": "d010",
+    "intent": "comparison",
+    "category": "dir",
+    "fields": {
+     "tool": true,
+     "method": true,
+     "other_method": true,
+     "dataset": true,
+     "metric": true,
+     "direction": true
+    },
+    "ok": 1.0,
+    "same_rows": 1.0,
+    "json": 1.0,
+    "korean": [],
+    "seconds": 1.127,
+    "plan": {
+     "tool": "best",
+     "method": null,
+     "other_method": null,
+     "dataset": "MSVD",
+     "metric": "R@1",
+     "direction": "text-to-video"
+    }
+   },
+   {
+    "id": "d011",
+    "intent": "comparison",
+    "category": "dir",
+    "fields": {
+     "tool": true,
+     "method": true,
+     "other_method": true,
+     "dataset": true,
+     "metric": true,
+     "direction": false
+    },
+    "ok": 0.0,
+    "same_rows": 0.0,
+    "json": 1.0,
+    "korean": [],
+    "seconds": 1.503,
+    "plan": {
+     "tool": "higher_than",
+     "method": "Cap4Video",
+     "other_method": null,
+     "dataset": "MSRVTT",
+     "metric": "R@1",
+     "direction": "text-to-video"
+    }
+   },
+   {
+    "id": "d012",
+    "intent": "comparison",
+    "category": "dir",
+    "fields": {
+     "tool": true,
+     "method": true,
+     "other_method": true,
+     "dataset": true,
+     "metric": true,
+     "direction": false
+    },
+    "ok": 0.0,
+    "same_rows": 1.0,
+    "json": 1.0,
+    "korean": [],
+    "seconds": 1.476,
+    "plan": {
+     "tool": "results",
+     "method": "CLIP2TV",
+     "other_method": null,
+     "dataset": "MSRVTT",
+     "metric": "R@10",
+     "direction": "text-to-video"
+    }
+   },
+   {
+    "id": "d013",
+    "intent": "comparison",
+    "category": "met",
+    "fields": {
+     "tool": true,
+     "method": true,
+     "other_method": true,
+     "dataset": true,
+     "metric": true,
+     "direction": true
+    },
+    "ok": 1.0,
+    "same_rows": 1.0,
+    "json": 1.0,
+    "korean": [],
+    "seconds": 1.141,
+    "plan": {
+     "tool": "results",
+     "method": "X-Pool",
+     "other_method": null,
+     "dataset": "MSRVTT",
+     "metric": "R@5",
+     "direction": "text-to-video"
+    }
+   },
+   {
+    "id": "d014",
+    "intent": "comparison",
+    "category": "met",
+    "fields": {
+     "tool": true,
+     "method": true,
+     "other_method": true,
+     "dataset": true,
+     "metric": true,
+     "direction": true
+    },
+    "ok": 1.0,
+    "same_rows": 1.0,
+    "json": 1.0,
+    "korean": [],
+    "seconds": 1.105,
+    "plan": {
+     "tool": "best",
+     "method": null,
+     "other_method": null,
+     "dataset": "MSVD",
+     "metric": "R@10",
+     "direction": "text-to-video"
+    }
+   },
+   {
+    "id": "d015",
+    "intent": "comparison",
+    "category": "met",
+    "fields": {
+     "tool": true,
+     "method": true,
+     "other_method": true,
+     "dataset": true,
+     "metric": true,
+     "direction": true
+    },
+    "ok": 1.0,
+    "same_rows": 1.0,
+    "json": 1.0,
+    "korean": [],
+    "seconds": 1.215,
+    "plan": {
+     "tool": "results",
+     "method": "CLIP4Clip",
+     "other_method": null,
+     "dataset": "DiDeMo",
+     "metric": "R@1",
+     "direction": "text-to-video"
+    }
+   },
+   {
+    "id": "d016",
+    "intent": "comparison",
+    "category": "met",
+    "fields": {
+     "tool": true,
+     "method": true,
+     "other_method": true,
+     "dataset": true,
+     "metric": true,
+     "direction": true
+    },
+    "ok": 1.0,
+    "same_rows": 1.0,
+    "json": 1.0,
+    "korean": [],
+    "seconds": 1.535,
+    "plan": {
+     "tool": "higher_than",
+     "method": "X-CLIP",
+     "other_method": null,
+     "dataset": "LSMDC",
+     "metric": "R@5",
+     "direction": "text-to-video"
+    }
+   },
+   {
+    "id": "d017",
+    "intent": "comparison",
+    "category": "met",
+    "fields": {
+     "tool": true,
+     "method": true,
+     "other_method": true,
+     "dataset": true,
+     "metric": true,
+     "direction": true
+    },
+    "ok": 1.0,
+    "same_rows": 1.0,
+    "json": 1.0,
+    "korean": [],
+    "seconds": 1.124,
+    "plan": {
+     "tool": "best",
+     "method": null,
+     "other_method": null,
+     "dataset": "ActivityNet",
+     "metric": "R@1",
+     "direction": "text-to-video"
+    }
+   },
+   {
+    "id": "d018",
+    "intent": "comparison",
+    "category": "met",
+    "fields": {
+     "tool": true,
+     "method": true,
+     "other_method": true,
+     "dataset": true,
+     "metric": true,
+     "direction": true
+    },
+    "ok": 1.0,
+    "same_rows": 1.0,
+    "json": 1.0,
+    "korean": [],
+    "seconds": 1.16,
+    "plan": {
+     "tool": "results",
+     "method": "CAMoE",
+     "other_method": null,
+     "dataset": "MSRVTT",
+     "metric": "R@10",
+     "direction": "text-to-video"
+    }
+   },
+   {
+    "id": "d019",
+    "intent": "comparison",
+    "category": "met",
+    "fields": {
+     "tool": false,
+     "method": false,
+     "other_method": true,
+     "dataset": true,
+     "metric": true,
+     "direction": true
+    },
+    "ok": 0.0,
+    "same_rows": 0.0,
+    "json": 1.0,
+    "korean": [],
+    "seconds": 1.381,
+    "plan": {
+     "tool": "best",
+     "method": null,
+     "other_method": null,
+     "dataset": "VATEX",
+     "metric": "R@1",
+     "direction": "text-to-video"
+    }
+   },
+   {
+    "id": "d020",
+    "intent": "comparison",
+    "category": "met",
+    "fields": {
+     "tool": true,
+     "method": true,
+     "other_method": true,
+     "dataset": true,
+     "metric": true,
+     "direction": true
+    },
+    "ok": 1.0,
+    "same_rows": 1.0,
+    "json": 1.0,
+    "korean": [],
+    "seconds": 1.149,
+    "plan": {
+     "tool": "results",
+     "method": "UCoFiA",
+     "other_method": null,
+     "dataset": "ActivityNet",
+     "metric": "R@5",
+     "direction": "text-to-video"
+    }
+   },
+   {
+    "id": "d021",
+    "intent": "comparison",
+    "category": "met",
+    "fields": {
+     "tool": true,
+     "method": true,
+     "other_method": true,
+     "dataset": true,
+     "metric": true,
+     "direction": true
+    },
+    "ok": 1.0,
+    "same_rows": 1.0,
+    "json": 1.0,
+    "korean": [],
+    "seconds": 1.141,
+    "plan": {
+     "tool": "best",
+     "method": null,
+     "other_method": null,
+     "dataset": "DiDeMo",
+     "metric": "R@5",
+     "direction": "text-to-video"
+    }
+   },
+   {
+    "id": "d022",
+    "intent": "comparison",
+    "category": "met",
+    "fields": {
+     "tool": true,
+     "method": true,
+     "other_method": true,
+     "dataset": true,
+     "metric": true,
+     "direction": true
+    },
+    "ok": 1.0,
+    "same_rows": 1.0,
+    "json": 1.0,
+    "korean": [],
+    "seconds": 1.181,
+    "plan": {
+     "tool": "results",
+     "method": "Cap4Video",
+     "other_method": null,
+     "dataset": "MSVD",
+     "metric": "R@10",
+     "direction": "text-to-video"
+    }
+   },
+   {
+    "id": "d023",
+    "intent": "comparison",
+    "category": "met",
+    "fields": {
+     "tool": true,
+     "method": true,
+     "other_method": true,
+     "dataset": true,
+     "metric": true,
+     "direction": true
+    },
+    "ok": 1.0,
+    "same_rows": 1.0,
+    "json": 1.0,
+    "korean": [],
+    "seconds": 1.511,
+    "plan": {
+     "tool": "higher_than",
+     "method": "CLIP2Video",
+     "other_method": null,
+     "dataset": "MSVD",
+     "metric": "R@10",
+     "direction": "text-to-video"
+    }
+   },
+   {
+    "id": "d024",
+    "intent": "comparison",
+    "category": "met",
+    "fields": {
+     "tool": false,
+     "method": true,
+     "other_method": true,
+     "dataset": true,
+     "metric": true,
+     "direction": true
+    },
+    "ok": 0.0,
+    "same_rows": 0.0,
+    "json": 1.0,
+    "korean": [],
+    "seconds": 1.162,
+    "plan": {
+     "tool": "best",
+     "method": "DiffusionRet",
+     "other_method": null,
+     "dataset": "LSMDC",
+     "metric": "R@1",
+     "direction": "text-to-video"
+    }
+   },
+   {
+    "id": "d025",
+    "intent": "comparison",
+    "category": "ko",
+    "fields": {
+     "tool": true,
+     "method": false,
+     "other_method": true,
+     "dataset": false,
+     "metric": true,
+     "direction": true
+    },
+    "ok": 0.0,
+    "same_rows": 0.0,
+    "json": 1.0,
+    "korean": [
+     true,
+     true
+    ],
+    "seconds": 1.201,
+    "plan": {
+     "tool": "results",
+     "method": "엑스풀",
+     "other_method": null,
+     "dataset": "디디모",
+     "metric": "R@1",
+     "direction": "text-to-video"
+    }
+   },
+   {
+    "id": "d026",
+    "intent": "comparison",
+    "category": "ko",
+    "fields": {
+     "tool": true,
+     "method": true,
+     "other_method": true,
+     "dataset": true,
+     "metric": true,
+     "direction": true
+    },
+    "ok": 1.0,
+    "same_rows": 1.0,
+    "json": 1.0,
+    "korean": [
+     false
+    ],
+    "seconds": 1.137,
+    "plan": {
+     "tool": "best",
+     "method": null,
+     "other_method": null,
+     "dataset": "MSRVTT",
+     "metric": "R@1",
+     "direction": "text-to-video"
+    }
+   },
+   {
+    "id": "d027",
+    "intent": "comparison",
+    "category": "ko",
+    "fields": {
+     "tool": true,
+     "method": true,
+     "other_method": true,
+     "dataset": true,
+     "metric": true,
+     "direction": true
+    },
+    "ok": 1.0,
+    "same_rows": 1.0,
+    "json": 1.0,
+    "korean": [
+     false
+    ],
+    "seconds": 1.408,
+    "plan": {
+     "tool": "higher_than",
+     "method": "clipclip",
+     "other_method": null,
+     "dataset": "MSVD",
+     "metric": "R@1",
+     "direction": "text-to-video"
+    }
+   },
+   {
+    "id": "d028",
+    "intent": "comparison",
+    "category": "ko",
+    "fields": {
+     "tool": true,
+     "method": true,
+     "other_method": true,
+     "dataset": true,
+     "metric": true,
+     "direction": true
+    },
+    "ok": 1.0,
+    "same_rows": 1.0,
+    "json": 1.0,
+    "korean": [
+     false,
+     false
+    ],
+    "seconds": 1.13,
+    "plan": {
+     "tool": "results",
+     "method": "clip2video",
+     "other_method": null,
+     "dataset": "LSMDC",
+     "metric": "R@5",
+     "direction": "text-to-video"
+    }
+   },
+   {
+    "id": "d029",
+    "intent": "comparison",
+    "category": "ko",
+    "fields": {
+     "tool": true,
+     "method": false,
+     "other_method": true,
+     "dataset": false,
+     "metric": true,
+     "direction": true
+    },
+    "ok": 0.0,
+    "same_rows": 0.0,
+    "json": 1.0,
+    "korean": [
+     true,
+     true
+    ],
+    "seconds": 1.223,
+    "plan": {
+     "tool": "results",
+     "method": "엑스클립",
+     "other_method": null,
+     "dataset": "액티비티넷",
+     "metric": "R@10",
+     "direction": "text-to-video"
+    }
+   },
+   {
+    "id": "d030",
+    "intent": "comparison",
+    "category": "ko",
+    "fields": {
+     "tool": true,
+     "method": false,
+     "other_method": false,
+     "dataset": true,
+     "metric": true,
+     "direction": true
+    },
+    "ok": 0.0,
+    "same_rows": 0.0,
+    "json": 1.0,
+    "korean": [
+     true
+    ],
+    "seconds": 1.278,
+    "plan": {
+     "tool": "results",
+     "method": "액스풀",
+     "other_method": "X-CLIP",
+     "dataset": "MSRVTT",
+     "metric": "R@1",
+     "direction": "text-to-video"
+    }
+   },
+   {
+    "id": "d031",
+    "intent": "comparison",
+    "category": "ko",
+    "fields": {
+     "tool": true,
+     "method": true,
+     "other_method": true,
+     "dataset": true,
+     "metric": true,
+     "direction": true
+    },
+    "ok": 1.0,
+    "same_rows": 1.0,
+    "json": 1.0,
+    "korean": [
+     false
+    ],
+    "seconds": 1.168,
+    "plan": {
+     "tool": "best",
+     "method": null,
+     "other_method": null,
+     "dataset": "DiDeMo",
+     "metric": "R@5",
+     "direction": "text-to-video"
+    }
+   },
+   {
+    "id": "d032",
+    "intent": "comparison",
+    "category": "ko",
+    "fields": {
+     "tool": true,
+     "method": false,
+     "other_method": true,
+     "dataset": true,
+     "metric": true,
+     "direction": true
+    },
+    "ok": 0.0,
+    "same_rows": 0.0,
+    "json": 1.0,
+    "korean": [
+     true
+    ],
+    "seconds": 1.576,
+    "plan": {
+     "tool": "higher_than",
+     "method": "캡포비디오",
+     "other_method": null,
+     "dataset": "MSR-VTT",
+     "metric": "R@1",
+     "direction": "text-to-video"
+    }
+   },
+   {
+    "id": "d033",
+    "intent": "comparison",
+    "category": "ko",
+    "fields": {
+     "tool": true,
+     "method": false,
+     "other_method": true,
+     "dataset": false,
+     "metric": true,
+     "direction": true
+    },
+    "ok": 0.0,
+    "same_rows": 0.0,
+    "json": 1.0,
+    "korean": [
+     false,
+     false
+    ],
+    "seconds": 1.445,
+    "plan": {
+     "tool": "results",
+     "method": "바텍스",
+     "other_method": null,
+     "dataset": "유코피아",
+     "metric": "R@1",
+     "direction": "text-to-video"
+    }
+   },
+   {
+    "id": "d034",
+    "intent": "comparison",
+    "category": "ko",
+    "fields": {
+     "tool": true,
+     "method": false,
+     "other_method": true,
+     "dataset": true,
+     "metric": true,
+     "direction": true
+    },
+    "ok": 0.0,
+    "same_rows": 0.0,
+    "json": 1.0,
+    "korean": [
+     true
+    ],
+    "seconds": 1.436,
+    "plan": {
+     "tool": "results",
+     "method": "카모에",
+     "other_method": null,
+     "dataset": "MSR-VTT",
+     "metric": "R@5",
+     "direction": "text-to-video"
+    }
+   },
+   {
+    "id": "d035",
+    "intent": "comparison",
+    "category": "ko",
+    "fields": {
+     "tool": true,
+     "method": false,
+     "other_method": true,
+     "dataset": true,
+     "metric": true,
+     "direction": true
+    },
+    "ok": 0.0,
+    "same_rows": 0.0,
+    "json": 1.0,
+    "korean": [
+     false
+    ],
+    "seconds": 1.439,
+    "plan": {
+     "tool": "higher_than",
+     "method": "LSMDC",
+     "other_method": null,
+     "dataset": "LSMDC",
+     "metric": "R@1",
+     "direction": "text-to-video"
+    }
+   },
+   {
+    "id": "d036",
+    "intent": "comparison",
+    "category": "ko",
+    "fields": {
+     "tool": true,
+     "method": false,
+     "other_method": true,
+     "dataset": true,
+     "metric": true,
+     "direction": true
+    },
+    "ok": 0.0,
+    "same_rows": 0.0,
+    "json": 1.0,
+    "korean": [
+     true
+    ],
+    "seconds": 1.475,
+    "plan": {
+     "tool": "results",
+     "method": "디퓨전레트",
+     "other_method": null,
+     "dataset": "MSR-VTT",
+     "metric": "R@1",
+     "direction": "text-to-video"
+    }
+   },
+   {
+    "id": "d037",
+    "intent": "comparison",
+    "category": "ko",
+    "fields": {
+     "tool": true,
+     "method": false,
+     "other_method": false,
+     "dataset": true,
+     "metric": true,
+     "direction": true
+    },
+    "ok": 0.0,
+    "same_rows": 0.0,
+    "json": 1.0,
+    "korean": [
+     true
+    ],
+    "seconds": 1.518,
+    "plan": {
+     "tool": "results",
+     "method": "CLIP4Clip",
+     "other_method": "엑스풀",
+     "dataset": "DiDeMo",
+     "metric": "R@1",
+     "direction": "text-to-video"
+    }
+   },
+   {
+    "id": "d038",
+    "intent": "comparison",
+    "category": "ko",
+    "fields": {
+     "tool": true,
+     "method": true,
+     "other_method": true,
+     "dataset": true,
+     "metric": true,
+     "direction": true
+    },
+    "ok": 1.0,
+    "same_rows": 1.0,
+    "json": 1.0,
+    "korean": [
+     false
+    ],
+    "seconds": 1.125,
+    "plan": {
+     "tool": "best",
+     "method": null,
+     "other_method": null,
+     "dataset": "VaTeX",
+     "metric": "R@10",
+     "direction": "text-to-video"
+    }
+   },
+   {
+    "id": "d039",
+    "intent": "comparison",
+    "category": "mix",
+    "fields": {
+     "tool": true,
+     "method": false,
+     "other_method": true,
+     "dataset": true,
+     "metric": true,
+     "direction": false
+    },
+    "ok": 0.0,
+    "same_rows": 0.0,
+    "json": 1.0,
+    "korean": [
+     false,
+     false
+    ],
+    "seconds": 1.425,
+    "plan": {
+     "tool": "results",
+     "method": "Xplore",
+     "other_method": null,
+     "dataset": "DiDeMo",
+     "metric": "R@5",
+     "direction": "text-to-video"
+    }
+   },
+   {
+    "id": "d040",
+    "intent": "comparison",
+    "category": "mix",
+    "fields": {
+     "tool": true,
+     "method": true,
+     "other_method": true,
+     "dataset": true,
+     "metric": false,
+     "direction": false
+    },
+    "ok": 0.0,
+    "same_rows": 0.0,
+    "json": 1.0,
+    "korean": [
+     false
+    ],
+    "seconds": 1.424,
+    "plan": {
+     "tool": "best",
+     "method": null,
+     "other_method": null,
+     "dataset": "LSMDC",
+     "metric": "R@1",
+     "direction": "text-to-video"
+    }
+   },
+   {
+    "id": "d041",
+    "intent": "comparison",
+    "category": "mix",
+    "fields": {
+     "tool": true,
+     "method": false,
+     "other_method": true,
+     "dataset": true,
+     "metric": true,
+     "direction": false
+    },
+    "ok": 0.0,
+    "same_rows": 0.0,
+    "json": 1.0,
+    "korean": [
+     false,
+     false
+    ],
+    "seconds": 1.482,
+    "plan": {
+     "tool": "higher_than",
+     "method": "MSVD",
+     "other_method": null,
+     "dataset": "MSVD",
+     "metric": "R@1",
+     "direction": "text-to-video"
+    }
+   },
+   {
+    "id": "d042",
+    "intent": "comparison",
+    "category": "mix",
+    "fields": {
+     "tool": true,
+     "method": true,
+     "other_method": true,
+     "dataset": true,
+     "metric": true,
+     "direction": false
+    },
+    "ok": 0.0,
+    "same_rows": 1.0,
+    "json": 1.0,
+    "korean": [
+     false
+    ],
+    "seconds": 1.535,
+    "plan": {
+     "tool": "results",
+     "method": "clip2video",
+     "other_method": null,
+     "dataset": "MSR-VTT",
+     "metric": "R@10",
+     "direction": "text-to-video"
+    }
+   },
+   {
+    "id": "d043",
+    "intent": "comparison",
+    "category": "ctl",
+    "fields": {
+     "tool": true,
+     "method": true,
+     "other_method": true,
+     "dataset": true,
+     "metric": true,
+     "direction": true
+    },
+    "ok": 1.0,
+    "same_rows": 1.0,
+    "json": 1.0,
+    "korean": [],
+    "seconds": 1.163,
+    "plan": {
+     "tool": "results",
+     "method": "X-Pool",
+     "other_method": null,
+     "dataset": "MSRVTT",
+     "metric": "R@1",
+     "direction": "text-to-video"
+    }
+   },
+   {
+    "id": "d044",
+    "intent": "comparison",
+    "category": "ctl",
+    "fields": {
+     "tool": true,
+     "method": true,
+     "other_method": true,
+     "dataset": true,
+     "metric": true,
+     "direction": true
+    },
+    "ok": 1.0,
+    "same_rows": 1.0,
+    "json": 1.0,
+    "korean": [],
+    "seconds": 1.17,
+    "plan": {
+     "tool": "best",
+     "method": null,
+     "other_method": null,
+     "dataset": "DiDeMo",
+     "metric": "R@1",
+     "direction": "text-to-video"
+    }
+   },
+   {
+    "id": "d045",
+    "intent": "comparison",
+    "category": "ctl",
+    "fields": {
+     "tool": true,
+     "method": true,
+     "other_method": true,
+     "dataset": true,
+     "metric": true,
+     "direction": true
+    },
+    "ok": 1.0,
+    "same_rows": 1.0,
+    "json": 1.0,
+    "korean": [],
+    "seconds": 1.522,
+    "plan": {
+     "tool": "higher_than",
+     "method": "CLIP4Clip",
+     "other_method": null,
+     "dataset": "LSMDC",
+     "metric": "R@5",
+     "direction": "text-to-video"
+    }
+   },
+   {
+    "id": "d046",
+    "intent": "comparison",
+    "category": "ctl",
+    "fields": {
+     "tool": true,
+     "method": true,
+     "other_method": true,
+     "dataset": true,
+     "metric": true,
+     "direction": true
+    },
+    "ok": 1.0,
+    "same_rows": 1.0,
+    "json": 1.0,
+    "korean": [],
+    "seconds": 1.189,
+    "plan": {
+     "tool": "results",
+     "method": "X-CLIP",
+     "other_method": "CLIP2Video",
+     "dataset": "MSVD",
+     "metric": "R@1",
+     "direction": "text-to-video"
+    }
+   },
+   {
+    "id": "d047",
+    "intent": "comparison",
+    "category": "ctl",
+    "fields": {
+     "tool": true,
+     "method": true,
+     "other_method": true,
+     "dataset": true,
+     "metric": true,
+     "direction": true
+    },
+    "ok": 1.0,
+    "same_rows": 1.0,
+    "json": 1.0,
+    "korean": [],
+    "seconds": 1.216,
+    "plan": {
+     "tool": "results",
+     "method": "UCoFiA",
+     "other_method": null,
+     "dataset": "MSRVTT",
+     "metric": "R@10",
+     "direction": "video-to-text"
+    }
+   },
+   {
+    "id": "d048",
+    "intent": "comparison",
+    "category": "ctl",
+    "fields": {
+     "tool": true,
+     "method": true,
+     "other_method": true,
+     "dataset": true,
+     "metric": true,
+     "direction": false
+    },
+    "ok": 0.0,
+    "same_rows": 0.0,
+    "json": 1.0,
+    "korean": [],
+    "seconds": 1.127,
+    "plan": {
+     "tool": "best",
+     "method": null,
+     "other_method": null,
+     "dataset": "ActivityNet",
+     "metric": "R@5",
+     "direction": "text-to-video"
+    }
+   },
+   {
+    "id": "d049",
+    "intent": "comparison",
+    "category": "ctl",
+    "fields": {
+     "tool": true,
+     "method": true,
+     "other_method": true,
+     "dataset": true,
+     "metric": true,
+     "direction": true
+    },
+    "ok": 1.0,
+    "same_rows": 1.0,
+    "json": 1.0,
+    "korean": [],
+    "seconds": 1.446,
+    "plan": {
+     "tool": "higher_than",
+     "method": "CAMoE",
+     "other_method": null,
+     "dataset": "DiDeMo",
+     "metric": "R@1",
+     "direction": "text-to-video"
+    }
+   },
+   {
+    "id": "d050",
+    "intent": "comparison",
+    "category": "ctl",
+    "fields": {
+     "tool": true,
+     "method": true,
+     "other_method": true,
+     "dataset": true,
+     "metric": true,
+     "direction": true
+    },
+    "ok": 1.0,
+    "same_rows": 1.0,
+    "json": 1.0,
+    "korean": [],
+    "seconds": 1.162,
+    "plan": {
+     "tool": "results",
+     "method": "CenterCLIP",
+     "other_method": null,
+     "dataset": "MSVD",
+     "metric": "R@1",
+     "direction": "text-to-video"
+    }
+   },
+   {
+    "id": "d051",
+    "intent": "relation",
+    "category": "ko",
+    "fields": {
+     "tool": true,
+     "method": false,
+     "other_method": true
+    },
+    "ok": 0.0,
+    "same_rows": 0.0,
+    "json": 1.0,
+    "korean": [
+     true
+    ],
+    "seconds": 1.646,
+    "plan": {
+     "tool": "methods_built_on_method",
+     "method": "클립포클립",
+     "other_method": null,
+     "dataset": null,
+     "metric": "R@1",
+     "direction": "text-to-video"
+    }
+   },
+   {
+    "id": "d052",
+    "intent": "relation",
+    "category": "ko",
+    "fields": {
+     "tool": true,
+     "method": false,
+     "other_method": true
+    },
+    "ok": 0.0,
+    "same_rows": 0.0,
+    "json": 1.0,
+    "korean": [
+     true
+    ],
+    "seconds": 1.591,
+    "plan": {
+     "tool": "methods_built_on_method",
+     "method": "엑스클립",
+     "other_method": null,
+     "dataset": null,
+     "metric": "R@1",
+     "direction": "text-to-video"
+    }
+   },
+   {
+    "id": "d053",
+    "intent": "relation",
+    "category": "ko",
+    "fields": {
+     "tool": true,
+     "method": false,
+     "other_method": true
+    },
+    "ok": 0.0,
+    "same_rows": 0.0,
+    "json": 1.0,
+    "korean": [
+     false
+    ],
+    "seconds": 1.668,
+    "plan": {
+     "tool": "methods_built_on_method",
+     "method": "클립을 출발점으로 한 방법",
+     "other_method": null,
+     "dataset": null,
+     "metric": "R@1",
+     "direction": "text-to-video"
+    }
+   },
+   {
+    "id": "d054",
+    "intent": "relation",
+    "category": "ko",
+    "fields": {
+     "tool": true,
+     "method": false,
+     "other_method": true
+    },
+    "ok": 0.0,
+    "same_rows": 0.0,
+    "json": 1.0,
+    "korean": [
+     true
+    ],
+    "seconds": 1.541,
+    "plan": {
+     "tool": "bases_of_method",
+     "method": "엑스풀",
+     "other_method": null,
+     "dataset": null,
+     "metric": "R@1",
+     "direction": "text-to-video"
+    }
+   },
+   {
+    "id": "d055",
+    "intent": "relation",
+    "category": "ko",
+    "fields": {
+     "tool": true,
+     "method": false,
+     "other_method": true
+    },
+    "ok": 0.0,
+    "same_rows": 0.0,
+    "json": 1.0,
+    "korean": [
+     false
+    ],
+    "seconds": 1.552,
+    "plan": {
+     "tool": "bases_of_method",
+     "method": "YouCook2",
+     "other_method": null,
+     "dataset": null,
+     "metric": "R@1",
+     "direction": "text-to-video"
+    }
+   },
+   {
+    "id": "d056",
+    "intent": "relation",
+    "category": "ko",
+    "fields": {
+     "tool": true,
+     "method": false,
+     "other_method": true
+    },
+    "ok": 0.0,
+    "same_rows": 0.0,
+    "json": 1.0,
+    "korean": [
+     true
+    ],
+    "seconds": 1.587,
+    "plan": {
+     "tool": "bases_of_method",
+     "method": "센터클립",
+     "other_method": null,
+     "dataset": null,
+     "metric": "R@1",
+     "direction": "text-to-video"
+    }
+   },
+   {
+    "id": "d057",
+    "intent": "relation",
+    "category": "ko",
+    "fields": {
+     "tool": true,
+     "method": false,
+     "other_method": true
+    },
+    "ok": 0.0,
+    "same_rows": 0.0,
+    "json": 1.0,
+    "korean": [
+     true
+    ],
+    "seconds": 1.562,
+    "plan": {
+     "tool": "papers_using_method_as_baseline",
+     "method": "티치텍스트",
+     "other_method": null,
+     "dataset": null,
+     "metric": "R@1",
+     "direction": "text-to-video"
+    }
+   },
+   {
+    "id": "d058",
+    "intent": "relation",
+    "category": "ko",
+    "fields": {
+     "tool": false,
+     "method": true,
+     "other_method": true
+    },
+    "ok": 0.0,
+    "same_rows": 0.0,
+    "json": 1.0,
+    "korean": [
+     false
+    ],
+    "seconds": 1.558,
+    "plan": {
+     "tool": "baselines_of_method",
+     "method": "clipbert",
+     "other_method": null,
+     "dataset": null,
+     "metric": "R@1",
+     "direction": "text-to-video"
+    }
+   },
+   {
+    "id": "d059",
+    "intent": "relation",
+    "category": "ko",
+    "fields": {
+     "tool": true,
+     "method": true,
+     "other_method": true
+    },
+    "ok": 1.0,
+    "same_rows": 1.0,
+    "json": 1.0,
+    "korean": [
+     false
+    ],
+    "seconds": 1.525,
+    "plan": {
+     "tool": "papers_using_method_as_baseline",
+     "method": "clip_to_video",
+     "other_method": null,
+     "dataset": null,
+     "metric": "R@1",
+     "direction": "text-to-video"
+    }
+   },
+   {
+    "id": "d060",
+    "intent": "relation",
+    "category": "ko",
+    "fields": {
+     "tool": true,
+     "method": false,
+     "other_method": true
+    },
+    "ok": 0.0,
+    "same_rows": 0.0,
+    "json": 1.0,
+    "korean": [
+     true
+    ],
+    "seconds": 1.6,
+    "plan": {
+     "tool": "baselines_of_method",
+     "method": "캡4비디오",
+     "other_method": null,
+     "dataset": null,
+     "metric": "R@1",
+     "direction": "text-to-video"
+    }
+   },
+   {
+    "id": "d061",
+    "intent": "relation",
+    "category": "ko",
+    "fields": {
+     "tool": true,
+     "method": false,
+     "other_method": true
+    },
+    "ok": 0.0,
+    "same_rows": 0.0,
+    "json": 1.0,
+    "korean": [
+     false
+    ],
+    "seconds": 1.582,
+    "plan": {
+     "tool": "baselines_of_method",
+     "method": "액스풀이",
+     "other_method": null,
+     "dataset": null,
+     "metric": "R@1",
+     "direction": "text-to-video"
+    }
+   },
+   {
+    "id": "d062",
+    "intent": "relation",
+    "category": "ko",
+    "fields": {
+     "tool": true,
+     "method": false,
+     "other_method": true
+    },
+    "ok": 0.0,
+    "same_rows": 0.0,
+    "json": 1.0,
+    "korean": [
+     true
+    ],
+    "seconds": 1.504,
+    "plan": {
+     "tool": "baselines_of_method",
+     "method": "디퓨전렛",
+     "other_method": null,
+     "dataset": null,
+     "metric": "R@1",
+     "direction": "text-to-video"
+    }
+   },
+   {
+    "id": "d063",
+    "intent": "relation",
+    "category": "ctl",
+    "fields": {
+     "tool": true,
+     "method": true,
+     "other_method": true
+    },
+    "ok": 1.0,
+    "same_rows": 1.0,
+    "json": 1.0,
+    "korean": [],
+    "seconds": 1.562,
+    "plan": {
+     "tool": "methods_built_on_method",
+     "method": "X-CLIP",
+     "other_method": null,
+     "dataset": null,
+     "metric": "R@1",
+     "direction": "text-to-video"
+    }
+   },
+   {
+    "id": "d064",
+    "intent": "relation",
+    "category": "ctl",
+    "fields": {
+     "tool": true,
+     "method": true,
+     "other_method": true
+    },
+    "ok": 1.0,
+    "same_rows": 1.0,
+    "json": 1.0,
+    "korean": [],
+    "seconds": 1.301,
+    "plan": {
+     "tool": "methods_built_on_method",
+     "method": "Frozen in Time",
+     "other_method": null,
+     "dataset": null,
+     "metric": "R@1",
+     "direction": "text-to-video"
+    }
+   },
+   {
+    "id": "d065",
+    "intent": "relation",
+    "category": "ctl",
+    "fields": {
+     "tool": true,
+     "method": true,
+     "other_method": true
+    },
+    "ok": 1.0,
+    "same_rows": 1.0,
+    "json": 1.0,
+    "korean": [],
+    "seconds": 1.499,
+    "plan": {
+     "tool": "bases_of_method",
+     "method": "CLIP2TV",
+     "other_method": null,
+     "dataset": null,
+     "metric": "R@1",
+     "direction": "text-to-video"
+    }
+   },
+   {
+    "id": "d066",
+    "intent": "relation",
+    "category": "ctl",
+    "fields": {
+     "tool": true,
+     "method": true,
+     "other_method": true
+    },
+    "ok": 1.0,
+    "same_rows": 1.0,
+    "json": 1.0,
+    "korean": [],
+    "seconds": 1.5,
+    "plan": {
+     "tool": "bases_of_method",
+     "method": "DiffusionRet",
+     "other_method": null,
+     "dataset": null,
+     "metric": "R@1",
+     "direction": "text-to-video"
+    }
+   },
+   {
+    "id": "d067",
+    "intent": "relation",
+    "category": "ctl",
+    "fields": {
+     "tool": true,
+     "method": true,
+     "other_method": true
+    },
+    "ok": 1.0,
+    "same_rows": 1.0,
+    "json": 1.0,
+    "korean": [],
+    "seconds": 1.207,
+    "plan": {
+     "tool": "papers_using_method_as_baseline",
+     "method": "JSFusion",
+     "other_method": null,
+     "dataset": null,
+     "metric": "R@1",
+     "direction": "text-to-video"
+    }
+   },
+   {
+    "id": "d068",
+    "intent": "relation",
+    "category": "ctl",
+    "fields": {
+     "tool": true,
+     "method": true,
+     "other_method": true
+    },
+    "ok": 1.0,
+    "same_rows": 1.0,
+    "json": 1.0,
+    "korean": [],
+    "seconds": 1.529,
+    "plan": {
+     "tool": "papers_using_method_as_baseline",
+     "method": "HERO",
+     "other_method": null,
+     "dataset": null,
+     "metric": "R@1",
+     "direction": "text-to-video"
+    }
+   },
+   {
+    "id": "d069",
+    "intent": "relation",
+    "category": "ctl",
+    "fields": {
+     "tool": true,
+     "method": true,
+     "other_method": true
+    },
+    "ok": 1.0,
+    "same_rows": 1.0,
+    "json": 1.0,
+    "korean": [],
+    "seconds": 1.544,
+    "plan": {
+     "tool": "baselines_of_method",
+     "method": "UCoFiA",
+     "other_method": null,
+     "dataset": null,
+     "metric": "R@1",
+     "direction": "text-to-video"
+    }
+   },
+   {
+    "id": "d070",
+    "intent": "relation",
+    "category": "ctl",
+    "fields": {
+     "tool": true,
+     "method": true,
+     "other_method": true
+    },
+    "ok": 1.0,
+    "same_rows": 1.0,
+    "json": 1.0,
+    "korean": [],
+    "seconds": 1.262,
+    "plan": {
+     "tool": "baselines_of_method",
+     "method": "CAMoE",
+     "other_method": null,
+     "dataset": null,
+     "metric": "R@1",
+     "direction": "text-to-video"
+    }
+   },
+   {
+    "id": "d071",
+    "intent": "explanation",
+    "category": "ko",
+    "fields": {
+     "method": false,
+     "other_method": true
+    },
+    "ok": 0.0,
+    "same_rows": 0.0,
+    "json": 1.0,
+    "korean": [
+     true
+    ],
+    "seconds": 1.132,
+    "plan": {
+     "tool": "describe",
+     "method": "엑스풀",
+     "other_method": null,
+     "dataset": null,
+     "metric": "R@1",
+     "direction": "text-to-video"
+    }
+   },
+   {
+    "id": "d072",
+    "intent": "explanation",
+    "category": "ko",
+    "fields": {
+     "method": true,
+     "other_method": true
+    },
+    "ok": 1.0,
+    "same_rows": 1.0,
+    "json": 1.0,
+    "korean": [
+     false
+    ],
+    "seconds": 1.385,
+    "plan": {
+     "tool": "describe",
+     "method": "clip4clip",
+     "other_method": null,
+     "dataset": null,
+     "metric": "R@1",
+     "direction": "text-to-video"
+    }
+   },
+   {
+    "id": "d073",
+    "intent": "explanation",
+    "category": "ko",
+    "fields": {
+     "method": false,
+     "other_method": true
+    },
+    "ok": 0.0,
+    "same_rows": 0.0,
+    "json": 1.0,
+    "korean": [
+     false
+    ],
+    "seconds": 1.326,
+    "plan": {
+     "tool": "describe",
+     "method": null,
+     "other_method": null,
+     "dataset": null,
+     "metric": "R@1",
+     "direction": "text-to-video"
+    }
+   },
+   {
+    "id": "d074",
+    "intent": "explanation",
+    "category": "ko",
+    "fields": {
+     "method": false,
+     "other_method": true
+    },
+    "ok": 0.0,
+    "same_rows": 0.0,
+    "json": 1.0,
+    "korean": [
+     true
+    ],
+    "seconds": 1.358,
+    "plan": {
+     "tool": "describe",
+     "method": "디퓨전렛",
+     "other_method": null,
+     "dataset": null,
+     "metric": "R@1",
+     "direction": "text-to-video"
+    }
+   },
+   {
+    "id": "d075",
+    "intent": "explanation",
+    "category": "ko",
+    "fields": {
+     "method": false,
+     "other_method": true
+    },
+    "ok": 0.0,
+    "same_rows": 0.0,
+    "json": 1.0,
+    "korean": [
+     true
+    ],
+    "seconds": 1.391,
+    "plan": {
+     "tool": "describe",
+     "method": "캡 포 비디오",
+     "other_method": null,
+     "dataset": null,
+     "metric": "R@1",
+     "direction": "text-to-video"
+    }
+   },
+   {
+    "id": "d076",
+    "intent": "explanation",
+    "category": "ko",
+    "fields": {
+     "method": false,
+     "other_method": true
+    },
+    "ok": 0.0,
+    "same_rows": 0.0,
+    "json": 1.0,
+    "korean": [
+     false
+    ],
+    "seconds": 1.544,
+    "plan": {
+     "tool": "describe",
+     "method": "YouCook2",
+     "other_method": null,
+     "dataset": null,
+     "metric": "R@1",
+     "direction": "text-to-video"
+    }
+   },
+   {
+    "id": "d077",
+    "intent": "explanation",
+    "category": "ko",
+    "fields": {
+     "method": false,
+     "other_method": true
+    },
+    "ok": 0.0,
+    "same_rows": 0.0,
+    "json": 1.0,
+    "korean": [
+     true
+    ],
+    "seconds": 1.205,
+    "plan": {
+     "tool": "describe",
+     "method": "센터클립",
+     "other_method": null,
+     "dataset": null,
+     "metric": "R@1",
+     "direction": "text-to-video"
+    }
+   },
+   {
+    "id": "d078",
+    "intent": "explanation",
+    "category": "ctl",
+    "fields": {
+     "method": true,
+     "other_method": true
+    },
+    "ok": 1.0,
+    "same_rows": 1.0,
+    "json": 1.0,
+    "korean": [],
+    "seconds": 1.235,
+    "plan": {
+     "tool": "describe",
+     "method": "X-CLIP",
+     "other_method": null,
+     "dataset": null,
+     "metric": "R@1",
+     "direction": "text-to-video"
+    }
+   },
+   {
+    "id": "d079",
+    "intent": "explanation",
+    "category": "ctl",
+    "fields": {
+     "method": true,
+     "other_method": true
+    },
+    "ok": 1.0,
+    "same_rows": 1.0,
+    "json": 1.0,
+    "korean": [],
+    "seconds": 1.26,
+    "plan": {
+     "tool": "describe",
+     "method": "CLIP2Video",
+     "other_method": null,
+     "dataset": null,
+     "metric": "R@1",
+     "direction": "text-to-video"
+    }
+   },
+   {
+    "id": "d080",
+    "intent": "explanation",
+    "category": "ctl",
+    "fields": {
+     "method": true,
+     "other_method": true
+    },
+    "ok": 1.0,
+    "same_rows": 1.0,
+    "json": 1.0,
+    "korean": [],
+    "seconds": 1.176,
+    "plan": {
+     "tool": "describe",
+     "method": "Frozen in Time",
+     "other_method": null,
+     "dataset": null,
+     "metric": "R@1",
+     "direction": "text-to-video"
+    }
+   }
+  ],
+  "base+code": [
+   {
+    "id": "d001",
+    "intent": "comparison",
+    "category": "dir",
+    "fields": {
+     "tool": true,
+     "method": true,
+     "other_method": true,
+     "dataset": true,
+     "metric": true,
+     "direction": true
+    },
+    "ok": 1.0,
+    "same_rows": 1.0,
+    "json": 1.0,
+    "korean": [],
+    "seconds": 1.034,
+    "plan": {
+     "tool": "results",
+     "method": "X-Pool",
+     "other_method": null,
+     "dataset": "LSMDC",
+     "metric": "R@10",
+     "direction": "video-to-text"
+    }
+   },
+   {
+    "id": "d002",
+    "intent": "comparison",
+    "category": "dir",
+    "fields": {
+     "tool": true,
+     "method": true,
+     "other_method": true,
+     "dataset": true,
+     "metric": true,
+     "direction": true
+    },
+    "ok": 1.0,
+    "same_rows": 1.0,
+    "json": 1.0,
+    "korean": [],
+    "seconds": 1.538,
+    "plan": {
+     "tool": "results",
+     "method": "CLIP4Clip",
+     "other_method": null,
+     "dataset": "MSRVTT",
+     "metric": "R@1",
+     "direction": "video-to-text"
+    }
+   },
+   {
+    "id": "d003",
+    "intent": "comparison",
+    "category": "dir",
+    "fields": {
+     "tool": true,
+     "method": true,
+     "other_method": true,
+     "dataset": true,
+     "metric": true,
+     "direction": true
+    },
+    "ok": 1.0,
+    "same_rows": 1.0,
+    "json": 1.0,
+    "korean": [],
+    "seconds": 1.164,
+    "plan": {
+     "tool": "best",
+     "method": null,
+     "other_method": null,
+     "dataset": "DIDEMO",
+     "metric": "R@1",
+     "direction": "video-to-text"
+    }
+   },
+   {
+    "id": "d004",
+    "intent": "comparison",
+    "category": "dir",
+    "fields": {
+     "tool": true,
+     "method": true,
+     "other_method": true,
+     "dataset": true,
+     "metric": true,
+     "direction": true
+    },
+    "ok": 1.0,
+    "same_rows": 1.0,
+    "json": 1.0,
+    "korean": [],
+    "seconds": 1.516,
+    "plan": {
+     "tool": "higher_than",
+     "method": "CAMoE",
+     "other_method": null,
+     "dataset": "MSVD",
+     "metric": "R@5",
+     "direction": "video-to-text"
+    }
+   },
+   {
+    "id": "d005",
+    "intent": "comparison",
+    "category": "dir",
+    "fields": {
+     "tool": true,
+     "method": true,
+     "other_method": true,
+     "dataset": true,
+     "metric": true,
+     "direction": true
+    },
+    "ok": 1.0,
+    "same_rows": 1.0,
+    "json": 1.0,
+    "korean": [],
+    "seconds": 1.174,
+    "plan": {
+     "tool": "results",
+     "method": "X-CLIP",
+     "other_method": null,
+     "dataset": "ActivityNet",
+     "metric": "R@1",
+     "direction": "text-to-video"
+    }
+   },
+   {
+    "id": "d006",
+    "intent": "comparison",
+    "category": "dir",
+    "fields": {
+     "tool": true,
+     "method": true,
+     "other_method": true,
+     "dataset": true,
+     "metric": true,
+     "direction": true
+    },
+    "ok": 1.0,
+    "same_rows": 1.0,
+    "json": 1.0,
+    "korean": [],
+    "seconds": 1.108,
+    "plan": {
+     "tool": "best",
+     "method": null,
+     "other_method": null,
+     "dataset": "VaTeX",
+     "metric": "R@1",
+     "direction": "video-to-text"
+    }
+   },
+   {
+    "id": "d007",
+    "intent": "comparison",
+    "category": "dir",
+    "fields": {
+     "tool": true,
+     "method": true,
+     "other_method": true,
+     "dataset": true,
+     "metric": true,
+     "direction": true
+    },
+    "ok": 1.0,
+    "same_rows": 1.0,
+    "json": 1.0,
+    "korean": [],
+    "seconds": 1.539,
+    "plan": {
+     "tool": "higher_than",
+     "method": "CLIP2Video",
+     "other_method": null,
+     "dataset": "MSRVTT",
+     "metric": "R@1",
+     "direction": "video-to-text"
+    }
+   },
+   {
+    "id": "d008",
+    "intent": "comparison",
+    "category": "dir",
+    "fields": {
+     "tool": true,
+     "method": true,
+     "other_method": true,
+     "dataset": true,
+     "metric": true,
+     "direction": true
+    },
+    "ok": 1.0,
+    "same_rows": 1.0,
+    "json": 1.0,
+    "korean": [],
+    "seconds": 1.229,
+    "plan": {
+     "tool": "results",
+     "method": "UCoFiA",
+     "other_method": "DiDeMo",
+     "dataset": "DIDEMO",
+     "metric": "R@5",
+     "direction": "text-to-video"
+    }
+   },
+   {
+    "id": "d009",
+    "intent": "comparison",
+    "category": "dir",
+    "fields": {
+     "tool": true,
+     "method": true,
+     "other_method": true,
+     "dataset": true,
+     "metric": true,
+     "direction": true
+    },
+    "ok": 1.0,
+    "same_rows": 1.0,
+    "json": 1.0,
+    "korean": [],
+    "seconds": 1.223,
+    "plan": {
+     "tool": "results",
+     "method": "CenterCLIP",
+     "other_method": null,
+     "dataset": "LSMDC",
+     "metric": "R@1",
+     "direction": "video-to-text"
+    }
+   },
+   {
+    "id": "d010",
+    "intent": "comparison",
+    "category": "dir",
+    "fields": {
+     "tool": true,
+     "method": true,
+     "other_method": true,
+     "dataset": true,
+     "metric": true,
+     "direction": true
+    },
+    "ok": 1.0,
+    "same_rows": 1.0,
+    "json": 1.0,
+    "korean": [],
+    "seconds": 1.127,
+    "plan": {
+     "tool": "best",
+     "method": null,
+     "other_method": null,
+     "dataset": "MSVD",
+     "metric": "R@1",
+     "direction": "text-to-video"
+    }
+   },
+   {
+    "id": "d011",
+    "intent": "comparison",
+    "category": "dir",
+    "fields": {
+     "tool": true,
+     "method": true,
+     "other_method": true,
+     "dataset": true,
+     "metric": true,
+     "direction": true
+    },
+    "ok": 1.0,
+    "same_rows": 1.0,
+    "json": 1.0,
+    "korean": [],
+    "seconds": 1.503,
+    "plan": {
+     "tool": "higher_than",
+     "method": "Cap4Video",
+     "other_method": null,
+     "dataset": "MSRVTT",
+     "metric": "R@1",
+     "direction": "video-to-text"
+    }
+   },
+   {
+    "id": "d012",
+    "intent": "comparison",
+    "category": "dir",
+    "fields": {
+     "tool": true,
+     "method": true,
+     "other_method": true,
+     "dataset": true,
+     "metric": true,
+     "direction": true
+    },
+    "ok": 1.0,
+    "same_rows": 1.0,
+    "json": 1.0,
+    "korean": [],
+    "seconds": 1.476,
+    "plan": {
+     "tool": "results",
+     "method": "CLIP2TV",
+     "other_method": null,
+     "dataset": "MSRVTT",
+     "metric": "R@10",
+     "direction": "video-to-text"
+    }
+   },
+   {
+    "id": "d013",
+    "intent": "comparison",
+    "category": "met",
+    "fields": {
+     "tool": true,
+     "method": true,
+     "other_method": true,
+     "dataset": true,
+     "metric": true,
+     "direction": true
+    },
+    "ok": 1.0,
+    "same_rows": 1.0,
+    "json": 1.0,
+    "korean": [],
+    "seconds": 1.141,
+    "plan": {
+     "tool": "results",
+     "method": "X-Pool",
+     "other_method": null,
+     "dataset": "MSRVTT",
+     "metric": "R@5",
+     "direction": "text-to-video"
+    }
+   },
+   {
+    "id": "d014",
+    "intent": "comparison",
+    "category": "met",
+    "fields": {
+     "tool": true,
+     "method": true,
+     "other_method": true,
+     "dataset": true,
+     "metric": true,
+     "direction": true
+    },
+    "ok": 1.0,
+    "same_rows": 1.0,
+    "json": 1.0,
+    "korean": [],
+    "seconds": 1.105,
+    "plan": {
+     "tool": "best",
+     "method": null,
+     "other_method": null,
+     "dataset": "MSVD",
+     "metric": "R@10",
+     "direction": "text-to-video"
+    }
+   },
+   {
+    "id": "d015",
+    "intent": "comparison",
+    "category": "met",
+    "fields": {
+     "tool": true,
+     "method": true,
+     "other_method": true,
+     "dataset": true,
+     "metric": true,
+     "direction": true
+    },
+    "ok": 1.0,
+    "same_rows": 1.0,
+    "json": 1.0,
+    "korean": [],
+    "seconds": 1.215,
+    "plan": {
+     "tool": "results",
+     "method": "CLIP4Clip",
+     "other_method": null,
+     "dataset": "DIDEMO",
+     "metric": "R@1",
+     "direction": "text-to-video"
+    }
+   },
+   {
+    "id": "d016",
+    "intent": "comparison",
+    "category": "met",
+    "fields": {
+     "tool": true,
+     "method": true,
+     "other_method": true,
+     "dataset": true,
+     "metric": true,
+     "direction": true
+    },
+    "ok": 1.0,
+    "same_rows": 1.0,
+    "json": 1.0,
+    "korean": [],
+    "seconds": 1.535,
+    "plan": {
+     "tool": "higher_than",
+     "method": "X-CLIP",
+     "other_method": null,
+     "dataset": "LSMDC",
+     "metric": "R@5",
+     "direction": "text-to-video"
+    }
+   },
+   {
+    "id": "d017",
+    "intent": "comparison",
+    "category": "met",
+    "fields": {
+     "tool": true,
+     "method": true,
+     "other_method": true,
+     "dataset": true,
+     "metric": true,
+     "direction": true
+    },
+    "ok": 1.0,
+    "same_rows": 1.0,
+    "json": 1.0,
+    "korean": [],
+    "seconds": 1.124,
+    "plan": {
+     "tool": "best",
+     "method": null,
+     "other_method": null,
+     "dataset": "ActivityNet",
+     "metric": "R@1",
+     "direction": "text-to-video"
+    }
+   },
+   {
+    "id": "d018",
+    "intent": "comparison",
+    "category": "met",
+    "fields": {
+     "tool": true,
+     "method": true,
+     "other_method": true,
+     "dataset": true,
+     "metric": true,
+     "direction": true
+    },
+    "ok": 1.0,
+    "same_rows": 1.0,
+    "json": 1.0,
+    "korean": [],
+    "seconds": 1.16,
+    "plan": {
+     "tool": "results",
+     "method": "CAMoE",
+     "other_method": null,
+     "dataset": "MSRVTT",
+     "metric": "R@10",
+     "direction": "text-to-video"
+    }
+   },
+   {
+    "id": "d019",
+    "intent": "comparison",
+    "category": "met",
+    "fields": {
+     "tool": false,
+     "method": true,
+     "other_method": true,
+     "dataset": true,
+     "metric": true,
+     "direction": true
+    },
+    "ok": 0.0,
+    "same_rows": 0.0,
+    "json": 1.0,
+    "korean": [],
+    "seconds": 1.381,
+    "plan": {
+     "tool": "best",
+     "method": "CenterCLIP",
+     "other_method": null,
+     "dataset": "VaTeX",
+     "metric": "R@1",
+     "direction": "text-to-video"
+    }
+   },
+   {
+    "id": "d020",
+    "intent": "comparison",
+    "category": "met",
+    "fields": {
+     "tool": true,
+     "method": true,
+     "other_method": true,
+     "dataset": true,
+     "metric": true,
+     "direction": true
+    },
+    "ok": 1.0,
+    "same_rows": 1.0,
+    "json": 1.0,
+    "korean": [],
+    "seconds": 1.149,
+    "plan": {
+     "tool": "results",
+     "method": "UCoFiA",
+     "other_method": null,
+     "dataset": "ActivityNet",
+     "metric": "R@5",
+     "direction": "text-to-video"
+    }
+   },
+   {
+    "id": "d021",
+    "intent": "comparison",
+    "category": "met",
+    "fields": {
+     "tool": true,
+     "method": true,
+     "other_method": true,
+     "dataset": true,
+     "metric": true,
+     "direction": true
+    },
+    "ok": 1.0,
+    "same_rows": 1.0,
+    "json": 1.0,
+    "korean": [],
+    "seconds": 1.141,
+    "plan": {
+     "tool": "best",
+     "method": null,
+     "other_method": null,
+     "dataset": "DIDEMO",
+     "metric": "R@5",
+     "direction": "text-to-video"
+    }
+   },
+   {
+    "id": "d022",
+    "intent": "comparison",
+    "category": "met",
+    "fields": {
+     "tool": true,
+     "method": true,
+     "other_method": true,
+     "dataset": true,
+     "metric": true,
+     "direction": true
+    },
+    "ok": 1.0,
+    "same_rows": 1.0,
+    "json": 1.0,
+    "korean": [],
+    "seconds": 1.181,
+    "plan": {
+     "tool": "results",
+     "method": "Cap4Video",
+     "other_method": null,
+     "dataset": "MSVD",
+     "metric": "R@10",
+     "direction": "text-to-video"
+    }
+   },
+   {
+    "id": "d023",
+    "intent": "comparison",
+    "category": "met",
+    "fields": {
+     "tool": true,
+     "method": true,
+     "other_method": true,
+     "dataset": true,
+     "metric": true,
+     "direction": true
+    },
+    "ok": 1.0,
+    "same_rows": 1.0,
+    "json": 1.0,
+    "korean": [],
+    "seconds": 1.511,
+    "plan": {
+     "tool": "higher_than",
+     "method": "CLIP2Video",
+     "other_method": null,
+     "dataset": "MSVD",
+     "metric": "R@10",
+     "direction": "text-to-video"
+    }
+   },
+   {
+    "id": "d024",
+    "intent": "comparison",
+    "category": "met",
+    "fields": {
+     "tool": false,
+     "method": true,
+     "other_method": true,
+     "dataset": true,
+     "metric": true,
+     "direction": true
+    },
+    "ok": 0.0,
+    "same_rows": 0.0,
+    "json": 1.0,
+    "korean": [],
+    "seconds": 1.162,
+    "plan": {
+     "tool": "best",
+     "method": "DiffusionRet",
+     "other_method": null,
+     "dataset": "LSMDC",
+     "metric": "R@1",
+     "direction": "text-to-video"
+    }
+   },
+   {
+    "id": "d025",
+    "intent": "comparison",
+    "category": "ko",
+    "fields": {
+     "tool": true,
+     "method": true,
+     "other_method": true,
+     "dataset": true,
+     "metric": true,
+     "direction": true
+    },
+    "ok": 1.0,
+    "same_rows": 1.0,
+    "json": 1.0,
+    "korean": [
+     true,
+     true
+    ],
+    "seconds": 1.201,
+    "plan": {
+     "tool": "results",
+     "method": "엑스풀",
+     "other_method": null,
+     "dataset": "DIDEMO",
+     "metric": "R@1",
+     "direction": "text-to-video"
+    }
+   },
+   {
+    "id": "d026",
+    "intent": "comparison",
+    "category": "ko",
+    "fields": {
+     "tool": true,
+     "method": true,
+     "other_method": true,
+     "dataset": true,
+     "metric": true,
+     "direction": true
+    },
+    "ok": 1.0,
+    "same_rows": 1.0,
+    "json": 1.0,
+    "korean": [
+     false
+    ],
+    "seconds": 1.137,
+    "plan": {
+     "tool": "best",
+     "method": null,
+     "other_method": null,
+     "dataset": "MSRVTT",
+     "metric": "R@1",
+     "direction": "text-to-video"
+    }
+   },
+   {
+    "id": "d027",
+    "intent": "comparison",
+    "category": "ko",
+    "fields": {
+     "tool": true,
+     "method": true,
+     "other_method": true,
+     "dataset": true,
+     "metric": true,
+     "direction": true
+    },
+    "ok": 1.0,
+    "same_rows": 1.0,
+    "json": 1.0,
+    "korean": [
+     false
+    ],
+    "seconds": 1.408,
+    "plan": {
+     "tool": "higher_than",
+     "method": "clipclip",
+     "other_method": null,
+     "dataset": "MSVD",
+     "metric": "R@1",
+     "direction": "text-to-video"
+    }
+   },
+   {
+    "id": "d028",
+    "intent": "comparison",
+    "category": "ko",
+    "fields": {
+     "tool": true,
+     "method": true,
+     "other_method": true,
+     "dataset": true,
+     "metric": true,
+     "direction": true
+    },
+    "ok": 1.0,
+    "same_rows": 1.0,
+    "json": 1.0,
+    "korean": [
+     false,
+     false
+    ],
+    "seconds": 1.13,
+    "plan": {
+     "tool": "results",
+     "method": "clip2video",
+     "other_method": null,
+     "dataset": "LSMDC",
+     "metric": "R@5",
+     "direction": "text-to-video"
+    }
+   },
+   {
+    "id": "d029",
+    "intent": "comparison",
+    "category": "ko",
+    "fields": {
+     "tool": true,
+     "method": true,
+     "other_method": true,
+     "dataset": true,
+     "metric": true,
+     "direction": true
+    },
+    "ok": 1.0,
+    "same_rows": 1.0,
+    "json": 1.0,
+    "korean": [
+     true,
+     true
+    ],
+    "seconds": 1.223,
+    "plan": {
+     "tool": "results",
+     "method": "엑스클립",
+     "other_method": null,
+     "dataset": "ActivityNet",
+     "metric": "R@10",
+     "direction": "text-to-video"
+    }
+   },
+   {
+    "id": "d030",
+    "intent": "comparison",
+    "category": "ko",
+    "fields": {
+     "tool": true,
+     "method": false,
+     "other_method": false,
+     "dataset": true,
+     "metric": true,
+     "direction": true
+    },
+    "ok": 0.0,
+    "same_rows": 0.0,
+    "json": 1.0,
+    "korean": [
+     true
+    ],
+    "seconds": 1.278,
+    "plan": {
+     "tool": "results",
+     "method": "X-CLIP",
+     "other_method": null,
+     "dataset": "MSRVTT",
+     "metric": "R@1",
+     "direction": "text-to-video"
+    }
+   },
+   {
+    "id": "d031",
+    "intent": "comparison",
+    "category": "ko",
+    "fields": {
+     "tool": true,
+     "method": true,
+     "other_method": true,
+     "dataset": true,
+     "metric": true,
+     "direction": true
+    },
+    "ok": 1.0,
+    "same_rows": 1.0,
+    "json": 1.0,
+    "korean": [
+     false
+    ],
+    "seconds": 1.168,
+    "plan": {
+     "tool": "best",
+     "method": null,
+     "other_method": null,
+     "dataset": "DiDeMo",
+     "metric": "R@5",
+     "direction": "text-to-video"
+    }
+   },
+   {
+    "id": "d032",
+    "intent": "comparison",
+    "category": "ko",
+    "fields": {
+     "tool": true,
+     "method": true,
+     "other_method": true,
+     "dataset": true,
+     "metric": true,
+     "direction": true
+    },
+    "ok": 1.0,
+    "same_rows": 1.0,
+    "json": 1.0,
+    "korean": [
+     true
+    ],
+    "seconds": 1.576,
+    "plan": {
+     "tool": "higher_than",
+     "method": "캡포비디오",
+     "other_method": null,
+     "dataset": "MSRVTT",
+     "metric": "R@1",
+     "direction": "text-to-video"
+    }
+   },
+   {
+    "id": "d033",
+    "intent": "comparison",
+    "category": "ko",
+    "fields": {
+     "tool": true,
+     "method": true,
+     "other_method": true,
+     "dataset": true,
+     "metric": true,
+     "direction": true
+    },
+    "ok": 1.0,
+    "same_rows": 1.0,
+    "json": 1.0,
+    "korean": [
+     false,
+     false
+    ],
+    "seconds": 1.445,
+    "plan": {
+     "tool": "results",
+     "method": "UCoFiA",
+     "other_method": null,
+     "dataset": "VaTeX",
+     "metric": "R@1",
+     "direction": "text-to-video"
+    }
+   },
+   {
+    "id": "d034",
+    "intent": "comparison",
+    "category": "ko",
+    "fields": {
+     "tool": true,
+     "method": false,
+     "other_method": true,
+     "dataset": true,
+     "metric": true,
+     "direction": true
+    },
+    "ok": 0.0,
+    "same_rows": 0.0,
+    "json": 1.0,
+    "korean": [
+     true
+    ],
+    "seconds": 1.436,
+    "plan": {
+     "tool": "results",
+     "method": "카모에",
+     "other_method": null,
+     "dataset": "MSRVTT",
+     "metric": "R@5",
+     "direction": "text-to-video"
+    }
+   },
+   {
+    "id": "d035",
+    "intent": "comparison",
+    "category": "ko",
+    "fields": {
+     "tool": true,
+     "method": true,
+     "other_method": true,
+     "dataset": true,
+     "metric": true,
+     "direction": true
+    },
+    "ok": 1.0,
+    "same_rows": 1.0,
+    "json": 1.0,
+    "korean": [
+     false
+    ],
+    "seconds": 1.439,
+    "plan": {
+     "tool": "higher_than",
+     "method": "CenterCLIP",
+     "other_method": null,
+     "dataset": "LSMDC",
+     "metric": "R@1",
+     "direction": "text-to-video"
+    }
+   },
+   {
+    "id": "d036",
+    "intent": "comparison",
+    "category": "ko",
+    "fields": {
+     "tool": true,
+     "method": false,
+     "other_method": true,
+     "dataset": true,
+     "metric": true,
+     "direction": true
+    },
+    "ok": 0.0,
+    "same_rows": 0.0,
+    "json": 1.0,
+    "korean": [
+     true
+    ],
+    "seconds": 1.475,
+    "plan": {
+     "tool": "results",
+     "method": "디퓨전레트",
+     "other_method": null,
+     "dataset": "MSRVTT",
+     "metric": "R@1",
+     "direction": "text-to-video"
+    }
+   },
+   {
+    "id": "d037",
+    "intent": "comparison",
+    "category": "ko",
+    "fields": {
+     "tool": true,
+     "method": true,
+     "other_method": true,
+     "dataset": true,
+     "metric": true,
+     "direction": true
+    },
+    "ok": 1.0,
+    "same_rows": 1.0,
+    "json": 1.0,
+    "korean": [
+     true
+    ],
+    "seconds": 1.518,
+    "plan": {
+     "tool": "results",
+     "method": "CLIP4Clip",
+     "other_method": "X-Pool",
+     "dataset": "DIDEMO",
+     "metric": "R@1",
+     "direction": "text-to-video"
+    }
+   },
+   {
+    "id": "d038",
+    "intent": "comparison",
+    "category": "ko",
+    "fields": {
+     "tool": true,
+     "method": true,
+     "other_method": true,
+     "dataset": true,
+     "metric": true,
+     "direction": true
+    },
+    "ok": 1.0,
+    "same_rows": 1.0,
+    "json": 1.0,
+    "korean": [
+     false
+    ],
+    "seconds": 1.125,
+    "plan": {
+     "tool": "best",
+     "method": null,
+     "other_method": null,
+     "dataset": "VaTeX",
+     "metric": "R@10",
+     "direction": "text-to-video"
+    }
+   },
+   {
+    "id": "d039",
+    "intent": "comparison",
+    "category": "mix",
+    "fields": {
+     "tool": true,
+     "method": true,
+     "other_method": true,
+     "dataset": true,
+     "metric": true,
+     "direction": true
+    },
+    "ok": 1.0,
+    "same_rows": 1.0,
+    "json": 1.0,
+    "korean": [
+     false,
+     false
+    ],
+    "seconds": 1.425,
+    "plan": {
+     "tool": "results",
+     "method": "X-Pool",
+     "other_method": null,
+     "dataset": "DIDEMO",
+     "metric": "R@5",
+     "direction": "video-to-text"
+    }
+   },
+   {
+    "id": "d040",
+    "intent": "comparison",
+    "category": "mix",
+    "fields": {
+     "tool": true,
+     "method": true,
+     "other_method": true,
+     "dataset": true,
+     "metric": true,
+     "direction": true
+    },
+    "ok": 1.0,
+    "same_rows": 1.0,
+    "json": 1.0,
+    "korean": [
+     false
+    ],
+    "seconds": 1.424,
+    "plan": {
+     "tool": "best",
+     "method": null,
+     "other_method": null,
+     "dataset": "LSMDC",
+     "metric": "R@10",
+     "direction": "video-to-text"
+    }
+   },
+   {
+    "id": "d041",
+    "intent": "comparison",
+    "category": "mix",
+    "fields": {
+     "tool": true,
+     "method": true,
+     "other_method": true,
+     "dataset": true,
+     "metric": true,
+     "direction": true
+    },
+    "ok": 1.0,
+    "same_rows": 1.0,
+    "json": 1.0,
+    "korean": [
+     false,
+     false
+    ],
+    "seconds": 1.482,
+    "plan": {
+     "tool": "higher_than",
+     "method": "X-CLIP",
+     "other_method": null,
+     "dataset": "MSVD",
+     "metric": "R@1",
+     "direction": "video-to-text"
+    }
+   },
+   {
+    "id": "d042",
+    "intent": "comparison",
+    "category": "mix",
+    "fields": {
+     "tool": true,
+     "method": true,
+     "other_method": true,
+     "dataset": true,
+     "metric": true,
+     "direction": true
+    },
+    "ok": 1.0,
+    "same_rows": 1.0,
+    "json": 1.0,
+    "korean": [
+     false
+    ],
+    "seconds": 1.535,
+    "plan": {
+     "tool": "results",
+     "method": "clip2video",
+     "other_method": null,
+     "dataset": "MSRVTT",
+     "metric": "R@10",
+     "direction": "video-to-text"
+    }
+   },
+   {
+    "id": "d043",
+    "intent": "comparison",
+    "category": "ctl",
+    "fields": {
+     "tool": true,
+     "method": true,
+     "other_method": true,
+     "dataset": true,
+     "metric": true,
+     "direction": true
+    },
+    "ok": 1.0,
+    "same_rows": 1.0,
+    "json": 1.0,
+    "korean": [],
+    "seconds": 1.163,
+    "plan": {
+     "tool": "results",
+     "method": "X-Pool",
+     "other_method": null,
+     "dataset": "MSRVTT",
+     "metric": "R@1",
+     "direction": "text-to-video"
+    }
+   },
+   {
+    "id": "d044",
+    "intent": "comparison",
+    "category": "ctl",
+    "fields": {
+     "tool": true,
+     "method": true,
+     "other_method": true,
+     "dataset": true,
+     "metric": true,
+     "direction": true
+    },
+    "ok": 1.0,
+    "same_rows": 1.0,
+    "json": 1.0,
+    "korean": [],
+    "seconds": 1.17,
+    "plan": {
+     "tool": "best",
+     "method": null,
+     "other_method": null,
+     "dataset": "DIDEMO",
+     "metric": "R@1",
+     "direction": "text-to-video"
+    }
+   },
+   {
+    "id": "d045",
+    "intent": "comparison",
+    "category": "ctl",
+    "fields": {
+     "tool": true,
+     "method": true,
+     "other_method": true,
+     "dataset": true,
+     "metric": true,
+     "direction": true
+    },
+    "ok": 1.0,
+    "same_rows": 1.0,
+    "json": 1.0,
+    "korean": [],
+    "seconds": 1.522,
+    "plan": {
+     "tool": "higher_than",
+     "method": "CLIP4Clip",
+     "other_method": null,
+     "dataset": "LSMDC",
+     "metric": "R@5",
+     "direction": "text-to-video"
+    }
+   },
+   {
+    "id": "d046",
+    "intent": "comparison",
+    "category": "ctl",
+    "fields": {
+     "tool": true,
+     "method": true,
+     "other_method": true,
+     "dataset": true,
+     "metric": true,
+     "direction": true
+    },
+    "ok": 1.0,
+    "same_rows": 1.0,
+    "json": 1.0,
+    "korean": [],
+    "seconds": 1.189,
+    "plan": {
+     "tool": "results",
+     "method": "X-CLIP",
+     "other_method": "CLIP2Video",
+     "dataset": "MSVD",
+     "metric": "R@1",
+     "direction": "text-to-video"
+    }
+   },
+   {
+    "id": "d047",
+    "intent": "comparison",
+    "category": "ctl",
+    "fields": {
+     "tool": true,
+     "method": true,
+     "other_method": true,
+     "dataset": true,
+     "metric": true,
+     "direction": true
+    },
+    "ok": 1.0,
+    "same_rows": 1.0,
+    "json": 1.0,
+    "korean": [],
+    "seconds": 1.216,
+    "plan": {
+     "tool": "results",
+     "method": "UCoFiA",
+     "other_method": null,
+     "dataset": "MSRVTT",
+     "metric": "R@10",
+     "direction": "video-to-text"
+    }
+   },
+   {
+    "id": "d048",
+    "intent": "comparison",
+    "category": "ctl",
+    "fields": {
+     "tool": true,
+     "method": true,
+     "other_method": true,
+     "dataset": true,
+     "metric": true,
+     "direction": true
+    },
+    "ok": 1.0,
+    "same_rows": 1.0,
+    "json": 1.0,
+    "korean": [],
+    "seconds": 1.127,
+    "plan": {
+     "tool": "best",
+     "method": null,
+     "other_method": null,
+     "dataset": "ActivityNet",
+     "metric": "R@5",
+     "direction": "video-to-text"
+    }
+   },
+   {
+    "id": "d049",
+    "intent": "comparison",
+    "category": "ctl",
+    "fields": {
+     "tool": true,
+     "method": true,
+     "other_method": true,
+     "dataset": true,
+     "metric": true,
+     "direction": true
+    },
+    "ok": 1.0,
+    "same_rows": 1.0,
+    "json": 1.0,
+    "korean": [],
+    "seconds": 1.446,
+    "plan": {
+     "tool": "higher_than",
+     "method": "CAMoE",
+     "other_method": null,
+     "dataset": "DIDEMO",
+     "metric": "R@1",
+     "direction": "text-to-video"
+    }
+   },
+   {
+    "id": "d050",
+    "intent": "comparison",
+    "category": "ctl",
+    "fields": {
+     "tool": true,
+     "method": true,
+     "other_method": true,
+     "dataset": true,
+     "metric": true,
+     "direction": true
+    },
+    "ok": 1.0,
+    "same_rows": 1.0,
+    "json": 1.0,
+    "korean": [],
+    "seconds": 1.162,
+    "plan": {
+     "tool": "results",
+     "method": "CenterCLIP",
+     "other_method": null,
+     "dataset": "MSVD",
+     "metric": "R@1",
+     "direction": "text-to-video"
+    }
+   },
+   {
+    "id": "d051",
+    "intent": "relation",
+    "category": "ko",
+    "fields": {
+     "tool": true,
+     "method": true,
+     "other_method": true
+    },
+    "ok": 1.0,
+    "same_rows": 1.0,
+    "json": 1.0,
+    "korean": [
+     true
+    ],
+    "seconds": 1.646,
+    "plan": {
+     "tool": "methods_built_on_method",
+     "method": "클립포클립",
+     "other_method": null,
+     "dataset": null,
+     "metric": "R@1",
+     "direction": "text-to-video"
+    }
+   },
+   {
+    "id": "d052",
+    "intent": "relation",
+    "category": "ko",
+    "fields": {
+     "tool": true,
+     "method": true,
+     "other_method": true
+    },
+    "ok": 1.0,
+    "same_rows": 1.0,
+    "json": 1.0,
+    "korean": [
+     true
+    ],
+    "seconds": 1.591,
+    "plan": {
+     "tool": "methods_built_on_method",
+     "method": "엑스클립",
+     "other_method": null,
+     "dataset": null,
+     "metric": "R@1",
+     "direction": "text-to-video"
+    }
+   },
+   {
+    "id": "d053",
+    "intent": "relation",
+    "category": "ko",
+    "fields": {
+     "tool": true,
+     "method": true,
+     "other_method": true
+    },
+    "ok": 1.0,
+    "same_rows": 1.0,
+    "json": 1.0,
+    "korean": [
+     false
+    ],
+    "seconds": 1.668,
+    "plan": {
+     "tool": "methods_built_on_method",
+     "method": "CLIP",
+     "other_method": null,
+     "dataset": null,
+     "metric": "R@1",
+     "direction": "text-to-video"
+    }
+   },
+   {
+    "id": "d054",
+    "intent": "relation",
+    "category": "ko",
+    "fields": {
+     "tool": true,
+     "method": true,
+     "other_method": true
+    },
+    "ok": 1.0,
+    "same_rows": 1.0,
+    "json": 1.0,
+    "korean": [
+     true
+    ],
+    "seconds": 1.541,
+    "plan": {
+     "tool": "bases_of_method",
+     "method": "엑스풀",
+     "other_method": null,
+     "dataset": null,
+     "metric": "R@1",
+     "direction": "text-to-video"
+    }
+   },
+   {
+    "id": "d055",
+    "intent": "relation",
+    "category": "ko",
+    "fields": {
+     "tool": true,
+     "method": true,
+     "other_method": true
+    },
+    "ok": 1.0,
+    "same_rows": 1.0,
+    "json": 1.0,
+    "korean": [
+     false
+    ],
+    "seconds": 1.552,
+    "plan": {
+     "tool": "bases_of_method",
+     "method": "UCoFiA",
+     "other_method": null,
+     "dataset": null,
+     "metric": "R@1",
+     "direction": "text-to-video"
+    }
+   },
+   {
+    "id": "d056",
+    "intent": "relation",
+    "category": "ko",
+    "fields": {
+     "tool": true,
+     "method": true,
+     "other_method": true
+    },
+    "ok": 1.0,
+    "same_rows": 1.0,
+    "json": 1.0,
+    "korean": [
+     true
+    ],
+    "seconds": 1.587,
+    "plan": {
+     "tool": "bases_of_method",
+     "method": "센터클립",
+     "other_method": null,
+     "dataset": null,
+     "metric": "R@1",
+     "direction": "text-to-video"
+    }
+   },
+   {
+    "id": "d057",
+    "intent": "relation",
+    "category": "ko",
+    "fields": {
+     "tool": true,
+     "method": true,
+     "other_method": true
+    },
+    "ok": 1.0,
+    "same_rows": 1.0,
+    "json": 1.0,
+    "korean": [
+     true
+    ],
+    "seconds": 1.562,
+    "plan": {
+     "tool": "papers_using_method_as_baseline",
+     "method": "티치텍스트",
+     "other_method": null,
+     "dataset": null,
+     "metric": "R@1",
+     "direction": "text-to-video"
+    }
+   },
+   {
+    "id": "d058",
+    "intent": "relation",
+    "category": "ko",
+    "fields": {
+     "tool": false,
+     "method": true,
+     "other_method": true
+    },
+    "ok": 0.0,
+    "same_rows": 0.0,
+    "json": 1.0,
+    "korean": [
+     false
+    ],
+    "seconds": 1.558,
+    "plan": {
+     "tool": "baselines_of_method",
+     "method": "clipbert",
+     "other_method": null,
+     "dataset": null,
+     "metric": "R@1",
+     "direction": "text-to-video"
+    }
+   },
+   {
+    "id": "d059",
+    "intent": "relation",
+    "category": "ko",
+    "fields": {
+     "tool": true,
+     "method": true,
+     "other_method": true
+    },
+    "ok": 1.0,
+    "same_rows": 1.0,
+    "json": 1.0,
+    "korean": [
+     false
+    ],
+    "seconds": 1.525,
+    "plan": {
+     "tool": "papers_using_method_as_baseline",
+     "method": "clip_to_video",
+     "other_method": null,
+     "dataset": null,
+     "metric": "R@1",
+     "direction": "text-to-video"
+    }
+   },
+   {
+    "id": "d060",
+    "intent": "relation",
+    "category": "ko",
+    "fields": {
+     "tool": true,
+     "method": true,
+     "other_method": true
+    },
+    "ok": 1.0,
+    "same_rows": 1.0,
+    "json": 1.0,
+    "korean": [
+     true
+    ],
+    "seconds": 1.6,
+    "plan": {
+     "tool": "baselines_of_method",
+     "method": "캡4비디오",
+     "other_method": null,
+     "dataset": null,
+     "metric": "R@1",
+     "direction": "text-to-video"
+    }
+   },
+   {
+    "id": "d061",
+    "intent": "relation",
+    "category": "ko",
+    "fields": {
+     "tool": true,
+     "method": false,
+     "other_method": true
+    },
+    "ok": 0.0,
+    "same_rows": 0.0,
+    "json": 1.0,
+    "korean": [
+     false
+    ],
+    "seconds": 1.582,
+    "plan": {
+     "tool": "baselines_of_method",
+     "method": "액스풀이",
+     "other_method": null,
+     "dataset": null,
+     "metric": "R@1",
+     "direction": "text-to-video"
+    }
+   },
+   {
+    "id": "d062",
+    "intent": "relation",
+    "category": "ko",
+    "fields": {
+     "tool": true,
+     "method": true,
+     "other_method": true
+    },
+    "ok": 1.0,
+    "same_rows": 1.0,
+    "json": 1.0,
+    "korean": [
+     true
+    ],
+    "seconds": 1.504,
+    "plan": {
+     "tool": "baselines_of_method",
+     "method": "디퓨전렛",
+     "other_method": null,
+     "dataset": null,
+     "metric": "R@1",
+     "direction": "text-to-video"
+    }
+   },
+   {
+    "id": "d063",
+    "intent": "relation",
+    "category": "ctl",
+    "fields": {
+     "tool": true,
+     "method": true,
+     "other_method": true
+    },
+    "ok": 1.0,
+    "same_rows": 1.0,
+    "json": 1.0,
+    "korean": [],
+    "seconds": 1.562,
+    "plan": {
+     "tool": "methods_built_on_method",
+     "method": "X-CLIP",
+     "other_method": null,
+     "dataset": null,
+     "metric": "R@1",
+     "direction": "text-to-video"
+    }
+   },
+   {
+    "id": "d064",
+    "intent": "relation",
+    "category": "ctl",
+    "fields": {
+     "tool": true,
+     "method": true,
+     "other_method": true
+    },
+    "ok": 1.0,
+    "same_rows": 1.0,
+    "json": 1.0,
+    "korean": [],
+    "seconds": 1.301,
+    "plan": {
+     "tool": "methods_built_on_method",
+     "method": "Frozen in Time",
+     "other_method": null,
+     "dataset": null,
+     "metric": "R@1",
+     "direction": "text-to-video"
+    }
+   },
+   {
+    "id": "d065",
+    "intent": "relation",
+    "category": "ctl",
+    "fields": {
+     "tool": true,
+     "method": true,
+     "other_method": true
+    },
+    "ok": 1.0,
+    "same_rows": 1.0,
+    "json": 1.0,
+    "korean": [],
+    "seconds": 1.499,
+    "plan": {
+     "tool": "bases_of_method",
+     "method": "CLIP2TV",
+     "other_method": null,
+     "dataset": null,
+     "metric": "R@1",
+     "direction": "text-to-video"
+    }
+   },
+   {
+    "id": "d066",
+    "intent": "relation",
+    "category": "ctl",
+    "fields": {
+     "tool": true,
+     "method": true,
+     "other_method": true
+    },
+    "ok": 1.0,
+    "same_rows": 1.0,
+    "json": 1.0,
+    "korean": [],
+    "seconds": 1.5,
+    "plan": {
+     "tool": "bases_of_method",
+     "method": "DiffusionRet",
+     "other_method": null,
+     "dataset": null,
+     "metric": "R@1",
+     "direction": "text-to-video"
+    }
+   },
+   {
+    "id": "d067",
+    "intent": "relation",
+    "category": "ctl",
+    "fields": {
+     "tool": true,
+     "method": true,
+     "other_method": true
+    },
+    "ok": 1.0,
+    "same_rows": 1.0,
+    "json": 1.0,
+    "korean": [],
+    "seconds": 1.207,
+    "plan": {
+     "tool": "papers_using_method_as_baseline",
+     "method": "JSFusion",
+     "other_method": null,
+     "dataset": null,
+     "metric": "R@1",
+     "direction": "text-to-video"
+    }
+   },
+   {
+    "id": "d068",
+    "intent": "relation",
+    "category": "ctl",
+    "fields": {
+     "tool": true,
+     "method": true,
+     "other_method": true
+    },
+    "ok": 1.0,
+    "same_rows": 1.0,
+    "json": 1.0,
+    "korean": [],
+    "seconds": 1.529,
+    "plan": {
+     "tool": "papers_using_method_as_baseline",
+     "method": "HERO",
+     "other_method": null,
+     "dataset": null,
+     "metric": "R@1",
+     "direction": "text-to-video"
+    }
+   },
+   {
+    "id": "d069",
+    "intent": "relation",
+    "category": "ctl",
+    "fields": {
+     "tool": true,
+     "method": true,
+     "other_method": true
+    },
+    "ok": 1.0,
+    "same_rows": 1.0,
+    "json": 1.0,
+    "korean": [],
+    "seconds": 1.544,
+    "plan": {
+     "tool": "baselines_of_method",
+     "method": "UCoFiA",
+     "other_method": null,
+     "dataset": null,
+     "metric": "R@1",
+     "direction": "text-to-video"
+    }
+   },
+   {
+    "id": "d070",
+    "intent": "relation",
+    "category": "ctl",
+    "fields": {
+     "tool": true,
+     "method": true,
+     "other_method": true
+    },
+    "ok": 1.0,
+    "same_rows": 1.0,
+    "json": 1.0,
+    "korean": [],
+    "seconds": 1.262,
+    "plan": {
+     "tool": "baselines_of_method",
+     "method": "CAMoE",
+     "other_method": null,
+     "dataset": null,
+     "metric": "R@1",
+     "direction": "text-to-video"
+    }
+   },
+   {
+    "id": "d071",
+    "intent": "explanation",
+    "category": "ko",
+    "fields": {
+     "method": true,
+     "other_method": true
+    },
+    "ok": 1.0,
+    "same_rows": 1.0,
+    "json": 1.0,
+    "korean": [
+     true
+    ],
+    "seconds": 1.132,
+    "plan": {
+     "tool": "describe",
+     "method": "엑스풀",
+     "other_method": null,
+     "dataset": null,
+     "metric": "R@1",
+     "direction": "text-to-video"
+    }
+   },
+   {
+    "id": "d072",
+    "intent": "explanation",
+    "category": "ko",
+    "fields": {
+     "method": true,
+     "other_method": true
+    },
+    "ok": 1.0,
+    "same_rows": 1.0,
+    "json": 1.0,
+    "korean": [
+     false
+    ],
+    "seconds": 1.385,
+    "plan": {
+     "tool": "describe",
+     "method": "clip4clip",
+     "other_method": null,
+     "dataset": null,
+     "metric": "R@1",
+     "direction": "text-to-video"
+    }
+   },
+   {
+    "id": "d073",
+    "intent": "explanation",
+    "category": "ko",
+    "fields": {
+     "method": true,
+     "other_method": true
+    },
+    "ok": 1.0,
+    "same_rows": 1.0,
+    "json": 1.0,
+    "korean": [
+     false
+    ],
+    "seconds": 1.326,
+    "plan": {
+     "tool": "describe",
+     "method": "CAMoE",
+     "other_method": null,
+     "dataset": null,
+     "metric": "R@1",
+     "direction": "text-to-video"
+    }
+   },
+   {
+    "id": "d074",
+    "intent": "explanation",
+    "category": "ko",
+    "fields": {
+     "method": true,
+     "other_method": true
+    },
+    "ok": 1.0,
+    "same_rows": 1.0,
+    "json": 1.0,
+    "korean": [
+     true
+    ],
+    "seconds": 1.358,
+    "plan": {
+     "tool": "describe",
+     "method": "디퓨전렛",
+     "other_method": null,
+     "dataset": null,
+     "metric": "R@1",
+     "direction": "text-to-video"
+    }
+   },
+   {
+    "id": "d075",
+    "intent": "explanation",
+    "category": "ko",
+    "fields": {
+     "method": true,
+     "other_method": true
+    },
+    "ok": 1.0,
+    "same_rows": 1.0,
+    "json": 1.0,
+    "korean": [
+     true
+    ],
+    "seconds": 1.391,
+    "plan": {
+     "tool": "describe",
+     "method": "캡 포 비디오",
+     "other_method": null,
+     "dataset": null,
+     "metric": "R@1",
+     "direction": "text-to-video"
+    }
+   },
+   {
+    "id": "d076",
+    "intent": "explanation",
+    "category": "ko",
+    "fields": {
+     "method": false,
+     "other_method": true
+    },
+    "ok": 0.0,
+    "same_rows": 0.0,
+    "json": 1.0,
+    "korean": [
+     false
+    ],
+    "seconds": 1.544,
+    "plan": {
+     "tool": "describe",
+     "method": "YouCook2",
+     "other_method": null,
+     "dataset": null,
+     "metric": "R@1",
+     "direction": "text-to-video"
+    }
+   },
+   {
+    "id": "d077",
+    "intent": "explanation",
+    "category": "ko",
+    "fields": {
+     "method": true,
+     "other_method": true
+    },
+    "ok": 1.0,
+    "same_rows": 1.0,
+    "json": 1.0,
+    "korean": [
+     true
+    ],
+    "seconds": 1.205,
+    "plan": {
+     "tool": "describe",
+     "method": "센터클립",
+     "other_method": null,
+     "dataset": null,
+     "metric": "R@1",
+     "direction": "text-to-video"
+    }
+   },
+   {
+    "id": "d078",
+    "intent": "explanation",
+    "category": "ctl",
+    "fields": {
+     "method": true,
+     "other_method": true
+    },
+    "ok": 1.0,
+    "same_rows": 1.0,
+    "json": 1.0,
+    "korean": [],
+    "seconds": 1.235,
+    "plan": {
+     "tool": "describe",
+     "method": "X-CLIP",
+     "other_method": null,
+     "dataset": null,
+     "metric": "R@1",
+     "direction": "text-to-video"
+    }
+   },
+   {
+    "id": "d079",
+    "intent": "explanation",
+    "category": "ctl",
+    "fields": {
+     "method": true,
+     "other_method": true
+    },
+    "ok": 1.0,
+    "same_rows": 1.0,
+    "json": 1.0,
+    "korean": [],
+    "seconds": 1.26,
+    "plan": {
+     "tool": "describe",
+     "method": "CLIP2Video",
+     "other_method": null,
+     "dataset": null,
+     "metric": "R@1",
+     "direction": "text-to-video"
+    }
+   },
+   {
+    "id": "d080",
+    "intent": "explanation",
+    "category": "ctl",
+    "fields": {
+     "method": true,
+     "other_method": true
+    },
+    "ok": 1.0,
+    "same_rows": 1.0,
+    "json": 1.0,
+    "korean": [],
+    "seconds": 1.176,
+    "plan": {
+     "tool": "describe",
+     "method": "Frozen in Time",
+     "other_method": null,
+     "dataset": null,
+     "metric": "R@1",
+     "direction": "text-to-video"
+    }
+   }
+  ]
+ }
+}

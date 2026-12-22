@@ -8,13 +8,20 @@ target의 JSON만 학습합니다.
 """
 import argparse
 import json
+import os
 import random
+import sys
 import time
 from pathlib import Path
 
 import torch
 from peft import LoraConfig, get_peft_model
 from transformers import AutoModelForImageTextToText, AutoTokenizer, BitsAndBytesConfig
+
+# setup_env.sh가 만든 컴파일러 래퍼. 없으면 linear attention 커널(fla-core)이 CPU 대체 경로로 빠집니다.
+ZIG_CC = Path(sys.prefix) / "bin" / "zig-cc"
+if ZIG_CC.exists():
+    os.environ.setdefault("CC", str(ZIG_CC))
 
 BASE = Path.home() / "lora-work" / "Qwen3.5-9B"
 ATTENTION_AND_MLP = "q_proj|k_proj|v_proj|o_proj|gate_proj|up_proj|down_proj"
@@ -57,6 +64,20 @@ def prepare(model):
     return model
 
 
+def load_model(modules: str, rank: int = 16):
+    """4비트(NF4) 베이스에 LoRA를 붙인 학습 준비 상태의 모델."""
+    quant = BitsAndBytesConfig(load_in_4bit=True, bnb_4bit_quant_type="nf4", bnb_4bit_use_double_quant=True,
+                               bnb_4bit_compute_dtype=torch.bfloat16, llm_int8_skip_modules=["lm_head"])
+    model = AutoModelForImageTextToText.from_pretrained(BASE, quantization_config=quant, device_map={"": 0},
+                                                        dtype=torch.bfloat16)
+    print(f"loaded, VRAM {torch.cuda.memory_allocated() / 1024**3:.2f} GB", flush=True)
+    model.config.text_config.use_cache = False
+    model = prepare(model)
+    print(f"without vision, VRAM {torch.cuda.memory_allocated() / 1024**3:.2f} GB", flush=True)
+    return get_peft_model(model, LoraConfig(r=rank, lora_alpha=2 * rank, lora_dropout=0.05,
+                                            target_modules=MODULES[modules], task_type="CAUSAL_LM"))
+
+
 def generate(model, tok, rows: list) -> list:
     out = []
     for row in rows:
@@ -84,16 +105,7 @@ def main() -> None:
     rng = random.Random(args.seed)
 
     tok = AutoTokenizer.from_pretrained(BASE)
-    quant = BitsAndBytesConfig(load_in_4bit=True, bnb_4bit_quant_type="nf4", bnb_4bit_use_double_quant=True,
-                               bnb_4bit_compute_dtype=torch.bfloat16, llm_int8_skip_modules=["lm_head"])
-    model = AutoModelForImageTextToText.from_pretrained(BASE, quantization_config=quant, device_map={"": 0},
-                                                        dtype=torch.bfloat16)
-    print(f"loaded, VRAM {torch.cuda.memory_allocated() / 1024**3:.2f} GB", flush=True)
-    model.config.text_config.use_cache = False
-    model = prepare(model)
-    print(f"without vision, VRAM {torch.cuda.memory_allocated() / 1024**3:.2f} GB", flush=True)
-    model = get_peft_model(model, LoraConfig(r=args.rank, lora_alpha=2 * args.rank, lora_dropout=0.05,
-                                             target_modules=MODULES[args.modules], task_type="CAUSAL_LM"))
+    model = load_model(args.modules, args.rank)
     model.print_trainable_parameters()
 
     train = [encode(tok, r) for r in read(args.train)]

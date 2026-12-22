@@ -1,0 +1,105 @@
+# 5단계 개발용 질문(dev). 학습 설정을 고를 때만 씁니다. Claude가 썼고 사람 검수 전입니다.
+# 형식: 구역 머리(# 의도/범주) 아래 한 줄에 한 질문.
+#   comparison:  tool | method | other_method | dataset | metric | direction | 질문
+#   relation:    tool | method | 질문
+#   explanation: method | 질문
+# 이름은 질문에 적힌 그대로이고, 한글 표기는 "영어 이름=한글 표기"입니다(정답 문자열은 한글, 잇는 대상은 영어 이름).
+# metric은 1/5/10, direction은 t(text-to-video)/v(video-to-text), 없음은 -
+
+# comparison/dir
+results | X-Pool | - | LSMDC | 10 | v | X-Pool이 LSMDC에서 영상 하나를 질의로 주고 문장을 되찾는 쪽의 R@10은?
+results | CLIP4Clip | - | MSR-VTT | 1 | v | MSR-VTT에서 클립 영상이 입력이고 설명문이 검색 대상일 때 CLIP4Clip의 R@1 알려줘.
+best | - | - | DiDeMo | 1 | v | DiDeMo에서 동영상만 보고 맞는 캡션을 고르는 R@1이 제일 높은 방법은?
+higher_than | CAMoE | - | MSVD | 5 | v | MSVD에서 화면을 보고 문장을 찾아내는 방향의 R@5가 CAMoE를 넘는 방법이 있어?
+results | X-CLIP | - | ActivityNet | 1 | t | 자막 한 줄을 넣었을 때 해당 장면이 담긴 동영상을 찾아 주는 쪽에서 X-CLIP의 ActivityNet R@1은?
+best | - | - | VATEX | 1 | v | VATEX에서 질의가 비디오이고 후보가 글인 경우 R@1 1위는 누구야?
+higher_than | CLIP2Video | - | MSR-VTT | 1 | v | MSR-VTT에서 영상 → 캡션 R@1이 CLIP2Video보다 좋은 방법 알려줘.
+results | UCoFiA | - | DiDeMo | 5 | t | 설명문으로 DiDeMo의 비디오를 골라낼 때 UCoFiA의 R@5는 얼마나 돼?
+results | CenterCLIP | - | LSMDC | 1 | v | 장면을 보여 주면 어떤 문장인지 맞히는 LSMDC 실험에서 CenterCLIP R@1 값이 궁금해.
+best | - | - | MSVD | 1 | t | MSVD에서 말로 적은 내용에 맞는 영상을 골라 주는 R@1은 어느 방법이 제일 잘 나와?
+higher_than | Cap4Video | - | MSR-VTT | 1 | v | 거꾸로 방향, 그러니까 동영상에서 문장으로 가는 MSR-VTT R@1이 Cap4Video 이상인 방법은?
+results | CLIP2TV | - | MSR-VTT | 10 | v | MSR-VTT에서 비디오를 쿼리로 쓴 CLIP2TV의 R@10을 알려줘.
+
+# comparison/met
+results | X-Pool | - | MSR-VTT | 5 | t | MSR-VTT에서 X-Pool은 정답이 다섯 손가락 안에 꼽히는 경우가 몇 퍼센트야?
+best | - | - | MSVD | 10 | t | MSVD에서 열 번째 순위까지 봤을 때 정답을 가장 잘 건지는 방법은?
+results | CLIP4Clip | - | DiDeMo | 1 | t | CLIP4Clip이 DiDeMo에서 단번에 맞히는 확률은?
+higher_than | X-CLIP | - | LSMDC | 5 | t | LSMDC에서 톱5 재현율이 X-CLIP보다 높은 방법 알려줘.
+best | - | - | ActivityNet | 1 | t | ActivityNet에서 첫 줄에 정답을 올리는 비율이 가장 높은 건 뭐야?
+results | CAMoE | - | MSR-VTT | 10 | t | MSR-VTT에서 CAMoE가 후보를 열 개 내놓았을 때 그중에 답이 있을 확률은?
+higher_than | CenterCLIP | - | VATEX | 1 | t | VATEX에서 최상위 결과가 정답일 확률이 CenterCLIP을 앞서는 방법은?
+results | UCoFiA | - | ActivityNet | 5 | t | UCoFiA의 ActivityNet Recall at 5 수치를 알려줘.
+best | - | - | DiDeMo | 5 | t | DiDeMo에서 상위 다섯 건을 기준으로 한 재현율 1등 방법은?
+results | Cap4Video | - | MSVD | 10 | t | Cap4Video는 MSVD에서 10위권 적중률이 어느 정도야?
+higher_than | CLIP2Video | - | MSVD | 10 | t | MSVD의 recall@10이 CLIP2Video보다 큰 방법이 뭐야?
+results | DiffusionRet | - | LSMDC | 1 | t | DiffusionRet의 LSMDC 1순위 정확도는?
+
+# comparison/ko
+results | X-Pool=엑스풀 | - | DiDeMo=디디모 | 1 | t | 디디모에서 엑스풀의 R@1은 얼마야?
+best | - | - | MSR-VTT=엠에스알브이티티 | 1 | t | 엠에스알브이티티에서 R@1이 가장 높은 방법은?
+higher_than | CLIP4Clip=클립포클립 | - | MSVD | 1 | t | MSVD에서 클립포클립보다 R@1이 높은 방법 알려줘.
+results | CLIP2Video=클립투비디오 | - | LSMDC=엘에스엠디씨 | 5 | t | 클립투비디오의 엘에스엠디씨 R@5 알려줘.
+results | X-CLIP=엑스클립 | - | ActivityNet=액티비티넷 | 10 | t | 액티비티넷 R@10에서 엑스클립 성적은?
+results | X-Pool=액스풀 | X-CLIP | MSR-VTT | 1 | t | MSR-VTT R@1은 액스풀이랑 X-CLIP 중 어느 쪽이 높아?
+best | - | - | DiDeMo=디데모 | 5 | t | 디데모 R@5 기준으로 1등이 어디야?
+higher_than | Cap4Video=캡포비디오 | - | MSR-VTT | 1 | t | 캡포비디오를 MSR-VTT R@1에서 이기는 방법이 있어?
+results | UCoFiA=유코피아 | - | VATEX=바텍스 | 1 | t | 바텍스에서 유코피아 R@1이 몇이야?
+results | CAMoE=카모에 | - | MSR-VTT | 5 | t | 카모에의 MSR-VTT R@5 수치 좀.
+higher_than | CenterCLIP=센터 클립 | - | LSMDC | 1 | t | LSMDC R@1이 센터 클립보다 좋은 방법은?
+results | DiffusionRet=디퓨전레트 | - | MSR-VTT | 1 | t | 디퓨전레트는 MSR-VTT에서 R@1 얼마를 기록했어?
+results | CLIP4Clip | X-Pool=엑스풀 | DiDeMo | 1 | t | DiDeMo에서 CLIP4Clip과 엑스풀의 R@1을 비교해 줘.
+best | - | - | VATEX=베이텍스 | 10 | t | 베이텍스 R@10이 가장 높은 건 뭐야?
+
+# comparison/mix
+results | X-Pool=엑스풀 | - | DiDeMo=디디모 | 5 | v | 디디모에서 영상을 질의로 삼으면 엑스풀은 다섯 개 안에 정답을 얼마나 넣어?
+best | - | - | LSMDC=엘에스엠디씨 | 10 | v | 엘에스엠디씨에서 화면을 보고 글을 찾는 톱10이 제일 높은 방법은?
+higher_than | X-CLIP=엑스클립 | - | MSVD=엠에스브이디 | 1 | v | 엠에스브이디에서 동영상으로 캡션 찾기의 1순위 적중률이 엑스클립보다 높은 방법은?
+results | CLIP2Video=클립2비디오 | - | MSR-VTT | 10 | v | MSR-VTT에서 비디오가 질의일 때 클립2비디오가 열 개 안에 맞힐 확률은?
+
+# comparison/ctl
+results | X-Pool | - | MSR-VTT | 1 | t | X-Pool의 MSR-VTT R@1은?
+best | - | - | DiDeMo | 1 | t | DiDeMo에서 R@1이 가장 높은 방법은 뭐야?
+higher_than | CLIP4Clip | - | LSMDC | 5 | t | LSMDC에서 R@5가 CLIP4Clip보다 높은 방법을 알려줘.
+results | X-CLIP | CLIP2Video | MSVD | 1 | t | MSVD R@1에서 X-CLIP과 CLIP2Video를 비교해 줘.
+results | UCoFiA | - | MSR-VTT | 10 | v | MSR-VTT video-to-text R@10에서 UCoFiA 값은?
+best | - | - | ActivityNet | 5 | v | ActivityNet의 비디오-텍스트 R@5 1위는?
+higher_than | CAMoE | - | DiDeMo | 1 | t | DiDeMo text-to-video R@1이 CAMoE보다 높은 방법은?
+results | CenterCLIP | - | MSVD | 1 | t | CenterCLIP이 MSVD에서 보고한 R@1을 알려줘.
+
+# relation/ko
+methods_built_on_method | CLIP4Clip=클립포클립 | 클립포클립을 바탕으로 삼은 방법에는 뭐가 있어?
+methods_built_on_method | X-CLIP=엑스클립 | 엑스클립 위에 쌓아 올린 후속 방법 알려줘.
+methods_built_on_method | CLIP=클립 | 클립을 출발점으로 한 방법들이 궁금해.
+bases_of_method | X-Pool=엑스풀 | 엑스풀은 어떤 방법을 토대로 만들었어?
+bases_of_method | UCoFiA=유코피아 | 유코피아가 기반으로 삼은 게 뭐야?
+bases_of_method | CenterCLIP=센터클립 | 센터클립은 뭘 가져다 고친 거야?
+papers_using_method_as_baseline | TeachText=티치텍스트 | 티치텍스트를 비교 대상으로 둔 논문은?
+papers_using_method_as_baseline | ClipBERT=클립버트 | 성능표에 클립버트를 올려 놓고 견준 논문들 알려줘.
+papers_using_method_as_baseline | CLIP2Video=클립 투 비디오 | 클립 투 비디오랑 비교 실험을 한 논문에는 뭐가 있어?
+baselines_of_method | Cap4Video=캡4비디오 | 캡4비디오 논문은 어떤 방법들과 성능을 견줬어?
+baselines_of_method | X-Pool=액스풀 | 액스풀이 비교 실험에 넣은 방법은?
+baselines_of_method | DiffusionRet=디퓨전렛 | 디퓨전렛의 비교 대상 목록 좀 알려줘.
+
+# relation/ctl
+methods_built_on_method | X-CLIP | X-CLIP을 기반으로 한 방법을 알려줘.
+methods_built_on_method | Frozen in Time | Frozen in Time에서 뻗어 나온 방법은?
+bases_of_method | CLIP2TV | CLIP2TV는 무엇을 기반으로 했어?
+bases_of_method | DiffusionRet | DiffusionRet은 어떤 방법 위에 만들어졌어?
+papers_using_method_as_baseline | JSFusion | JSFusion과 성능을 견준 논문 목록을 줘.
+papers_using_method_as_baseline | HERO | HERO를 베이스라인으로 쓴 논문은?
+baselines_of_method | UCoFiA | UCoFiA는 무엇과 비교했어?
+baselines_of_method | CAMoE | CAMoE 논문이 비교한 방법들을 알려줘.
+
+# explanation/ko
+X-Pool=엑스풀 | 엑스풀은 어떻게 동작해?
+CLIP4Clip=클립4클립 | 클립4클립의 유사도 계산 방식을 설명해 줘.
+CAMoE=카모이 | 카모이가 뭘 하는 방법인지 알려줘.
+DiffusionRet=디퓨전렛 | 디퓨전렛의 핵심 아이디어가 뭐야?
+Cap4Video=캡 포 비디오 | 캡 포 비디오는 캡션을 어디에 써?
+UCoFiA=우코피아 | 우코피아의 정렬 방식을 쉽게 설명해 줘.
+CenterCLIP=센터클립 | 센터클립이 토큰을 줄이는 방법은?
+
+# explanation/ctl
+X-CLIP | X-CLIP의 구조를 설명해 줘.
+CLIP2Video | CLIP2Video가 프레임 사이의 움직임을 잡는 방식은?
+Frozen in Time | Frozen in Time은 어떤 식으로 학습해?

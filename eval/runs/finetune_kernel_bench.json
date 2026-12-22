@@ -1,0 +1,230 @@
+{
+ "bench": {
+  "before_short": {
+   "tokens": 398,
+   "seconds_per_example": 2.043,
+   "vram_gb": 7.88,
+   "eval_losses": [
+    0.12407805025577545,
+    0.12441014498472214,
+    0.26122260093688965,
+    0.33148473501205444,
+    0.1163238063454628
+   ]
+  },
+  "before_long": {
+   "tokens": 1016,
+   "seconds_per_example": 4.403,
+   "vram_gb": 8.32,
+   "eval_losses": [
+    0.12063783407211304,
+    0.14524714648723602,
+    0.20247997343540192,
+    0.1697111427783966,
+    0.17511311173439026
+   ]
+  },
+  "fla_core_short": {
+   "tokens": 398,
+   "seconds_per_example": 1.604,
+   "vram_gb": 7.68,
+   "eval_losses": [
+    0.1323944479227066,
+    0.128479465842247,
+    0.2657243609428406,
+    0.3360859155654907,
+    0.12573984265327454
+   ]
+  },
+  "fla_core_long": {
+   "tokens": 1016,
+   "seconds_per_example": 3.103,
+   "vram_gb": 8.05,
+   "eval_losses": [
+    0.11361981928348541,
+    0.14324451982975006,
+    0.2025468647480011,
+    0.16919712722301483,
+    0.18068496882915497
+   ]
+  }
+ },
+ "train_safe_100x3_seconds": {
+  "before": 603,
+  "fla_core": 483
+ },
+ "llama_check_fla_adapter": {
+  "template_same": 24,
+  "n": 24,
+  "conditions": {
+   "base": {
+    "n": 24,
+    "json": 8,
+    "exact": 0,
+    "tool": 8,
+    "dataset": 6,
+    "metric": 8,
+    "direction": 0,
+    "same_as_hf": 9,
+    "seconds": 1.09
+   },
+   "base+schema": {
+    "n": 24,
+    "json": 24,
+    "exact": 9,
+    "tool": 24,
+    "dataset": 22,
+    "metric": 24,
+    "direction": 9,
+    "same_as_hf": 0,
+    "seconds": 1.29
+   },
+   "base (HF)": {
+    "n": 24,
+    "json": 23,
+    "exact": 0,
+    "tool": 23,
+    "dataset": 21,
+    "metric": 23,
+    "direction": 0
+   },
+   "fla": {
+    "n": 24,
+    "json": 24,
+    "exact": 24,
+    "tool": 24,
+    "dataset": 24,
+    "metric": 24,
+    "direction": 24,
+    "same_as_hf": 24,
+    "seconds": 1.23
+   },
+   "fla+schema": {
+    "n": 24,
+    "json": 24,
+    "exact": 24,
+    "tool": 24,
+    "dataset": 24,
+    "metric": 24,
+    "direction": 24,
+    "same_as_hf": 24,
+    "seconds": 1.22
+   },
+   "fla (HF)": {
+    "n": 24,
+    "json": 24,
+    "exact": 24,
+    "tool": 24,
+    "dataset": 24,
+    "metric": 24,
+    "direction": 24
+   }
+  },
+  "outputs": {
+   "base": [
+    "tool: best\nmethod: null\ndataset: MSVD\nother_method: null\nmetric: null\nretrieval_direction: text-to-video",
+    "- **tool**: higher_than\n- **method**: CenterCLIP\n- **dataset**: LSMDC\n- **other_method**: null\n- **metric**: R@10\n- **retrieval_direction**: text-to-video",
+    "tool: results\nmethod: CenterCLIP\ndataset: LSMDC\nother_method: null\nmetric: R@5\nretrieval_direction: text-to-video",
+    "tool: best\nmethod: null\ndataset: DiDeMo\nother_method: null\nmetric: R@10\nretrieval_direction: text-to-video",
+    "{\n  \"tool\": \"higher_than\",\n  \"method\": \"X-Pool\",\n  \"dataset\": \"MSRVTT\",\n  \"other_method\": null,\n  \"metric\": \"R@1\",\n  \"retrieval_direction\": \"text-to-video\"\n}",
+    "tool: results\nmethod: CAMoE\nother_method: null\ndataset: LSMDC\nmetric: R@10\nretrieval_direction: text-to-video",
+    "tool: best\nmethod: null\ndataset: ActivityNet\nother_method: null\nmetric: null\nretrieval_direction: text-to-video",
+    "- **Tool**: `higher_than`\n- **Method**: `CenterCLIP`\n- **Dataset**: `LSMDC`\n- **Other Method**: `null`\n- **Metric**: `R@1`\n- **Retrieval Direction**: `text-to-video`",
+    "{\n  \"tool\": \"results\",\n  \"method\": \"UCoFiA\",\n  \"dataset\": \"VATEX\",\n  \"other_method\": null,\n  \"metric\": \"R@1\",\n  \"retrieval_direction\": \"text-to-video\"\n}",
+    "tool: best\nmethod: null\ndataset: DiDeMo\nother_method: null\nmetric: R@10\nretrieval_direction: text-to-video",
+    "{\n  \"tool\": \"higher_than\",\n  \"method\": \"CAMoE\",\n  \"dataset\": \"ActivityNet\",\n  \"other_method\": null,\n  \"metric\": \"R@5\",\n  \"retrieval_direction\": \"text-to-video\"\n}",
+    "tool: results\nmethod: UCoFiA\ndataset: VATEX\nother_method: null\nmetric: R@5\nretrieval_direction: text-to-video",
+    "tool: best\nmethod: VATEX\ndataset: VATEX\nother_method: null\nmetric: R@1\nretrieval_direction: text-to-video",
+    "{\n  \"tool\": \"higher_than\",\n  \"method\": \"X-Pool\",\n  \"dataset\": \"LSMDC\",\n  \"other_method\": null,\n  \"metric\": \"R@5\",\n  \"retrieval_direction\": \"text-to-video\"\n}",
+    "tool: results\nmethod: CAMoE\ndataset: VATEX\nother_method: null\nmetric: R@1\nretrieval_direction: text-to-video",
+    "{\"tool\": \"best\", \"method\": null, \"dataset\": \"LSMDC\", \"other_method\": null, \"metric\": \"R@10\", \"retrieval_direction\": \"text-to-video\"}",
+    "{\n  \"tool\": \"higher_than\",\n  \"method\": \"CAMoE\",\n  \"dataset\": \"VATEX\",\n  \"other_method\": null,\n  \"metric\": \"R@10\",\n  \"retrieval_direction\": \"text-to-video\"\n}",
+    "tool: results\nmethod: CAMoE\nother_method: null\ndataset: LSMDC\nmetric: R@10\nretrieval_direction: text-to-video",
+    "tool: best\nmethod: null\ndataset: DiDeMo\nother_method: null\nmetric: null\nretrieval_direction: text-to-video",
+    "{\n  \"tool\": \"higher_than\",\n  \"method\": \"X-CLIP\",\n  \"dataset\": \"LSMDC\",\n  \"other_method\": null,\n  \"metric\": \"R@1\",\n  \"retrieval_direction\": \"text-to-video\"\n}",
+    "tool: results\nmethod: CLIP4Clip\ndataset: ActivityNet\nother_method: null\nmetric: R@1\nretrieval_direction: text-to-video",
+    "tool: best\nmethod: null\ndataset: LSMDC\nother_method: null\nmetric: null\nretrieval_direction: text-to-video",
+    "{\n  \"tool\": \"higher_than\",\n  \"method\": \"CLIP2Video\",\n  \"dataset\": \"MSRVTT\",\n  \"other_method\": null,\n  \"metric\": \"R@5\",\n  \"retrieval_direction\": \"text-to-video\"\n}",
+    "tool: results\nmethod: X-CLIP\ndataset: MSVD\nother_method: null\nmetric: R@10\nretrieval_direction: text-to-video"
+   ],
+   "base+schema": [
+    "{\"tool\": \"best\", \"method\": null, \"other_method\": null, \"dataset\": \"MSVD\", \"metric\": \"R@5\", \"direction\": \"text-to-video\"}",
+    "{\n  \"tool\": \"higher_than\",\n  \"method\": \"CenterCLIP\",\n  \"other_method\": null,\n  \"dataset\": \"LSMDC\",\n  \"metric\": \"R@10\",\n  \"direction\": \"text-to-video\"\n}",
+    "{\n  \"tool\": \"results\",\n  \"method\": \"CenterCLIP\",\n  \"other_method\": null,\n  \"dataset\": \"LSMDC\",\n  \"metric\": \"R@5\",\n  \"direction\": \"text-to-video\"\n}",
+    "{\"tool\": \"best\", \"method\": null, \"other_method\": null, \"dataset\": \"DiDeMo\", \"metric\": \"R@10\", \"direction\": \"text-to-video\"}",
+    "{\n  \"tool\": \"higher_than\",\n  \"method\": \"X-Pool\",\n  \"other_method\": null,\n  \"dataset\": \"MSRVTT\",\n  \"metric\": \"R@1\",\n  \"direction\": \"text-to-video\"\n}",
+    "{\"tool\": \"results\", \"method\": \"CAMoE\", \"other_method\": null, \"dataset\": \"LSMDC\", \"metric\": \"R@10\", \"direction\": \"text-to-video\"}",
+    "{\"tool\": \"best\", \"method\": null, \"other_method\": null, \"dataset\": \"ActivityNet\", \"metric\": \"R@5\", \"direction\": \"text-to-video\"}",
+    "{\n  \"tool\": \"higher_than\",\n  \"method\": \"CenterCLIP\",\n  \"other_method\": null,\n  \"dataset\": \"LSMDC\",\n  \"metric\": \"R@1\",\n  \"direction\": \"text-to-video\"\n}",
+    "{\n  \"tool\": \"results\",\n  \"method\": \"UCoFiA\",\n  \"other_method\": null,\n  \"dataset\": \"VATEX\",\n  \"metric\": \"R@1\",\n  \"direction\": \"text-to-video\"\n}",
+    "{\"tool\": \"best\", \"method\": null, \"other_method\": null, \"dataset\": \"DiDeMo\", \"metric\": \"R@10\", \"direction\": \"text-to-video\"}",
+    "{\n  \"tool\": \"higher_than\",\n  \"method\": \"CAMoE\",\n  \"other_method\": null,\n  \"dataset\": \"ActivityNet\",\n  \"metric\": \"R@5\",\n  \"direction\": \"text-to-video\"\n}",
+    "{\n  \"tool\": \"results\",\n  \"method\": \"UCoFiA\",\n  \"other_method\": null,\n  \"dataset\": \"VATEX\",\n  \"metric\": \"R@5\",\n  \"direction\": \"text-to-video\"\n}",
+    "{\n  \"tool\": \"best\",\n  \"method\": null,\n  \"other_method\": null,\n  \"dataset\": \"VATEX\",\n  \"metric\": \"R@1\",\n  \"direction\": \"text-to-video\"\n}",
+    "{\n  \"tool\": \"higher_than\",\n  \"method\": \"X-Pool\",\n  \"other_method\": null,\n  \"dataset\": \"LSMDC\",\n  \"metric\": \"R@5\",\n  \"direction\": \"text-to-video\"\n}",
+    "{\n  \"tool\": \"results\",\n  \"method\": \"CAMoE\",\n  \"other_method\": null,\n  \"dataset\": \"VATEX\",\n  \"metric\": \"R@1\",\n  \"direction\": \"text-to-video\"\n}",
+    "{\"tool\": \"best\", \"method\": null, \"other_method\": null, \"dataset\": \"LSMDC\", \"metric\": \"R@10\", \"direction\": \"text-to-video\"}",
+    "{\n  \"tool\": \"higher_than\",\n  \"method\": \"CAMoE\",\n  \"other_method\": null,\n  \"dataset\": \"VATEX\",\n  \"metric\": \"R@10\",\n  \"direction\": \"text-to-video\"\n}",
+    "{\"tool\": \"results\", \"method\": \"CAMoE\", \"other_method\": null, \"dataset\": \"LSMDC\", \"metric\": \"R@10\", \"direction\": \"text-to-video\"}",
+    "{\"tool\": \"best\", \"method\": null, \"other_method\": null, \"dataset\": \"DiDeMo\", \"metric\": \"R@5\", \"direction\": \"text-to-video\"}",
+    "{\n  \"tool\": \"higher_than\",\n  \"method\": \"X-CLIP\",\n  \"other_method\": null,\n  \"dataset\": \"LSMDC\",\n  \"metric\": \"R@1\",\n  \"direction\": \"text-to-video\"\n}",
+    "{\"tool\": \"results\", \"method\": \"CLIP4Clip\", \"other_method\": null, \"dataset\": \"ActivityNet\", \"metric\": \"R@1\", \"direction\": \"text-to-video\"}",
+    "{\"tool\": \"best\", \"method\": null, \"other_method\": null, \"dataset\": \"LSMDC\", \"metric\": \"R@5\", \"direction\": \"text-to-video\"}",
+    "{\n  \"tool\": \"higher_than\",\n  \"method\": \"CLIP2Video\",\n  \"other_method\": null,\n  \"dataset\": \"MSRVTT\",\n  \"metric\": \"R@5\",\n  \"direction\": \"text-to-video\"\n}",
+    "{\"tool\": \"results\", \"method\": \"X-CLIP\", \"other_method\": null, \"dataset\": \"MSVD\", \"metric\": \"R@10\", \"direction\": \"text-to-video\"}"
+   ],
+   "fla": [
+    "{\"tool\": \"best\", \"method\": null, \"other_method\": null, \"dataset\": \"MSVD\", \"metric\": \"R@5\", \"direction\": \"video-to-text\"}",
+    "{\"tool\": \"higher_than\", \"method\": \"CenterCLIP\", \"other_method\": null, \"dataset\": \"LSMDC\", \"metric\": \"R@10\", \"direction\": \"text-to-video\"}",
+    "{\"tool\": \"results\", \"method\": \"CenterCLIP\", \"other_method\": null, \"dataset\": \"LSMDC\", \"metric\": \"R@5\", \"direction\": \"video-to-text\"}",
+    "{\"tool\": \"best\", \"method\": null, \"other_method\": null, \"dataset\": \"DiDeMo\", \"metric\": \"R@10\", \"direction\": \"video-to-text\"}",
+    "{\"tool\": \"higher_than\", \"method\": \"X-Pool\", \"other_method\": null, \"dataset\": \"MSR-VTT\", \"metric\": \"R@1\", \"direction\": \"video-to-text\"}",
+    "{\"tool\": \"results\", \"method\": \"CAMoE\", \"other_method\": null, \"dataset\": \"LSMDC\", \"metric\": \"R@10\", \"direction\": \"video-to-text\"}",
+    "{\"tool\": \"best\", \"method\": null, \"other_method\": null, \"dataset\": \"ActivityNet\", \"metric\": \"R@5\", \"direction\": \"video-to-text\"}",
+    "{\"tool\": \"higher_than\", \"method\": \"CenterCLIP\", \"other_method\": null, \"dataset\": \"LSMDC\", \"metric\": \"R@1\", \"direction\": \"text-to-video\"}",
+    "{\"tool\": \"results\", \"method\": \"UCoFiA\", \"other_method\": null, \"dataset\": \"VATEX\", \"metric\": \"R@1\", \"direction\": \"text-to-video\"}",
+    "{\"tool\": \"best\", \"method\": null, \"other_method\": null, \"dataset\": \"DiDeMo\", \"metric\": \"R@10\", \"direction\": \"text-to-video\"}",
+    "{\"tool\": \"higher_than\", \"method\": \"CAMoE\", \"other_method\": null, \"dataset\": \"ActivityNet\", \"metric\": \"R@5\", \"direction\": \"video-to-text\"}",
+    "{\"tool\": \"results\", \"method\": \"UCoFiA\", \"other_method\": null, \"dataset\": \"VATEX\", \"metric\": \"R@5\", \"direction\": \"video-to-text\"}",
+    "{\"tool\": \"best\", \"method\": null, \"other_method\": null, \"dataset\": \"VATEX\", \"metric\": \"R@1\", \"direction\": \"video-to-text\"}",
+    "{\"tool\": \"higher_than\", \"method\": \"X-Pool\", \"other_method\": null, \"dataset\": \"LSMDC\", \"metric\": \"R@5\", \"direction\": \"video-to-text\"}",
+    "{\"tool\": \"results\", \"method\": \"CAMoE\", \"other_method\": null, \"dataset\": \"VATEX\", \"metric\": \"R@1\", \"direction\": \"video-to-text\"}",
+    "{\"tool\": \"best\", \"method\": null, \"other_method\": null, \"dataset\": \"LSMDC\", \"metric\": \"R@10\", \"direction\": \"text-to-video\"}",
+    "{\"tool\": \"higher_than\", \"method\": \"CAMoE\", \"other_method\": null, \"dataset\": \"VATEX\", \"metric\": \"R@10\", \"direction\": \"video-to-text\"}",
+    "{\"tool\": \"results\", \"method\": \"CAMoE\", \"other_method\": null, \"dataset\": \"LSMDC\", \"metric\": \"R@10\", \"direction\": \"text-to-video\"}",
+    "{\"tool\": \"best\", \"method\": null, \"other_method\": null, \"dataset\": \"DiDeMo\", \"metric\": \"R@5\", \"direction\": \"text-to-video\"}",
+    "{\"tool\": \"higher_than\", \"method\": \"X-CLIP\", \"other_method\": null, \"dataset\": \"LSMDC\", \"metric\": \"R@1\", \"direction\": \"video-to-text\"}",
+    "{\"tool\": \"results\", \"method\": \"CLIP4Clip\", \"other_method\": null, \"dataset\": \"ActivityNet\", \"metric\": \"R@1\", \"direction\": \"text-to-video\"}",
+    "{\"tool\": \"best\", \"method\": null, \"other_method\": null, \"dataset\": \"LSMDC\", \"metric\": \"R@5\", \"direction\": \"video-to-text\"}",
+    "{\"tool\": \"higher_than\", \"method\": \"CLIP2Video\", \"other_method\": null, \"dataset\": \"MSR-VTT\", \"metric\": \"R@5\", \"direction\": \"video-to-text\"}",
+    "{\"tool\": \"results\", \"method\": \"X-CLIP\", \"other_method\": null, \"dataset\": \"MSVD\", \"metric\": \"R@10\", \"direction\": \"text-to-video\"}"
+   ],
+   "fla+schema": [
+    "{\"tool\": \"best\", \"method\": null, \"other_method\": null, \"dataset\": \"MSVD\", \"metric\": \"R@5\", \"direction\": \"video-to-text\"}",
+    "{\"tool\": \"higher_than\", \"method\": \"CenterCLIP\", \"other_method\": null, \"dataset\": \"LSMDC\", \"metric\": \"R@10\", \"direction\": \"text-to-video\"}",
+    "{\"tool\": \"results\", \"method\": \"CenterCLIP\", \"other_method\": null, \"dataset\": \"LSMDC\", \"metric\": \"R@5\", \"direction\": \"video-to-text\"}",
+    "{\"tool\": \"best\", \"method\": null, \"other_method\": null, \"dataset\": \"DiDeMo\", \"metric\": \"R@10\", \"direction\": \"video-to-text\"}",
+    "{\"tool\": \"higher_than\", \"method\": \"X-Pool\", \"other_method\": null, \"dataset\": \"MSR-VTT\", \"metric\": \"R@1\", \"direction\": \"video-to-text\"}",
+    "{\"tool\": \"results\", \"method\": \"CAMoE\", \"other_method\": null, \"dataset\": \"LSMDC\", \"metric\": \"R@10\", \"direction\": \"video-to-text\"}",
+    "{\"tool\": \"best\", \"method\": null, \"other_method\": null, \"dataset\": \"ActivityNet\", \"metric\": \"R@5\", \"direction\": \"video-to-text\"}",
+    "{\"tool\": \"higher_than\", \"method\": \"CenterCLIP\", \"other_method\": null, \"dataset\": \"LSMDC\", \"metric\": \"R@1\", \"direction\": \"text-to-video\"}",
+    "{\"tool\": \"results\", \"method\": \"UCoFiA\", \"other_method\": null, \"dataset\": \"VATEX\", \"metric\": \"R@1\", \"direction\": \"text-to-video\"}",
+    "{\"tool\": \"best\", \"method\": null, \"other_method\": null, \"dataset\": \"DiDeMo\", \"metric\": \"R@10\", \"direction\": \"text-to-video\"}",
+    "{\"tool\": \"higher_than\", \"method\": \"CAMoE\", \"other_method\": null, \"dataset\": \"ActivityNet\", \"metric\": \"R@5\", \"direction\": \"video-to-text\"}",
+    "{\"tool\": \"results\", \"method\": \"UCoFiA\", \"other_method\": null, \"dataset\": \"VATEX\", \"metric\": \"R@5\", \"direction\": \"video-to-text\"}",
+    "{\"tool\": \"best\", \"method\": null, \"other_method\": null, \"dataset\": \"VATEX\", \"metric\": \"R@1\", \"direction\": \"video-to-text\"}",
+    "{\"tool\": \"higher_than\", \"method\": \"X-Pool\", \"other_method\": null, \"dataset\": \"LSMDC\", \"metric\": \"R@5\", \"direction\": \"video-to-text\"}",
+    "{\"tool\": \"results\", \"method\": \"CAMoE\", \"other_method\": null, \"dataset\": \"VATEX\", \"metric\": \"R@1\", \"direction\": \"video-to-text\"}",
+    "{\"tool\": \"best\", \"method\": null, \"other_method\": null, \"dataset\": \"LSMDC\", \"metric\": \"R@10\", \"direction\": \"text-to-video\"}",
+    "{\"tool\": \"higher_than\", \"method\": \"CAMoE\", \"other_method\": null, \"dataset\": \"VATEX\", \"metric\": \"R@10\", \"direction\": \"video-to-text\"}",
+    "{\"tool\": \"results\", \"method\": \"CAMoE\", \"other_method\": null, \"dataset\": \"LSMDC\", \"metric\": \"R@10\", \"direction\": \"text-to-video\"}",
+    "{\"tool\": \"best\", \"method\": null, \"other_method\": null, \"dataset\": \"DiDeMo\", \"metric\": \"R@5\", \"direction\": \"text-to-video\"}",
+    "{\"tool\": \"higher_than\", \"method\": \"X-CLIP\", \"other_method\": null, \"dataset\": \"LSMDC\", \"metric\": \"R@1\", \"direction\": \"video-to-text\"}",
+    "{\"tool\": \"results\", \"method\": \"CLIP4Clip\", \"other_method\": null, \"dataset\": \"ActivityNet\", \"metric\": \"R@1\", \"direction\": \"text-to-video\"}",
+    "{\"tool\": \"best\", \"method\": null, \"other_method\": null, \"dataset\": \"LSMDC\", \"metric\": \"R@5\", \"direction\": \"video-to-text\"}",
+    "{\"tool\": \"higher_than\", \"method\": \"CLIP2Video\", \"other_method\": null, \"dataset\": \"MSR-VTT\", \"metric\": \"R@5\", \"direction\": \"video-to-text\"}",
+    "{\"tool\": \"results\", \"method\": \"X-CLIP\", \"other_method\": null, \"dataset\": \"MSVD\", \"metric\": \"R@10\", \"direction\": \"text-to-video\"}"
+   ]
+  }
+ }
+}

@@ -7,3 +7,7 @@ trl==1.16.0
 bitsandbytes==0.50.2
 accelerate==1.15.0
 datasets==5.1.0
+# linear attention 커널입니다. 없으면 파이썬 반복문으로 돕니다. triton이 쓰는 C 컴파일러는 ziglang으로 대신합니다.
+fla-core==0.6.2
+einops==0.8.2
+ziglang==0.17.1

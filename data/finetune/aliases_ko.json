@@ -1,0 +1,15 @@
+{
+ "methods": {
+  "X-Pool": ["엑스풀"], "X-CLIP": ["엑스클립"], "CLIP": ["클립"], "CLIP4Clip": ["클립4클립", "클립포클립"],
+  "CLIP2Video": ["클립투비디오", "클립2비디오"], "CLIP2TV": ["클립투티비"], "CLIP-ViP": ["클립빕"], "CAMoE": ["카모이"],
+  "UCoFiA": ["유코피아"], "Cap4Video": ["캡포비디오", "캡4비디오"], "CenterCLIP": ["센터클립"], "DiffusionRet": ["디퓨전렛"],
+  "VindLU": ["빈들루"], "Frozen in Time": ["프로즌인타임"], "TeachText": ["티치텍스트"], "HERO": ["히어로"],
+  "ClipBERT": ["클립버트"], "JSFusion": ["제이에스퓨전"], "Collaborative Experts": ["컬래버레이티브엑스퍼트"],
+  "MMT": ["엠엠티"], "STAN": ["스탠"], "CoCa": ["코카"], "RoME": ["로미"], "COTS": ["코츠"], "LAFF": ["라프"]
+ },
+ "datasets": {
+  "MSR-VTT": ["엠에스알브이티티"], "MSVD": ["엠에스브이디"], "DiDeMo": ["디디모"], "LSMDC": ["엘에스엠디씨"],
+  "ActivityNet": ["액티비티넷"], "VATEX": ["바텍스", "베이텍스"], "YouCook2": ["유쿡2"], "MSCOCO": ["엠에스코코"],
+  "Flickr30K": ["플리커30k"], "HowTo100M": ["하우투100m"], "AudioCaps": ["오디오캡스"]
+ }
+}

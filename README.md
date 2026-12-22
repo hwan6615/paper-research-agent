@@ -788,7 +788,7 @@ uv run python -m paper_research_agent.kb_check_eval    # 오류 주입 비교(�
 
 ## 5단계 진행: 한국어 tool calling finetuning
 
-Qwen3.5-9B를 QLoRA로 학습해 llama.cpp에서 어댑터를 켜고 끄며 비교합니다. 지금까지 0단계(파이프라인 점검)를 했고, 성능은 아직 재지 않았습니다.
+Qwen3.5-9B를 QLoRA로 학습해 llama.cpp에서 어댑터를 켜고 끄며 비교합니다. 지금까지 0단계(파이프라인 점검)와 1단계(평가 세트와 학습 전 기준선)를 했습니다. 학습한 모델의 성능은 아직 재지 않았습니다.
 
 ### 0단계: 학습에서 llama.cpp까지
 
@@ -807,8 +807,22 @@ Qwen3.5-9B를 QLoRA로 학습해 llama.cpp에서 어댑터를 켜고 끄며 비�
 알아 둘 것:
 
 - `peft`의 `prepare_model_for_kbit_training`은 `lm_head`와 임베딩을 float32로 바꿔 12GB를 넘깁니다. 필요한 설정만 직접 하고 이미지 인코더를 내립니다(`finetune/train.py`).
-- `kernels`/`flash-linear-attention`이 없어 linear attention이 파이썬 반복문으로 돕니다. 예시 하나에 약 2초가 걸려, 3,000개 3에폭이면 어댑터 하나에 약 5시간으로 추정됩니다.
+- 위 표의 시간은 linear attention 커널을 넣기 전 값입니다. 넣은 뒤는 아래와 같습니다.
 - 학습 환경(`~/.venvs/lora`), 모델, 어댑터는 저장소와 OneDrive 밖에 둡니다.
+
+#### linear attention 커널
+
+transformers의 Qwen3.5 linear attention은 `fla-core`가 없으면 파이썬 반복문으로 돕니다. `fla-core` 0.6.2를 넣고, triton이 필요로 하는 C 컴파일러는 sudo 없이 pip의 `ziglang`으로 대신했습니다. 컴파일러가 없으면 `Triton is not supported` 경고와 함께 CPU 대체 경로로 빠지므로 경고를 확인합니다. 같은 계산(`finetune/bench.py`, 순전파와 역전파 20개)을 전후에 쟀습니다.
+
+| 측정 | 커널 전 | 커널 후 |
+| --- | --- | --- |
+| 프롬프트 약 398토큰, 예시 하나 | 2.04초, VRAM 7.88GB | 1.60초, 7.68GB (21% 단축) |
+| 프롬프트 약 1,016토큰, 예시 하나 | 4.40초, 8.32GB | 3.10초, 8.05GB (30% 단축) |
+| safe 학습(100개, 3에폭) | 603초 | 483초 (20% 단축) |
+
+- 같은 입력 5개의 손실이 전후에 0.01 미만으로 다릅니다. 커널을 켜고 학습한 safe 어댑터도 llama.cpp 출력이 HF와 24/24 같았습니다.
+- 3,000개 3에폭이면 어댑터 하나에 약 5시간에서 약 4시간으로 줄어드는 것으로 추정됩니다(398토큰 기준). 배치 크기 2 이상은 재지 않았습니다.
+- `causal_conv1d` 커널은 CUDA 컴파일러가 필요해 넣지 않았고 대체 경로로 돕니다. 결과는 `eval/runs/finetune_kernel_bench.json`입니다.
 
 ```bash
 bash finetune/setup_env.sh                                  # WSL: 학습 환경, 원본 모델(19GB), 변환 스크립트
@@ -821,10 +835,51 @@ uv run python finetune/make_smoke_data.py ~/lora-work/data  # 점검 데이터
 python finetune/check_llama.py --eval smoke_eval.jsonl --hf safe=smoke-safe.hf_eval.jsonl --hf all=smoke-all.hf_eval.jsonl --out smoke_check.json
 ```
 
+### 1단계: 평가 세트와 학습 전 기준선
+
+에이전트가 질의를 고르는 한 번의 호출을 잽니다. 개발용 80개(`data/finetune/dev.txt`)와 봉인 160개(`data/finetune/sealed.txt`)를 손으로 썼습니다. 범주는 방향을 풀어 쓴 질문, 지표를 풀어 쓴 질문, 한글로 적은 이름, 셋의 혼합, 쉬운 대조 질문입니다. Router 예시와 기존 평가 질문 718개와 겹치지 않습니다. 방법 이름 9개는 학습 데이터에서 제외합니다(`data/finetune/heldout.json`).
+
+- 정답 문자열은 질문에 적힌 그대로입니다. 채점은 문자열이 아니라 이은 대상(방법, 데이터셋)으로 합니다.
+- 코드 보정(`finetune/linking.py`)은 한글 별칭표, 질문에서 이름 찾기, 질문이 말한 지표와 방향 읽기입니다. 규칙은 dev의 표현만 보고 썼고, 봉인 세트를 재기 전에 고정했습니다.
+- 베이스는 llama.cpp(Q4_K_M)에서 JSON 스키마를 주고 쟀습니다. 질의 정확은 그 의도에서 쓰는 칸이 모두 맞은 비율, 같은 행은 그래프를 조회한 결과가 정답 질의와 같은 비율입니다.
+
+| 조건 | dev 질의 정확 | 봉인 질의 정확 | 봉인 같은 행 |
+| --- | --- | --- | --- |
+| 베이스 | 0.50 | 0.49 [0.41, 0.57] | 0.57 |
+| 베이스 + 코드 보정 | 0.90 | 0.84 [0.79, 0.90] | 0.87 |
+
+| 봉인 범주 | 개수 | 베이스 | 베이스 + 코드 보정 |
+| --- | --- | --- | --- |
+| 비교: 방향 풀어 쓰기 | 25 | 0.40 | 0.72 |
+| 비교: 지표 풀어 쓰기 | 25 | 0.76 | 0.84 |
+| 비교: 한글 이름 | 25 | 0.36 | 0.84 |
+| 비교: 혼합 | 10 | 0.00 | 0.50 |
+| 비교: 대조 | 15 | 0.73 | 1.00 |
+| 관계: 한글 이름 | 25 | 0.12 | 0.84 |
+| 설명: 한글 이름 | 15 | 0.40 | 0.93 |
+| 관계와 설명: 대조 | 20 | 1.00 | 1.00 |
+
+- 코드 보정의 효과는 봉인에서 +0.36 [+0.28, +0.43]입니다.
+- 코드 보정 뒤 남은 봉인 오류는 25개입니다. 그중 9개는 별칭표에 없는 한글 표기(액스풀, 디데모 같은 변형)만 틀려, 정답을 적힌 그대로 두는 방침에서는 finetuning으로 고칠 수 없습니다. 원리상 고칠 수 있는 것은 16개이고, LoRA + 코드 보정의 상한은 약 0.94(+0.10)입니다.
+- 베이스는 한글 이름의 53%를 적힌 그대로 옮기지 못했습니다(봉인).
+
+한계:
+
+- 질문, 별칭표, 보정 규칙을 모두 Claude가 썼고 사람 검수 전입니다. 봉인 질문을 먼저 쓴 뒤에 규칙을 썼습니다.
+- 표에 없는 표기를 얼마나 넣을지는 작성자가 정했으므로, 고칠 수 없는 오류의 수는 그 비율에 좌우됩니다.
+- dev의 코드 보정 값은 규칙을 dev로 썼기 때문에 낙관적입니다.
+- 베이스의 봉인 출력은 지금 한 번 냈고, 질문별 오류는 열어 보지 않았습니다.
+
+```bash
+uv run python finetune/evalset.py dev <폴더>                 # WSL: 요청과 정답 (dev.jsonl)
+python finetune/run_llama.py --eval <폴더>/dev.jsonl --out <폴더>/dev_base.jsonl   # Windows: llama-server를 띄운 뒤
+uv run python finetune/score.py dev --outputs base=<폴더>/dev_base.jsonl --out eval/runs/finetune_baseline_dev.json
+```
+
 ## 회귀 테스트
 
 ```bash
-uv run pytest                 # 모델 없이 도는 226개
+uv run pytest                 # 모델 없이 도는 238개
 uv run pytest -m ollama       # Ollama로 질문 19개를 다시 묻는 테스트 3개(직접 호출 2개, MCP 1개, 각 2~4분)
 ```
 
@@ -853,6 +908,7 @@ src/paper_research_agent/
 finetune/     5단계 학습 환경, 학습, llama.cpp 확인 스크립트
 schema/       kb_tbox.ttl, kb_shapes.ttl (tbox.ttl, shapes.ttl은 원본의 초안이라 쓰지 않음)
 data/router/  Router 예시/dev/test/test2 질문
+data/finetune/ 5단계 평가 질문(dev, sealed), 한글 별칭표, 학습에서 제외하는 이름
 data/agent/   3-2 질문 30개, 3-3/3-3b/3-3c 질문 각 36개와 정답 질의
 kb/           graph.ttl, kb.json, 추출 결과 (원본 HEAD)
 wiki/text_all 위키 페이지 (원본 HEAD)
