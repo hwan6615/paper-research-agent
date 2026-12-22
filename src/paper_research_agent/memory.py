@@ -88,7 +88,9 @@ CREATE TABLE IF NOT EXISTS failures (
     UNIQUE (question, kind, fix)
 )
 """
-VECTORS = "CREATE TABLE IF NOT EXISTS vectors (question TEXT PRIMARY KEY, vec TEXT NOT NULL)"
+# 임베딩은 만든 방법(tag)별로 따로 둡니다. 다른 임베딩(시험용 가짜 등)이 같은 저장소에 쓰여 실제 벡터와 섞이는 일을 막습니다.
+VECTORS = ("CREATE TABLE IF NOT EXISTS embeddings (question TEXT NOT NULL, tag TEXT NOT NULL, vec TEXT NOT NULL, "
+           "PRIMARY KEY (question, tag))")
 
 
 def failures_of(record: dict, question: str, source: str = "") -> list:
@@ -125,6 +127,7 @@ class Memory:
         self.db = sqlite3.connect(self.path, check_same_thread=False)  # 그래프 노드가 다른 스레드에서 읽을 수 있음
         self.db.row_factory = sqlite3.Row
         self.db.execute(SCHEMA)
+        self.db.execute("DROP TABLE IF EXISTS vectors")  # 방법을 구분하지 않던 예전 캐시(가짜 임베딩이 섞였을 수 있어 버림)
         self.db.execute(VECTORS)
 
     def close(self) -> None:
@@ -178,18 +181,18 @@ class Memory:
         sql = "SELECT * FROM failures" + (" WHERE " + " AND ".join(where) if where else "") + " ORDER BY id"
         return [dict(r) for r in self.db.execute(sql, args)]
 
-    def vectors(self, questions: list, embed) -> dict:
-        """질문마다의 임베딩. 저장된 것은 그대로 쓰고 없는 것만 한 번에 계산해 저장합니다."""
+    def vectors(self, questions: list, embed, tag: str = "default") -> dict:
+        """질문마다의 임베딩. tag가 같은 것만 저장된 것을 쓰고, 없는 것은 한 번에 계산해 저장합니다."""
         found = {}
         for q in set(questions):
-            row = self.db.execute("SELECT vec FROM vectors WHERE question=?", (q,)).fetchone()
+            row = self.db.execute("SELECT vec FROM embeddings WHERE question=? AND tag=?", (q, tag)).fetchone()
             if row:
                 found[q] = json.loads(row["vec"])
         missing = [q for q in dict.fromkeys(questions) if q not in found]
         if missing:
             for q, vec in zip(missing, embed(missing)):
                 found[q] = vec
-                self.db.execute("INSERT OR REPLACE INTO vectors (question, vec) VALUES (?,?)", (q, json.dumps(vec)))
+                self.db.execute("INSERT OR REPLACE INTO embeddings (question, tag, vec) VALUES (?,?,?)", (q, tag, json.dumps(vec)))
             self.db.commit()
         return found
 
@@ -209,6 +212,12 @@ def plan_change(before: Optional[dict], after: Optional[dict], fields=PLAN_FIELD
 
 def describe_change(change: dict) -> str:
     return "; ".join(f"{k}: {'null' if a is None else a} -> {'null' if b is None else b}" for k, (a, b) in change.items())
+
+
+def describe_fix(change: dict) -> str:
+    """고친 뒤의 값만. 틀린 값은 보여 주지 않습니다(개발용 실행에서 9B 모델이 교훈 글 속 틀린 데이터셋 이름 MSRVTT->X를 그대로
+    따라 써서 맞게 고르던 질문이 틀렸습니다)."""
+    return "; ".join(f"{k} = {'null' if b is None else b}" for k, (a, b) in change.items())
 
 
 def dot(a: list, b: list) -> float:
@@ -245,6 +254,12 @@ class Lessons:
         if mode not in ("retrieve", "static"):
             raise ValueError(f"mode는 retrieve나 static입니다: {mode}")
         self.mem, self.mode, self._embed = mem, mode, embed
+        # 기본(llm.embed)은 모델 이름, 직접 준 함수는 그 함수의 이름으로 캐시를 구분합니다
+        if embed is None:
+            from . import llm
+            self.tag = llm.EMBED_MODEL
+        else:
+            self.tag = getattr(embed, "__qualname__", "custom")
         self.k_plan, self.min_sim, self.k_write, self.min_count = k_plan, min_sim, k_write, min_count
         self.exclude_same, self.match_facts = exclude_same, match_facts
         self._asked = {}
@@ -266,19 +281,19 @@ class Lessons:
             return "", []
         if question not in self._asked:
             self._asked[question] = self.embed([question])[0]
-        vecs = self.mem.vectors([r["question"] for r in rows], self.embed)
+        vecs = self.mem.vectors([r["question"] for r in rows], self.embed, self.tag)
         scored = sorted(((dot(self._asked[question], vecs[r["question"]]), r) for r in rows), key=lambda x: -x[0])
         lines, used, seen = [], [], set()
         for sim, r in scored:
             if sim < self.min_sim or len(used) >= self.k_plan:
                 break
-            change = describe_change(plan_change(json.loads(r["plan_before"] or "null"), json.loads(r["plan_after"] or "null"),
-                                                 KIND_FIELDS.get(r["kind"], PLAN_FIELDS)))
-            if (r["kind"], change) in seen:
+            changed = plan_change(json.loads(r["plan_before"] or "null"), json.loads(r["plan_after"] or "null"),
+                                  KIND_FIELDS.get(r["kind"], PLAN_FIELDS))
+            key = (r["kind"], describe_change(changed))
+            if not changed or key in seen:  # 고친 값을 알 수 없는 사례는 가르칠 것이 없음
                 continue
-            seen.add((r["kind"], change))
-            lines.append(f'- Similar question: "{r["question"]}"\n  Problem found: {r["detail"]}'
-                         + (f"\n  Fixed by: {change}" if change else ""))
+            seen.add(key)
+            lines.append(f'- Similar question: "{r["question"]}"\n  Correct query fields for it: {describe_fix(changed)}')
             used.append(f"row:{r['id']}")
         return "\n".join(lines), used
 

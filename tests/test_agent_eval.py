@@ -200,7 +200,7 @@ def test_suites_are_consistent():
     for name, cfg in ev.SUITES.items():
         assert set(cfg["first"].values()) <= set(cfg["runs"]) and set(cfg["first"]) <= set(cfg["conditions"])
         assert all(a in cfg["conditions"] and b in cfg["conditions"] for a, b in cfg["pairs"] + cfg["effects"])
-        assert set(cfg["runs"]) - {"kb_ask"} | {"kb_ask"} | set(cfg["first"]) == set(cfg["conditions"])
+        assert set(cfg["runs"]) | set(cfg["first"]) == set(cfg["conditions"])
 
 
 def test_33b_questions_are_new_and_gold_is_computed(kb):
@@ -357,3 +357,71 @@ def test_34b_suite_is_wired_and_questions_are_new():
     assert sum(cfg["groups"]["mixed"](e) for e in qs) == 12 and sum(cfg["groups"]["control"](e) for e in qs) == 26
     old = {q["question"] for f in ev.ROOT.glob("data/agent/questions*.json") if f != Q34B for q in ev.load_questions(f)}
     assert not old & {q["question"] for q in qs} and len({q["id"] for q in qs}) == len(qs)
+
+
+# ---------- 4단계: 피드백 메모리 평가 ----------
+
+Q4_DEV = ev.ROOT / "data" / "agent" / "questions_4_dev.json"
+
+
+def test_4_suites_are_wired():
+    for name in ("4-dev", "4"):
+        cfg = ev.SUITES[name]
+        assert set(cfg["runs"]) == {"base", "memory", "static"} and cfg["memory"] == {"base": "base", "others": ("memory", "static")}
+        assert cfg["first"] == {"base_first": "base", "memory_first": "memory", "static_first": "static"}
+        assert set(cfg["groups"]) == {"video_to_text", "other"}
+    assert ev.SUITES["4-dev"]["questions"] == Q4_DEV and ev.SUITES["4"]["questions"].name == "questions_4.json"
+
+
+def test_4_dev_questions_are_new_and_include_video_to_text():
+    qs = ev.load_questions(Q4_DEV)
+    cfg = ev.SUITES["4-dev"]
+    assert len(qs) == 14 and len({q["id"] for q in qs}) == 14
+    assert sum(cfg["groups"]["video_to_text"](q) for q in qs) == 11
+    old = {q["question"] for f in ev.ROOT.glob("data/agent/questions*.json") if f != Q4_DEV for q in ev.load_questions(f)}
+    assert not old & {q["question"] for q in qs}
+
+
+def rec(failures_by_attempt, memory_plan=None, memory_write=None):
+    verdicts = [{"passed": not f, "failures": [{"kind": k, "detail": "d", "fix": fix} for k, fix in f], "judge": None}
+                for f in failures_by_attempt]
+    trace = [{"node": "plan", **({"memory": memory_plan} if memory_plan is not None else {})},
+             {"node": "write", **({"memory": memory_write} if memory_write is not None else {})}]
+    return {"verdicts": verdicts, "trace": trace}
+
+
+def test_memory_effect_counts_first_draft_failures_and_pairs_with_base():
+    entries = [{"id": f"q{i}", "question": ("비디오-텍스트 R@1" if i < 2 else "텍스트-비디오 R@1")} for i in range(4)]
+    base = {"q0": rec([[("direction_mismatch", "replan")], []]), "q1": rec([[("no_citation", "rewrite")], []]),
+            "q2": rec([[]]), "q3": rec([[]]), "q4": rec([[]])}
+    mem = {"q0": rec([[]], ["row:1"], ["rule:no_citation"]), "q1": rec([[("no_citation", "rewrite")], []], ["row:2"], []),
+           "q2": rec([[("unsupported", "rewrite")], []], [], ["rule:unsupported"]), "q3": rec([[]], [], [])}
+    spec = {"base": "base", "others": ("memory",)}
+    groups = ev.SUITES["4-dev"]["groups"]
+    out = ev.memory_effect(entries, {"base": base, "memory": mem}, spec, groups)
+    b, m = out["conditions"]["base"]["all"], out["conditions"]["memory"]["all"]
+    assert (b["n"], b["failed"], b["plan_failed"], b["write_failed"]) == (4, 2, 1, 1)
+    assert (m["failed"], m["plan_failed"], m["write_failed"]) == (2, 0, 2) and m["kinds"] == {"no_citation": 1, "unsupported": 1}
+    assert (m["lessons_plan"], m["lessons_write"]) == (2, 2)
+    p = out["paired"]["memory"]["all"]
+    assert p["diff_failed"] == 0.0 and p["helped"] == 1 and p["hurt"] == 1  # q0는 사라지고 q2는 새로 생김
+    assert p["diff_plan_failed"] == -0.25
+    v2t = out["paired"]["memory"]["video_to_text"]
+    assert v2t["n"] == 2 and v2t["helped"] == 1 and v2t["hurt"] == 0
+
+
+def test_memory_effect_skips_questions_that_never_reached_the_verifier():
+    entries = [{"id": "q0", "question": "a"}, {"id": "q1", "question": "b"}]
+    base = {"q0": {"verdicts": [], "trace": []}, "q1": rec([[]])}  # q0는 되묻기
+    mem = {"q0": {"verdicts": [], "trace": []}, "q1": rec([[]])}
+    out = ev.memory_effect(entries, {"base": base, "memory": mem}, {"base": "base", "others": ("memory",)}, {})
+    assert out["conditions"]["base"]["all"]["n"] == 1
+
+
+def test_memory_report_mentions_every_condition():
+    entries = [{"id": "q0", "question": "텍스트-비디오"}]
+    runs = {"base": {"q0": rec([[("unsupported", "rewrite")], []])}, "memory": {"q0": rec([[]], ["row:1"], [])},
+            "static": {"q0": rec([[]], ["rule:x"], ["rule:y"])}}
+    m = ev.memory_effect(entries, runs, {"base": "base", "others": ("memory", "static")}, ev.SUITES["4-dev"]["groups"])
+    text = ev.memory_report(m, 76)
+    assert "저장소 76줄" in text and "교훈 없음 + 코드 Verifier" in text and "정적 규칙 + 코드 Verifier" in text

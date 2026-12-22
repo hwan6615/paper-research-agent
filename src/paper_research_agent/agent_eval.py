@@ -22,8 +22,9 @@ import sys
 import time
 from collections import Counter
 from pathlib import Path
+from typing import Optional
 
-from . import agents, kb_ask, llm, multistep, names, router as router_mod, verifier
+from . import agents, kb_ask, llm, memory as memory_mod, multistep, names, router as router_mod, verifier
 from .kbdefs import ROOT, RUNS, WIKI, page_body
 
 QUESTIONS = ROOT / "data" / "agent" / "questions.json"
@@ -98,6 +99,26 @@ SUITES["3-4b"] = {
     "effects": (("single_first", "agent_single"), ("chain_first", "agent_chain")),
     "groups": SUITES["3-4"]["groups"],
     "report": "agent_eval34b_report.json"}
+# 4단계: 피드백 메모리. 세 조건 모두 순차 에이전트 + 코드 Verifier(3-4b의 agent_chain과 같은 설정)이고 교훈만 다릅니다.
+# base: 교훈 없음, memory: 저장소에서 검색한 교훈, static: 같은 규칙을 검색 없이 항상 모두. 주 지표는 첫 답에서 Verifier가 실패를 낸 질문의 비율.
+# 4-dev는 프롬프트가 깨지지 않는지 보는 개발용(질문을 보고 고쳐도 됨), 4는 봉인한 질문(한 번만).
+_MEMORY_SUITE = {
+    "first": {"base_first": "base", "memory_first": "memory", "static_first": "static"},
+    "conditions": ("base_first", "memory_first", "static_first", "base", "memory", "static"),
+    "pairs": (("base_first", "memory_first"), ("base_first", "static_first"), ("static_first", "memory_first"),
+              ("base", "memory"), ("base", "static"), ("static", "memory")),
+    "effects": (("base_first", "base"), ("memory_first", "memory"), ("static_first", "static")),
+    "groups": {"video_to_text": lambda e: verifier.asked_direction(e["question"]) == "video-to-text",
+               "other": lambda e: verifier.asked_direction(e["question"]) != "video-to-text"},
+    "memory": {"base": "base", "others": ("memory", "static")}}
+SUITES["4-dev"] = {**_MEMORY_SUITE, "questions": ROOT / "data" / "agent" / "questions_4_dev.json",
+                   "runs": {"base": "agent_eval4dev_base.jsonl", "memory": "agent_eval4dev_memory.jsonl",
+                            "static": "agent_eval4dev_static.jsonl"},
+                   "report": "agent_eval4dev_report.json"}
+SUITES["4"] = {**_MEMORY_SUITE, "questions": ROOT / "data" / "agent" / "questions_4.json",
+               "runs": {"base": "agent_eval4_base.jsonl", "memory": "agent_eval4_memory.jsonl",
+                        "static": "agent_eval4_static.jsonl"},
+               "report": "agent_eval4_report.json"}
 CONDITIONS = SUITES["3-2"]["conditions"]
 RUN_FILES = SUITES["3-2"]["runs"]  # 3-2의 기본값(판단 모델 점검 등이 씀)
 
@@ -321,6 +342,15 @@ async def run_all(suite: str = "3-2", conditions=None, out_dir: Path = RUNS) -> 
                  "agent_chain": lambda: agents.Agent(client, datasets, agents.load_router(prompt="v2"), "hybrid", verify=True,
                                                      hints=True, chain=True)}
         built["chain_old"] = built["agent_chain"]
+
+        def with_lessons(mode):
+            if not memory_mod.DEFAULT_DB.exists():
+                raise SystemExit("저장소가 없습니다. 먼저 python -m paper_research_agent.memory seed")
+            lessons = memory_mod.Lessons(memory_mod.Memory(memory_mod.DEFAULT_DB), mode, exclude_same=True)
+            return lambda: agents.Agent(client, datasets, agents.load_router(prompt="v2"), "hybrid", verify=True, hints=True,
+                                        chain=True, lessons=lessons)
+        built["base"] = built["agent_chain"]
+        built["memory"], built["static"] = with_lessons("retrieve"), with_lessons("static")
         for name in cfg["runs"]:
             if name == "kb_ask" or name not in conditions:
                 continue
@@ -379,7 +409,7 @@ def condition_rows(kb, entries: list, runs: dict, suite: str = "3-2") -> dict:
     table = {c: [] for c in cfg["conditions"]}
     for e in entries:
         w = golds[e["id"]]
-        rec = runs["kb_ask"].get(e["id"])
+        rec = runs.get("kb_ask", {}).get(e["id"])
         if rec:
             d = rec["drafts"][0] if rec["drafts"] else None
             table["kb_ask"].append({**judge(kb, e, w, d, rec["answer"], "answered" if d else rec["status"]), **cost(rec)})
@@ -496,6 +526,59 @@ def judge_effect(runs: dict, first: list, final: list, run_name: str) -> dict:
             "first_exact_but_judge_flagged": first_exact_flagged, "downgraded": downgraded}
 
 
+def first_verdict(rec: dict) -> Optional[list]:
+    """첫 답에 대한 Verifier의 실패들. 되묻기와 거절처럼 Verifier에 가지 않은 질문은 None."""
+    return rec["verdicts"][0]["failures"] if rec and rec.get("verdicts") else None
+
+
+def lesson_use(rec: dict) -> dict:
+    """이 질문에서 교훈이 붙었는가(질의 선택/답 쓰기). trace의 memory 항목으로 압니다."""
+    plan = any(any(u.startswith("row:") or u.startswith("rule:") for u in t.get("memory", []))
+               for t in rec["trace"] if t["node"] in ("plan", "lookup"))
+    write = any(t.get("memory") for t in rec["trace"] if t["node"] == "write")
+    return {"plan": plan, "write": write}
+
+
+def memory_effect(entries: list, runs: dict, spec: dict, groups: dict) -> dict:
+    """첫 답에서 Verifier가 실패를 낸 질문의 비율을 조건마다, 질문 묶음마다 셉니다. 기준(base)은 같은 질문의 교훈 없는 실행입니다.
+    짝지은 차이는 (조건 - base)이고 질문 단위 부트스트랩 구간을 붙입니다. helped는 base에서 실패했고 조건에서 통과한 질문,
+    hurt는 반대(기억이 해가 된 경우)입니다."""
+    base = runs[spec["base"]]
+    ids = [e["id"] for e in entries if first_verdict(base.get(e["id"])) is not None
+           and all(first_verdict(runs[n].get(e["id"])) is not None for n in spec["others"])]
+    sets = {"all": set(ids), **{g: {e["id"] for e in entries if m(e)} & set(ids) for g, m in groups.items()}}
+    out = {"conditions": {}, "paired": {}}
+    for name in (spec["base"], *spec["others"]):
+        out["conditions"][name] = {}
+        for g, members in sets.items():
+            recs = [runs[name][i] for i in ids if i in members]
+            fails = [first_verdict(r) for r in recs]
+            kinds = Counter(k for f in fails for k in {x["kind"] for x in f})
+            use = [lesson_use(r) for r in recs]
+            out["conditions"][name][g] = {
+                "n": len(recs), "failed": sum(bool(f) for f in fails),
+                "plan_failed": sum(any(x["fix"] == "replan" for x in f) for f in fails),
+                "write_failed": sum(any(x["fix"] == "rewrite" for x in f) for f in fails),
+                "kinds": dict(kinds.most_common()), "lessons_plan": sum(u["plan"] for u in use),
+                "lessons_write": sum(u["write"] for u in use)}
+    for name in spec["others"]:
+        out["paired"][name] = {}
+        for g, members in sets.items():
+            qs = [i for i in ids if i in members]
+            fb = [first_verdict(base[i]) for i in qs]
+            fc = [first_verdict(runs[name][i]) for i in qs]
+            if not qs:
+                out["paired"][name][g] = {"n": 0}
+                continue
+            d_any = [float(bool(c)) - float(bool(b)) for b, c in zip(fb, fc)]
+            d_plan = [float(any(x["fix"] == "replan" for x in c)) - float(any(x["fix"] == "replan" for x in b)) for b, c in zip(fb, fc)]
+            out["paired"][name][g] = {
+                "n": len(qs), "diff_failed": mean(d_any), "ci_failed": bootstrap(d_any),
+                "diff_plan_failed": mean(d_plan), "ci_plan_failed": bootstrap(d_plan),
+                "helped": sum(bool(b) and not c for b, c in zip(fb, fc)), "hurt": sum((not b) and bool(c) for b, c in zip(fb, fc))}
+    return out
+
+
 def evaluate(suite: str = "3-2", out_dir: Path = RUNS) -> dict:
     cfg = SUITES[suite]
     entries = load_questions(cfg["questions"])
@@ -519,6 +602,9 @@ def evaluate(suite: str = "3-2", out_dir: Path = RUNS) -> dict:
                 "n": len(ids), "summary": {c: summarize(rows) for c, rows in part.items() if rows},
                 "comparisons": {f"{b} - {a}": paired(part[a], part[b], key) for a, b in cfg["pairs"] if part[a] and part[b]
                                 and any(r["score"] is not None for r in part[a])}}
+    if cfg.get("memory") and all(runs.get(n) for n in (cfg["memory"]["base"], *cfg["memory"]["others"])):
+        result["memory"] = memory_effect(entries, runs, cfg["memory"], cfg.get("groups", {}))
+        result["memory_rows"] = (memory_mod.Memory(memory_mod.DEFAULT_DB).count() if memory_mod.DEFAULT_DB.exists() else None)
     if "agent_judge" in runs and runs["agent_judge"]:
         result["judge"] = judge_effect(runs, table["agent"], table["agent_judge"], "agent_judge")
         a = {r["id"]: r["drafts"][0]["answer"] if r["drafts"] else None for r in runs["agent_verify"].values()}
@@ -534,7 +620,34 @@ NAMES_KO = {"kb_ask": "기존 단일 단계 kb_ask", "agent": "에이전트(Veri
             "agent_new": "고친 에이전트(Router v2, 두 방법 비교 규칙, 질의 안내) + 코드 Verifier",
             "single_first": "한 질의 에이전트(Verifier 없음)", "agent_single": "한 질의 에이전트 + 코드 Verifier",
             "chain_first": "순차 에이전트(Verifier 없음)", "agent_chain": "순차 에이전트 + 코드 Verifier",
-            "chain_old": "순차 에이전트 고치기 전 + 코드 Verifier"}
+            "chain_old": "순차 에이전트 고치기 전 + 코드 Verifier",
+            "base_first": "교훈 없음(Verifier 없음)", "base": "교훈 없음 + 코드 Verifier",
+            "memory_first": "검색한 교훈(Verifier 없음)", "memory": "검색한 교훈 + 코드 Verifier",
+            "static_first": "정적 규칙(Verifier 없음)", "static": "정적 규칙 + 코드 Verifier"}
+
+
+def memory_report(m: dict, rows) -> str:
+    """첫 답에서 Verifier가 실패를 낸 질문의 비율(교훈이 일으키는 변화의 주 지표)."""
+    lines = [f"피드백 메모리(저장소 {rows}줄). 첫 답에서 코드 Verifier가 실패를 낸 질문(모든 조건이 같은 질문으로 셈):"]
+    for g in next(iter(m["conditions"].values())):
+        lines += ["", f"묶음 {g}:", "",
+                  "| 조건 | 질문 | 실패한 질문 | 질의 선택 실패 | 답 쓰기 실패 | 교훈이 붙은 질문(질의/답) | 종류별 |",
+                  "| --- | --- | --- | --- | --- | --- | --- |"]
+        for name, by in m["conditions"].items():
+            x = by[g]
+            kinds = ", ".join(f"{k} {v}" for k, v in x["kinds"].items()) or "없음"
+            lines.append(f'| {NAMES_KO[name]} | {x["n"]} | {x["failed"]} | {x["plan_failed"]} | {x["write_failed"]} | '
+                         f'{x["lessons_plan"]}/{x["lessons_write"]} | {kinds} |')
+        lines += ["", "| 비교(조건 - 교훈 없음) | 실패한 질문 비율 차이 [95% 구간] | 질의 선택 실패 비율 차이 | 실패가 사라진 질문 / 새로 생긴 질문 |",
+                  "| --- | --- | --- | --- |"]
+        for name, by in m["paired"].items():
+            x = by[g]
+            if not x["n"]:
+                continue
+            lines.append(f'| {NAMES_KO[name]} | {x["diff_failed"]:+.2f} [{x["ci_failed"][0]:+.2f}, {x["ci_failed"][1]:+.2f}] | '
+                         f'{x["diff_plan_failed"]:+.2f} [{x["ci_plan_failed"][0]:+.2f}, {x["ci_plan_failed"][1]:+.2f}] | '
+                         f'{x["helped"]} / {x["hurt"]} |')
+    return "\n".join(lines)
 
 
 def report(result: dict) -> str:
@@ -589,6 +702,8 @@ def report(result: dict) -> str:
         lines += ["", "짝지은 차이:", "", "| 비교 | 차이 [95% 구간] |", "| --- | --- |"]
         for name, c in g["comparisons"].items():
             lines.append(f'| {name} | {c["diff"]:+.2f} [{c["ci"][0]:+.2f}, {c["ci"][1]:+.2f}] |')
+    if "memory" in result:
+        lines += ["", memory_report(result["memory"], result.get("memory_rows"))]
     for name, r in result["routing"].items():
         lines += ["", f'Router({name}): 정답 의도로 보낸 것 {r["correct"]}/{r["n"]}. 틀린 것: ' +
                   (", ".join(f'{w["id"]}({w["want"]}->{w["got"]})' for w in r["wrong"]) or "없음")]

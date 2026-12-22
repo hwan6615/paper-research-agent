@@ -160,7 +160,8 @@ def test_plan_lessons_are_the_most_similar_fixed_cases_with_the_fix_shown():
         text, used = memory.Lessons(mem, "retrieve", fake_embed, k_plan=1).for_plan("LSMDC 비디오-텍스트 R@1 최고 방법은?", ["best"])
         assert len(used) == 1 and used[0].startswith("row:")
         assert 'Similar question: "DiDeMo 비디오-텍스트 R@1 1위는?"' in text or '"MSVD 비디오-텍스트' in text
-        assert "video-to-text but the query uses text-to-video" in text and "Fixed by: direction: text-to-video -> video-to-text" in text
+        assert "Correct query fields for it: direction = video-to-text" in text
+        assert "text-to-video" not in text and "Problem found" not in text  # 틀린 값은 보여 주지 않음
 
 
 def test_plan_lessons_skip_unfixed_other_tools_and_same_question_and_duplicates():
@@ -168,7 +169,7 @@ def test_plan_lessons_skip_unfixed_other_tools_and_same_question_and_duplicates(
         les = memory.Lessons(mem, "retrieve", fake_embed, k_plan=5)
         text, used = les.for_plan("DiDeMo 비디오-텍스트 비교", ["best"])
         assert "고쳐지지 않은" not in text  # 고쳐지지 않은 실패는 교훈이 아님
-        assert text.count("Problem found") == 2  # direction 사례 둘은 같은 종류/같은 고침이라 하나로, dataset 하나
+        assert text.count("Correct query fields") == 2  # direction 사례 둘은 같은 종류/같은 고침이라 하나로, dataset 하나
         assert les.for_plan("무엇이든", ["higher_than"]) == ("", [])  # 그 질의에서 난 실패가 없음
         same = memory.Lessons(mem, "retrieve", fake_embed, k_plan=5, exclude_same=True)
         out = same.for_plan("DiDeMo 비디오-텍스트 R@1 1위는?", ["best"])[0]
@@ -229,7 +230,7 @@ def test_fixed_by_shows_only_the_fields_of_the_failure_kind():
         mem.add_record(record([[fail("direction_mismatch", "replan", "asks video-to-text")], []],
                               [PV, {**PV, "direction": "video-to-text", "dataset": "MSRVTT->DiDeMo"}]), "DiDeMo 비디오-텍스트")
         text, _ = memory.Lessons(mem, "retrieve", fake_embed).for_plan("DiDeMo 비디오-텍스트", ["best"])
-        assert "direction: text-to-video -> video-to-text" in text and "MSRVTT->DiDeMo" not in text
+        assert "direction = video-to-text" in text and "MSRVTT->DiDeMo" not in text
 
 
 def test_facts_filter_keeps_direction_and_dataset_lessons_to_matching_questions():
@@ -237,9 +238,52 @@ def test_facts_filter_keeps_direction_and_dataset_lessons_to_matching_questions(
     with seeded() as mem:
         les = memory.Lessons(mem, "retrieve", fake_embed, k_plan=5)
         plain = les.for_plan("DiDeMo에서 텍스트-비디오 R@1이 가장 높은 방법은?", ["best"], datasets)[0]
-        assert "video-to-text" not in plain and "MSRVTT->DiDeMo" in plain  # 방향 교훈은 빠지고 같은 데이터셋 교훈은 남음
+        assert "video-to-text" not in plain and "dataset = DiDeMo" in plain  # 방향 교훈은 빠지고 같은 데이터셋 교훈은 남음
         asked = les.for_plan("LSMDC 비디오-텍스트 R@1이 가장 높은 방법은?", ["best"], datasets)[0]
-        assert "video-to-text" in asked and "MSRVTT->DiDeMo" not in asked  # 다른 데이터셋의 교훈은 빠짐
+        assert "video-to-text" in asked and "dataset = DiDeMo" not in asked  # 다른 데이터셋의 교훈은 빠짐
         loose = memory.Lessons(mem, "retrieve", fake_embed, k_plan=5, match_facts=False)
         assert "video-to-text" in loose.for_plan("DiDeMo에서 텍스트-비디오 R@1이 가장 높은 방법은?", ["best"], datasets)[0]
-        assert "MSRVTT->DiDeMo" in les.for_plan("LSMDC 비디오-텍스트", ["best"])[0]  # datasets를 모르면 데이터셋은 가리지 않음
+        assert "dataset = DiDeMo" in les.for_plan("LSMDC 비디오-텍스트", ["best"])[0]  # datasets를 모르면 데이터셋은 가리지 않음
+
+
+def test_vector_cache_is_kept_apart_per_embedding_method(tmp_path):
+    """다른 임베딩(시험용 가짜 등)이 같은 저장소에 쓰여도 실제 임베딩의 캐시와 섞이지 않습니다."""
+    path = tmp_path / "f.db"
+    wrong = lambda texts: [[1.0, 0.0] for _ in texts]  # noqa: E731
+    right = lambda texts: [[0.0, 1.0, 0.5] for _ in texts]  # noqa: E731
+    with Memory(path) as mem:
+        assert mem.vectors(["질문"], wrong, "fake") == {"질문": [1.0, 0.0]}
+        assert mem.vectors(["질문"], right, "real") == {"질문": [0.0, 1.0, 0.5]}  # fake가 있어도 새로 계산
+        assert mem.vectors(["질문"], wrong, "fake") == {"질문": [1.0, 0.0]}  # 같은 tag는 저장된 것을 씀
+    with Memory(path) as mem:
+        assert mem.vectors(["질문"], lambda t: 1 / 0, "real") == {"질문": [0.0, 1.0, 0.5]}  # 다시 열어도 유지
+
+
+def test_old_untagged_vector_cache_is_dropped(tmp_path):
+    import sqlite3
+    path = tmp_path / "old.db"
+    db = sqlite3.connect(path)
+    db.execute("CREATE TABLE vectors (question TEXT PRIMARY KEY, vec TEXT NOT NULL)")
+    db.execute("INSERT INTO vectors VALUES ('q', '[1.0, 0.0]')")
+    db.commit()
+    db.close()
+    with Memory(path) as mem:
+        assert mem.db.execute("SELECT name FROM sqlite_master WHERE name='vectors'").fetchone() is None
+
+
+def test_lessons_with_different_embed_functions_do_not_share_a_cache():
+    def real(texts):
+        return [[0.0, 1.0] for _ in texts]
+    with seeded() as mem:
+        memory.Lessons(mem, "retrieve", fake_embed).for_plan("DiDeMo 비디오-텍스트", ["best"])
+        cached_fake = mem.db.execute("SELECT COUNT(*) FROM embeddings WHERE tag=?", (fake_embed.__qualname__,)).fetchone()[0]
+        assert cached_fake > 0
+        memory.Lessons(mem, "retrieve", real).for_plan("DiDeMo 비디오-텍스트", ["best"])
+        assert mem.db.execute("SELECT COUNT(*) FROM embeddings WHERE tag=?", (real.__qualname__,)).fetchone()[0] == cached_fake
+
+
+def test_a_case_without_a_known_fixed_value_is_not_shown():
+    """고친 뒤의 질의가 없거나 그 칸이 바뀌지 않은 사례는 가르칠 것이 없어 꺼내지 않습니다."""
+    with Memory(":memory:") as mem:
+        mem.add_record(record([[fail("dataset_mismatch", "replan", "d")], []], [PV, PV]), "DiDeMo 사례")
+        assert memory.Lessons(mem, "retrieve", fake_embed).for_plan("DiDeMo 질문", ["best"]) == ("", [])

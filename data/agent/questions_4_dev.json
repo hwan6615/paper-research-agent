@@ -1,0 +1,240 @@
+[
+ {
+  "id": "d01",
+  "question": "MSVD 비디오-텍스트 R@10이 가장 높은 방법은?",
+  "intent": "comparison",
+  "kind": "control",
+  "gold_kind": "top",
+  "gold_plan": {
+   "tool": "best",
+   "method": null,
+   "other_method": null,
+   "dataset": "msvd",
+   "metric": "R@10",
+   "direction": "video-to-text"
+  },
+  "judged": false
+ },
+ {
+  "id": "d02",
+  "question": "ActivityNet에서 비디오-텍스트 R@5 1위 방법을 알려줘.",
+  "intent": "comparison",
+  "kind": "control",
+  "gold_kind": "top",
+  "gold_plan": {
+   "tool": "best",
+   "method": null,
+   "other_method": null,
+   "dataset": "activitynet",
+   "metric": "R@5",
+   "direction": "video-to-text"
+  },
+  "judged": false
+ },
+ {
+  "id": "d03",
+  "question": "VATEX 비디오-텍스트 R@1이 가장 좋은 방법은 뭐야?",
+  "intent": "comparison",
+  "kind": "control",
+  "gold_kind": "top",
+  "gold_plan": {
+   "tool": "best",
+   "method": null,
+   "other_method": null,
+   "dataset": "vatex",
+   "metric": "R@1",
+   "direction": "video-to-text"
+  },
+  "judged": false
+ },
+ {
+  "id": "d04",
+  "question": "LSMDC에서 비디오-텍스트 R@10 최고 방법은?",
+  "intent": "comparison",
+  "kind": "control",
+  "gold_kind": "top",
+  "gold_plan": {
+   "tool": "best",
+   "method": null,
+   "other_method": null,
+   "dataset": "lsmdc",
+   "metric": "R@10",
+   "direction": "video-to-text"
+  },
+  "judged": false
+ },
+ {
+  "id": "d05",
+  "question": "MSR-VTT 비디오-텍스트 R@5가 제일 높은 방법은?",
+  "intent": "comparison",
+  "kind": "control",
+  "gold_kind": "top",
+  "gold_plan": {
+   "tool": "best",
+   "method": null,
+   "other_method": null,
+   "dataset": "msrvtt",
+   "metric": "R@5",
+   "direction": "video-to-text"
+  },
+  "judged": false
+ },
+ {
+  "id": "d06",
+  "question": "MSRVTT에서 비디오-텍스트 R@1이 UCoFiA보다 높은 방법은?",
+  "intent": "comparison",
+  "kind": "control",
+  "gold_kind": "set",
+  "gold_plan": {
+   "tool": "higher_than",
+   "method": "UCoFiA",
+   "other_method": null,
+   "dataset": "msrvtt",
+   "metric": "R@1",
+   "direction": "video-to-text"
+  },
+  "judged": false
+ },
+ {
+  "id": "d07",
+  "question": "LSMDC에서 비디오-텍스트 R@1이 X-Pool보다 높은 방법을 알려줘.",
+  "intent": "comparison",
+  "kind": "control",
+  "gold_kind": "set",
+  "gold_plan": {
+   "tool": "higher_than",
+   "method": "X-Pool",
+   "other_method": null,
+   "dataset": "lsmdc",
+   "metric": "R@1",
+   "direction": "video-to-text"
+  },
+  "judged": false
+ },
+ {
+  "id": "d08",
+  "question": "DiDeMo에서 X-CLIP과 UCoFiA의 비디오-텍스트 R@1을 비교해 줘.",
+  "intent": "comparison",
+  "kind": "control",
+  "gold_kind": "top",
+  "gold_plan": {
+   "tool": "results",
+   "method": "X-CLIP",
+   "other_method": "UCoFiA",
+   "dataset": "didemo",
+   "metric": "R@1",
+   "direction": "video-to-text"
+  },
+  "judged": false
+ },
+ {
+  "id": "d09",
+  "question": "MSVD에서 X-CLIP의 비디오-텍스트 R@1은 얼마야?",
+  "intent": "comparison",
+  "kind": "control",
+  "gold_kind": "set",
+  "gold_plan": {
+   "tool": "results",
+   "method": "X-CLIP",
+   "other_method": null,
+   "dataset": "msvd",
+   "metric": "R@1",
+   "direction": "video-to-text"
+  },
+  "judged": false
+ },
+ {
+  "id": "d10",
+  "question": "X-Pool과 비교한 논문 중 MSRVTT 비디오-텍스트 R@1이 가장 높은 방법은?",
+  "intents": [
+   "relation",
+   "comparison"
+  ],
+  "kind": "chain_top",
+  "gold_kind": "top",
+  "gold_steps": [
+   {
+    "tool": "papers_using_method_as_baseline",
+    "method": "X-Pool"
+   },
+   {
+    "op": "top",
+    "dataset": "msrvtt",
+    "metric": "R@1",
+    "direction": "video-to-text"
+   }
+  ],
+  "judged": false
+ },
+ {
+  "id": "d11",
+  "question": "CAMoE와 비교한 논문 가운데 LSMDC에서 비디오-텍스트 R@1 1위는?",
+  "intents": [
+   "relation",
+   "comparison"
+  ],
+  "kind": "chain_top",
+  "gold_kind": "top",
+  "gold_steps": [
+   {
+    "tool": "papers_using_method_as_baseline",
+    "method": "CAMoE"
+   },
+   {
+    "op": "top",
+    "dataset": "lsmdc",
+    "metric": "R@1",
+    "direction": "video-to-text"
+   }
+  ],
+  "judged": false
+ },
+ {
+  "id": "d12",
+  "question": "DiDeMo에서 텍스트-비디오 R@10이 가장 높은 방법은?",
+  "intent": "comparison",
+  "kind": "control",
+  "gold_kind": "top",
+  "gold_plan": {
+   "tool": "best",
+   "method": null,
+   "other_method": null,
+   "dataset": "didemo",
+   "metric": "R@10",
+   "direction": "text-to-video"
+  },
+  "judged": false
+ },
+ {
+  "id": "d13",
+  "question": "VATEX에서 텍스트-비디오 R@5가 가장 높은 방법을 알려줘.",
+  "intent": "comparison",
+  "kind": "control",
+  "gold_kind": "top",
+  "gold_plan": {
+   "tool": "best",
+   "method": null,
+   "other_method": null,
+   "dataset": "vatex",
+   "metric": "R@5",
+   "direction": "text-to-video"
+  },
+  "judged": false
+ },
+ {
+  "id": "d14",
+  "question": "ActivityNet에서 UCoFiA보다 텍스트-비디오 R@5가 높은 방법은?",
+  "intent": "comparison",
+  "kind": "control",
+  "gold_kind": "set",
+  "gold_plan": {
+   "tool": "higher_than",
+   "method": "UCoFiA",
+   "other_method": null,
+   "dataset": "activitynet",
+   "metric": "R@5",
+   "direction": "text-to-video"
+  },
+  "judged": false
+ }
+]

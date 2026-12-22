@@ -644,7 +644,8 @@ async def test_agent_with_lessons_puts_them_in_the_plan_and_answer_prompts(monke
         lessons = memory_mod.Lessons(mem, "retrieve", lambda texts: [[1.0, 0.0] for _ in texts], k_plan=2, min_count=2)
         out = await run_agent(monkeypatch, model, "relation", Q_REL, lessons=lessons)
     plan_prompt, answer_prompt = model.of("plan")[0], model.of("answer")[0]
-    assert "# Lessons from earlier mistakes on similar questions" in plan_prompt and "Zzz" in plan_prompt
+    assert "# Lessons from earlier mistakes on similar questions" in plan_prompt
+    assert "Correct query fields for it: method = X" in plan_prompt and "Zzz" not in plan_prompt  # 틀린 값은 보여 주지 않음
     assert "# Lessons from earlier mistakes\n- " + memory_mod.WRITE_RULES["no_citation"] in answer_prompt
     spans = {t["node"]: t for t in out["trace"]}
     assert spans["plan"]["memory"][0].startswith("row:") and spans["write"]["memory"] == ["rule:no_citation"]
