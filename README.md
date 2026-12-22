@@ -786,6 +786,41 @@ uv run python -m paper_research_agent.kb_check         # 검사. 문제가 있�
 uv run python -m paper_research_agent.kb_check_eval    # 오류 주입 비교(약 5분)
 ```
 
+## 5단계 진행: 한국어 tool calling finetuning
+
+Qwen3.5-9B를 QLoRA로 학습해 llama.cpp에서 어댑터를 켜고 끄며 비교합니다. 지금까지 0단계(파이프라인 점검)를 했고, 성능은 아직 재지 않았습니다.
+
+### 0단계: 학습에서 llama.cpp까지
+
+[Unsloth 문서](https://unsloth.ai/docs/models/qwen3.5/fine-tune)는 Qwen3.5의 QLoRA를 권하지 않고(양자화 차이), 권하는 bf16 LoRA는 9B에 VRAM 22GB가 필요합니다. 그래서 학습한 어댑터가 llama.cpp에서 같은 동작을 하는지부터 확인했습니다. 에이전트가 쓰는 질의 프롬프트(`kb_ask.plan_prompt`) 그대로, 지금 코드가 못 읽는 풀어 쓴 방향/지표 표현으로 학습 100개와 확인 24개(학습과 다른 표현)를 만들었습니다(`finetune/make_smoke_data.py`).
+
+| 어댑터 | LoRA를 붙인 층 | 학습(100개, 3에폭) | 최대 VRAM | llama.cpp 출력이 HF와 같음 |
+| --- | --- | --- | --- | --- |
+| safe | 일반 attention과 MLP | 603초 | 7.98GB | 24/24 |
+| all | safe + linear attention | 652초 | 8.23GB | 24/24 |
+
+- llama.cpp의 채팅 템플릿은 학습 때 프롬프트와 24/24가 글자까지 같았습니다. 서버는 llama.cpp b13597, 베이스는 [unsloth의 Q4_K_M GGUF](https://huggingface.co/unsloth/Qwen3.5-9B-GGUF)입니다. 결과는 `eval/runs/finetune_smoke_check.json`입니다.
+- 확인 24개를 두 어댑터 모두 24/24 맞췄고, 베이스(스키마 있음)는 9/24였습니다. 틀이 단순한 점검 데이터를 외운 것이라(손실 0.0000) 성능의 증거가 아닙니다.
+- 베이스는 HF(NF4)와 llama.cpp(Q4_K_M)의 출력 형식이 다릅니다. 스키마 없이 부르면 llama.cpp 베이스는 24개 중 8개만 JSON이었습니다. 기준선은 llama.cpp에서 JSON 스키마를 주고 잽니다.
+- 이후에는 safe를 씁니다. 동작이 같고, 변환기가 linear attention 가중치를 원본과 다르게 다루는 경로를 피합니다.
+
+알아 둘 것:
+
+- `peft`의 `prepare_model_for_kbit_training`은 `lm_head`와 임베딩을 float32로 바꿔 12GB를 넘깁니다. 필요한 설정만 직접 하고 이미지 인코더를 내립니다(`finetune/train.py`).
+- `kernels`/`flash-linear-attention`이 없어 linear attention이 파이썬 반복문으로 돕니다. 예시 하나에 약 2초가 걸려, 3,000개 3에폭이면 어댑터 하나에 약 5시간으로 추정됩니다.
+- 학습 환경(`~/.venvs/lora`), 모델, 어댑터는 저장소와 OneDrive 밖에 둡니다.
+
+```bash
+bash finetune/setup_env.sh                                  # WSL: 학습 환경, 원본 모델(19GB), 변환 스크립트
+uv run python finetune/make_smoke_data.py ~/lora-work/data  # 점검 데이터
+~/.venvs/lora/bin/python finetune/train.py --train ~/lora-work/data/smoke_train.jsonl \
+    --eval ~/lora-work/data/smoke_eval.jsonl --out ~/lora-work/adapters/smoke-safe --modules safe
+~/.venvs/lora/bin/python ~/lora-work/llama.cpp/convert_lora_to_gguf.py ~/lora-work/adapters/smoke-safe \
+    --base ~/lora-work/Qwen3.5-9B --outfile ~/lora-work/adapters/smoke-safe.gguf
+# Windows: llama-server --lora <safe.gguf,all.gguf> --lora-init-without-apply --jinja 를 띄운 뒤(--lora는 쉼표로 묶음)
+python finetune/check_llama.py --eval smoke_eval.jsonl --hf safe=smoke-safe.hf_eval.jsonl --hf all=smoke-all.hf_eval.jsonl --out smoke_check.json
+```
+
 ## 회귀 테스트
 
 ```bash
@@ -815,6 +850,7 @@ src/paper_research_agent/
   judge.py    판단 모델(qwen3.5:9b 구조화 출력)과 개발용 점검
   agent_eval.py  3-2/3-3 평가 (정답 계산, 채점, 조건 비교, 표 출력)
   kb_check.py    graph.ttl 검사(SHACL, 어휘 검사), kb_check_eval.py는 오류 주입 비교
+finetune/     5단계 학습 환경, 학습, llama.cpp 확인 스크립트
 schema/       kb_tbox.ttl, kb_shapes.ttl (tbox.ttl, shapes.ttl은 원본의 초안이라 쓰지 않음)
 data/router/  Router 예시/dev/test/test2 질문
 data/agent/   3-2 질문 30개, 3-3/3-3b/3-3c 질문 각 36개와 정답 질의

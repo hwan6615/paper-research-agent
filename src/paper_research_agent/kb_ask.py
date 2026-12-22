@@ -193,8 +193,9 @@ class KnowledgeBase:
                 [row(method, b, self.label(b)) for b in outgoing])
 
 
-def plan(kb: KnowledgeBase, question: str, tools: dict = None, feedback: str = "", memory: str = "") -> dict:
-    """tools: 고를 수 있는 질의(기본은 TOOLS 전부). feedback: 앞선 질의에서 코드가 찾은 문제(다시 고르게 할 때만).
+def plan_prompt(kb: KnowledgeBase, question: str, tools: dict = None, feedback: str = "", memory: str = "") -> tuple:
+    """질의 고르기에 보내는 (system, user, 출력 schema). finetuning 데이터도 이 함수로 만들어 프롬프트가 같게 합니다.
+    tools: 고를 수 있는 질의(기본은 TOOLS 전부). feedback: 앞선 질의에서 코드가 찾은 문제(다시 고르게 할 때만).
     memory: 피드백 메모리가 꺼낸 교훈(4단계). 모두 기본값이면 프롬프트는 예전과 같습니다."""
     tools = tools or TOOLS
     schema = {"type": "object", "properties": {
@@ -215,7 +216,13 @@ def plan(kb: KnowledgeBase, question: str, tools: dict = None, feedback: str = "
         user += f"\n\n# Lessons from earlier mistakes on similar questions\n{memory}\nApply a lesson only if it fits the question above."
     if feedback:
         user += f"\n\n# Problems found in your previous query\n{feedback}\nChoose the query again so that these are fixed."
-    return json.loads(llm.chat(PLAN_SYSTEM, user, schema=schema, num_predict=256)["text"])
+    return PLAN_SYSTEM, user, schema
+
+
+def plan(kb: KnowledgeBase, question: str, tools: dict = None, feedback: str = "", memory: str = "") -> dict:
+    """질문에 맞는 질의를 모델이 고릅니다. 인자는 plan_prompt와 같습니다."""
+    system, user, schema = plan_prompt(kb, question, tools, feedback, memory)
+    return json.loads(llm.chat(system, user, schema=schema, num_predict=256)["text"])
 
 
 def one_per_paper(rows: list) -> tuple:
