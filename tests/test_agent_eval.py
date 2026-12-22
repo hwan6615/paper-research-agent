@@ -382,6 +382,29 @@ def test_4_dev_questions_are_new_and_include_video_to_text():
     assert not old & {q["question"] for q in qs}
 
 
+Q4 = ev.ROOT / "data" / "agent" / "questions_4.json"
+
+
+def _norm_signature(q):
+    if q.get("gold_steps"):
+        text = json.dumps(q["gold_steps"], sort_keys=True, ensure_ascii=False)
+    else:
+        p = q["gold_plan"]
+        text = json.dumps([p["tool"], p["method"], p["other_method"], p["dataset"], p["metric"], p["direction"]], ensure_ascii=False)
+    return text.lower().replace("-", "").replace(" ", "")  # 데이터셋 표기(DiDeMo/didemo, MSR-VTT/msrvtt)가 달라도 같은 질의로 봄
+
+
+def test_4_sealed_questions_are_new_and_include_video_to_text():
+    qs = ev.load_questions(Q4)
+    cfg = ev.SUITES["4"]
+    assert len(qs) == 71 and len({q["id"] for q in qs}) == 71
+    assert sum(cfg["groups"]["video_to_text"](q) for q in qs) == 16
+    assert len({_norm_signature(q) for q in qs}) == 71 and len({q["question"] for q in qs}) == 71
+    others = [q for f in ev.ROOT.glob("data/agent/questions*.json") if f != Q4 for q in ev.load_questions(f)]
+    assert not {q["question"] for q in others} & {q["question"] for q in qs}
+    assert not {_norm_signature(q) for q in others} & {_norm_signature(q) for q in qs}
+
+
 def rec(failures_by_attempt, memory_plan=None, memory_write=None):
     verdicts = [{"passed": not f, "failures": [{"kind": k, "detail": "d", "fix": fix} for k, fix in f], "judge": None}
                 for f in failures_by_attempt]

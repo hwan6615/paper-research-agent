@@ -1,0 +1,1269 @@
+[
+ {
+  "id": "t01",
+  "question": "X-Pool의 LSMDC 비디오-텍스트 R@10은 얼마야?",
+  "intent": "comparison",
+  "kind": "control",
+  "gold_kind": "set",
+  "gold_plan": {
+   "tool": "results",
+   "method": "X-Pool",
+   "other_method": null,
+   "dataset": "lsmdc",
+   "metric": "R@10",
+   "direction": "video-to-text"
+  },
+  "judged": false
+ },
+ {
+  "id": "t02",
+  "question": "텍스트-비디오 R@1이 MSRVTT에서 가장 좋은 방법은?",
+  "intent": "comparison",
+  "kind": "control",
+  "gold_kind": "top",
+  "gold_plan": {
+   "tool": "best",
+   "method": null,
+   "other_method": null,
+   "dataset": "msrvtt",
+   "metric": "R@1",
+   "direction": "text-to-video"
+  },
+  "judged": false
+ },
+ {
+  "id": "t03",
+  "question": "MSVD에서 X-CLIP의 텍스트-비디오 R@10을 알려줘.",
+  "intent": "comparison",
+  "kind": "control",
+  "gold_kind": "set",
+  "gold_plan": {
+   "tool": "results",
+   "method": "X-CLIP",
+   "other_method": null,
+   "dataset": "msvd",
+   "metric": "R@10",
+   "direction": "text-to-video"
+  },
+  "judged": false
+ },
+ {
+  "id": "t04",
+  "question": "VATEX에서 CLIP2Video과 Querybank Normalisation 중 텍스트-비디오 R@5이 높은 쪽은?",
+  "intent": "comparison",
+  "kind": "control",
+  "gold_kind": "top",
+  "gold_plan": {
+   "tool": "results",
+   "method": "CLIP2Video",
+   "other_method": "Querybank Normalisation",
+   "dataset": "vatex",
+   "metric": "R@5",
+   "direction": "text-to-video"
+  },
+  "judged": false
+ },
+ {
+  "id": "t05",
+  "question": "DiffusionRet의 ActivityNet 텍스트-비디오 R@5은 얼마야?",
+  "intent": "comparison",
+  "kind": "control",
+  "gold_kind": "set",
+  "gold_plan": {
+   "tool": "results",
+   "method": "DiffusionRet",
+   "other_method": null,
+   "dataset": "activitynet",
+   "metric": "R@5",
+   "direction": "text-to-video"
+  },
+  "judged": false
+ },
+ {
+  "id": "t06",
+  "question": "RoME보다 MSR-VTT 비디오-텍스트 R@10이 좋은 방법은 뭐야?",
+  "intent": "comparison",
+  "kind": "control",
+  "gold_kind": "set",
+  "gold_plan": {
+   "tool": "higher_than",
+   "method": "RoME",
+   "other_method": null,
+   "dataset": "msrvtt",
+   "metric": "R@10",
+   "direction": "video-to-text"
+  },
+  "judged": false
+ },
+ {
+  "id": "t07",
+  "question": "X-CLIP보다 LSMDC 텍스트-비디오 R@1이 좋은 방법은 뭐야?",
+  "intent": "comparison",
+  "kind": "control",
+  "gold_kind": "set",
+  "gold_plan": {
+   "tool": "higher_than",
+   "method": "X-CLIP",
+   "other_method": null,
+   "dataset": "lsmdc",
+   "metric": "R@1",
+   "direction": "text-to-video"
+  },
+  "judged": false
+ },
+ {
+  "id": "t08",
+  "question": "ActivityNet에서 X-CLIP보다 텍스트-비디오 R@5이 높다고 보고한 방법을 알려줘.",
+  "intent": "comparison",
+  "kind": "control",
+  "gold_kind": "set",
+  "gold_plan": {
+   "tool": "higher_than",
+   "method": "X-CLIP",
+   "other_method": null,
+   "dataset": "activitynet",
+   "metric": "R@5",
+   "direction": "text-to-video"
+  },
+  "judged": false
+ },
+ {
+  "id": "t09",
+  "question": "CAMoE와 비교한 논문 가운데 MSVD에서 텍스트-비디오 R@10 1위는?",
+  "intents": [
+   "relation",
+   "comparison"
+  ],
+  "kind": "chain_top",
+  "gold_kind": "top",
+  "gold_steps": [
+   {
+    "tool": "papers_using_method_as_baseline",
+    "method": "CAMoE"
+   },
+   {
+    "op": "top",
+    "dataset": "msvd",
+    "metric": "R@10",
+    "direction": "text-to-video"
+   }
+  ],
+  "judged": false
+ },
+ {
+  "id": "t10",
+  "question": "VATEX 비디오-텍스트 R@5 1위 방법을 알려줘.",
+  "intent": "comparison",
+  "kind": "control",
+  "gold_kind": "top",
+  "gold_plan": {
+   "tool": "best",
+   "method": null,
+   "other_method": null,
+   "dataset": "vatex",
+   "metric": "R@5",
+   "direction": "video-to-text"
+  },
+  "judged": false
+ },
+ {
+  "id": "t11",
+  "question": "S3MA와 DiffusionRet의 ActivityNet 텍스트-비디오 R@1을 비교해 줘.",
+  "intent": "comparison",
+  "kind": "control",
+  "gold_kind": "top",
+  "gold_plan": {
+   "tool": "results",
+   "method": "S3MA",
+   "other_method": "DiffusionRet",
+   "dataset": "activitynet",
+   "metric": "R@1",
+   "direction": "text-to-video"
+  },
+  "judged": false
+ },
+ {
+  "id": "t12",
+  "question": "ActivityNet에서 DiffusionRet보다 텍스트-비디오 R@1이 높다고 보고한 방법을 알려줘.",
+  "intent": "comparison",
+  "kind": "control",
+  "gold_kind": "set",
+  "gold_plan": {
+   "tool": "higher_than",
+   "method": "DiffusionRet",
+   "other_method": null,
+   "dataset": "activitynet",
+   "metric": "R@1",
+   "direction": "text-to-video"
+  },
+  "judged": false
+ },
+ {
+  "id": "t13",
+  "question": "LSMDC에서 X-CLIP과 CLIP-ViP 중 텍스트-비디오 R@10이 높은 쪽은?",
+  "intent": "comparison",
+  "kind": "control",
+  "gold_kind": "top",
+  "gold_plan": {
+   "tool": "results",
+   "method": "X-CLIP",
+   "other_method": "CLIP-ViP",
+   "dataset": "lsmdc",
+   "metric": "R@10",
+   "direction": "text-to-video"
+  },
+  "judged": false
+ },
+ {
+  "id": "t14",
+  "question": "LSMDC에서 MDMMT-2보다 텍스트-비디오 R@10이 높다고 보고한 방법을 알려줘.",
+  "intent": "comparison",
+  "kind": "control",
+  "gold_kind": "set",
+  "gold_plan": {
+   "tool": "higher_than",
+   "method": "MDMMT-2",
+   "other_method": null,
+   "dataset": "lsmdc",
+   "metric": "R@10",
+   "direction": "text-to-video"
+  },
+  "judged": false
+ },
+ {
+  "id": "t15",
+  "question": "DiDeMo에서 UCoFiA과 X-CLIP 중 비디오-텍스트 R@1이 높은 쪽은?",
+  "intent": "comparison",
+  "kind": "control",
+  "gold_kind": "top",
+  "gold_plan": {
+   "tool": "results",
+   "method": "UCoFiA",
+   "other_method": "X-CLIP",
+   "dataset": "didemo",
+   "metric": "R@1",
+   "direction": "video-to-text"
+  },
+  "judged": false
+ },
+ {
+  "id": "t16",
+  "question": "MSVD에서 텍스트-비디오 R@1이 Cap4Video보다 높은 방법은?",
+  "intent": "comparison",
+  "kind": "control",
+  "gold_kind": "set",
+  "gold_plan": {
+   "tool": "higher_than",
+   "method": "Cap4Video",
+   "other_method": null,
+   "dataset": "msvd",
+   "metric": "R@1",
+   "direction": "text-to-video"
+  },
+  "judged": false
+ },
+ {
+  "id": "t17",
+  "question": "UCoFiA와 Cap4Video의 VATEX 텍스트-비디오 R@10을 비교해 줘.",
+  "intent": "comparison",
+  "kind": "control",
+  "gold_kind": "top",
+  "gold_plan": {
+   "tool": "results",
+   "method": "UCoFiA",
+   "other_method": "Cap4Video",
+   "dataset": "vatex",
+   "metric": "R@10",
+   "direction": "text-to-video"
+  },
+  "judged": false
+ },
+ {
+  "id": "t18",
+  "question": "MSRVTT에서 CLIP2TV의 텍스트-비디오 R@5을 알려줘.",
+  "intent": "comparison",
+  "kind": "control",
+  "gold_kind": "set",
+  "gold_plan": {
+   "tool": "results",
+   "method": "CLIP2TV",
+   "other_method": null,
+   "dataset": "msrvtt",
+   "metric": "R@5",
+   "direction": "text-to-video"
+  },
+  "judged": false
+ },
+ {
+  "id": "t19",
+  "question": "MSR-VTT에서 VLAB과 Querybank Normalisation 중 텍스트-비디오 R@5이 높은 쪽은?",
+  "intent": "comparison",
+  "kind": "control",
+  "gold_kind": "top",
+  "gold_plan": {
+   "tool": "results",
+   "method": "VLAB",
+   "other_method": "Querybank Normalisation",
+   "dataset": "msrvtt",
+   "metric": "R@5",
+   "direction": "text-to-video"
+  },
+  "judged": false
+ },
+ {
+  "id": "t20",
+  "question": "X-CLIP와 비교한 논문 가운데 MSR-VTT 텍스트-비디오 R@10이 X-CLIP보다 높은 방법을 알려줘.",
+  "intents": [
+   "relation",
+   "comparison"
+  ],
+  "kind": "chain_higher",
+  "gold_kind": "set",
+  "gold_steps": [
+   {
+    "tool": "papers_using_method_as_baseline",
+    "method": "X-CLIP"
+   },
+   {
+    "op": "higher_than",
+    "method": "X-CLIP",
+    "dataset": "msrvtt",
+    "metric": "R@10",
+    "direction": "text-to-video"
+   }
+  ],
+  "judged": false
+ },
+ {
+  "id": "t21",
+  "question": "LSMDC에서 MDMMT-2보다 텍스트-비디오 R@1이 높다고 보고한 방법을 알려줘.",
+  "intent": "comparison",
+  "kind": "control",
+  "gold_kind": "set",
+  "gold_plan": {
+   "tool": "higher_than",
+   "method": "MDMMT-2",
+   "other_method": null,
+   "dataset": "lsmdc",
+   "metric": "R@1",
+   "direction": "text-to-video"
+  },
+  "judged": false
+ },
+ {
+  "id": "t22",
+  "question": "CLIP2Video와 비교한 논문 중 VATEX에서 CLIP2Video보다 텍스트-비디오 R@5이 높은 방법은?",
+  "intents": [
+   "relation",
+   "comparison"
+  ],
+  "kind": "chain_higher",
+  "gold_kind": "set",
+  "gold_steps": [
+   {
+    "tool": "papers_using_method_as_baseline",
+    "method": "CLIP2Video"
+   },
+   {
+    "op": "higher_than",
+    "method": "CLIP2Video",
+    "dataset": "vatex",
+    "metric": "R@5",
+    "direction": "text-to-video"
+   }
+  ],
+  "judged": false
+ },
+ {
+  "id": "t23",
+  "question": "MSRVTT에서 비디오-텍스트 R@10 최고 성능을 낸 방법은 뭐야?",
+  "intent": "comparison",
+  "kind": "control",
+  "gold_kind": "top",
+  "gold_plan": {
+   "tool": "best",
+   "method": null,
+   "other_method": null,
+   "dataset": "msrvtt",
+   "metric": "R@10",
+   "direction": "video-to-text"
+  },
+  "judged": false
+ },
+ {
+  "id": "t24",
+  "question": "CLIP2TV와 비교한 방법들의 ActivityNet 텍스트-비디오 R@1을 보여줘.",
+  "intents": [
+   "relation",
+   "comparison"
+  ],
+  "kind": "chain_list",
+  "gold_kind": "set",
+  "gold_steps": [
+   {
+    "tool": "papers_using_method_as_baseline",
+    "method": "CLIP2TV"
+   },
+   {
+    "op": "list",
+    "dataset": "activitynet",
+    "metric": "R@1",
+    "direction": "text-to-video"
+   }
+  ],
+  "judged": false
+ },
+ {
+  "id": "t25",
+  "question": "LAFF와 비교한 논문은 어떤 게 있어?",
+  "intent": "relation",
+  "kind": "control",
+  "gold_kind": "set",
+  "gold_plan": {
+   "tool": "papers_using_method_as_baseline",
+   "method": "LAFF",
+   "other_method": null,
+   "dataset": null,
+   "metric": "R@1",
+   "direction": "text-to-video"
+  },
+  "judged": false
+ },
+ {
+  "id": "t26",
+  "question": "MSVD 텍스트-비디오 R@10 1위 방법을 알려줘.",
+  "intent": "comparison",
+  "kind": "control",
+  "gold_kind": "top",
+  "gold_plan": {
+   "tool": "best",
+   "method": null,
+   "other_method": null,
+   "dataset": "msvd",
+   "metric": "R@10",
+   "direction": "text-to-video"
+  },
+  "judged": false
+ },
+ {
+  "id": "t27",
+  "question": "MDMMT-2와 비교한 논문 가운데 MSR-VTT에서 텍스트-비디오 R@10 1위는?",
+  "intents": [
+   "relation",
+   "comparison"
+  ],
+  "kind": "chain_top",
+  "gold_kind": "top",
+  "gold_steps": [
+   {
+    "tool": "papers_using_method_as_baseline",
+    "method": "MDMMT-2"
+   },
+   {
+    "op": "top",
+    "dataset": "msrvtt",
+    "metric": "R@10",
+    "direction": "text-to-video"
+   }
+  ],
+  "judged": false
+ },
+ {
+  "id": "t28",
+  "question": "VLAB보다 MSR-VTT 텍스트-비디오 R@10이 좋은 방법은 뭐야?",
+  "intent": "comparison",
+  "kind": "control",
+  "gold_kind": "set",
+  "gold_plan": {
+   "tool": "higher_than",
+   "method": "VLAB",
+   "other_method": null,
+   "dataset": "msrvtt",
+   "metric": "R@10",
+   "direction": "text-to-video"
+  },
+  "judged": false
+ },
+ {
+  "id": "t29",
+  "question": "CAMoE와 비교한 논문들이 DiDeMo에서 낸 텍스트-비디오 R@1은?",
+  "intents": [
+   "relation",
+   "comparison"
+  ],
+  "kind": "chain_list",
+  "gold_kind": "set",
+  "gold_steps": [
+   {
+    "tool": "papers_using_method_as_baseline",
+    "method": "CAMoE"
+   },
+   {
+    "op": "list",
+    "dataset": "didemo",
+    "metric": "R@1",
+    "direction": "text-to-video"
+   }
+  ],
+  "judged": false
+ },
+ {
+  "id": "t30",
+  "question": "MDMMT-2와 비교한 논문 가운데 LSMDC에서 텍스트-비디오 R@1 1위는?",
+  "intents": [
+   "relation",
+   "comparison"
+  ],
+  "kind": "chain_top",
+  "gold_kind": "top",
+  "gold_steps": [
+   {
+    "tool": "papers_using_method_as_baseline",
+    "method": "MDMMT-2"
+   },
+   {
+    "op": "top",
+    "dataset": "lsmdc",
+    "metric": "R@1",
+    "direction": "text-to-video"
+   }
+  ],
+  "judged": false
+ },
+ {
+  "id": "t31",
+  "question": "X-CLIP와 비교한 논문 중 MSR-VTT 비디오-텍스트 R@10이 가장 높은 방법은?",
+  "intents": [
+   "relation",
+   "comparison"
+  ],
+  "kind": "chain_top",
+  "gold_kind": "top",
+  "gold_steps": [
+   {
+    "tool": "papers_using_method_as_baseline",
+    "method": "X-CLIP"
+   },
+   {
+    "op": "top",
+    "dataset": "msrvtt",
+    "metric": "R@10",
+    "direction": "video-to-text"
+   }
+  ],
+  "judged": false
+ },
+ {
+  "id": "t32",
+  "question": "CLIP2Video와 비교한 논문 가운데 DiDeMo에서 비디오-텍스트 R@1 1위는?",
+  "intents": [
+   "relation",
+   "comparison"
+  ],
+  "kind": "chain_top",
+  "gold_kind": "top",
+  "gold_steps": [
+   {
+    "tool": "papers_using_method_as_baseline",
+    "method": "CLIP2Video"
+   },
+   {
+    "op": "top",
+    "dataset": "didemo",
+    "metric": "R@1",
+    "direction": "video-to-text"
+   }
+  ],
+  "judged": false
+ },
+ {
+  "id": "t33",
+  "question": "Querybank Normalisation와 비교한 논문 가운데 MSR-VTT 텍스트-비디오 R@1이 Querybank Normalisation보다 높은 방법을 알려줘.",
+  "intents": [
+   "relation",
+   "comparison"
+  ],
+  "kind": "chain_higher",
+  "gold_kind": "set",
+  "gold_steps": [
+   {
+    "tool": "papers_using_method_as_baseline",
+    "method": "Querybank Normalisation"
+   },
+   {
+    "op": "higher_than",
+    "method": "Querybank Normalisation",
+    "dataset": "msrvtt",
+    "metric": "R@1",
+    "direction": "text-to-video"
+   }
+  ],
+  "judged": false
+ },
+ {
+  "id": "t34",
+  "question": "CenterCLIP는 무엇을 기반으로 만들어졌어?",
+  "intent": "relation",
+  "kind": "control",
+  "gold_kind": "set",
+  "gold_plan": {
+   "tool": "bases_of_method",
+   "method": "CenterCLIP",
+   "other_method": null,
+   "dataset": null,
+   "metric": "R@1",
+   "direction": "text-to-video"
+  },
+  "judged": false
+ },
+ {
+  "id": "t35",
+  "question": "UCoFiA보다 VATEX 텍스트-비디오 R@5이 좋은 방법은 뭐야?",
+  "intent": "comparison",
+  "kind": "control",
+  "gold_kind": "set",
+  "gold_plan": {
+   "tool": "higher_than",
+   "method": "UCoFiA",
+   "other_method": null,
+   "dataset": "vatex",
+   "metric": "R@5",
+   "direction": "text-to-video"
+  },
+  "judged": false
+ },
+ {
+  "id": "t36",
+  "question": "CLIP-ViP보다 DiDeMo 텍스트-비디오 R@10이 좋은 방법은 뭐야?",
+  "intent": "comparison",
+  "kind": "control",
+  "gold_kind": "set",
+  "gold_plan": {
+   "tool": "higher_than",
+   "method": "CLIP-ViP",
+   "other_method": null,
+   "dataset": "didemo",
+   "metric": "R@10",
+   "direction": "text-to-video"
+  },
+  "judged": false
+ },
+ {
+  "id": "t37",
+  "question": "Frozen in Time의 DiDeMo 텍스트-비디오 R@1은 얼마야?",
+  "intent": "comparison",
+  "kind": "control",
+  "gold_kind": "set",
+  "gold_plan": {
+   "tool": "results",
+   "method": "Frozen in Time",
+   "other_method": null,
+   "dataset": "didemo",
+   "metric": "R@1",
+   "direction": "text-to-video"
+  },
+  "judged": false
+ },
+ {
+  "id": "t38",
+  "question": "Querybank Normalisation와 비교한 논문 가운데 LSMDC 텍스트-비디오 R@5이 Querybank Normalisation보다 높은 방법을 알려줘.",
+  "intents": [
+   "relation",
+   "comparison"
+  ],
+  "kind": "chain_higher",
+  "gold_kind": "set",
+  "gold_steps": [
+   {
+    "tool": "papers_using_method_as_baseline",
+    "method": "Querybank Normalisation"
+   },
+   {
+    "op": "higher_than",
+    "method": "Querybank Normalisation",
+    "dataset": "lsmdc",
+    "metric": "R@5",
+    "direction": "text-to-video"
+   }
+  ],
+  "judged": false
+ },
+ {
+  "id": "t39",
+  "question": "MDMMT-2와 비교한 논문 가운데 ActivityNet에서 텍스트-비디오 R@5 1위는?",
+  "intents": [
+   "relation",
+   "comparison"
+  ],
+  "kind": "chain_top",
+  "gold_kind": "top",
+  "gold_steps": [
+   {
+    "tool": "papers_using_method_as_baseline",
+    "method": "MDMMT-2"
+   },
+   {
+    "op": "top",
+    "dataset": "activitynet",
+    "metric": "R@5",
+    "direction": "text-to-video"
+   }
+  ],
+  "judged": false
+ },
+ {
+  "id": "t40",
+  "question": "CAMoE의 LSMDC 텍스트-비디오 R@1은 얼마야?",
+  "intent": "comparison",
+  "kind": "control",
+  "gold_kind": "set",
+  "gold_plan": {
+   "tool": "results",
+   "method": "CAMoE",
+   "other_method": null,
+   "dataset": "lsmdc",
+   "metric": "R@1",
+   "direction": "text-to-video"
+  },
+  "judged": false
+ },
+ {
+  "id": "t41",
+  "question": "X-CLIP와 CAMoE의 MSVD 텍스트-비디오 R@1을 비교해 줘.",
+  "intent": "comparison",
+  "kind": "control",
+  "gold_kind": "top",
+  "gold_plan": {
+   "tool": "results",
+   "method": "X-CLIP",
+   "other_method": "CAMoE",
+   "dataset": "msvd",
+   "metric": "R@1",
+   "direction": "text-to-video"
+  },
+  "judged": false
+ },
+ {
+  "id": "t42",
+  "question": "CenterCLIP와 X-CLIP 중에 ActivityNet 텍스트-비디오 R@1이 더 높은 건 어느 쪽이야?",
+  "intent": "comparison",
+  "kind": "control",
+  "gold_kind": "top",
+  "gold_plan": {
+   "tool": "results",
+   "method": "CenterCLIP",
+   "other_method": "X-CLIP",
+   "dataset": "activitynet",
+   "metric": "R@1",
+   "direction": "text-to-video"
+  },
+  "judged": false
+ },
+ {
+  "id": "t43",
+  "question": "MSVD 비디오-텍스트 R@1 1위 방법을 알려줘.",
+  "intent": "comparison",
+  "kind": "control",
+  "gold_kind": "top",
+  "gold_plan": {
+   "tool": "best",
+   "method": null,
+   "other_method": null,
+   "dataset": "msvd",
+   "metric": "R@1",
+   "direction": "video-to-text"
+  },
+  "judged": false
+ },
+ {
+  "id": "t44",
+  "question": "X-Pool보다 MSVD 비디오-텍스트 R@5이 좋은 방법은 뭐야?",
+  "intent": "comparison",
+  "kind": "control",
+  "gold_kind": "set",
+  "gold_plan": {
+   "tool": "higher_than",
+   "method": "X-Pool",
+   "other_method": null,
+   "dataset": "msvd",
+   "metric": "R@5",
+   "direction": "video-to-text"
+  },
+  "judged": false
+ },
+ {
+  "id": "t45",
+  "question": "DiDeMo에서 UCoFiA과 X-CLIP 중 비디오-텍스트 R@5이 높은 쪽은?",
+  "intent": "comparison",
+  "kind": "control",
+  "gold_kind": "top",
+  "gold_plan": {
+   "tool": "results",
+   "method": "UCoFiA",
+   "other_method": "X-CLIP",
+   "dataset": "didemo",
+   "metric": "R@5",
+   "direction": "video-to-text"
+  },
+  "judged": false
+ },
+ {
+  "id": "t46",
+  "question": "CLIP2TV가 토대로 삼은 방법은?",
+  "intent": "relation",
+  "kind": "control",
+  "gold_kind": "set",
+  "gold_plan": {
+   "tool": "bases_of_method",
+   "method": "CLIP2TV",
+   "other_method": null,
+   "dataset": null,
+   "metric": "R@1",
+   "direction": "text-to-video"
+  },
+  "judged": false
+ },
+ {
+  "id": "t47",
+  "question": "VATEX에서 비디오-텍스트 R@10이 가장 높은 방법은?",
+  "intent": "comparison",
+  "kind": "control",
+  "gold_kind": "top",
+  "gold_plan": {
+   "tool": "best",
+   "method": null,
+   "other_method": null,
+   "dataset": "vatex",
+   "metric": "R@10",
+   "direction": "video-to-text"
+  },
+  "judged": false
+ },
+ {
+  "id": "t48",
+  "question": "ActivityNet에서 텍스트-비디오 R@10이 DiffusionRet보다 높은 방법은?",
+  "intent": "comparison",
+  "kind": "control",
+  "gold_kind": "set",
+  "gold_plan": {
+   "tool": "higher_than",
+   "method": "DiffusionRet",
+   "other_method": null,
+   "dataset": "activitynet",
+   "metric": "R@10",
+   "direction": "text-to-video"
+  },
+  "judged": false
+ },
+ {
+  "id": "t49",
+  "question": "CLIP-ViP와 X-CLIP 중에 LSMDC 텍스트-비디오 R@1이 더 높은 건 어느 쪽이야?",
+  "intent": "comparison",
+  "kind": "control",
+  "gold_kind": "top",
+  "gold_plan": {
+   "tool": "results",
+   "method": "CLIP-ViP",
+   "other_method": "X-CLIP",
+   "dataset": "lsmdc",
+   "metric": "R@1",
+   "direction": "text-to-video"
+  },
+  "judged": false
+ },
+ {
+  "id": "t50",
+  "question": "MDMMT-2와 X-CLIP의 MSVD 텍스트-비디오 R@10을 비교해 줘.",
+  "intent": "comparison",
+  "kind": "control",
+  "gold_kind": "top",
+  "gold_plan": {
+   "tool": "results",
+   "method": "MDMMT-2",
+   "other_method": "X-CLIP",
+   "dataset": "msvd",
+   "metric": "R@10",
+   "direction": "text-to-video"
+  },
+  "judged": false
+ },
+ {
+  "id": "t51",
+  "question": "CenterCLIP와 비교한 논문들이 MSR-VTT에서 낸 텍스트-비디오 R@5은?",
+  "intents": [
+   "relation",
+   "comparison"
+  ],
+  "kind": "chain_list",
+  "gold_kind": "set",
+  "gold_steps": [
+   {
+    "tool": "papers_using_method_as_baseline",
+    "method": "CenterCLIP"
+   },
+   {
+    "op": "list",
+    "dataset": "msrvtt",
+    "metric": "R@5",
+    "direction": "text-to-video"
+   }
+  ],
+  "judged": false
+ },
+ {
+  "id": "t52",
+  "question": "CLIP2TV와 RoME의 MSRVTT 비디오-텍스트 R@5을 비교해 줘.",
+  "intent": "comparison",
+  "kind": "control",
+  "gold_kind": "top",
+  "gold_plan": {
+   "tool": "results",
+   "method": "CLIP2TV",
+   "other_method": "RoME",
+   "dataset": "msrvtt",
+   "metric": "R@5",
+   "direction": "video-to-text"
+  },
+  "judged": false
+ },
+ {
+  "id": "t53",
+  "question": "CLIP2TV가 비교한 방법을 알려줘.",
+  "intent": "relation",
+  "kind": "control",
+  "gold_kind": "set",
+  "gold_plan": {
+   "tool": "baselines_of_method",
+   "method": "CLIP2TV",
+   "other_method": null,
+   "dataset": null,
+   "metric": "R@1",
+   "direction": "text-to-video"
+  },
+  "judged": false
+ },
+ {
+  "id": "t54",
+  "question": "UCoFiA와 VindLU 중에 ActivityNet 텍스트-비디오 R@5이 더 높은 건 어느 쪽이야?",
+  "intent": "comparison",
+  "kind": "control",
+  "gold_kind": "top",
+  "gold_plan": {
+   "tool": "results",
+   "method": "UCoFiA",
+   "other_method": "VindLU",
+   "dataset": "activitynet",
+   "metric": "R@5",
+   "direction": "text-to-video"
+  },
+  "judged": false
+ },
+ {
+  "id": "t55",
+  "question": "DiDeMo에서 Frozen in Time보다 텍스트-비디오 R@10이 높다고 보고한 방법을 알려줘.",
+  "intent": "comparison",
+  "kind": "control",
+  "gold_kind": "set",
+  "gold_plan": {
+   "tool": "higher_than",
+   "method": "Frozen in Time",
+   "other_method": null,
+   "dataset": "didemo",
+   "metric": "R@10",
+   "direction": "text-to-video"
+  },
+  "judged": false
+ },
+ {
+  "id": "t56",
+  "question": "CenterCLIP가 비교한 방법을 알려줘.",
+  "intent": "relation",
+  "kind": "control",
+  "gold_kind": "set",
+  "gold_plan": {
+   "tool": "baselines_of_method",
+   "method": "CenterCLIP",
+   "other_method": null,
+   "dataset": null,
+   "metric": "R@1",
+   "direction": "text-to-video"
+  },
+  "judged": false
+ },
+ {
+  "id": "t57",
+  "question": "CLIP2Video와 비교한 논문 중 DiDeMo 텍스트-비디오 R@5이 가장 높은 방법은?",
+  "intents": [
+   "relation",
+   "comparison"
+  ],
+  "kind": "chain_top",
+  "gold_kind": "top",
+  "gold_steps": [
+   {
+    "tool": "papers_using_method_as_baseline",
+    "method": "CLIP2Video"
+   },
+   {
+    "op": "top",
+    "dataset": "didemo",
+    "metric": "R@5",
+    "direction": "text-to-video"
+   }
+  ],
+  "judged": false
+ },
+ {
+  "id": "t58",
+  "question": "MSVD에서 텍스트-비디오 R@1이 VLAB보다 높은 방법은?",
+  "intent": "comparison",
+  "kind": "control",
+  "gold_kind": "set",
+  "gold_plan": {
+   "tool": "higher_than",
+   "method": "VLAB",
+   "other_method": null,
+   "dataset": "msvd",
+   "metric": "R@1",
+   "direction": "text-to-video"
+  },
+  "judged": false
+ },
+ {
+  "id": "t59",
+  "question": "VATEX에서 텍스트-비디오 R@1이 Querybank Normalisation보다 높은 방법은?",
+  "intent": "comparison",
+  "kind": "control",
+  "gold_kind": "set",
+  "gold_plan": {
+   "tool": "higher_than",
+   "method": "Querybank Normalisation",
+   "other_method": null,
+   "dataset": "vatex",
+   "metric": "R@1",
+   "direction": "text-to-video"
+  },
+  "judged": false
+ },
+ {
+  "id": "t60",
+  "question": "MSVD에서 CAMoE과 MDMMT-2 중 텍스트-비디오 R@1이 높은 쪽은?",
+  "intent": "comparison",
+  "kind": "control",
+  "gold_kind": "top",
+  "gold_plan": {
+   "tool": "results",
+   "method": "CAMoE",
+   "other_method": "MDMMT-2",
+   "dataset": "msvd",
+   "metric": "R@1",
+   "direction": "text-to-video"
+  },
+  "judged": false
+ },
+ {
+  "id": "t61",
+  "question": "LSMDC에서 CLIP-ViP과 X-CLIP 중 텍스트-비디오 R@10이 높은 쪽은?",
+  "intent": "comparison",
+  "kind": "control",
+  "gold_kind": "top",
+  "gold_plan": {
+   "tool": "results",
+   "method": "CLIP-ViP",
+   "other_method": "X-CLIP",
+   "dataset": "lsmdc",
+   "metric": "R@10",
+   "direction": "text-to-video"
+  },
+  "judged": false
+ },
+ {
+  "id": "t62",
+  "question": "X-Pool와 비교한 논문들이 MSVD에서 낸 텍스트-비디오 R@1은?",
+  "intents": [
+   "relation",
+   "comparison"
+  ],
+  "kind": "chain_list",
+  "gold_kind": "set",
+  "gold_steps": [
+   {
+    "tool": "papers_using_method_as_baseline",
+    "method": "X-Pool"
+   },
+   {
+    "op": "list",
+    "dataset": "msvd",
+    "metric": "R@1",
+    "direction": "text-to-video"
+   }
+  ],
+  "judged": false
+ },
+ {
+  "id": "t63",
+  "question": "MSVD에서 MDMMT-2과 X-CLIP 중 텍스트-비디오 R@1이 높은 쪽은?",
+  "intent": "comparison",
+  "kind": "control",
+  "gold_kind": "top",
+  "gold_plan": {
+   "tool": "results",
+   "method": "MDMMT-2",
+   "other_method": "X-CLIP",
+   "dataset": "msvd",
+   "metric": "R@1",
+   "direction": "text-to-video"
+  },
+  "judged": false
+ },
+ {
+  "id": "t64",
+  "question": "VindLU를 비교 대상으로 한 논문을 알려줘.",
+  "intent": "relation",
+  "kind": "control",
+  "gold_kind": "set",
+  "gold_plan": {
+   "tool": "papers_using_method_as_baseline",
+   "method": "VindLU",
+   "other_method": null,
+   "dataset": null,
+   "metric": "R@1",
+   "direction": "text-to-video"
+  },
+  "judged": false
+ },
+ {
+  "id": "t65",
+  "question": "MSVD에서 CLIP2Video의 비디오-텍스트 R@5을 알려줘.",
+  "intent": "comparison",
+  "kind": "control",
+  "gold_kind": "set",
+  "gold_plan": {
+   "tool": "results",
+   "method": "CLIP2Video",
+   "other_method": null,
+   "dataset": "msvd",
+   "metric": "R@5",
+   "direction": "video-to-text"
+  },
+  "judged": false
+ },
+ {
+  "id": "t66",
+  "question": "DiDeMo 비디오-텍스트 R@10 1위 방법을 알려줘.",
+  "intent": "comparison",
+  "kind": "control",
+  "gold_kind": "top",
+  "gold_plan": {
+   "tool": "best",
+   "method": null,
+   "other_method": null,
+   "dataset": "didemo",
+   "metric": "R@10",
+   "direction": "video-to-text"
+  },
+  "judged": false
+ },
+ {
+  "id": "t67",
+  "question": "MSR-VTT에서 UCoFiA보다 비디오-텍스트 R@5이 높다고 보고한 방법을 알려줘.",
+  "intent": "comparison",
+  "kind": "control",
+  "gold_kind": "set",
+  "gold_plan": {
+   "tool": "higher_than",
+   "method": "UCoFiA",
+   "other_method": null,
+   "dataset": "msrvtt",
+   "metric": "R@5",
+   "direction": "video-to-text"
+  },
+  "judged": false
+ },
+ {
+  "id": "t68",
+  "question": "CenterCLIP와 비교한 논문 중 MSVD에서 CenterCLIP보다 텍스트-비디오 R@5이 높은 방법은?",
+  "intents": [
+   "relation",
+   "comparison"
+  ],
+  "kind": "chain_higher",
+  "gold_kind": "set",
+  "gold_steps": [
+   {
+    "tool": "papers_using_method_as_baseline",
+    "method": "CenterCLIP"
+   },
+   {
+    "op": "higher_than",
+    "method": "CenterCLIP",
+    "dataset": "msvd",
+    "metric": "R@5",
+    "direction": "text-to-video"
+   }
+  ],
+  "judged": false
+ },
+ {
+  "id": "t69",
+  "question": "CAMoE와 비교한 논문 가운데 MSRVTT에서 텍스트-비디오 R@10 1위는?",
+  "intents": [
+   "relation",
+   "comparison"
+  ],
+  "kind": "chain_top",
+  "gold_kind": "top",
+  "gold_steps": [
+   {
+    "tool": "papers_using_method_as_baseline",
+    "method": "CAMoE"
+   },
+   {
+    "op": "top",
+    "dataset": "msrvtt",
+    "metric": "R@10",
+    "direction": "text-to-video"
+   }
+  ],
+  "judged": false
+ },
+ {
+  "id": "t70",
+  "question": "CenterCLIP와 비교한 논문들이 MSVD에서 낸 텍스트-비디오 R@10은?",
+  "intents": [
+   "relation",
+   "comparison"
+  ],
+  "kind": "chain_list",
+  "gold_kind": "set",
+  "gold_steps": [
+   {
+    "tool": "papers_using_method_as_baseline",
+    "method": "CenterCLIP"
+   },
+   {
+    "op": "list",
+    "dataset": "msvd",
+    "metric": "R@10",
+    "direction": "text-to-video"
+   }
+  ],
+  "judged": false
+ },
+ {
+  "id": "t71",
+  "question": "ActivityNet에서 비디오-텍스트 R@1이 X-CLIP보다 높은 방법은?",
+  "intent": "comparison",
+  "kind": "control",
+  "gold_kind": "set",
+  "gold_plan": {
+   "tool": "higher_than",
+   "method": "X-CLIP",
+   "other_method": null,
+   "dataset": "activitynet",
+   "metric": "R@1",
+   "direction": "video-to-text"
+  },
+  "judged": false
+ }
+]
