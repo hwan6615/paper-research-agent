@@ -1,0 +1,716 @@
+[
+ {
+  "question_id": "m08",
+  "item": "ref:zeroshotimagetotextgenerationforvisualsemanticarithmetic",
+  "verdict": "wrong",
+  "reason": "캡션 생성에 쓴 방법이며 결과 표에 행이 없음",
+  "quote": {
+   "paper": "2301.00184",
+   "text": "o use frozen CLIP [30] and GPT-2 [31] for zero-shot image captioning. Thus, we leverage a video extension [33] of ZeroCap for generating captions in the video domain without any further training."
+  }
+ },
+ {
+  "question_id": "m08",
+  "item": "new:ensemblebaseline",
+  "verdict": "wrong",
+  "reason": "Cap4Video가 만든 ensemble 설정임",
+  "quote": {
+   "paper": "2301.00184",
+   "text": "nd language augmentation, we present the following baselines on the MSR-VTT 1k-A dataset: 1) Ensemble Baseline: we ensemble the zero-shot CLIP score and the finetuned video branch score. The results a"
+  }
+ },
+ {
+  "question_id": "m12",
+  "item": "ref:learningtransferablevisualmodelsfromnaturallanguagesupervision",
+  "verdict": "correct",
+  "reason": "CLIP을 backbone으로 씀",
+  "quote": {
+   "paper": "2301.00184",
+   "text": "r text-video retrieval. We first generate captions using a zero-shot video captioner that combines CLIP [30] with GPT-2 [31], leveraging knowledge from both frozen web-scale models. We then utilize the pre-ext"
+  }
+ },
+ {
+  "question_id": "m08",
+  "item": "paper:2203.07111",
+  "verdict": "correct",
+  "reason": "Cap4Video의 결과 표에 DRL 행이 인용과 함께 있음",
+  "quote": {
+   "paper": "2301.00184",
+   "text": "| DRL [36] | 49.0 | 76.5 | 84.5 | 2.0 | - |"
+  }
+ },
+ {
+  "question_id": "m12",
+  "item": "ref:usewhatyouhavevideoretrievalusingrepresentationsfromcollaborativeexperts",
+  "verdict": "wrong",
+  "reason": "CE는 결과 표의 비교 대상일 뿐임",
+  "quote": {
+   "paper": "2301.00184",
+   "text": "| CE [21] | 15.6 | 40.9 | - | 8.2 | - |"
+  }
+ },
+ {
+  "question_id": "m09",
+  "item": "ref:animageisworth16x16wordstransformersforimagerecognitionatscale",
+  "verdict": "wrong",
+  "reason": "X-CLIP 자신의 backbone 설정 행임",
+  "quote": {
+   "paper": "2207.07285",
+   "text": "| ViT-B/16 | | 48.3 | 75.3 | 13.4 | 47.6 | 76.1 | 9.0 |"
+  }
+ },
+ {
+  "question_id": "m09",
+  "item": "ref:hierarchicaltransformerwithmomentumcontrastforvideotextretrieval",
+  "verdict": "correct",
+  "reason": "X-CLIP의 결과 표에 HiT 행이 인용과 함께 있음",
+  "quote": {
+   "paper": "2207.07285",
+   "text": "| HiT (Liu et al., 2021) | 30.7 | 60.9 | 73.2 | 2.6 | - | 32.1 | 62.7 | 74.1 | 3.0 | - |"
+  }
+ },
+ {
+  "question_id": "m08",
+  "item": "paper:2104.00650",
+  "verdict": "correct",
+  "reason": "Cap4Video의 결과 표에 Frozen 행이 인용과 함께 있음",
+  "quote": {
+   "paper": "2301.00184",
+   "text": "| Frozen [2] | 31.0 | 59.8 | 72.4 | 3.0 | - |"
+  }
+ },
+ {
+  "question_id": "m10",
+  "item": "new:linearschedule",
+  "verdict": "wrong",
+  "reason": "비교만 하고 쓰지 않은 설정임",
+  "quote": {
+   "paper": "2303.09867",
+   "text": "Schedule of \\beta . The schedule of \\beta controls how the step size increases. We compare the linear schedule and cosine schedule in Tab. 3c. As shown in Tab. 3c, we find that the cosine schedule per"
+  }
+ },
+ {
+  "question_id": "m08",
+  "item": "name:coattentiontransformer",
+  "verdict": "wrong",
+  "reason": "Cap4Video의 ablation 표에 있는 자기 설정이라 비교한 다른 방법이 아님",
+  "quote": {
+   "paper": "2301.00184",
+   "text": "| Co-attention Transformer | 45.3 | 71.2 | 80.9 | 2 | 15.0 | 48.5 | 74.0 | 82.5 | 2 | 12.7 |"
+  }
+ },
+ {
+  "question_id": "m09",
+  "item": "ref:learningtransferablevisualmodelsfromnaturallanguagesupervision",
+  "verdict": "wrong",
+  "reason": "결과 표에 CLIP 행은 없고 CLIP-straight, CLIP4Clip 행만 있음",
+  "quote": {
+   "paper": "2207.07285",
+   "text": "| CLIP-straight (Portillo-Quintero et al., 2021) | 31.2 | 53.7 | 64.2 | 4.0 | - | 27.2 | 51.7 | 62.6 | 5.0 | - |"
+  }
+ },
+ {
+  "question_id": "m02",
+  "item": "2212.05051",
+  "verdict": "correct",
+  "reason": "2212.05051의 결과 표에 HERO 행이 있음",
+  "quote": {
+   "paper": "2212.05051",
+   "text": "| HERO [37] | 7.5M | - | - | - | 74.2 |"
+  }
+ },
+ {
+  "question_id": "m12",
+  "item": "ref:languagemodelsareunsupervisedmultitasklearners",
+  "verdict": "correct",
+  "reason": "캡션 생성기의 구성 모델로 씀",
+  "quote": {
+   "paper": "2301.00184",
+   "text": "r text-video retrieval. We first generate captions using a zero-shot video captioner that combines CLIP [30] with GPT-2 [31], leveraging knowledge from both frozen web-scale models. We then utilize the pre-ext"
+  }
+ },
+ {
+  "question_id": "m10",
+  "item": "new:diffusionmodels",
+  "verdict": "correct",
+  "same_as": "name:diffusionmodel",
+  "reason": "diffusion model과 같은 항목임",
+  "quote": {
+   "paper": "2303.09867",
+   "text": "Inspired by the great success of diffusion models [65, 29, 19], we adopt the diffusion model as the generator. Concretely, given a query and N candidates, our goal is to synthesize the distribution x"
+  }
+ },
+ {
+  "question_id": "m06",
+  "item": "2204.03382",
+  "verdict": "correct",
+  "reason": "2204.03382의 결과 표에 MDMMT 행이 있음",
+  "quote": {
+   "paper": "2204.03382",
+   "text": "MDMMT[9] 26.6 57.1 69.6 4.0 - 27.0 57.5 69.7 3.7 -"
+  }
+ },
+ {
+  "question_id": "m10",
+  "item": "new:puregenerativetraining",
+  "verdict": "wrong",
+  "reason": "비교만 한 학습 방식임",
+  "quote": {
+   "paper": "2303.09867",
+   "text": "work [6], we find that pure discriminant training has better performance on limited data than pure generative training. The hybrid training method we proposed achieves the best results, which indicates that o"
+  }
+ },
+ {
+  "question_id": "m03",
+  "item": "2301.00184",
+  "verdict": "correct",
+  "reason": "2301.00184의 결과 표에 CLIP2Video 행이 있음",
+  "quote": {
+   "paper": "2301.00184",
+   "text": "| CLIP2Video [9] | arXiv’21 | 45.6 | 72.6 | 81.7 | 2.0 | 14.6 | 43.5 | 72.3 | 82.1 | 2.0 | 10.2 |"
+  }
+ },
+ {
+  "question_id": "m06",
+  "item": "2104.08860",
+  "verdict": "correct",
+  "reason": "2104.08860의 결과 표에 MDMMT 행이 있음",
+  "quote": {
+   "paper": "2104.08860",
+   "text": "| MDMMTs | MD+M | | 38.9 | 69.0 | 79.7 | 2 | 16.5 |"
+  }
+ },
+ {
+  "question_id": "m08",
+  "item": "name:concatmlp",
+  "verdict": "wrong",
+  "reason": "Cap4Video의 ablation 표에 있는 자기 설정이라 비교한 다른 방법이 아님",
+  "quote": {
+   "paper": "2301.00184",
+   "text": "| Concat-MLP | 37.5 | 66.1 | 78.4 | 3 | 15.7 | 40.0 | 68.7 | 79.9 | 2 | 12.7 |"
+  }
+ },
+ {
+  "question_id": "m09",
+  "item": "ref:crossmodalandhierarchicalmodelingofvideoandtext",
+  "verdict": "correct",
+  "reason": "X-CLIP의 결과 표에 FSE 행이 인용과 함께 있음",
+  "quote": {
+   "paper": "2207.07285",
+   "text": "| FSE (Zhang et al., 2018) | 13.9 | 36.0 | - | 13.1 | 33.9 | - |"
+  }
+ },
+ {
+  "question_id": "m09",
+  "item": "new:luoetal",
+  "verdict": "correct",
+  "same_as": "paper:2104.08860",
+  "reason": "Luo et al. (2021)은 표의 CLIP4Clip을 가리킴",
+  "quote": {
+   "paper": "2207.07285",
+   "text": "| CLIP4Clip-MeanP (ViT-B/32) (Luo et al., 2021) | 43.1 | 70.4 | 80.8 | 2.0 | 16.2 | 43.1 | 70.5 | 81.2 | 2.0 | 12.4 |"
+  }
+ },
+ {
+  "question_id": "m10",
+  "item": "new:cosineschedule",
+  "verdict": "wrong",
+  "reason": "방법이 아니라 noise schedule 설정임",
+  "quote": {
+   "paper": "2303.09867",
+   "text": "edule in Tab. 3c. As shown in Tab. 3c, we find that the cosine schedule performs well, so we adopt the cosine schedule by default, which is the same as the default setting in the motion generation task [67]."
+  }
+ },
+ {
+  "question_id": "m09",
+  "item": "paper:2104.08860",
+  "verdict": "correct",
+  "reason": "X-CLIP의 결과 표에 CLIP4Clip 행이 인용과 함께 있음",
+  "quote": {
+   "paper": "2207.07285",
+   "text": "| CLIP4Clip-MeanP (ViT-B/32) (Luo et al., 2021) | 43.1 | 70.4 | 80.8 | 2.0 | 16.2 | 43.1 | 70.5 | 81.2 | 2.0 | 12.4 |"
+  }
+ },
+ {
+  "question_id": "m10",
+  "item": "paper:2303.14369",
+  "verdict": "wrong",
+  "reason": "HBI는 구현 설정의 선행 연구나 비교 대상으로만 나옴",
+  "quote": {
+   "paper": "2303.09867",
+   "text": "Implementation Details. Following previous works [54, 53, 31, 32], we utilize the CLIP (ViT-B/32) [60] as the pre-trained model. The dimension of the featu"
+  }
+ },
+ {
+  "question_id": "m07",
+  "item": "2305.13167",
+  "verdict": "correct",
+  "reason": "2305.13167의 결과 표에 TACo 행이 있음",
+  "quote": {
+   "paper": "2305.13167",
+   "text": "| TACo [80] | 136 | 28.4 | 57.8 | 71.2 | 157.4 | - | - | - | - | - | - | - | - |"
+  }
+ },
+ {
+  "question_id": "m08",
+  "item": "new:baseline",
+  "verdict": "wrong",
+  "reason": "Cap4Video의 ablation 표에 있는 자기 설정이라 비교한 다른 방법이 아님",
+  "quote": {
+   "paper": "2301.00184",
+   "text": "| Baseline | 42.8 | 70.4 | 79.0 | 2 | 16.6 | 45.7 | 73.7 | 82.6 | 2 | 13.1 |"
+  }
+ },
+ {
+  "question_id": "m01",
+  "item": "2207.07285",
+  "verdict": "correct",
+  "reason": "2207.07285의 결과 표에 TT-CE+ 행이 있음",
+  "quote": {
+   "paper": "2207.07285",
+   "text": "| TT-CE+ (Croitoru et al., 2021) | 29.6 | 61.6 | 74.2 | 3.0 | - | 32.1 | 62.7 | 75.0 | 3.0 | - |"
+  }
+ },
+ {
+  "question_id": "m01",
+  "item": "2104.08860",
+  "verdict": "correct",
+  "reason": "2104.08860의 결과 표에 TT-CE+ 행이 있음",
+  "quote": {
+   "paper": "2104.08860",
+   "text": "| TT-CE+v | M | | 29.6 | 61.6 | 74.2 | 3 | - |"
+  }
+ },
+ {
+  "question_id": "m08",
+  "item": "name:sum",
+  "verdict": "wrong",
+  "reason": "Cap4Video의 ablation 표에 있는 자기 설정이라 비교한 다른 방법이 아님",
+  "quote": {
+   "paper": "2301.00184",
+   "text": "| Sum | 43.8 | 71.5 | 80.3 | 2 | 16.1 | 47.2 | 73.3 | 82.8 | 2 | 13.1 |"
+  }
+ },
+ {
+  "question_id": "m08",
+  "item": "new:mlp",
+  "verdict": "wrong",
+  "reason": "Cap4Video의 영상-캡션 결합 방식(ablation) 가운데 하나임",
+  "quote": {
+   "paper": "2301.00184",
+   "text": "MLP. To model weighted combinations of each frame embedding and the global caption embedding {c_{g}} , we concatenate them together and pass the result through a learnable Multi-layer Perceptron (MLP):"
+  }
+ },
+ {
+  "question_id": "m01",
+  "item": "2205.00823",
+  "verdict": "correct",
+  "reason": "2205.00823의 결과 표에 TT-CE+ 행이 있음",
+  "quote": {
+   "paper": "2205.00823",
+   "text": "| TT-CE+ (Croitoru et al., 2021) | - | - | 25.4 | 56.9 | 71.3 | 4 | - | 27.1 | 55.3 | 67.1 | 4 | - |"
+  }
+ },
+ {
+  "question_id": "m12",
+  "item": "ref:zeroshotimagetotextgenerationforvisualsemanticarithmetic",
+  "verdict": "correct",
+  "reason": "ZeroCap의 영상 확장을 캡션 생성에 씀",
+  "quote": {
+   "paper": "2301.00184",
+   "text": "o use frozen CLIP [30] and GPT-2 [31] for zero-shot image captioning. Thus, we leverage a video extension [33] of ZeroCap for generating captions in the video domain without any further training."
+  }
+ },
+ {
+  "question_id": "m08",
+  "item": "paper:2201.04850",
+  "verdict": "correct",
+  "reason": "Cap4Video의 결과 표에 BridgeFormer 행이 인용과 함께 있음",
+  "quote": {
+   "paper": "2301.00184",
+   "text": "| BridgeFormer [12] | CVPR’22 | 37.6 | 64.8 | 75.1 | - | - | - | - | - | - | - |"
+  }
+ },
+ {
+  "question_id": "m09",
+  "item": "paper:2104.00650",
+  "verdict": "correct",
+  "reason": "X-CLIP의 결과 표에 Frozen 행이 인용과 함께 있음",
+  "quote": {
+   "paper": "2207.07285",
+   "text": "| Frozen (Bain et al., 2021) | 31.0 | 59.5 | 70.5 | 3.0 | - | - | - | - | - | - |"
+  }
+ },
+ {
+  "question_id": "m10",
+  "item": "paper:2211.11427",
+  "verdict": "wrong",
+  "reason": "EMCL-Net는 구현 설정의 선행 연구나 비교 대상으로만 나옴",
+  "quote": {
+   "paper": "2303.09867",
+   "text": "Implementation Details. Following previous works [54, 53, 31, 32], we utilize the CLIP (ViT-B/32) [60] as the pre-trained model. The dimension of the featu"
+  }
+ },
+ {
+  "question_id": "m08",
+  "item": "name:top5",
+  "verdict": "wrong",
+  "reason": "Cap4Video의 ablation 표에 있는 자기 설정이라 비교한 다른 방법이 아님",
+  "quote": {
+   "paper": "2301.00184",
+   "text": "| Top-5 | 43.4 | 70.6 | 80.4 | 2 | 16.2 | 45.6 | 72.7 | 82.7 | 2 | 12.9 |"
+  }
+ },
+ {
+  "question_id": "m08",
+  "item": "paper:2112.12777",
+  "verdict": "correct",
+  "reason": "Cap4Video의 결과 표에 QB-Norm 행이 인용과 함께 있음",
+  "quote": {
+   "paper": "2301.00184",
+   "text": "| QB-Norm [4] | CVPR’22 | 47.2 | 73.0 | 83.0 | 2.0 | - | - | - | - | - | - |"
+  }
+ },
+ {
+  "question_id": "m10",
+  "item": "ref:animageisworth16x16wordstransformersforimagerecognitionatscale",
+  "verdict": "correct",
+  "reason": "ViT로 프레임을 인코딩함",
+  "quote": {
+   "paper": "2303.09867",
+   "text": "ation, we extract the frames evenly from the video clip as the input frame sequence. Then we use ViT [20] to encode the frame sequence and adapt the output from the [CLS] token as the frame embedding. Afte"
+  }
+ },
+ {
+  "question_id": "m09",
+  "item": "ref:clipbertforvideoandlanguagelearningviasparsesampling",
+  "verdict": "correct",
+  "reason": "X-CLIP의 결과 표에 ClipBERT 행이 인용과 함께 있음",
+  "quote": {
+   "paper": "2207.07285",
+   "text": "| ClipBERT (Lei et al., 2021) | 20.4 | 48.0 | - | - | - | - |"
+  }
+ },
+ {
+  "question_id": "m09",
+  "item": "new:clip4clipseqtranf",
+  "verdict": "correct",
+  "same_as": "paper:2104.08860",
+  "reason": "CLIP4Clip의 seqTransf 설정임",
+  "quote": {
+   "paper": "2207.07285",
+   "text": "| CLIP4Clip-seqTransf (ViT-B/32) (Luo et al., 2021) | 44.5 | 71.4 | 81.6 | 2.0 | 15.3 | 42.7 | 70.9 | 80.6 | 2.0 | 11.6 |"
+  }
+ },
+ {
+  "question_id": "m12",
+  "item": "new:baseline",
+  "verdict": "wrong",
+  "reason": "논문 자신의 ablation 설정임",
+  "quote": {
+   "paper": "2301.00184",
+   "text": "| Baseline | 42.8 | 70.4 | 79.0 | 2 | 16.6 | 45.7 | 73.7 | 82.6 | 2 | 13.1 |"
+  }
+ },
+ {
+  "question_id": "m08",
+  "item": "name:videoonly",
+  "verdict": "wrong",
+  "reason": "Cap4Video의 ablation 표에 있는 자기 설정이라 비교한 다른 방법이 아님",
+  "quote": {
+   "paper": "2301.00184",
+   "text": "| Video Only | 44.2 | 70.7 | 81.5 | 2 | 16.2 | 46.3 | 72.5 | 81.7 | 2 | 12.9 |"
+  }
+ },
+ {
+  "question_id": "m03",
+  "item": "2112.12777",
+  "verdict": "correct",
+  "reason": "2112.12777의 결과 표에 CLIP2Video 행이 있음",
+  "quote": {
+   "paper": "2112.12777",
+   "text": "| CLIP2Video[35] | 45.6 | 72.5 | 81.7 | {2.0} |"
+  }
+ },
+ {
+  "question_id": "m11",
+  "item": "2205.01917",
+  "verdict": "wrong",
+  "reason": "CoCa는 처음부터 학습했고 CLIP을 바탕으로 삼았다는 말이 없음",
+  "quote": {
+   "paper": "2205.01917",
+   "text": "rs while ALBEF requires two (one on corrupted inputs and another without corruption), (2) CoCa is trained from scratch on the two objectives only while ALBEF is initialized from pretrained visual and textual"
+  }
+ },
+ {
+  "question_id": "m08",
+  "item": "name:top3",
+  "verdict": "wrong",
+  "reason": "Cap4Video의 ablation 표에 있는 자기 설정이라 비교한 다른 방법이 아님",
+  "quote": {
+   "paper": "2301.00184",
+   "text": "| Top-3 | 43.3 | 71.7 | 81.6 | 2 | 15.0 | 45.5 | 73.8 | 82.4 | 2 | 12.7 |"
+  }
+ },
+ {
+  "question_id": "m04",
+  "item": "2309.11082",
+  "verdict": "correct",
+  "reason": "2309.11082의 결과 표에 X-Pool 행이 있음",
+  "quote": {
+   "paper": "2309.11082",
+   "text": "| XPool (Gorti et al., 2022) | 46.9 | 72.8 | 82.2 | 2.0 | 14.3 | 201.9 | - | - | - | - | - | - |"
+  }
+ },
+ {
+  "question_id": "m11",
+  "item": "2204.07441",
+  "verdict": "wrong",
+  "reason": "CLIP은 비교 대상으로만 나오고 바탕으로 삼았다는 말이 없음",
+  "quote": {
+   "paper": "2204.07441",
+   "text": "outperforms the latest single-stream method ViLT [19]. (2) Our COTS also beats the latest two-stream methods CLIP [37] and ALIGN [18], although it is pre-trained with much less data."
+  }
+ },
+ {
+  "question_id": "m09",
+  "item": "ref:crossmodalgeneralizeddistillationfortextvideoretrieval",
+  "verdict": "correct",
+  "reason": "X-CLIP의 결과 표에 TT-CE+ 행이 인용과 함께 있음",
+  "quote": {
+   "paper": "2207.07285",
+   "text": "| TT-CE+ (Croitoru et al., 2021) | 29.6 | 61.6 | 74.2 | 3.0 | - | 32.1 | 62.7 | 75.0 | 3.0 | - |"
+  }
+ },
+ {
+  "question_id": "m09",
+  "item": "new:attentionoversimilaritymatrix",
+  "verdict": "wrong",
+  "reason": "X-CLIP 자신의 모듈임",
+  "quote": {
+   "paper": "2207.07285",
+   "text": "over the similarity vectors/matrices. Different from the conventional Mean-Max strategy, our proposed AOSM module dynamically considers the importance of each frame in the video and each word in the sent"
+  }
+ },
+ {
+  "question_id": "m08",
+  "item": "name:crosstransformer",
+  "verdict": "wrong",
+  "reason": "Cap4Video의 ablation 표에 있는 자기 설정이라 비교한 다른 방법이 아님",
+  "quote": {
+   "paper": "2301.00184",
+   "text": "| Cross Transformer | 44.6 | 71.6 | 80.3 | 2 | 14.6 | 47.9 | 75.4 | 83.0 | 2 | 11.5 |"
+  }
+ },
+ {
+  "question_id": "m09",
+  "item": "new:xclipwithouttemporalencoder",
+  "verdict": "wrong",
+  "reason": "X-CLIP 자신의 ablation 설정임",
+  "quote": {
+   "paper": "2207.07285",
+   "text": "Table 8. Ablation study of temporal encoder on the MSR-VTT dataset. TE is short for temporal encoder."
+  }
+ },
+ {
+  "question_id": "m03",
+  "item": "2209.06430",
+  "verdict": "correct",
+  "reason": "2209.06430의 결과 표에 CLIP2Video 행이 있음",
+  "quote": {
+   "paper": "2209.06430",
+   "text": "| CLIP2Video (Fang et al., 2021) | 45.6 | 72.6 | 81.7 | 2.0 | - | - | - | - |"
+  }
+ },
+ {
+  "question_id": "m09",
+  "item": "ref:noiseestimationusingdensityestimationforselfsupervisedmultimodallearning",
+  "verdict": "correct",
+  "reason": "X-CLIP의 결과 표에 NoiseE 행이 인용과 함께 있음",
+  "quote": {
+   "paper": "2207.07285",
+   "text": "| NoiseE (Amrani et al., 2020) | 20.3 | 49.0 | - | - | - | - |"
+  }
+ },
+ {
+  "question_id": "m10",
+  "item": "new:purediscriminanttraining",
+  "verdict": "wrong",
+  "reason": "비교만 한 학습 방식임",
+  "quote": {
+   "paper": "2303.09867",
+   "text": "ferent training strategies. Similar to the findings of the pioneer work [6], we find that pure discriminant training has better performance on limited data than pure generative training. The hybrid training method we"
+  }
+ },
+ {
+  "question_id": "m08",
+  "item": "name:top1",
+  "verdict": "wrong",
+  "reason": "Cap4Video의 ablation 표에 있는 자기 설정이라 비교한 다른 방법이 아님",
+  "quote": {
+   "paper": "2301.00184",
+   "text": "| Top-1 | 44.2 | 70.7 | 81.5 | 2 | 16.2 | 46.3 | 72.5 | 81.7 | 2 | 12.9 |"
+  }
+ },
+ {
+  "question_id": "m04",
+  "item": "2209.06430",
+  "verdict": "correct",
+  "reason": "2209.06430의 결과 표에 X-Pool 행이 있음",
+  "quote": {
+   "paper": "2209.06430",
+   "text": "| XPool (Gorti et al., 2022) | 46.9 | 72.8 | 82.2 | 2.0 | - | - | - | - |"
+  }
+ },
+ {
+  "question_id": "m08",
+  "item": "ref:zeroshotvideocaptioningwithevolvingpseudotokens",
+  "verdict": "wrong",
+  "reason": "Cap4Video의 ablation 표에 있는 자기 설정이라 비교한 다른 방법이 아님",
+  "quote": {
+   "paper": "2301.00184",
+   "text": "| Zero-shot Video Captioning | 44.2 | 70.7 | 81.5 | 2 | 16.2 | 46.3 | 72.5 | 81.7 | 2 | 12.9 |"
+  }
+ },
+ {
+  "question_id": "m08",
+  "item": "name:clipvitb16",
+  "verdict": "wrong",
+  "reason": "표 안에서 backbone 묶음을 나누는 머리 행이라 비교한 방법이 아님",
+  "quote": {
+   "paper": "2301.00184",
+   "text": "| CLIP-ViT-B/16 |"
+  }
+ },
+ {
+  "question_id": "m10",
+  "item": "paper:2104.08860",
+  "verdict": "wrong",
+  "reason": "CLIP4Clip는 구현 설정의 선행 연구나 비교 대상으로만 나옴",
+  "quote": {
+   "paper": "2303.09867",
+   "text": "Implementation Details. Following previous works [54, 53, 31, 32], we utilize the CLIP (ViT-B/32) [60] as the pre-trained model. The dimension of the featu"
+  }
+ },
+ {
+  "question_id": "m09",
+  "item": "new:meanmaxstrategy",
+  "verdict": "wrong",
+  "reason": "ablation에서 대조한 유사도 합산 방식이며 결과 표의 방법 비교가 아님",
+  "quote": {
+   "paper": "2207.07285",
+   "text": "ng similarity matrices to instance-level similarity scores. A naive and easy method is to use Mean-Max strategy (Yao et al., 2021; Khattab and Zaharia, 2020; Santhanam et al., 2021; Khattab et al., 202"
+  }
+ },
+ {
+  "question_id": "m08",
+  "item": "name:videotitlefromsourceurl",
+  "verdict": "wrong",
+  "reason": "Cap4Video의 ablation 표에 있는 자기 설정이라 비교한 다른 방법이 아님",
+  "quote": {
+   "paper": "2301.00184",
+   "text": "| Video Title from Source URL | 43.8 | 71.1 | 80.9 | 2 | 15.1 | 44.3 | 72.7 | 83.5 | 2 | 13.1 |"
+  }
+ },
+ {
+  "question_id": "m08",
+  "item": "ref:languagemodelsareunsupervisedmultitasklearners",
+  "verdict": "wrong",
+  "reason": "캡션 생성에 쓴 모델이며 결과 표에 행이 없음",
+  "quote": {
+   "paper": "2301.00184",
+   "text": "r text-video retrieval. We first generate captions using a zero-shot video captioner that combines CLIP [30] with GPT-2 [31], leveraging knowledge from both frozen web-scale models. We then utilize the pre-ext"
+  }
+ },
+ {
+  "question_id": "m10",
+  "item": "ref:learningtransferablevisualmodelsfromnaturallanguagesupervision",
+  "verdict": "correct",
+  "reason": "CLIP을 사전 학습 모델로 씀",
+  "quote": {
+   "paper": "2303.09867",
+   "text": "Implementation Details. Following previous works [54, 53, 31, 32], we utilize the CLIP (ViT-B/32) [60] as the pre-trained model. The dimension of the feature is 512. The temporal transfor"
+  }
+ },
+ {
+  "question_id": "m09",
+  "item": "new:transfmodule",
+  "verdict": "wrong",
+  "reason": "X-CLIP의 ablation 설정임",
+  "quote": {
+   "paper": "2207.07285",
+   "text": "w model is shown in Fig. 6. As shown in Tab. 14, our proposed AOSM module performs better than the Transf module. The performance gain can result from two aspects:"
+  }
+ },
+ {
+  "question_id": "m10",
+  "item": "new:ddim",
+  "verdict": "correct",
+  "reason": "DDIM sampling을 기본으로 씀(기존 판정의 m10과 같은 기준)",
+  "quote": {
+   "paper": "2303.09867",
+   "text": "t the two sampling strategies have similar performance. To speed up the sampling process, we use DDIM by default in practice."
+  }
+ },
+ {
+  "question_id": "m11",
+  "item": "2103.10699",
+  "verdict": "correct",
+  "reason": "CLIP ViT-B/32를 영상 인코더로 씀",
+  "quote": {
+   "paper": "2103.10699",
+   "text": "re extractor for the audio stream the vggish [12] network is used. For the video encoding we use CLIP ViT-B/32 (RGB modality) and irCSN152 (motion modality) pretrained on IG65M dataset. The details ab"
+  }
+ },
+ {
+  "question_id": "m12",
+  "item": "name:clipvitb16",
+  "verdict": "correct",
+  "same_as": "ref:learningtransferablevisualmodelsfromnaturallanguagesupervision",
+  "reason": "CLIP의 한 backbone 설정이라 CLIP과 같은 항목임",
+  "quote": {
+   "paper": "2301.00184",
+   "text": "Table 3 and Table 4 show the results for the MSVD and VATEX datasets, respectively, where we use ViT-B/16 as our backbone. For MSVD, our Cap4Video achieves a remarkable performance of 51.8% R@1 and outperforms C"
+  }
+ },
+ {
+  "question_id": "m09",
+  "item": "name:vitb32",
+  "verdict": "wrong",
+  "reason": "X-CLIP 자신의 backbone 설정 행임",
+  "quote": {
+   "paper": "2207.07285",
+   "text": "| ViT-B/32 | | 45.2 | 72.9 | 13.8 | 45.6 | 73.9 | 9.2 |"
+  }
+ },
+ {
+  "question_id": "m03",
+  "item": "2204.03382",
+  "verdict": "correct",
+  "reason": "2204.03382의 결과 표에 CLIP2Video 행이 있음",
+  "quote": {
+   "paper": "2204.03382",
+   "text": "CLIP2Video[10] 45.6 72.6 81.7 2.0 14.6 43.5 72.3 82.1 2.0 10.2"
+  }
+ },
+ {
+  "question_id": "m10",
+  "item": "new:hybridtrainingstrategy",
+  "verdict": "wrong",
+  "reason": "논문 자신이 제안한 학습 방식임",
+  "quote": {
+   "paper": "2303.09867",
+   "text": "he hybrid training method we proposed achieves the best results, which indicates that our hybrid training strategy can combine the advantages of the two training methods."
+  }
+ },
+ {
+  "question_id": "m10",
+  "item": "name:diffusionmodel",
+  "verdict": "correct",
+  "reason": "diffusion model을 생성기로 채택함",
+  "quote": {
+   "paper": "2303.09867",
+   "text": "Inspired by the great success of diffusion models [65, 29, 19], we adopt the diffusion model as the generator. Concretely, given a query and N candidates, our goal is to synthesize the distribution x"
+  }
+ }
+]

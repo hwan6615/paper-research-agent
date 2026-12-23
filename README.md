@@ -1030,6 +1030,55 @@ uv run python experiments/tool_search_eval.py report
 
 결과는 `eval/runs/tool_search_report.json`(질문별 출력은 `tool_search_outputs.jsonl`)입니다. `refs/RAG-Agent-Demo`가 있어야 다시 돌릴 수 있습니다.
 
+## 6단계 결과: Ontology Anything과 kb_build의 관계 추출 비교 (B)
+
+지식 베이스를 만드는 도구를 바꾸면 나아지는지 보려고, 공개 도구 Ontology Anything(main 70ed464)으로 같은 33편을 다시 추출해 기존 kb_build와 견주었습니다. 에이전트의 동작과 지식 베이스는 바꾸지 않았습니다.
+
+- 두 쪽 모두 로컬 qwen3.5:9b입니다. Ontology Anything은 기본 설정(balanced)이고, 설정한 Ollama 말고는 밖으로 나가지 못하게 막았습니다. 모델 설정은 `num_ctx` 16384, 생각 모드 끔, 출력 상한 4096토큰입니다(상한이 없으면 반복 생성이 길어집니다).
+- 스키마는 `compared_with`와 `builds_on` 두 관계이고, 설명은 kb_build의 추출 지시와 같은 뜻으로 적었습니다(`experiments/oa_schema.yaml`).
+- 기존 관계 질문 12개(m01부터 m12)의 답 항목을 비교했습니다. 방법 이름은 모든 쪽을 `kb.json`의 별칭으로 이었습니다.
+- Ontology Anything은 근거를 확인하지 못한 관계를 보류합니다. 통과한 것(OA)과 보류를 더한 것(OA + 보류)을 따로 봤습니다.
+- 기존 판정이 없는 항목 71개는 Claude가 원문을 보고 판정했고(맞음 36, 틀림 35), 항목마다 근거 줄을 `eval/runs/oa_judgments.json`에 남겼습니다. 채점 규칙(`experiments/oa_eval_rules.md`)은 파일럿 3편을 본 뒤, 33편 결과를 보기 전에 적었고 이름 잇기의 세부는 25편을 본 뒤 더했습니다.
+
+| 관계 | 시스템 | 항목 | 맞음 | 정밀도 | 재현율 | F1 | kb_build와의 F1 차이 |
+| --- | --- | --- | --- | --- | --- | --- | --- |
+| 전체 (12문제) | kb_build | 129 | 119 | 0.92 | 0.93 | 0.93 | |
+| | OA | 52 | 44 | 0.85 | 0.34 | 0.49 | -0.44 [-0.56, -0.36] |
+| | OA + 보류 | 90 | 61 | 0.68 | 0.48 | 0.56 | -0.37 [-0.50, -0.26] |
+| compared_with (9문제) | kb_build | 103 | 93 | 0.90 | 0.96 | 0.93 | |
+| | OA | 38 | 32 | 0.84 | 0.33 | 0.47 | -0.46 [-0.60, -0.36] |
+| | OA + 보류 | 54 | 38 | 0.70 | 0.39 | 0.50 | -0.43 [-0.52, -0.35] |
+| builds_on (3문제) | kb_build | 26 | 26 | 1.00 | 0.84 | 0.91 | |
+| | OA | 14 | 12 | 0.86 | 0.39 | 0.53 | -0.38 [-0.86, -0.20] |
+| | OA + 보류 | 36 | 23 | 0.64 | 0.74 | 0.69 | -0.23 [-0.57, -0.11] |
+
+구간은 질문 단위 부트스트랩 95%입니다. 재현율의 분모는 어느 쪽에서든 맞음으로 판정된 항목의 합집합입니다.
+
+- 이 질문들에서는 kb_build를 바꿀 이유가 없었습니다. 전체 재현율 차이는 -0.59 [-0.70, -0.50], 정밀도 차이는 -0.08 [-0.17, +0.01]입니다.
+- 비교 관계는 보류를 더해도 재현율이 0.33에서 0.39로만 올랐습니다. 빠진 것의 대부분은 검증에서 걸린 것이 아니라 뽑히지 않았습니다. 로그에는 결과 표를 펼치지 못했다는 경고가 남았습니다.
+- builds_on은 보류를 더하면 재현율이 0.39에서 0.74로 오르고 정밀도는 0.86에서 0.64로 내려갑니다.
+- kb_build의 틀림 10개 가운데 9개는 인용 없는 행(논문 자신의 ablation 설정)입니다. 에이전트는 이 행을 답에서 제외하며, 제외하고 채점하면 kb_build의 정밀도는 0.99, F1 차이는 -0.47 [-0.57, -0.40]입니다.
+- Ontology Anything이 묶은 별칭을 쓰지 않으면 OA의 F1은 0.43으로 더 낮아집니다.
+- 추출 시간은 33편에 5.1시간(논문당 중앙값 8.5분)이었습니다. 원본 README의 kb_build는 약 30분입니다(다시 재지 않음).
+
+한계:
+
+- 질문이 12개(builds_on은 3개)라 구간이 넓습니다.
+- kb_build는 이 논문들과 질문을 보며 다듬은 추출기이고, Ontology Anything은 스키마만 주고 조정하지 않았습니다. 다른 스키마나 설정에서의 성능은 알 수 없습니다.
+- 기존 판정의 항목은 kb_build와 RAG, 위키의 답에서 왔습니다. 어느 쪽도 내지 못한 정답은 분모에 없습니다.
+- 새 판정은 Claude 한 번이며 사람 검수가 없습니다. 판정 목록에서는 시스템 이름을 가렸지만, 채점 코드를 만들며 Ontology Anything의 항목 목록을 먼저 봤으므로 완전히 가린 판정은 아닙니다.
+- 같은 방법을 다르게 쓴 항목 4개(Luo et al.은 CLIP4Clip 등)는 판정하면서 한 항목으로 합쳤습니다. 이 규칙은 결과를 보기 전에 정한 것이 아닙니다.
+- 추출 중 조각 10개가 실패했습니다(3편, 그중 8개는 VindLU). 다시 돌리지 않았습니다.
+- 추출은 중간에 몇 번 끊겼고, 처리 중이던 논문만 처음부터 다시 했습니다.
+
+```bash
+bash experiments/oa_run_all.sh             # WSL에서. 끝난 논문은 건너뜀
+python experiments/oa_compare.py pool      # 판정이 없는 항목을 시스템 이름 없이 뽑기
+python experiments/oa_compare.py report
+```
+
+결과는 `eval/runs/oa_report.json`, 새 판정은 `eval/runs/oa_judgments.json`입니다. 추출 출력(`eval/runs/oa_full/`)은 논문 원문 문장이 많아 커밋하지 않았습니다. 다시 채점하려면 Ontology Anything을 설치해 먼저 추출해야 하고, `refs/ontology-llm-wiki`도 있어야 합니다. 다시 추출하면 항목이 달라져 새 판정이 필요할 수 있습니다.
+
 ## 회귀 테스트
 
 ```bash
@@ -1061,7 +1110,7 @@ src/paper_research_agent/
   reading.py     질문에서 지표, 방향, 이름(한글 표기) 읽기와 코드 보정 (5단계)
   kb_check.py    graph.ttl 검사(SHACL, 어휘 검사), kb_check_eval.py는 오류 주입 비교
   tool_search.py 도구 설명의 벡터/BM25 검색 (6단계 실험에서만 씀)
-experiments/  6단계 비교 실험 (tool_search_eval.py)
+experiments/  6단계 비교 실험 (tool_search_eval.py, oa_run_all.sh, oa_compare.py)
 finetune/     5단계 학습 환경, 학습, llama.cpp 확인 스크립트
 schema/       kb_tbox.ttl, kb_shapes.ttl (tbox.ttl, shapes.ttl은 원본의 초안이라 쓰지 않음)
 data/router/  Router 예시/dev/test/test2 질문

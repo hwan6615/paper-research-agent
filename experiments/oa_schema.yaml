@@ -1,0 +1,17 @@
+# 6단계 B: Ontology Anything에 주는 스키마. 관계는 schema/kb_tbox.ttl의 comparedWith, buildsOn 두 개이고,
+# 설명은 비교 대상인 kb_build의 추출 지시(refs/ontology-llm-wiki/src/kb_build.py의 TASK)와 같은 뜻으로 적었습니다.
+entity_types:
+  - name: Method
+    description: A method, model or framework named in the paper. The method this paper proposes, and other methods it mentions.
+    properties:
+      name: { type: string, required: true }
+    keys: [name]
+relation_types:
+  - name: COMPARED_WITH
+    description: The method this paper proposes is compared with another method that appears in the paper's results tables. Source is the proposed method, target is the other method.
+    source: Method
+    target: Method
+  - name: BUILDS_ON
+    description: The paper says the method it proposes is based on, extends or adapts another method, model or framework. Source is the proposed method, target is what it builds on.
+    source: Method
+    target: Method
