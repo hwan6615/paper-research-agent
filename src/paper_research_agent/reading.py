@@ -1,6 +1,6 @@
 """질문에서 코드가 읽는 것: 지표, 검색 방향, 방법과 데이터셋 이름(한글 표기 포함).
 
-코드 보정(correct)과 Verifier의 질의 검사가 같은 판독을 씁니다. 규칙은 5단계의 dev 질문에서 왔습니다(README 5단계).
+코드 보정(correct)과 Verifier의 질의 검사가 같은 판독을 씁니다. 규칙은 5단계의 dev 질문에서 왔습니다(docs/RESULTS.md 5단계).
 이름 잇기에 필요한 것은 지식 베이스의 이름 표뿐이라, 에이전트는 MCP 리소스(kb://methods, kb://datasets)로 받아 만듭니다.
 """
 import difflib

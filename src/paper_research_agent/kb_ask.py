@@ -193,7 +193,7 @@ class KnowledgeBase:
                 [row(method, b, self.label(b)) for b in outgoing])
 
 
-# 질의 고르기에 덧붙이는 읽는 법(5단계의 프롬프트 기준선). dev 질문의 오류에서 왔습니다(README 5단계).
+# 질의 고르기에 덧붙이는 읽는 법(5단계의 프롬프트 기준선). dev 질문의 오류에서 왔습니다(docs/RESULTS.md 5단계).
 READING_RULES = """- The search direction is decided by what the search starts from. text-to-video: a text (sentence, caption, description) \
 is the query and videos are retrieved. video-to-text: a video (clip, footage, scene, screen) is the query and texts are \
 retrieved. Find which side is given and which side is searched for. Use text-to-video only if the question says nothing about it.

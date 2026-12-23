@@ -118,7 +118,7 @@ Verifier를 통과하지 못한 답은 같은 에이전트로 돌아가 다시 �
 
 | 도구 | 어디에 쓰나 | 로컬 실행 | 판단 |
 | --- | --- | --- | --- |
-| [Open Ontologies](https://github.com/fabio-rovai/open-ontologies) (MIT) | graph.ttl이 바뀌면 pytest에서 도는 KB 검사. 이 레포에는 graph.ttl 검사가 없어서 SHACL(pyshacl)도 새로 씀. 닫힌 세계 어휘 검사(vocab\_check)는 MCP 서버 없이 Python 함수로 부름. 지어낸 관계는 SHACL의 sh:closed로도 잡히고, vocab\_check가 더 잡는 것은 지어낸 클래스(README의 KB 검사) | LLM이 없는 Rust 바이너리, 또는 pip으로 설치하는 open-ontologies-lite | 적용 (1단계 완료 뒤 5단계 전에 추가) |
+| [Open Ontologies](https://github.com/fabio-rovai/open-ontologies) (MIT) | graph.ttl이 바뀌면 pytest에서 도는 KB 검사. 이 레포에는 graph.ttl 검사가 없어서 SHACL(pyshacl)도 새로 씀. 닫힌 세계 어휘 검사(vocab\_check)는 MCP 서버 없이 Python 함수로 부름. 지어낸 관계는 SHACL의 sh:closed로도 잡히고, vocab\_check가 더 잡는 것은 지어낸 클래스(docs/RESULTS.md의 KB 검사) | LLM이 없는 Rust 바이너리, 또는 pip으로 설치하는 open-ontologies-lite | 적용 (1단계 완료 뒤 5단계 전에 추가) |
 | [Ontology Anything](https://github.com/gogoymh/ontology-anything) (Apache 2.0, v0.1.0) | 원문 인용을 찾은 사실만 남기는 추출기. OWL/SHACL 스키마를 받아 Turtle로 내보냄. kb\_build와 추출 품질을 비교하는 실험에 씀 | Ollama 연결 지원. 공개 성능은 Gemini 3 Flash와 Jev로 잰 값이라 로컬 9B 성능은 직접 재야 함 | 적용 (6단계 비교 실험) |
 
 Microsoft Ontology Playground는 Turtle을 읽지 못해 README용 스키마 그림 정도로만 쓸 수 있고, NVIDIA Auto Ontology, HelixDB Foundry, Databricks Unity Ontology는 각각 DB/SQL, 자체 그래프 DB, Unity Catalog를 전제로 해 제외합니다.
