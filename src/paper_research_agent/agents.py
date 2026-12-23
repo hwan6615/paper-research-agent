@@ -18,6 +18,7 @@ import json
 import operator
 import re
 import time
+from contextvars import ContextVar
 from pathlib import Path
 from types import SimpleNamespace
 from typing import Annotated, Optional, TypedDict
@@ -91,12 +92,19 @@ AGENT_FIELDS = ("plan", "plan_feedback", "write_feedback", "rows", "papers", "no
                 "material", "answer", "error", "citations", "among", "entities")
 
 
+# LangGraph의 stream으로 받으면, 모델 호출이 이벤트 루프를 막는 동안 앞 단계의 알림이 밀립니다. 그래서 span에서 바로 부릅니다.
+ON_STEP: ContextVar = ContextVar("on_step", default=None)
+
+
 def span(name: str, started: float, usage: dict, **info) -> dict:
-    """한 노드가 쓴 시간과 모델 호출, 토큰."""
-    return {"node": name, "seconds": round(time.perf_counter() - started, 3),
-            "llm_calls": llm.USAGE["calls"] - usage["calls"],
-            "prompt_tokens": llm.USAGE["prompt"] - usage["prompt"],
-            "output_tokens": llm.USAGE["output"] - usage["output"], **info}
+    """한 노드가 쓴 시간과 모델 호출, 토큰. 노드마다 끝날 때 한 번 부릅니다."""
+    record = {"node": name, "seconds": round(time.perf_counter() - started, 3),
+              "llm_calls": llm.USAGE["calls"] - usage["calls"],
+              "prompt_tokens": llm.USAGE["prompt"] - usage["prompt"],
+              "output_tokens": llm.USAGE["output"] - usage["output"], **info}
+    if ON_STEP.get():
+        ON_STEP.get()(record)
+    return record
 
 
 # 에이전트가 질의를 고를 때만 덧붙이는 설명(기존 kb_ask의 TOOLS는 그대로). 3-3/3-3b에서 본 오류에서 왔습니다:
@@ -467,9 +475,14 @@ class Agent:
             g.add_edge(end, END)
         return g.compile()
 
-    async def ask(self, question: str) -> dict:
+    async def ask(self, question: str, on_step=None) -> dict:
+        """on_step을 주면 노드가 끝날 때마다 그 기록(trace의 한 줄)을 바로 넘깁니다(화면의 진행 표시)."""
         began = time.perf_counter()
-        out = await self.graph.ainvoke({"question": question, "attempts": 0})
+        token = ON_STEP.set(on_step)
+        try:
+            out = await self.graph.ainvoke({"question": question, "attempts": 0})
+        finally:
+            ON_STEP.reset(token)
         trace = out["trace"]
         return {"question": question, "reclassified": False, **out["final"], "decision": out["decision"], "plan": out.get("plan"),
                 "chain": out.get("chain"), "citations": out.get("citations"), "verdicts": out.get("verdicts", []),

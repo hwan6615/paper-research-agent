@@ -1,0 +1,306 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>논문 리서치 에이전트</title>
+<style>
+ :root { --ink: #1d2433; --soft: #5b6475; --line: #dde1e8; --bg: #f4f6f9; --card: #fff; --blue: #1f5fbf; --blue-bg: #eaf1fb;
+         --green: #1c7a4a; --green-bg: #e6f4ec; --amber: #9a5b00; --amber-bg: #fdf1dc; --red: #b3322b; --red-bg: #fbeae8; }
+ * { box-sizing: border-box; }
+ body { margin: 0; font: 15px/1.55 "Pretendard", "Segoe UI", "Malgun Gothic", sans-serif; color: var(--ink); background: var(--bg); }
+ button { font: inherit; color: inherit; cursor: pointer; }
+ :focus-visible { outline: 2px solid var(--blue); outline-offset: 2px; }
+ header { background: var(--card); border-bottom: 1px solid var(--line); padding: 14px 24px; }
+ h1 { font-size: 16px; margin: 0 0 10px; }
+ h2 { font-size: 14px; margin: 0 0 10px; }
+ h3 { font-size: 13px; margin: 0; }
+ form { display: flex; gap: 8px; }
+ input { flex: 1; min-width: 0; font: inherit; padding: 9px 12px; border: 1px solid #b9c0cc; border-radius: 6px; }
+ form button { padding: 0 20px; border: 0; border-radius: 6px; background: var(--blue); color: #fff; font-weight: 600; }
+ form button:disabled { background: #9aa6b8; cursor: default; }
+ #records { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 10px; align-items: center; font-size: 13px; color: var(--soft); }
+ #records button { border: 1px solid var(--line); background: var(--card); border-radius: 6px; padding: 3px 10px; color: var(--ink); text-align: left; }
+ #records button:hover { border-color: var(--blue); }
+ #records button[aria-pressed="true"] { border-color: var(--blue); background: var(--blue-bg); }
+ #records small { color: var(--soft); }
+ main { display: grid; grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); gap: 16px; padding: 16px 24px; align-items: start; }
+ .col { display: grid; gap: 16px; min-width: 0; }
+ section { background: var(--card); border: 1px solid var(--line); border-radius: 8px; padding: 16px 18px; min-width: 0; }
+ [hidden] { display: none !important; }
+ .top { display: flex; flex-wrap: wrap; gap: 6px 12px; align-items: center; margin-bottom: 10px; }
+ .top b { flex: 1 1 60%; font-size: 16px; }
+ .badge { border-radius: 4px; padding: 2px 8px; font-size: 13px; font-weight: 600; background: var(--bg); color: var(--soft); white-space: nowrap; }
+ .badge.good { background: var(--green-bg); color: var(--green); }
+ .badge.mid { background: var(--amber-bg); color: var(--amber); }
+ .badge.bad { background: var(--red-bg); color: var(--red); }
+ .soft { color: var(--soft); font-size: 13px; }
+ #body { white-space: pre-wrap; overflow-wrap: anywhere; }
+ .cite { border: 0; background: none; padding: 0 1px; color: var(--blue); font-weight: 600; }
+ .added { margin-top: 12px; padding: 8px 12px; background: var(--bg); border-radius: 6px; font-size: 13px; overflow-wrap: anywhere; }
+ .added.warn { background: var(--amber-bg); }
+ .added div { margin-top: 2px; }
+ .src { display: block; width: 100%; text-align: left; border: 0; background: none; border-radius: 4px; padding: 4px 6px; font-size: 13px; overflow-wrap: anywhere; }
+ .src:hover { background: var(--bg); }
+ .on.src, .on.cite { background: #fde7b0; }
+ #steps { list-style: none; margin: 0; padding: 0; }
+ #steps li { position: relative; padding: 0 0 12px 24px; }
+ #steps li::before { content: ""; position: absolute; left: 4px; top: 6px; width: 9px; height: 9px; border-radius: 50%; background: #9aa6b8; }
+ #steps li:not(:last-child)::after { content: ""; position: absolute; left: 8px; top: 17px; bottom: -4px; width: 1px; background: var(--line); }
+ #steps li.ok::before { background: var(--green); }
+ #steps li.no::before { background: var(--red); }
+ #steps li.now::before { background: var(--blue); animation: pulse 1s infinite alternate; }
+ @keyframes pulse { to { opacity: .25; } }
+ @media (prefers-reduced-motion: reduce) { #steps li.now::before { animation: none; } }
+ .row { display: flex; gap: 8px; justify-content: space-between; }
+ .time { color: var(--soft); font-size: 13px; font-variant-numeric: tabular-nums; white-space: nowrap; }
+ .call { border-top: 1px solid var(--line); padding: 8px 0; font-size: 13px; overflow-wrap: anywhere; }
+ .call code { font: 12.5px Consolas, "Malgun Gothic", monospace; }
+ .try { border-top: 1px solid var(--line); padding: 10px 0; }
+ .try > .row { justify-content: flex-start; align-items: center; }
+ .why { margin: 8px 0 0; font-size: 13px; overflow-wrap: anywhere; }
+ details { margin-top: 8px; font-size: 13px; }
+ summary { cursor: pointer; color: var(--blue); }
+ .draft { margin-top: 6px; }
+ .draft div { padding: 1px 8px; overflow-wrap: anywhere; }
+ .gone { background: var(--red-bg); text-decoration: line-through; text-decoration-color: #d58f8a; }
+ .new { background: var(--green-bg); }
+ #detail { position: relative; overflow: auto; max-height: 420px; }
+ #detail .text { white-space: pre-wrap; font-size: 13px; }
+ table { border-collapse: collapse; font-size: 12px; margin-top: 8px; }
+ td { border: 1px solid var(--line); padding: 2px 6px; white-space: nowrap; }
+ tr.hit td { background: #fde7b0; }
+ .kbgraph { width: 100%; height: auto; font-size: 12px; }
+ .kbgraph text { fill: var(--ink); }
+ .kbgraph .cap { fill: var(--soft); font-weight: 600; }
+ .kbgraph .pid { fill: #848d9c; font-size: 10px; }
+ .kbgraph .elabel { fill: var(--soft); font-size: 10px; paint-order: stroke; stroke: #fff; stroke-width: 3px; }
+ .kbgraph .line { fill: none; stroke: #c5ccd7; }
+ .kbgraph .cited .line { stroke: var(--blue); stroke-width: 2; }
+ .kbgraph .cited .elabel { fill: var(--blue); font-weight: 600; }
+ .kbgraph .hit { fill: none; stroke: transparent; stroke-width: 10; }
+ .kbgraph [data-id] { cursor: pointer; }
+ .kbgraph .edge.on .line { stroke: #d08300; stroke-width: 3; }
+ .kbgraph circle { fill: #fff; stroke: #5b6475; stroke-width: 1.5; }
+ .kbgraph .asked circle { fill: #d08300; stroke: #8a5600; }
+ .kbgraph .group circle { fill: #dde1e8; }
+ .kbgraph .node.on text { font-weight: 700; }
+ @media (max-width: 900px) { main { grid-template-columns: minmax(0, 1fr); padding: 12px; } header { padding: 12px; } }
+</style>
+</head>
+<body>
+<header>
+ <h1>논문 리서치 에이전트</h1>
+ <form id="form"><input id="q" aria-label="질문" maxlength="500" placeholder="예: DiDeMo에서 CLIP4Clip보다 R@1이 높은 방법은?"><button id="go">질문</button></form>
+ <div id="records"></div>
+</header>
+<main>
+ <div class="col">
+  <section id="answer" aria-live="polite">
+   <div class="top"><b id="asked">질문을 입력하거나 위의 저장된 기록을 여세요.</b><span class="badge" id="status" hidden></span></div>
+   <div id="body" class="soft">video retrieval 논문 33편의 관계, 수치, 설명을 묻습니다. 답은 보통 10초쯤, 다시 쓰면 1분 가까이 걸립니다.</div>
+   <div id="extra"></div>
+   <div class="soft" id="meta" style="margin-top:12px"></div>
+  </section>
+  <section id="graphBox" hidden>
+   <h2>근거 그래프</h2>
+   <div class="soft">파란 선은 답이 인용한 행, 회색 선은 조회했지만 답에 쓰지 않은 행입니다. 누르면 원문이 보입니다.</div>
+   <div id="graph"></div>
+  </section>
+  <section id="sourceBox" hidden><h2>근거</h2><div id="sources"></div></section>
+ </div>
+ <div class="col">
+  <section id="detailBox" hidden><div class="row"><h2>원문 확인</h2><button class="cite" id="close">닫기</button></div><div id="detail"></div></section>
+  <section id="stepBox" hidden><h2>경로</h2><ol id="steps"></ol><div id="calls"></div></section>
+  <section id="tryBox" hidden><h2>검증</h2><div class="soft" id="tryNote" style="margin-bottom:10px"></div><div id="tries"></div></section>
+ </div>
+</main>
+<script>
+const $ = id => document.getElementById(id);
+const esc = s => String(s).replace(/[&<>"]/g, c => ({"&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;"}[c]));
+const NEXT = {route: "질의 고르는 중", lookup: "다음 질의 고르는 중", plan: "조회하는 중", query: "답 쓰는 중", write: "검증하는 중",
+              reclassify: "질의 고르는 중"};
+const TONE = {answered: "good", partial: "mid", unknown: "bad", error: "bad"};
+let data = null, turn = 0;
+
+function badge(status, label) {
+  $("status").hidden = !label;
+  $("status").textContent = label || "";
+  $("status").className = "badge " + (TONE[status] || "");
+}
+function clear(question, body) {
+  data = null;
+  $("asked").textContent = question;
+  $("body").textContent = body;
+  $("body").className = "soft";
+  for (const id of ["extra", "steps", "calls", "tries", "graph", "sources", "detail"]) $(id).innerHTML = "";
+  for (const id of ["graphBox", "sourceBox", "stepBox", "tryBox", "detailBox"]) $(id).hidden = true;
+  $("meta").textContent = "";
+  badge();
+}
+const stepHtml = s => `<li class="${s.ok === true ? "ok" : s.ok === false ? "no" : ""}"><div class="row"><h3>${esc(s.label)}</h3>` +
+  `<span class="time">${s.seconds.toFixed(1)}초</span></div><div class="soft">${esc(s.detail)}</div></li>`;
+function showSteps(steps, waiting) {
+  $("stepBox").hidden = !steps.length && !waiting;
+  $("steps").innerHTML = steps.map(stepHtml).join("") + (waiting ? `<li class="now"><h3>${esc(waiting)}</h3></li>` : "");
+}
+const cites = text => esc(text).replace(/\[((?:W?\d+\s*,\s*)*W?\d+)\]/g, (m, g) => "[" + g.split(",").map(x => x.trim())
+  .map(x => `<button class="cite" data-id="${x}">${x}</button>`).join(", ") + "]");
+// 모델이 쓰는 마크다운 가운데 굵게와 목록 기호만 바꿉니다
+const prose = text => cites(text).replace(/\*\*([^*\n]+)\*\*/g, "<b>$1</b>").replace(/^(\s*)\*\s+/gm, "$1- ");
+
+function render(d) {
+  clear(d.question, "");
+  data = d;
+  badge(d.status, d.status_label);
+  $("body").className = "";
+  $("body").innerHTML = prose(d.answer.body);
+  const block = (title, lines, tone) => lines.length ?
+    `<div class="added ${tone}"><b>${title}</b>${lines.map(x => `<div>${cites(x)}</div>`).join("")}</div>` : "";
+  $("extra").innerHTML = block("비교 기준값 (코드가 붙임)", d.answer.reference, "") +
+    block("근거와 맞지 않는 항목 (코드가 표시함)", d.answer.check, "warn");
+  $("meta").textContent = `${d.seconds.toFixed(1)}초, 모델 호출 ${d.llm_calls}번` + (d.at ? `, ${d.at}에 실행한 기록` : "");
+  showSteps(d.steps);
+  $("calls").innerHTML = d.calls.map(c => `<div class="call"><code><b>${esc(c.tool || "조회하지 않음")}</b>(${
+    Object.entries(c.args).map(([k, v]) => `${esc(k)}=${esc(v)}`).join(", ")})</code>` +
+    (c.found ? `<details><summary>찾은 방법 ${c.found.length}개</summary>${c.found.map(esc).join("<br>")}</details>` : "") + "</div>").join("") +
+    (d.notes.length ? `<details><summary>조회 메모 ${d.notes.length}개</summary>${d.notes.map(esc).join("<br>")}</details>` : "");
+  $("tryBox").hidden = !d.attempts.length;
+  $("tryNote").textContent = "답의 수치, 이름, 근거 번호를 코드가 조회 결과와 대조합니다.";
+  $("tries").innerHTML = d.attempts.map((a, i) => `<div class="try"><div class="row"><h3>${i ? `재시도 ${i}` : "첫 답"}</h3>` +
+    `<span class="badge ${a.passed ? "good" : "bad"}">${a.passed ? "통과" : "실패"}</span></div>` +
+    a.failures.map(f => `<div class="why"><b>${esc(f.label)}</b>, ${esc(i + 1 < d.attempts.length ? f.fix : "재시도 한도에 닿음")}` +
+      `<div class="soft">${esc(f.detail)}</div></div>`).join("") +
+    (d.attempts.length > 1 && a.lines.length ? `<details ${a.passed ? "" : "open"}><summary>이 시도의 답</summary><div class="draft">${
+      a.lines.map(x => `<div class="${x.mark}">${prose(x.text)}</div>`).join("")}</div></details>` : "") + "</div>").join("");
+  $("graph").innerHTML = d.graph;  // 서버가 escape해서 만든 SVG입니다
+  $("graphBox").hidden = !d.graph;
+  const sources = Object.entries(d.answer.sources);
+  $("sources").innerHTML = sources.map(([i, s]) => `<button class="src" data-id="${esc(i)}"><b>[${esc(i)}]</b> ${esc(s)}</button>`).join("");
+  $("sourceBox").hidden = !sources.length;
+}
+
+async function ask(question) {
+  const mine = ++turn, steps = [];
+  document.querySelectorAll("#records button").forEach(b => b.setAttribute("aria-pressed", "false"));
+  clear(question, "답을 만들고 있습니다.");
+  showSteps(steps, "의도 판정하는 중");
+  $("go").disabled = true;
+  const fail = text => { if (mine === turn) { $("body").textContent = text; badge("error", "오류"); showSteps(steps); } };
+  try {
+    const r = await fetch("/ask", {method: "POST", headers: {"Content-Type": "application/json"}, body: JSON.stringify({question})});
+    if (!r.ok) return fail((await r.json()).error);
+    const reader = r.body.pipeThrough(new TextDecoderStream()).getReader();
+    let rest = "", ended = false;
+    for (;;) {
+      const {value, done} = await reader.read();
+      if (done) break;
+      const lines = (rest + value).split("\n");
+      rest = lines.pop();
+      for (const line of lines) {
+        const e = JSON.parse(line);
+        if (e.type !== "step") ended = true;
+        if (mine !== turn) continue;  // 그사이 다른 기록을 열었으면 화면을 바꾸지 않습니다
+        if (e.type === "step") {
+          steps.push(e.value);
+          showSteps(steps, e.value.node === "verify" ? (e.value.ok ? "마무리하는 중" : "고치는 중") : NEXT[e.value.node] || "진행 중");
+        } else if (e.type === "done") render(e.value);
+        else fail(e.value);
+      }
+    }
+    if (!ended) fail("답이 끝나기 전에 연결이 끊겼습니다. 서버가 켜져 있는지 확인하세요.");
+  } catch (error) {
+    fail("서버에 연결하지 못했습니다. 서버가 켜져 있는지 확인하세요.");
+  } finally {
+    $("go").disabled = false;
+  }
+}
+$("form").onsubmit = e => {
+  e.preventDefault();
+  const q = $("q").value.trim();
+  if (q && !$("go").disabled) ask(q);
+};
+
+async function openRecord(n) {
+  const mine = ++turn;
+  document.querySelectorAll("#records button").forEach((b, i) => b.setAttribute("aria-pressed", String(i === n)));
+  const d = await (await fetch(`/record?number=${n}`)).json();
+  if (mine === turn) render(d);
+}
+(async () => {
+  const state = await (await fetch("/state")).json();
+  if (!state.live) $("form").hidden = true;
+  if (state.records.length) {
+    $("records").innerHTML = "저장된 기록 " + state.records.map(r => `<button aria-pressed="false">${esc(r.question)} <small>${esc(
+      [r.chain ? "두 번 조회" : "", r.attempts && r.status === "answered" ? "재시도 뒤 통과" : r.label].filter(Boolean).join(", "))}</small></button>`).join("");
+    document.querySelectorAll("#records button").forEach((b, i) => { b.onclick = () => openRecord(i); });
+  }
+  const at = new URLSearchParams(location.search);  // ?record=0(&show=근거 번호) 또는 ?q=질문
+  if (at.has("record") && state.records[+at.get("record")]) {
+    await openRecord(+at.get("record"));
+    if (at.has("show")) showSource(at.get("show"));
+  }
+  else if (at.get("q") && state.live) { $("q").value = at.get("q"); ask(at.get("q")); }
+})();
+
+$("close").onclick = () => {
+  $("detailBox").hidden = true;
+  document.querySelectorAll(".on").forEach(x => x.classList.remove("on"));
+};
+document.addEventListener("click", e => {
+  const el = e.target.closest("[data-id]");
+  if (el && data) showSource(el.dataset.id);
+});
+async function showSource(id) {
+  const now = data;
+  document.querySelectorAll(".on").forEach(x => x.classList.remove("on"));
+  document.querySelectorAll(`[data-id="${CSS.escape(id)}"]`).forEach(x => x.classList.add("on"));
+  const source = data.every[id];
+  let html = `<div><b>[${esc(id)}]</b> ${esc(source || "조회 결과에 없는 번호입니다")}</div>`;
+  if (source && !data.answer.sources[id]) html += `<div class="soft">답이 인용하지 않은 행입니다.</div>`;
+  if (data.wiki[id]) {
+    const w = await (await fetch(`/wiki?paper=${data.wiki[id]}`)).json();
+    html += `<div class="text">${esc(w.text)}</div>`;
+  } else if (source) {
+    const refs = data.refs[id] || [];
+    if (!refs.length) html += `<p class="soft">표가 아니라 위의 문장이 근거입니다.</p>`;
+    for (const ref of refs) {
+      const t = await (await fetch(`/table?paper=${ref.paper}&number=${ref.table}`)).json();
+      html += `<h3 style="margin-top:12px">${esc(ref.paper)} Table ${esc(ref.table)}</h3><div class="soft">${esc(t.caption)}</div>`;
+      if (!t.rows.length) {
+        html += `<p class="soft">${t.missing ? "이 컴퓨터에 논문 원문(raw/)이 없어 표를 보여 줄 수 없습니다." : "원문에서 이 표를 찾지 못했습니다."}</p>`;
+        continue;
+      }
+      const tidy = c => c.replace(/\\uparrow/g, "↑").replace(/\\downarrow/g, "↓");
+      html += "<table>" + t.rows.map(r => `<tr>${r.map(c => `<td>${esc(tidy(c))}</td>`).join("")}</tr>`).join("") + "</table>";
+    }
+  }
+  if (now !== data) return;
+  $("detail").innerHTML = html;
+  $("detailBox").hidden = false;
+  highlight(id);
+  const hit = document.querySelector("#detail tr.hit");
+  if (hit) $("detail").scrollTop = Math.max(0, hit.offsetTop - 80);
+  $("detailBox").scrollIntoView({block: "nearest"});
+}
+function highlight(id) {
+  // 결과 행은 R@1/5/10 값이 모두 든 표 행을, 관계 행은 논문에 쓰인 이름으로 시작하는 표 행을 칠합니다
+  const hint = data.hints[id] || {values: [], written: [], setting: ""};
+  const written = hint.written.map(w => w.toLowerCase());
+  const key = s => s.toLowerCase().replace(/[^a-z0-9]/g, "");
+  const setting = key(hint.setting);
+  const hits = [];
+  document.querySelectorAll("#detail tr").forEach(tr => {
+    const cells = [...tr.cells].map(c => c.textContent.replace(/_?\{?\\pm.*|±.*/, "").trim());
+    const numbers = cells.map(c => { const m = c.match(/(?<![\w.])\d+(?:\.\d+)?/); return m ? parseFloat(m[0]) : null; });
+    const first = (cells[0] || "").toLowerCase();
+    const byValues = hint.values.length >= 2 && hint.values.every(v => numbers.includes(parseFloat(v)));
+    if (byValues || written.some(w => first.startsWith(w))) hits.push([tr, key(cells[0] || "")]);
+  });
+  // 수치가 같은 행이 여럿이면 행 이름이 설정과 같은 것만 남깁니다
+  const named = hits.filter(([, name]) => name && setting && (setting.includes(name) || name.includes(setting)));
+  (hits.length > 1 && named.length ? named : hits).forEach(([tr]) => tr.classList.add("hit"));
+}
+</script>
+</body>
+</html>

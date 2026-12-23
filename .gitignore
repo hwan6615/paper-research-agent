@@ -16,3 +16,6 @@ adapters/
 
 # 피드백 메모리 저장소(eval/runs에서 다시 만들 수 있음)
 eval/memory/*.db
+
+# 화면에서 물은 질문과 답의 기록
+eval/runs/ui.jsonl

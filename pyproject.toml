@@ -14,6 +14,7 @@ dependencies = [
 [project.scripts]
 kb-ask = "paper_research_agent.kb_ask:main"
 kb-mcp = "paper_research_agent.mcp_server:main"
+kb-ui = "paper_research_agent.ui:main"
 
 [dependency-groups]
 dev = [
