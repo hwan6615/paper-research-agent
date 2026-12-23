@@ -79,15 +79,35 @@ uv run pytest              # 모델 없이 도는 테스트 289개
 
 ### WSL에서 Windows의 Ollama 쓰기
 
-WSL이 NAT 모드이면 localhost로는 닿지 않습니다. WSL의 기본 게이트웨이 주소(`ip route`로 확인, 재부팅하면 바뀔 수 있음)에만 Ollama를 띄우면 LAN에 노출하지 않고 닿습니다.
+Ollama는 Windows에, 이 레포는 WSL에 있을 때의 순서입니다. WSL이 NAT 모드이면 localhost로는 닿지 않아, WSL의 기본 게이트웨이 주소에 Ollama를 띄웁니다. 창 두 개를 쓰고 둘 다 켜 둡니다.
 
-```powershell
-$env:OLLAMA_HOST = "<게이트웨이 주소>:11434"; ollama serve     # Windows
-```
+1. **WSL 창**을 열고 게이트웨이 주소를 확인합니다. `default via` 뒤의 주소이고, 재부팅하면 바뀔 수 있습니다.
 
-```bash
-source scripts/wsl_env.sh     # WSL: OLLAMA_HOST와 venv 위치(OneDrive 밖) 설정
-```
+   ```bash
+   ip route | grep default
+   ```
+
+2. **Windows PowerShell 창**에서 그 주소로 Ollama를 켭니다. 이 창은 닫지 않습니다.
+
+   ```powershell
+   $env:OLLAMA_HOST = "<게이트웨이 주소>:11434"
+   ollama serve
+   ```
+
+3. **WSL 창**으로 돌아와 레포 폴더에서 화면을 켭니다. `wsl_env.sh`가 Ollama 주소와 venv 위치(OneDrive 밖)를 정합니다.
+
+   ```bash
+   source scripts/wsl_env.sh
+   uv run kb-ui
+   ```
+
+4. 브라우저에서 http://127.0.0.1:8765 를 엽니다. 첫 질문은 모델을 올리느라 더 걸립니다. 끝낼 때는 두 창에서 각각 Ctrl+C를 누릅니다.
+
+| 보이는 것 | 할 일 |
+| --- | --- |
+| `:OLLAMA_HOST: command not found` | 2번 명령을 WSL 창에 입력한 것입니다. PowerShell 창에서 실행합니다 |
+| `ollama serve`의 `bind` 오류 | 주소가 바뀌었거나 WSL이 꺼져 있으면 1번부터 다시 합니다. 이미 쓰이고 있다는 오류면 켜져 있는 Ollama를 먼저 끕니다 |
+| 화면의 "Ollama에 연결하지 못했습니다" | PowerShell 창의 Ollama가 켜져 있는지, 주소가 1번과 같은지 봅니다 |
 
 ### 원문 준비
 
