@@ -19,3 +19,6 @@ eval/memory/*.db
 
 # 화면에서 물은 질문과 답의 기록
 eval/runs/ui.jsonl
+
+# 검수 화면(논문 원문이 들어 있음)
+eval/runs/oa_review.html

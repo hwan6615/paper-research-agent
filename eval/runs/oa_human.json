@@ -1,0 +1,514 @@
+[
+ {
+  "question_id": "m01",
+  "item": "2207.07285",
+  "first": "correct",
+  "verdict": "correct",
+  "note": ""
+ },
+ {
+  "question_id": "m01",
+  "item": "2104.08860",
+  "first": "correct",
+  "verdict": "correct",
+  "note": ""
+ },
+ {
+  "question_id": "m01",
+  "item": "2205.00823",
+  "first": "correct",
+  "verdict": "correct",
+  "note": ""
+ },
+ {
+  "question_id": "m02",
+  "item": "2212.05051",
+  "first": "correct",
+  "verdict": "correct",
+  "note": ""
+ },
+ {
+  "question_id": "m03",
+  "item": "2301.00184",
+  "first": "correct",
+  "verdict": "correct",
+  "note": ""
+ },
+ {
+  "question_id": "m03",
+  "item": "2112.12777",
+  "first": "correct",
+  "verdict": "correct",
+  "note": ""
+ },
+ {
+  "question_id": "m03",
+  "item": "2209.06430",
+  "first": "correct",
+  "verdict": "correct",
+  "note": ""
+ },
+ {
+  "question_id": "m03",
+  "item": "2204.03382",
+  "first": "correct",
+  "verdict": "correct",
+  "note": ""
+ },
+ {
+  "question_id": "m04",
+  "item": "2309.11082",
+  "first": "correct",
+  "verdict": "correct",
+  "note": ""
+ },
+ {
+  "question_id": "m04",
+  "item": "2209.06430",
+  "first": "correct",
+  "verdict": "correct",
+  "note": ""
+ },
+ {
+  "question_id": "m06",
+  "item": "2204.03382",
+  "first": "correct",
+  "verdict": "correct",
+  "note": ""
+ },
+ {
+  "question_id": "m06",
+  "item": "2104.08860",
+  "first": "correct",
+  "verdict": "correct",
+  "note": ""
+ },
+ {
+  "question_id": "m07",
+  "item": "2305.13167",
+  "first": "correct",
+  "verdict": "correct",
+  "note": ""
+ },
+ {
+  "question_id": "m08",
+  "item": "ref:zeroshotimagetotextgenerationforvisualsemanticarithmetic",
+  "first": "correct",
+  "verdict": "wrong",
+  "note": ""
+ },
+ {
+  "question_id": "m08",
+  "item": "new:ensemblebaseline",
+  "first": "wrong",
+  "verdict": "wrong",
+  "note": ""
+ },
+ {
+  "question_id": "m08",
+  "item": "paper:2203.07111",
+  "first": "correct",
+  "verdict": "correct",
+  "note": ""
+ },
+ {
+  "question_id": "m08",
+  "item": "paper:2104.00650",
+  "first": "correct",
+  "verdict": "correct",
+  "note": ""
+ },
+ {
+  "question_id": "m08",
+  "item": "name:coattentiontransformer",
+  "first": "correct",
+  "verdict": "correct",
+  "note": "",
+  "settled": "wrong"
+ },
+ {
+  "question_id": "m08",
+  "item": "name:concatmlp",
+  "first": "correct",
+  "verdict": "correct",
+  "note": "",
+  "settled": "wrong"
+ },
+ {
+  "question_id": "m08",
+  "item": "new:baseline",
+  "first": "correct",
+  "verdict": "correct",
+  "note": "",
+  "settled": "wrong"
+ },
+ {
+  "question_id": "m08",
+  "item": "name:sum",
+  "first": "correct",
+  "verdict": "correct",
+  "note": "",
+  "settled": "wrong"
+ },
+ {
+  "question_id": "m08",
+  "item": "new:mlp",
+  "first": "wrong",
+  "verdict": "wrong",
+  "note": ""
+ },
+ {
+  "question_id": "m08",
+  "item": "paper:2201.04850",
+  "first": "correct",
+  "verdict": "correct",
+  "note": ""
+ },
+ {
+  "question_id": "m08",
+  "item": "name:top5",
+  "first": "wrong",
+  "verdict": "wrong",
+  "note": ""
+ },
+ {
+  "question_id": "m08",
+  "item": "paper:2112.12777",
+  "first": "correct",
+  "verdict": "correct",
+  "note": ""
+ },
+ {
+  "question_id": "m08",
+  "item": "name:videoonly",
+  "first": "correct",
+  "verdict": "correct",
+  "note": "",
+  "settled": "wrong"
+ },
+ {
+  "question_id": "m08",
+  "item": "name:top3",
+  "first": "wrong",
+  "verdict": "wrong",
+  "note": ""
+ },
+ {
+  "question_id": "m08",
+  "item": "name:crosstransformer",
+  "first": "wrong",
+  "verdict": "wrong",
+  "note": ""
+ },
+ {
+  "question_id": "m08",
+  "item": "name:top1",
+  "first": "wrong",
+  "verdict": "wrong",
+  "note": ""
+ },
+ {
+  "question_id": "m08",
+  "item": "ref:zeroshotvideocaptioningwithevolvingpseudotokens",
+  "first": "wrong",
+  "verdict": "wrong",
+  "note": ""
+ },
+ {
+  "question_id": "m08",
+  "item": "name:clipvitb16",
+  "first": "wrong",
+  "verdict": "wrong",
+  "note": ""
+ },
+ {
+  "question_id": "m08",
+  "item": "name:videotitlefromsourceurl",
+  "first": "wrong",
+  "verdict": "wrong",
+  "note": ""
+ },
+ {
+  "question_id": "m08",
+  "item": "ref:languagemodelsareunsupervisedmultitasklearners",
+  "first": "wrong",
+  "verdict": "wrong",
+  "note": ""
+ },
+ {
+  "question_id": "m09",
+  "item": "ref:animageisworth16x16wordstransformersforimagerecognitionatscale",
+  "first": "wrong",
+  "verdict": "wrong",
+  "note": ""
+ },
+ {
+  "question_id": "m09",
+  "item": "ref:hierarchicaltransformerwithmomentumcontrastforvideotextretrieval",
+  "first": "correct",
+  "verdict": "correct",
+  "note": ""
+ },
+ {
+  "question_id": "m09",
+  "item": "ref:learningtransferablevisualmodelsfromnaturallanguagesupervision",
+  "first": "wrong",
+  "verdict": "wrong",
+  "note": ""
+ },
+ {
+  "question_id": "m09",
+  "item": "ref:crossmodalandhierarchicalmodelingofvideoandtext",
+  "first": "correct",
+  "verdict": "correct",
+  "note": ""
+ },
+ {
+  "question_id": "m09",
+  "item": "new:luoetal",
+  "first": "wrong",
+  "verdict": "wrong",
+  "note": "",
+  "settled": "correct"
+ },
+ {
+  "question_id": "m09",
+  "item": "paper:2104.08860",
+  "first": "wrong",
+  "verdict": "wrong",
+  "note": "",
+  "settled": "correct"
+ },
+ {
+  "question_id": "m09",
+  "item": "paper:2104.00650",
+  "first": "correct",
+  "verdict": "correct",
+  "note": ""
+ },
+ {
+  "question_id": "m09",
+  "item": "ref:clipbertforvideoandlanguagelearningviasparsesampling",
+  "first": "correct",
+  "verdict": "correct",
+  "note": ""
+ },
+ {
+  "question_id": "m09",
+  "item": "new:clip4clipseqtranf",
+  "first": "correct",
+  "verdict": "correct",
+  "note": ""
+ },
+ {
+  "question_id": "m09",
+  "item": "ref:crossmodalgeneralizeddistillationfortextvideoretrieval",
+  "first": "correct",
+  "verdict": "correct",
+  "note": ""
+ },
+ {
+  "question_id": "m09",
+  "item": "new:attentionoversimilaritymatrix",
+  "first": "wrong",
+  "verdict": "wrong",
+  "note": ""
+ },
+ {
+  "question_id": "m09",
+  "item": "new:xclipwithouttemporalencoder",
+  "first": "wrong",
+  "verdict": "wrong",
+  "note": ""
+ },
+ {
+  "question_id": "m09",
+  "item": "ref:noiseestimationusingdensityestimationforselfsupervisedmultimodallearning",
+  "first": "correct",
+  "verdict": "correct",
+  "note": ""
+ },
+ {
+  "question_id": "m09",
+  "item": "new:meanmaxstrategy",
+  "first": "wrong",
+  "verdict": "wrong",
+  "note": ""
+ },
+ {
+  "question_id": "m09",
+  "item": "new:transfmodule",
+  "first": "wrong",
+  "verdict": "wrong",
+  "note": ""
+ },
+ {
+  "question_id": "m09",
+  "item": "name:vitb32",
+  "first": "wrong",
+  "verdict": "wrong",
+  "note": ""
+ },
+ {
+  "question_id": "m10",
+  "item": "new:linearschedule",
+  "first": "wrong",
+  "verdict": "wrong",
+  "note": ""
+ },
+ {
+  "question_id": "m10",
+  "item": "new:diffusionmodels",
+  "first": "wrong",
+  "verdict": "wrong",
+  "note": "",
+  "settled": "correct"
+ },
+ {
+  "question_id": "m10",
+  "item": "new:puregenerativetraining",
+  "first": "wrong",
+  "verdict": "wrong",
+  "note": ""
+ },
+ {
+  "question_id": "m10",
+  "item": "new:cosineschedule",
+  "first": "correct",
+  "verdict": "correct",
+  "note": "",
+  "settled": "wrong"
+ },
+ {
+  "question_id": "m10",
+  "item": "paper:2303.14369",
+  "first": "wrong",
+  "verdict": "wrong",
+  "note": ""
+ },
+ {
+  "question_id": "m10",
+  "item": "paper:2211.11427",
+  "first": "wrong",
+  "verdict": "wrong",
+  "note": ""
+ },
+ {
+  "question_id": "m10",
+  "item": "ref:animageisworth16x16wordstransformersforimagerecognitionatscale",
+  "first": "correct",
+  "verdict": "correct",
+  "note": ""
+ },
+ {
+  "question_id": "m10",
+  "item": "new:purediscriminanttraining",
+  "first": "wrong",
+  "verdict": "wrong",
+  "note": ""
+ },
+ {
+  "question_id": "m10",
+  "item": "paper:2104.08860",
+  "first": "wrong",
+  "verdict": "wrong",
+  "note": ""
+ },
+ {
+  "question_id": "m10",
+  "item": "ref:learningtransferablevisualmodelsfromnaturallanguagesupervision",
+  "first": "correct",
+  "verdict": "correct",
+  "note": ""
+ },
+ {
+  "question_id": "m10",
+  "item": "new:ddim",
+  "first": "correct",
+  "verdict": "correct",
+  "note": ""
+ },
+ {
+  "question_id": "m10",
+  "item": "new:hybridtrainingstrategy",
+  "first": "correct",
+  "verdict": "correct",
+  "note": "",
+  "settled": "wrong"
+ },
+ {
+  "question_id": "m10",
+  "item": "name:diffusionmodel",
+  "first": "wrong",
+  "verdict": "wrong",
+  "note": "",
+  "settled": "correct"
+ },
+ {
+  "question_id": "m11",
+  "item": "2205.01917",
+  "first": "correct",
+  "verdict": "correct",
+  "note": "",
+  "settled": "wrong"
+ },
+ {
+  "question_id": "m11",
+  "item": "2204.07441",
+  "first": "correct",
+  "verdict": "correct",
+  "note": "",
+  "settled": "wrong"
+ },
+ {
+  "question_id": "m11",
+  "item": "2103.10699",
+  "first": "correct",
+  "verdict": "correct",
+  "note": ""
+ },
+ {
+  "question_id": "m12",
+  "item": "ref:learningtransferablevisualmodelsfromnaturallanguagesupervision",
+  "first": "wrong",
+  "verdict": "wrong",
+  "note": "",
+  "settled": "correct"
+ },
+ {
+  "question_id": "m12",
+  "item": "ref:usewhatyouhavevideoretrievalusingrepresentationsfromcollaborativeexperts",
+  "first": "wrong",
+  "verdict": "wrong",
+  "note": ""
+ },
+ {
+  "question_id": "m12",
+  "item": "ref:languagemodelsareunsupervisedmultitasklearners",
+  "first": "correct",
+  "verdict": "correct",
+  "note": ""
+ },
+ {
+  "question_id": "m12",
+  "item": "ref:zeroshotimagetotextgenerationforvisualsemanticarithmetic",
+  "first": "correct",
+  "verdict": "correct",
+  "note": ""
+ },
+ {
+  "question_id": "m12",
+  "item": "new:baseline",
+  "first": "wrong",
+  "verdict": "wrong",
+  "note": ""
+ },
+ {
+  "question_id": "m12",
+  "item": "name:clipvitb16",
+  "first": "wrong",
+  "verdict": "wrong",
+  "note": "",
+  "settled": "correct"
+ }
+]
