@@ -166,8 +166,9 @@ def gold(kb: kb_ask.KnowledgeBase, entry: dict):
     rows = [r for r in rows if r.get("role") != REFERENCE]
     if entry["gold_kind"] == "top" and rows:
         metric = entry["gold_plan"]["metric"]
-        best = max(r[metric] for r in rows if r.get(metric) is not None)
-        rows = [r for r in rows if r.get(metric) == best]
+        rows = [r for r in rows if r.get(metric) is not None]
+        best = max((kb_ask.score(r, metric) for r in rows), default=None)
+        rows = [r for r in rows if kb_ask.score(r, metric) == best]
     return {"keys": {method_key(r) for r in rows}, "rows": rows}
 
 

@@ -19,6 +19,7 @@ RUNS = ROOT / "eval" / "runs"
 PARSED = ROOT / "raw" / "parsed"  # 논문 원문(마크다운). 커밋하지 않으며 표 행 대조 도구에만 필요합니다
 KBN = Namespace("https://hwan6615.github.io/ontology-llm-wiki/kb#")
 METRICS = ("R@1", "R@5", "R@10")
+RANK_METRICS = ("MdR", "MnR")  # 정답이 나온 순위. 낮을수록 좋음. 값은 kb/rank_metrics.json(rank_metrics.py가 만듦)
 
 
 def node(mid: str):

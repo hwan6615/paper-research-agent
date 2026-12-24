@@ -33,7 +33,7 @@ MAX_QUESTION = 500
 
 INTENTS = {"relation": "관계", "comparison": "비교", "explanation": "설명", "out_of_scope": "범위 밖", "ambiguous": "모호"}
 STATUS = {"answered": "검증 통과", "partial": "일부만 답함", "unknown": "답하지 못함", "ask_back": "되묻기",
-          "rejected": "범위 밖", "no_metric": "없는 지표", "error": "오류"}
+          "rejected": "범위 밖", "no_metric": "없는 지표", "no_value": "값 없음", "error": "오류"}
 NODES = {"route": "의도 판정", "lookup": "첫 조회", "plan": "질의 고르기", "query": "조회", "write": "답 쓰기",
          "verify": "검증", "reclassify": "의도 다시 정하기", "give_up": "확인된 항목만 남기기"}
 FAILURES = {
@@ -150,7 +150,7 @@ def view(kb: kb_ask.KnowledgeBase, record: dict) -> dict:
     for n, row in enumerate(given, 1):  # 원문 표에서 칠할 행의 단서: 결과 행은 수치, 관계 행은 논문에 쓰인 이름
         evidence = row.get("evidence")
         evidence = " ".join(evidence) if isinstance(evidence, list) else str(evidence or "")
-        out["hints"][str(n)] = {"values": [f"{row[m]:g}" for m in kb_ask.METRICS if row.get(m) is not None],
+        out["hints"][str(n)] = {"values": [f"{row[m]:g}" for m in (*kb_ask.METRICS, *kb_ask.RANK_METRICS) if row.get(m) is not None],
                                 "written": re.findall(r"written as ([^)]+)\)", evidence), "setting": row.get("setting") or ""}
     plan = {**last["plan"], **({"method": entities[0]} if entities else {})}
     drawn = None if entities and len(entities) > 1 else graph.answer_graph(kb, plan, given, answer["sources"])

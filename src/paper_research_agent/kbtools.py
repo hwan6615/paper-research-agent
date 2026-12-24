@@ -26,11 +26,13 @@ INCOMING = {"methods_built_on_method", "papers_using_method_as_baseline"}
 
 
 def _plan(tool: str, method=None, other_method=None, dataset=None, metric="R@1", direction="text-to-video",
-          among=None) -> dict:
+          among=None, ranks=False) -> dict:
     p = {"tool": tool, "method": method, "other_method": other_method, "dataset": dataset,
          "metric": metric, "direction": direction}
     if among is not None:  # 없으면 plan에 넣지 않아 기존 질의와 같음
         p["among"] = among
+    if ranks:
+        p["ranks"] = True
     return p
 
 
@@ -40,15 +42,15 @@ def find_relations(kb, method: str, relation: str, direction: str) -> RelationSe
 
 
 def rank_results(kb, dataset: Optional[str], metric: str = "R@1", direction: str = "text-to-video",
-                 than_method: Optional[str] = None, among: Optional[list] = None) -> ResultSet:
+                 than_method: Optional[str] = None, among: Optional[list] = None, ranks: bool = False) -> ResultSet:
     tool = "higher_than" if than_method else "best"
-    rows, papers, notes = kb_ask.run(kb, _plan(tool, than_method, None, dataset, metric, direction, among))
+    rows, papers, notes = kb_ask.run(kb, _plan(tool, than_method, None, dataset, metric, direction, among, ranks))
     return ResultSet(rows=[ResultRow.from_row(r) for r in rows], papers=papers, notes=notes)
 
 
 def compare_methods(kb, method: Optional[str], other_method: Optional[str] = None, dataset: Optional[str] = None,
-                    metric: str = "R@1", direction: str = "text-to-video") -> ResultSet:
-    rows, papers, notes = kb_ask.run(kb, _plan("results", method, other_method, dataset, metric, direction))
+                    metric: str = "R@1", direction: str = "text-to-video", ranks: bool = False) -> ResultSet:
+    rows, papers, notes = kb_ask.run(kb, _plan("results", method, other_method, dataset, metric, direction, ranks=ranks))
     return ResultSet(rows=[ResultRow.from_row(r) for r in rows], papers=papers, notes=notes)
 
 

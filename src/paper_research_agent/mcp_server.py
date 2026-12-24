@@ -35,6 +35,9 @@ def methods() -> str:
     return json.dumps(reading.method_table(kb()), ensure_ascii=False)
 
 
+Metric = Literal["R@1", "R@5", "R@10", "MdR", "MnR"]
+
+
 @mcp.tool()
 def find_relations(method: str, relation: Literal["builds_on", "compared_with"],
                    direction: Literal["incoming", "outgoing"]) -> RelationSet:
@@ -47,24 +50,28 @@ def find_relations(method: str, relation: Literal["builds_on", "compared_with"],
 
 
 @mcp.tool()
-def rank_results(dataset: Optional[str] = None, metric: Literal["R@1", "R@5", "R@10"] = "R@1",
+def rank_results(dataset: Optional[str] = None, metric: Metric = "R@1",
                  direction: Literal["text-to-video", "video-to-text"] = "text-to-video",
-                 than_method: Optional[str] = None, among: Optional[list[str]] = None) -> ResultSet:
+                 than_method: Optional[str] = None, among: Optional[list[str]] = None,
+                 ranks: bool = False) -> ResultSet:
     """Methods ranked by a metric on a dataset, within each comparable test split.
     With than_method, only methods whose reported result is higher than that method's on the same split
     ('Which methods report a higher R@1 than X on D?'); the reference rows are marked and come first.
     With among (method names from an earlier lookup), only those methods are ranked ('Among the papers that compared
-    with X, which is best on D?'); an empty list means no candidates."""
-    return kbtools.rank_results(kb(), dataset, metric, direction, than_method, among)
+    with X, which is best on D?'); an empty list means no candidates.
+    MdR and MnR (median and mean rank, lower is better) are known for some papers only; ranks adds both to the rows
+    when ranking by another metric."""
+    return kbtools.rank_results(kb(), dataset, metric, direction, than_method, among, ranks)
 
 
 @mcp.tool()
 def compare_methods(method: Optional[str] = None, other_method: Optional[str] = None, dataset: Optional[str] = None,
-                    metric: Literal["R@1", "R@5", "R@10"] = "R@1",
-                    direction: Literal["text-to-video", "video-to-text"] = "text-to-video") -> ResultSet:
+                    metric: Metric = "R@1", direction: Literal["text-to-video", "video-to-text"] = "text-to-video",
+                    ranks: bool = False) -> ResultSet:
     """The reported results of a method, optionally on one dataset. Give other_method to compare two named methods:
-    both methods' rows come back, comparable only where the test split (split_group) is the same."""
-    return kbtools.compare_methods(kb(), method, other_method, dataset, metric, direction)
+    both methods' rows come back, comparable only where the test split (split_group) is the same.
+    ranks adds MdR and MnR (median and mean rank, lower is better) to the rows."""
+    return kbtools.compare_methods(kb(), method, other_method, dataset, metric, direction, ranks)
 
 
 @mcp.tool()

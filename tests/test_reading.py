@@ -148,12 +148,12 @@ async def test_agent_reads_the_question_when_it_has_a_catalog(monkeypatch, catal
     ("DiDeMo에서 CLIP4Clip보다 R@2이 높은 방법은?", [], ["R@2"]),
     ("MSVD에서 X-Pool의 recall@50은?", [], ["R@50"]),
     ("VATEX R@100 1위는?", [], ["R@100"]),
-    ("MSR-VTT에서 MdR 상위 5개 방법은?", [], ["MdR"]),
-    ("LSMDC에서 평균 순위가 가장 좋은 방법은?", [], ["MnR"]),
-    ("CAMoE의 MSVD 평균 랭크는?", [], ["MnR"]),
+    ("MSR-VTT에서 MdR 상위 5개 방법은?", ["MdR"], []),
+    ("LSMDC에서 평균 순위가 가장 좋은 방법은?", ["MnR"], []),
+    ("CAMoE의 MSVD 평균 랭크는?", ["MnR"], []),
     ("Flickr30K에서 Precision@5와 Hit@3 1위는?", [], ["Precision@5", "Hit@3"]),
     ("Rsum이랑 nDCG 1위는?", [], ["Rsum", "nDCG"]),
-    ("MSVD에서 R@1과 MdR을 보여줘", ["R@1"], ["MdR"]),
+    ("MSVD에서 R@1과 MdR을 보여줘", ["R@1", "MdR"], []),
     ("X-CLIP의 R@1/5/50은?", ["R@1", "R@5"], ["R@50"]),
 ])
 def test_metrics_missing_from_the_kb_are_found(question, known, missing):
@@ -171,9 +171,9 @@ def test_ordinary_questions_have_no_missing_metric(question):
 def test_missing_metric_text_offers_the_same_question_with_r1():
     text = reading.missing_metric_text("VATEX에서 R@2가 높은 방법은?", ["R@2"])
     assert "R@2 기준으로는 답할 수 없습니다" in text and '"VATEX에서 R@1이 높은 방법은?"' in text
-    assert "위키" not in text and "위키에 MdR, MnR" in reading.missing_metric_text("MSVD에서 MnR 1위는?", ["MnR"])
-    # 낮을수록 좋은 지표는 이름만 바꾸면 뜻이 뒤집히므로 정해 둔 예를 씁니다
-    assert "R@1이 가장 높은" in reading.missing_metric_text("MSVD에서 MdR이 가장 낮은 방법은?", ["MdR"])
+    assert "MdR, MnR만 있어" in text
+    # R@K가 아닌 지표는 이름만 바꾸면 말이 되지 않을 수 있어 정해 둔 예를 씁니다
+    assert "MSR-VTT에서 R@1이 가장 높은" in reading.missing_metric_text("MSVD에서 Rsum 1위는?", ["Rsum"])
 
 
 # 없는 지표를 일부러 묻는 data/agent/metric_questions.json은 넣지 않습니다.
@@ -184,3 +184,27 @@ def test_questions_used_so_far_are_not_stopped_by_the_metric_rule():
         seen |= {e["question"] for e in json.loads(path.read_text(encoding="utf-8"))}
     assert len(seen) > 500
     assert [q for q in seen if reading.metrics_in(q)[1]] == ["COCO 객체 탐지에서 mAP가 가장 높은 모델은?"]  # 범위 밖 질문
+
+
+# ---------- MdR, MnR ----------
+
+@pytest.mark.parametrize("question, want", [
+    ("MSVD에서 MnR이 가장 낮은 방법은?", ("MnR", True)), ("MSR-VTT에서 MdR 상위 5개 방법은?", ("MdR", True)),
+    ("MSVD에서 R@1이 가장 높은 방법의 MdR은?", ("MdR", False)), ("MSVD에서 R@5가 높은 방법은?", (None, False)),
+])
+def test_the_first_named_metric_ranks(question, want):
+    assert reading.asked_rank(question) == want
+
+
+@pytest.mark.parametrize("question, tool, metric, ranks", [
+    ("DiDeMo에서 X-CLIP보다 MnR이 낮은 방법은?", "higher_than", "MnR", False),
+    ("DiDeMo에서 X-CLIP보다 MnR이 좋은 방법은?", "higher_than", "MnR", False),
+    ("DiDeMo에서 X-CLIP보다 MnR이 높은 방법은?", "best", "MnR", False),   # 더 나쁜 방법: 도구를 바꾸지 않음
+    ("DiDeMo에서 X-CLIP보다 R@1이 낮은 방법은?", "best", "R@1", False),
+    ("DiDeMo에서 X-CLIP의 R@1과 MdR은?", "best", "R@1", True),
+])
+def test_rank_metrics_are_set_by_code(catalog, question, tool, metric, ranks):
+    plan = {"tool": "best", "method": None, "other_method": None, "dataset": "DiDeMo", "metric": "R@1", "direction": "text-to-video"}
+    p = reading.correct(catalog, "comparison", question, plan)
+    assert (p["tool"], p["metric"], p.get("ranks", False)) == (tool, metric, ranks)
+    assert reading.expected_metric(question) == metric

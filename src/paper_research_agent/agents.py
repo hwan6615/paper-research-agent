@@ -12,7 +12,8 @@
   관계 후 비교: 첫 조회가 찾은 방법 목록(among)으로 둘째 질의의 후보를 좁힙니다.
   비교 후 관계: 첫 조회의 1위(또는 기준보다 높은 방법 몇 개)를 방법 이름(entities)으로 넘겨 관계를 조회합니다.
   같은 관계를 두 방법에 묻는 질문(둘 다 비교한 논문)은 관계 에이전트가 두 번 조회해 겹치는 방법만 남깁니다.
-- 결과 표에 없는 지표(R@2, MdR 등)만 물은 비교 질문은 조회하지 않고 코드가 안내합니다(status no_metric).
+- 결과 표에 없는 지표(R@2, Rsum 등)만 물은 비교 질문은 조회하지 않고 코드가 안내합니다(status no_metric).
+- MdR, MnR을 물었는데 조회한 값이 없으면 답을 쓰지 않고 코드가 안내합니다(status no_value).
   모델에 맡기면 다른 지표로 바꿔 조회하고, 그 순위를 물은 지표의 답처럼 내기도 했습니다.
 - 되묻기는 지금은 되묻는 문장을 답으로 돌려줍니다(status ask_back). LangGraph의 interrupt는 화면 단계에서 붙입니다.
 """
@@ -21,6 +22,7 @@ import operator
 import re
 import time
 from contextvars import ContextVar
+from dataclasses import replace
 from pathlib import Path
 from types import SimpleNamespace
 from typing import Annotated, Optional, TypedDict
@@ -157,6 +159,10 @@ WRITE_NOTES = {
              "Answer by listing the rows."),
     "found": ("The rows are the relations of {names}, the method found by an earlier lookup. Answer about that method."),
 }
+# MdR, MnR은 낮을수록 좋아 후보 안내의 말을 바꿉니다.
+RANK_CANDIDATES = ("The rows are only the candidate methods found by an earlier lookup, ranked by {metric}, best (lowest) first. If "
+                   "the question asks only for the best (first place), answer with that method (and ties) alone. If it asks for "
+                   "the numbers or a list, give every row.")
 REFERENCE_ROLE = kb_ask.REFERENCE_ROLE
 
 
@@ -191,8 +197,8 @@ def pick_entities(plan: dict, rows: list, limit: int = 3) -> list:
     """비교 조회의 결과에서 관계를 물을 방법: best면 1위(공동 1위 포함), higher_than이면 기준보다 높은 방법 위에서부터."""
     rows = [r for r in rows if r.get("role") != REFERENCE_ROLE and r.get(plan["metric"]) is not None]
     if plan["tool"] == "best" and rows:
-        top = max(r[plan["metric"]] for r in rows)
-        rows = [r for r in rows if r[plan["metric"]] == top]
+        top = max(kb_ask.score(r, plan["metric"]) for r in rows)
+        rows = [r for r in rows if kb_ask.score(r, plan["metric"]) == top]
     return list(dict.fromkeys(entity_name(r["method"]) for r in rows))[:limit]
 
 
@@ -226,6 +232,13 @@ async def run_lookup(client: KBClient, p: dict, entities: Optional[list], chain:
         return rows, papers, notes1 + notes2 + [f"only methods that appear in the relations of both {p['method']} and "
                                                 f"{p['other_method']} are listed ({len(rows)} of {len(first)})"]
     return await client.run_plan(p)
+
+
+def no_rank_value(s: dict, datasets: dict, catalog) -> bool:
+    """MdR, MnR을 물었는데 맞는 행이 하나도 없는가. 질의가 질문과 어긋났으면 아닙니다(Verifier가 다시 고르게 함)."""
+    p = s.get("plan")
+    return bool(catalog and s["intent"] == "comparison" and p and p["metric"] in kb_ask.RANK_METRICS and not s.get("rows")
+                and not verifier.plan_failures("comparison", s["question"], p, datasets, catalog))
 
 
 def plan_extra(catalog) -> dict:
@@ -283,7 +296,9 @@ def build_agent(intent: str, client: KBClient, datasets: dict, hints: bool = Tru
         if chain:
             plan_ = s["plan"]
             if s.get("among") is not None:
-                request += f"\n\n# Lookup note\n{WRITE_NOTES['candidates']}"
+                candidates = (RANK_CANDIDATES.format(metric=plan_["metric"]) if plan_["metric"] in kb_ask.RANK_METRICS
+                              else WRITE_NOTES["candidates"])
+                request += f"\n\n# Lookup note\n{candidates}"
             elif s.get("entities"):
                 request += f"\n\n# Lookup note\n{WRITE_NOTES['found'].format(names=', '.join(s['entities']))}"
             elif plan_["tool"] in RELATION_TOOLS and plan_.get("other_method"):
@@ -316,7 +331,7 @@ def build_agent(intent: str, client: KBClient, datasets: dict, hints: bool = Tru
     g.add_node("write", write)
     g.add_conditional_edges(START, entry, {"plan": "plan", "write": "write"})
     g.add_edge("plan", "query")
-    g.add_edge("query", "write")
+    g.add_conditional_edges("query", lambda s: END if no_rank_value(s, datasets, catalog) else "write", {END: END, "write": "write"})
     g.add_edge("write", END)
     return g.compile()
 
@@ -342,6 +357,10 @@ class Agent:
     async def route(self, s: State) -> dict:
         t0, u0 = time.perf_counter(), dict(llm.USAGE)
         d = self.router.route(s["question"], self.mode, split=True) if self.chain else self.router.route(s["question"], self.mode)
+        if d.action != "route" or d.intent == "explanation":
+            # '평균 순위'로 물으면 예시와 멀어 범위 밖이나 모호한 질문으로 갔습니다. 지표와 이름이 확인되면 코드가 비교로 보냅니다.
+            if self.metric_guard and reading.asks_rank_value(self.catalog, s["question"]):
+                d = replace(d, intent="comparison", action="route", source="metric", message=None, steps=["comparison"])
         return {"decision": d.as_dict(), "intent": d.intent,
                 "trace": [span("route", t0, u0, intent=d.intent, action=d.action, source=d.source, steps=d.steps)]}
 
@@ -364,7 +383,8 @@ class Agent:
         else:
             found = pick_entities(p, rows)
             hand = {"among": None, "entities": found}
-        return {"intent": second, **hand, "chain": {"first": first, "second": second, "plan": p, "found": found},
+        return {"intent": second, **hand, "chain": {"first": first, "second": second, "plan": p, "found": found,
+                                                       **({"notes": notes} if p["metric"] in kb_ask.RANK_METRICS else {})},
                 "trace": [span("lookup", t0, u0, first=first, tool=p["tool"], found=len(found), repaired=repaired,
                                **({"memory": used} if self.lessons else {}))]}
 
@@ -385,9 +405,22 @@ class Agent:
         return {"final": {"status": "no_metric", "answer": reading.missing_metric_text(s["question"], self.missing_metrics(s)[1]),
                           "intent": s["intent"]}}
 
+    async def no_value(self, s: State) -> dict:
+        chain = s.get("chain") or {}
+        metric = chain["plan"]["metric"] if chain.get("first") == "comparison" else s["plan"]["metric"]
+        return {"final": {"status": "no_value", "answer": reading.no_value_text(metric), "intent": s["intent"],
+                          "attempts": s.get("attempts", 0)}}
+
     def with_metric_note(self, s: State, answer: str) -> str:
-        missing = self.missing_metrics(s)[1]
-        return f"{reading.missing_metric_note(missing)}\n\n{answer}" if missing else answer
+        """답 앞에 붙이는 코드의 안내: 결과 표에 없는 지표, MdR과 MnR의 읽는 법과 값이 있는 논문 수."""
+        missing, lines = self.missing_metrics(s)[1], []
+        if missing:
+            lines.append(reading.missing_metric_note(missing))
+        chain = s.get("chain") or {}
+        for plan, notes in ((chain.get("plan"), chain.get("notes")), (s.get("plan"), s.get("notes"))):
+            if self.catalog and plan and plan["tool"] in INTENT_TOOLS["comparison"] and plan["metric"] in kb_ask.RANK_METRICS:
+                lines.append(reading.rank_note(plan["metric"], kb_ask.coverage_in(notes or [])))
+        return "\n".join(dict.fromkeys(lines)) + f"\n\n{answer}" if lines else answer
 
     def agent_node(self, intent: str):
         async def run(s: State) -> dict:
@@ -460,13 +493,14 @@ class Agent:
     def _build(self):
         g = StateGraph(State)
         for name, fn in (("route", self.route), ("lookup", self.lookup), ("ask_back", self.ask_back), ("reject", self.reject),
-                         ("no_metric", self.no_metric),
+                         ("no_metric", self.no_metric), ("no_value", self.no_value),
                          ("verify", self.verify_node), ("retry", self.retry), ("reclassify", self.reclassify),
                          ("finish", self.finish), ("give_up", self.give_up)):
             g.add_node(name, fn)
         for intent in INTENT_TOOLS:
             g.add_node(f"agent_{intent}", self.agent_node(intent))
-            g.add_edge(f"agent_{intent}", "verify")
+            g.add_conditional_edges(f"agent_{intent}", lambda s: "no_value" if no_rank_value(s, self.datasets, self.catalog)
+                                    else "verify", {"no_value": "no_value", "verify": "verify"})
         agent_nodes = {f"agent_{i}": f"agent_{i}" for i in INTENT_TOOLS}
 
         def after_route(s: State) -> str:
@@ -490,12 +524,18 @@ class Agent:
         g.add_conditional_edges("route", after_route, {"ask_back": "ask_back", "reject": "reject", "lookup": "lookup",
                                                        "no_metric": "no_metric",
                                                        **agent_nodes})
-        g.add_conditional_edges("lookup", lambda s: f"agent_{s['intent']}", agent_nodes)
+
+        def after_lookup(s: State) -> str:
+            c = s["chain"]
+            empty = self.catalog and c["first"] == "comparison" and c["plan"]["metric"] in kb_ask.RANK_METRICS and not c["found"]
+            return "no_value" if empty else f"agent_{s['intent']}"
+
+        g.add_conditional_edges("lookup", after_lookup, {"no_value": "no_value", **agent_nodes})
         g.add_conditional_edges("verify", after_verify, {"finish": "finish", "retry": "retry", "give_up": "give_up",
                                                          "reclassify": "reclassify"})
         g.add_conditional_edges("retry", lambda s: f"agent_{s['intent']}", agent_nodes)
         g.add_conditional_edges("reclassify", lambda s: f"agent_{s['intent']}", agent_nodes)
-        for end in ("ask_back", "reject", "no_metric", "finish", "give_up"):
+        for end in ("ask_back", "reject", "no_metric", "no_value", "finish", "give_up"):
             g.add_edge(end, END)
         return g.compile()
 

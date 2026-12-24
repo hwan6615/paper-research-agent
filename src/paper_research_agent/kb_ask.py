@@ -13,8 +13,8 @@ import time
 
 from rdflib import Graph, Literal
 
-from . import llm, names
-from .kbdefs import KB, KBN, METRICS, RUNS, WIKI, dataset_node, node, page_body
+from . import llm, names, rank_metrics
+from .kbdefs import KB, KBN, METRICS, RANK_METRICS, RUNS, WIKI, dataset_node, node, page_body
 
 TOOLS = {
     "results": ("the reported results of a method, optionally on one dataset; also for a question that compares two "
@@ -45,6 +45,21 @@ ANSWER_SYSTEM = (
     "When you compare results from different test splits or settings, note that they are not directly comparable. "
     "If a row you use has a warning, mention it. If the given material does not contain the answer, say that you do not know.")
 MAX_ROWS = 60
+
+
+def score(row: dict, metric: str) -> float:
+    """클수록 좋은 값. MdR, MnR은 정답의 순위라 낮을수록 좋아 부호를 뒤집습니다."""
+    return -row[metric] if metric in RANK_METRICS else row[metric]
+
+
+def coverage_note(metric: str, direction: str, have: int, total: int) -> str:
+    return f"{metric} is reported by {have} of the {total} papers with {direction} results on this dataset; the others are not ranked"
+
+
+def coverage_in(notes: list):
+    """메모에서 (지표를 보고한 논문 수, 그 데이터셋의 논문 수). 없으면 None. 답에 붙이는 안내를 코드가 만들 때 씁니다."""
+    found = next((m for n in notes for m in [re.search(r"is reported by (\d+) of the (\d+) papers", n)] if m), None)
+    return (int(found[1]), int(found[2])) if found else None
 
 
 NOT_STATED = "split not stated"
@@ -84,7 +99,7 @@ def split_group(dataset: str, split: str, name: str, setting: str):
 def rank_by_split(rows: list, metric: str, per_group: int = None) -> tuple:
     """분할 묶음마다 따로 순위를 매깁니다. (행, 메모). 묶음이 없으면 그대로 상위 15행.
     묶음마다 줄 행 수는 15행을 묶음 수로 나눈 몫(최소 5)입니다."""
-    rows = sorted(rows, key=lambda r: -r[metric])
+    rows = sorted(rows, key=lambda r: -score(r, metric))
     if not any(r.get("split_group") for r in rows):
         return rows[:15], []
     groups = {}
@@ -92,9 +107,14 @@ def rank_by_split(rows: list, metric: str, per_group: int = None) -> tuple:
         # 분할이 갈리지 않는 데이터셋(DiDeMo)의 일반 행은 논문이 보고한 표준 분할로 둡니다.
         groups.setdefault(r.get("split_group") or "as reported", []).append(r)
     per_group = per_group or max(5, 15 // len(groups))
-    picked = [r for g in groups.values() for r in g[:per_group]]
+    ties = {g: sum(r[metric] == v[0][metric] for r in v) for g, v in groups.items()}
+    if metric in RANK_METRICS:  # MdR은 1.0, 2.0에 몰려 공동 1위가 많습니다. 공동 1위는 자르지 않습니다.
+        picked = [r for g, v in groups.items() for r in v[:max(per_group, ties[g])]]
+    else:
+        picked = [r for g in groups.values() for r in g[:per_group]]
+    tied = lambda g: f", {ties[g]} rows tie at the best" if metric in RANK_METRICS and ties[g] > 1 else ""
     note = ("results are ranked within each test split (split_group); values from different splits or zero-shot are "
-            "not directly comparable: " + ", ".join(f"{g} ({len(v)} rows, best {v[0][metric]:g})" for g, v in groups.items()))
+            "not directly comparable: " + ", ".join(f"{g} ({len(v)} rows, best {v[0][metric]:g}{tied(g)})" for g, v in groups.items()))
     return picked, [note]
 
 
@@ -102,6 +122,7 @@ class KnowledgeBase:
     def __init__(self):
         self.kb = json.loads((KB / "kb.json").read_text(encoding="utf-8"))
         self.graph = Graph().parse(KB / "graph.ttl")
+        self.ranks = rank_metrics.load()  # MdR, MnR. 그래프에는 없고 물었을 때만 행에 붙입니다.
         self.by_node = {node(mid): m for mid, m in self.kb["methods"].items()}
         # 같은 이름이 여러 대상에 붙으면(CLIP은 CLIP 논문과, 한 논문이 CLIP으로 부른 CLIP-straight)
         # 그 이름으로 가장 많은 논문이 가리킨 대상을 쓰고, 같으면 코퍼스 논문의 방법을 씁니다.
@@ -143,7 +164,7 @@ class KnowledgeBase:
         return f'{m["label"]} ({m["paper"]})' if m["paper"] else m["label"]
 
     # ---------- 그래프 질의 ----------
-    def results(self, method=None, dataset=None, direction=None, metric="R@1"):
+    def results(self, method=None, dataset=None, direction=None, ranks=False):
         query = """PREFIX kb: <%s>
         SELECT ?m ?d ?split ?setting ?dir ?ev ?r1 ?r5 ?r10 ?warn ?name WHERE {
           ?r a kb:Result ; kb:ofMethod ?m ; kb:onDataset ?d ; kb:split ?split ; kb:setting ?setting ;
@@ -166,6 +187,10 @@ class KnowledgeBase:
                  "dataset": str(row.d).rsplit("_", 1)[-1], "split": str(row.split),
                  "setting": str(row.setting), "direction": str(row.dir), **values, "evidence": str(row.ev),
                  **({"warning": str(row.warn)} if row.warn is not None else {})}
+            if ranks:  # R@10 뒤, 근거 앞에. 값이 없으면 키를 넣지 않습니다.
+                more = {m: v for m, v in self.ranks.get(rank_metrics.key_of(r), {}).items() if v is not None}
+                head = list(r).index("evidence")
+                r = dict([*list(r.items())[:head], *more.items(), *list(r.items())[head:]])
             group = split_group(r["dataset"], r["split"], str(row.name or ""), r["setting"])
             if group:
                 r["split_group"] = group
@@ -273,6 +298,7 @@ def higher_than(rows: list, own: list, metric: str, notes: list) -> list:
     - 기준 행에 표시를 하고 메모에 기준값을 적습니다(답에 기준값을 붙이는 데 씀).
     - 분할을 알 수 없는 행은 기준값 중 가장 높은 것과 비교해 '분할 미상'으로 표시합니다.
     - 기준 행이 없는 다른 분할의 행은 비교할 수 없어 빼고 수만 알립니다."""
+    better = lambda value: score({metric: value}, metric)
     mine = [r for r in rows if r["paper"] in own]
     if not mine:
         # 기준값이 없으면 어느 방법이 더 높은지 알 수 없습니다. 상위 행을 주면 답이 그것을 '더 높다'고 나열했습니다.
@@ -282,30 +308,31 @@ def higher_than(rows: list, own: list, metric: str, notes: list) -> list:
     bars = {}
     for r in mine:
         g = r.get("split_group")
-        bars[g] = max(bars.get(g, r[metric]), r[metric])
+        bars[g] = max(bars.get(g, r[metric]), r[metric], key=better)
         r["role"] = "the asked method (reference)"
-    top = max(bars.values())
+    top = max(bars.values(), key=better)
+    higher_word = "better (lower)" if metric in RANK_METRICS else "higher"
     higher, skipped = [], 0
     for r in rows:
         if r["paper"] in own:
             continue
         g = r.get("split_group")
         if g in bars and g not in (None, NOT_STATED):
-            if r[metric] > bars[g]:
-                higher.append({**r, "role": f"higher than the reference value {bars[g]:g} on the same split ({g})"})
+            if better(r[metric]) > better(bars[g]):
+                higher.append({**r, "role": f"{higher_word} than the reference value {bars[g]:g} on the same split ({g})"})
         elif g in (None, NOT_STATED) or set(bars) <= {None, NOT_STATED}:
             # 분할을 모르는 행이거나 기준 행의 분할을 모르면, 가장 높은 기준값과 비교하고 분할이 다를 수 있다고 적습니다.
-            if r[metric] > top:
-                higher.append({**r, "role": f"higher than the reference value {top:g}, but the split may differ"})
+            if better(r[metric]) > better(top):
+                higher.append({**r, "role": f"{higher_word} than the reference value {top:g}, but the split may differ"})
         else:
             skipped += 1
     higher, dropped = one_per_paper(higher)
-    ref = max(mine, key=lambda r: r[metric])
+    ref = max(mine, key=lambda r: score(r, metric))
     where = ", ".join(f'{k} "{ref[k]}"' for k in ("split", "setting") if ref.get(k))
     notes.append(f'reference value: {ref["method"]} {metric} {ref[metric]:g}' + (f" ({where})" if where else ""))
     if dropped:
         notes.append(f"{dropped} more rows are other settings of papers already listed on the same split; only the "
-                     f"highest row of each paper is shown")
+                     f"{'best' if metric in RANK_METRICS else 'highest'} row of each paper is shown")
     if skipped:
         notes.append(f"{skipped} rows on other test splits are not compared because the asked method has no result "
                      f"on those splits")
@@ -348,13 +375,18 @@ def run(kb: KnowledgeBase, p: dict) -> tuple:
         notes.append(f'method "{p["other_method"]}" is not in the knowledge base')
     if other and other == mid:
         other = None
+    ranked = metric in RANK_METRICS
+    ranks = ranked or bool(p.get("ranks"))  # ranks: R@K로 순위를 매기되 MdR, MnR도 함께 물은 질문
+    if ranked and tool not in RELATIONS and tool != "describe":
+        notes.append(f"{metric} is the rank of the correct item, so a lower value is better"
+                     + ("; rows are listed from the best (lowest) value" if tool in ("best", "higher_than") else ""))
     if other and tool not in RELATIONS:
         # 두 방법을 비교하는 질문: 두 방법의 결과를 함께 줍니다(한쪽만 주면 답이 다른 쪽은 없다고 했습니다).
         rows = []
         for who, m in (("the first asked method", mid), ("the second asked method", other)):
             if not m:
                 continue
-            mine = [{**r, "role": who} for r in kb.results(m, dataset, direction) if r.get(metric) is not None]
+            mine = [{**r, "role": who} for r in kb.results(m, dataset, direction, ranks) if r.get(metric) is not None]
             if not mine:
                 notes.append(f'the knowledge base has no {direction} {metric} result of {kb.label(m)}'
                              + (" on that dataset" if dataset else ""))
@@ -365,17 +397,23 @@ def run(kb: KnowledgeBase, p: dict) -> tuple:
         papers = list(dict.fromkeys(own + [r["paper"] for r in rows if r.get("paper")]))[:3]
         return rows[:15], papers, notes
     if tool == "results":
-        rows = kb.results(mid, dataset) if (mid or dataset) else []
+        rows = kb.results(mid, dataset, ranks=ranks) if (mid or dataset) else []
+        if ranked:  # 다른 지표만 있는 행을 물은 지표의 답으로 쓰지 않게, 값이 있는 행만 줍니다.
+            rows = [r for r in rows if r.get(metric) is not None]
+            if not rows:
+                notes.append(f"the knowledge base has no {metric} result for this question")
     elif tool in ("higher_than", "best"):
-        rows = sorted([r for r in kb.results(None, dataset, direction) if r[metric] is not None],
-                      key=lambda r: -r[metric]) if dataset else []
+        every = kb.results(None, dataset, direction, ranks) if dataset else []
+        rows = sorted([r for r in every if r.get(metric) is not None], key=lambda r: -score(r, metric))
+        if ranked and every:
+            notes.append(coverage_note(metric, direction, len({r["paper"] for r in rows}), len({r["paper"] for r in every})))
         among = candidate_keys(p, notes)  # 3-4: 앞 조회가 찾은 방법으로 후보를 좁힘(없으면 None이고 동작은 그대로)
         if tool == "best":
             if among is not None:
                 rows, dropped = one_per_paper([r for r in rows if is_candidate(r, among)])
                 if dropped:
-                    notes.append(f"{dropped} more rows are other settings of papers already listed; only the highest "
-                                 f"row of each paper is shown")
+                    notes.append(f"{dropped} more rows are other settings of papers already listed; only the "
+                                 f"{'best' if ranked else 'highest'} row of each paper is shown")
             rows, more = rank_by_split(rows, metric)
             notes += more
         elif tool == "higher_than" and mid:
@@ -383,7 +421,7 @@ def run(kb: KnowledgeBase, p: dict) -> tuple:
             if among is not None:  # 기준 행은 남기고, 나머지는 후보인 방법만
                 rows = [r for r in rows if r.get("role") == REFERENCE_ROLE or is_candidate(r, among)]
             if len(rows) > 15:
-                notes.append(f"only the first 15 of {len(rows)} rows (reference rows and the highest results) are shown")
+                notes.append(f"only the first 15 of {len(rows)} rows (reference rows and the {'best' if ranked else 'highest'} results) are shown")
         rows = rows[:15]
     elif tool in RELATIONS and mid:
         relation, incoming_side = RELATIONS[tool]

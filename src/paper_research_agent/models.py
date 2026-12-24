@@ -7,7 +7,7 @@ from typing import Optional
 
 from pydantic import BaseModel, Field
 
-METRIC_KEYS = {"R@1": "r1", "R@5": "r5", "R@10": "r10"}
+METRIC_KEYS = {"R@1": "r1", "R@5": "r5", "R@10": "r10", "MdR": "mdr", "MnR": "mnr"}
 
 
 class ResultRow(BaseModel):
@@ -21,6 +21,8 @@ class ResultRow(BaseModel):
     r1: Optional[float] = Field(None, description="R@1")
     r5: Optional[float] = Field(None, description="R@5")
     r10: Optional[float] = Field(None, description="R@10")
+    mdr: Optional[float] = Field(None, description="MdR(중앙값 순위, 낮을수록 좋음). 물었고 값이 있을 때만")
+    mnr: Optional[float] = Field(None, description="MnR(평균 순위, 낮을수록 좋음). 물었고 값이 있을 때만")
     evidence: str = Field(description="근거: 논문 id와 표 번호")
     warning: Optional[str] = Field(None, description="코드가 붙인 경고(표 오독 가능성 등)")
     split_group: Optional[str] = Field(None, description="직접 비교할 수 있는 시험 분할 묶음")
@@ -32,11 +34,11 @@ class ResultRow(BaseModel):
         return cls.model_validate(data)
 
     def to_row(self) -> dict:
-        """kb_ask의 행 dict로. 원래 행에 없던 선택 키(warning, split_group, role)는 값이 없으면 넣지 않습니다."""
+        """kb_ask의 행 dict로. 원래 행에 없던 선택 키(mdr, mnr, warning, split_group, role)는 값이 없으면 넣지 않습니다."""
         out = {}
         for name in type(self).model_fields:
             value = getattr(self, name)
-            if name in ("warning", "split_group", "role") and value is None:
+            if name in ("mdr", "mnr", "warning", "split_group", "role") and value is None:
                 continue
             out[{v: k for k, v in METRIC_KEYS.items()}.get(name, name)] = value
         return out

@@ -81,7 +81,7 @@ class FakeKB:
     def dataset(self, name):
         return "d" if name else None
 
-    def results(self, method=None, dataset=None, direction=None):
+    def results(self, method=None, dataset=None, direction=None, ranks=False):
         return [{"method": "A", "paper": "1111.11111", "R@1": 40.0}, {"method": "C", "paper": "3333.33333", "R@1": 50.0},
                 {"method": "D", "paper": "4444.44444", "R@1": 30.0}]
 
@@ -164,7 +164,7 @@ class PairKB:
     def label(self, mid):
         return mid.upper()
 
-    def results(self, method=None, dataset=None, direction=None):
+    def results(self, method=None, dataset=None, direction=None, ranks=False):
         rows = {"a": [{"method": "A", "paper": "1111.11111", "R@1": 40.0}],
                 "b": [{"method": "B", "paper": "2222.22222", "R@1": 45.0}, {"method": "B", "paper": "2222.22222", "R@1": 44.0}]}
         return rows.get(method, [])

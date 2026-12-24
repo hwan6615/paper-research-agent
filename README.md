@@ -75,7 +75,7 @@ ollama pull bge-m3
 uv run kb-ui               # 화면
 uv run python -m paper_research_agent.agents --chain "DiDeMo에서 CLIP4Clip보다 R@1이 높은 방법은?"   # 명령줄
 uv run kb-mcp              # MCP 서버만 (stdio)
-uv run pytest              # 모델 없이 도는 테스트 311개
+uv run pytest              # 모델 없이 도는 테스트 336개
 ```
 
 ### WSL에서 Windows의 Ollama 쓰기

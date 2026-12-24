@@ -25,7 +25,7 @@ def plan_to_call(p: dict) -> Optional[tuple]:
             return None
         relation, direction = TOOL_OF_PLAN[tool]
         return "find_relations", {"method": p["method"], "relation": relation, "direction": direction}
-    common = {"metric": p["metric"], "direction": p["direction"]}
+    common = {"metric": p["metric"], "direction": p["direction"], **({"ranks": True} if p.get("ranks") else {})}
     if tool in ("best", "higher_than"):
         return "rank_results", {"dataset": p.get("dataset"), **common,
                                 "than_method": p.get("method") if tool == "higher_than" else None,

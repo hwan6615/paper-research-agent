@@ -9,7 +9,7 @@ import re
 import unicodedata
 
 from . import names
-from .kbdefs import METRICS, ROOT
+from .kbdefs import METRICS, RANK_METRICS, ROOT
 
 ALIASES = ROOT / "data" / "aliases_ko.json"
 HANGUL = re.compile("[가-힣]")
@@ -51,10 +51,11 @@ def stated_metric(question: str):
 
 def expected_metric(question: str):
     """질의가 써야 하는 지표. 말했으면 그것, 지표를 말하는 낱말이 없으면 R@1, 알 수 없으면 None(검사하지 않음)."""
-    return stated_metric(question) or (None if re.search(RANK_WORDS, question, re.I) else "R@1")
+    rank, first = asked_rank(question)
+    return rank if first else stated_metric(question) or (None if re.search(RANK_WORDS, question, re.I) else "R@1")
 
 
-# 비교에 쓰는 결과 표에 없는 지표. 위키에는 일부 논문의 MdR, MnR이 있지만 순위를 매길 만큼 모여 있지 않습니다.
+# R@K가 아닌 지표. MdR, MnR은 결과 표에 있고(일부 논문만), 나머지는 없습니다.
 # 'accuracy'나 '정확도'는 성능을 두루 뜻하는 말로도 써서 넣지 않았습니다.
 RECALL_AT = re.compile(r"(?<![A-Za-z])(?:R\s*(?:@|at\s)|(?:recall|리콜)\s*(?:@|at\s)?)\s*(\d+(?:\s*/\s*\d+)*)(?![A-Za-z\d])", re.I)
 TOP_ACCURACY = re.compile(r"(?<![A-Za-z])(?:top|톱)\s*-?\s*(\d+)\s*(?:정확도|적중률|accuracy)", re.I)
@@ -67,6 +68,7 @@ OTHER_METRICS = (
     ("nDCG", r"(?i:(?<![A-Za-z])n?DCG(?![A-Za-z]))"),
     ("MRR", r"(?i:(?<![A-Za-z])MRR(?![A-Za-z]))|(?i:mean\s*reciprocal\s*rank)"),
     ("기하 평균", r"기하\s*평균|(?i:geometric\s*mean)"))
+IN_TABLE = METRICS + RANK_METRICS
 
 
 def metrics_in(question: str) -> tuple:
@@ -78,11 +80,41 @@ def metrics_in(question: str) -> tuple:
               for m in PRECISION_HIT.finditer(question)]
     found += [name for name, rx in OTHER_METRICS if re.search(rx, question)]
     found = list(dict.fromkeys(found))
-    return [m for m in found if m in METRICS], [m for m in found if m not in METRICS]
+    return [m for m in found if m in IN_TABLE], [m for m in found if m not in IN_TABLE]
 
 
-def wiki_hint(missing: list) -> str:
-    return " 일부 논문은 위키에 MdR, MnR이 적혀 있습니다." if {"MdR", "MnR"} & set(missing) else ""
+def asked_rank(question: str) -> tuple:
+    """(질문이 말한 MdR 또는 MnR, 그것으로 순위를 매기는가). 말하지 않았으면 (None, False).
+    R@K와 함께 물었으면 먼저 말한 지표로 순위를 매깁니다: 'R@1이 가장 높은 방법의 MdR은?'은 R@1로 매깁니다."""
+    at = {name: m.start() for name, rx in OTHER_METRICS if name in RANK_METRICS for m in [re.search(rx, question)] if m}
+    if not at:
+        return None, False
+    rank = min(at, key=at.get)
+    recall = [m.start() for rx in (RECALL_AT, TOP_ACCURACY) for m in [rx.search(question)] if m]
+    return rank, not recall or at[rank] < min(recall)
+
+
+ASKS_WHY = r"왜|어떻게|이유|원리|설명|무슨\s*뜻|의미|정의|계산"
+
+
+def asks_rank_value(catalog, question: str) -> bool:
+    """아는 방법이나 데이터셋의 MdR, MnR을 묻는가. 'MnR이 무슨 뜻이야?' 같은 설명 질문은 아닙니다."""
+    return bool(asked_rank(question)[0] and not re.search(ASKS_WHY, question)
+                and (catalog.datasets_in(question) or catalog.methods_in(question)))
+
+
+def no_value_text(metric: str) -> str:
+    """물은 MdR, MnR 값이 결과 표에 없을 때의 답. 모델에 맡기면 위키의 다른 지표를 대신 냈습니다."""
+    return (f"결과 표에 이 질문의 조건에 맞는 {metric} 값이 없어 답할 수 없습니다. {metric}은 일부 논문만 보고합니다."
+            f" 이 지표 대신 {', '.join(METRICS)} 중 하나로 다시 물어 주세요.")
+
+
+def rank_note(metric: str, coverage) -> str:
+    """MdR, MnR으로 답할 때 답 앞에 붙이는 한 줄. coverage는 kb_ask.coverage_in의 (보고한 논문 수, 전체)입니다."""
+    text = f"참고: {metric}은 정답이 나온 순위라 낮을수록 좋습니다."
+    if coverage:
+        text += f" 이 데이터셋의 결과가 있는 논문 {coverage[1]}편 중 {coverage[0]}편만 {metric} 값이 있고, 나머지는 순위에 없습니다."
+    return text
 
 
 def missing_metric_text(question: str, missing: list) -> str:
@@ -94,14 +126,13 @@ def missing_metric_text(question: str, missing: list) -> str:
         for a, b in (("가", "이"), ("는", "은"), ("를", "을"), ("와", "과")):
             tail = re.sub(rf"^{a}(?=[\s?]|$)", b, tail)
         example = question[:hits[0].start()] + "R@1" + tail
-    return (f"비교에 쓰는 결과 표에는 {', '.join(METRICS)}만 있어 {', '.join(missing)} 기준으로는 답할 수 없습니다."
-            f' 이 중 하나로 다시 물어 주세요. 예: "{example}"{wiki_hint(missing)}')
+    return (f"비교에 쓰는 결과 표에는 {', '.join(IN_TABLE)}만 있어 {', '.join(missing)} 기준으로는 답할 수 없습니다."
+            f' 이 중 하나로 다시 물어 주세요. 예: "{example}"')
 
 
 def missing_metric_note(missing: list) -> str:
     """있는 지표와 함께 물은 질문의 답에 붙이는 한 줄."""
-    return (f"참고: 비교에 쓰는 결과 표에는 {', '.join(METRICS)}만 있어 {', '.join(missing)} 기준의 순위나 비교는 확인할 수 없습니다."
-            f"{wiki_hint(missing)}")
+    return (f"참고: 비교에 쓰는 결과 표에는 {', '.join(IN_TABLE)}만 있어 {', '.join(missing)} 기준의 순위나 비교는 확인할 수 없습니다.")
 
 
 V = r"(?:영상|비디오|동영상|화면|장면)"
@@ -275,12 +306,18 @@ EXCEEDS = (r"\s*보다", r"\s*(?:을|를|의)[^?.,]{0,25}?(?:넘|웃도|앞서|�
 ASKS_METHODS = r"방법|모델|누가|누구|어느|뭐|있[어나지]"
 ANY_COMPARISON = r"보다|넘|웃도|앞서|앞선|앞지|이기|이겨|이상|상회"
 NOT_ABOVE = r"낮|못|뒤지|뒤처|뒤진|떨어지|작은|밑도|지\s*않"  # '보다 낮은', '넘지 못한': 도구를 바꾸지 않음
+NOT_BETTER_RANK = r"높|크[다고]|큰|나쁜|못|뒤지|뒤처|뒤진|떨어지|지\s*않"  # MdR, MnR은 낮을수록 좋음
 THAN_THAT = r"그\s*보다"  # 앞에서 말한 방법을 가리킴: 'X와 비교한 논문 중 그보다 높은 방법'
+
+
+def asks_worse(question: str) -> bool:
+    """기준보다 나쁜 것을 묻는 말이 있는가."""
+    return bool(re.search(NOT_BETTER_RANK if asked_rank(question)[1] else NOT_ABOVE, question))
 
 
 def exceeded(catalog: Catalog, question: str) -> list:
     """질문이 '이 방법보다 높은 것'을 묻는 방법 id."""
-    if not re.search(ASKS_METHODS, question) or re.search(NOT_ABOVE, question):
+    if not re.search(ASKS_METHODS, question) or asks_worse(question):
         return []
     return list(dict.fromkeys(i for _, end, i in catalog.method_mentions(question)
                               if any(re.match(rx, question[end:]) for rx in EXCEEDS)))
@@ -305,12 +342,15 @@ def correct(catalog: Catalog, intent: str, question: str, plan: dict, compare: b
         datasets = catalog.datasets_in(question)
         if len(datasets) == 1:
             p["dataset"] = catalog.dataset_label(datasets[0])
-        p["metric"] = stated_metric(question) or p.get("metric")
+        rank, first = asked_rank(question)
+        p["metric"] = rank if first else stated_metric(question) or p.get("metric")
+        if rank and not first:
+            p["ranks"] = True
         p["direction"] = stated_direction(question) or p.get("direction")
         # 새 프롬프트가 'X보다 좋은 방법'에 results를, 둘째 질의의 목록 질문에 higher_than을 고르던 것을 막습니다.
         target = exceeded(catalog, question)
         if (narrowed and not target and len(found) == 1 and re.search(THAN_THAT, question)
-                and not re.search(NOT_ABOVE, question)):
+                and not asks_worse(question)):
             target = found
         if len(target) == 1 and (narrowed or len(found) == 1):
             p.update(tool="higher_than", method=catalog.method_label(target[0]), other_method=None)

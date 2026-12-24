@@ -5,6 +5,7 @@
   모델 호출(llm.chat)만 가짜로 바꿔서 확인합니다.
 """
 import json
+import re
 
 import pytest
 
@@ -687,6 +688,38 @@ async def test_missing_metric_rule_leaves_other_questions_alone(monkeypatch):
 async def test_a_known_metric_is_answered_with_a_note_about_the_missing_one():
     async with KBClient(mcp) as client:
         agent = agents.Agent(client, await client.datasets(), None, catalog=await catalog_of())
-    s = {"question": "MSVD에서 X-Pool의 R@1과 MnR은?", "decision": {"action": "route", "intent": "comparison", "steps": []}}
+    s = {"question": "MSVD에서 X-Pool의 R@1과 Rsum은?", "decision": {"action": "route", "intent": "comparison", "steps": []}}
     note = agent.with_metric_note(s, "답")
-    assert note.startswith("참고: 비교에 쓰는 결과 표에는") and "MnR" in note and "위키" in note and note.endswith("\n\n답")
+    assert note.startswith("참고: 비교에 쓰는 결과 표에는") and "Rsum" in note and note.endswith("\n\n답")
+
+
+async def test_a_rank_metric_answer_says_lower_is_better_and_how_many_papers_report_it(monkeypatch):
+    plan = {"tool": "best", "method": None, "other_method": None, "dataset": "MSVD", "metric": "R@1", "direction": "text-to-video"}
+    model = FakeModel([plan], ["가장 낮은 방법은 다음과 같습니다 [1]"])
+    out = await run_agent(monkeypatch, model, "comparison", "MSVD에서 MnR이 가장 낮은 방법은?", catalog=await catalog_of())
+    assert out["plan"]["metric"] == "MnR" and "낮을수록 좋습니다" in out["answer"]
+    assert re.search(r"논문 \d+편 중 \d+편만 MnR 값이", out["answer"])
+
+
+def test_entities_of_a_rank_metric_are_the_lowest():
+    rows = [{"method": "A", "MdR": 3.0}, {"method": "B", "MdR": 1.0}, {"method": "C", "MdR": 1.0}]
+    assert agents.pick_entities({"tool": "best", "metric": "MdR"}, rows) == ["B", "C"]
+
+
+@pytest.mark.parametrize("question, action", [("Flickr30K에서 MnR이 가장 낮은 방법은?", "route"),
+                                              ("VATEX에서 QB-Norm의 평균 순위 값은?", "reject")])
+async def test_no_rank_value_is_answered_by_code(monkeypatch, question, action):
+    """값이 없으면 모델이 답을 쓰지 않습니다. 범위 밖으로 간 질문도 지표와 이름이 있으면 비교로 보냅니다."""
+    named = "QB-Norm" in question
+    plan = {"tool": "results" if named else "best", "method": "QB-Norm" if named else None, "other_method": None,
+            "dataset": "VATEX" if named else "Flickr30K", "metric": "R@1", "direction": "text-to-video"}
+    model = FakeModel([plan], ["쓰면 안 됨"])
+    out = await run_agent(monkeypatch, model, "comparison", question, action=action, catalog=await catalog_of())
+    assert out["status"] == "no_value" and "MnR 값이 없어" in out["answer"] and out["drafts"] == []
+    assert model.of("answer") == []
+
+
+async def test_rank_words_do_not_reroute_other_questions(monkeypatch):
+    for question in ("MnR이 무슨 뜻이야?", "프로야구 평균 순위 1위 팀은?", "MSVD에서 제일 좋은 방법은?"):
+        out = await run_agent(monkeypatch, FakeModel([], []), "ambiguous", question, action="ask_back", catalog=await catalog_of())
+        assert out["status"] == "ask_back"
