@@ -48,7 +48,7 @@ Aliases: Median Rank
 
 ## From [[CenterCLIP: Token Clustering for Efficient Text-Video Retrieval]]
 - CenterCLIP (k-medoids++, B₆-4,49) on MSR-VTT achieves an MdR of 2. (evidence: Table 3(a))
-- CenterCLIP (spectral, B₆-3,49) on ActivityNet achieves an MdR of 2.0. (evidence: Table 2)
+- CenterCLIP (spectral, B₆-15,49) on ActivityNet achieves an MdR of 2.0. (evidence: Table 2)
 - The metric is used to evaluate retrieval performance in the Text → Video direction. (evidence: Tables 1, 2, 3(a), 3(b))
 
 ## From [[Video-Text as Game Players: Hierarchical Banzhaf Interaction for Cross-Modal Representation Learning]]

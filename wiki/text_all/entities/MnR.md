@@ -38,7 +38,7 @@ Aliases: Mean Rank, MeanR
 
 ## From [[CenterCLIP: Token Clustering for Efficient Text-Video Retrieval]]
 - CenterCLIP (k-medoids++, B₆-4,49) on MSR-VTT achieves an MnR of 15.3. (evidence: Table 3(a))
-- CenterCLIP (spectral, B₆-3,49) on ActivityNet achieves an MnR of 6.7. (evidence: Table 2)
+- CenterCLIP (spectral, B₆-15,49) on ActivityNet achieves an MnR of 6.7. (evidence: Table 2)
 - The metric is used to evaluate retrieval performance in the Text → Video direction. (evidence: Tables 1, 2, 3(a), 3(b))
 
 ## From [[Video-Text Retrieval by Supervised Sparse Multi-Grained Learning]]
