@@ -1,0 +1,67 @@
+{
+ "n": 30,
+ "before": {
+  "correct": 0.3333333333333333,
+  "ci95": [
+   0.16666666666666666,
+   0.5
+  ],
+  "by_order": [
+   10.0,
+   10.0
+  ],
+  "seconds": 14.64705
+ },
+ "after": {
+  "correct": 0.9,
+  "ci95": [
+   0.8,
+   1.0
+  ],
+  "by_order": [
+   27.0,
+   27.0
+  ],
+  "seconds": 4.6607666666666665
+ },
+ "diff": {
+  "diff": 0.5666666666666667,
+  "ci95": [
+   0.4,
+   0.7333333333333333
+  ]
+ },
+ "other": {
+  "x03": "answered",
+  "t17": "answered",
+  "t12": "answered",
+  "t11": "answered",
+  "t24": "answered",
+  "t02": "answered",
+  "t06": "answered",
+  "x06": "answered",
+  "t08": "answered",
+  "t21": "answered",
+  "t10": "answered",
+  "x05": "answered",
+  "t18": "answered",
+  "t14": "answered",
+  "t01": "answered",
+  "t20": "answered",
+  "t23": "ask_back",
+  "t07": "answered",
+  "t13": "answered",
+  "t22": "unknown",
+  "t15": "partial",
+  "t16": "answered",
+  "t04": "answered",
+  "t09": "answered",
+  "t03": "answered",
+  "x01": "unknown",
+  "x02": "answered",
+  "x04": "partial",
+  "t19": "answered",
+  "t05": "answered"
+ },
+ "wrongly_stopped": []
+}

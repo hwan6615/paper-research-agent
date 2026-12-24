@@ -1,6 +1,6 @@
 """의도별 에이전트와 Verifier를 잇는 LangGraph 그래프.
 
-질문 -> route -> (되묻기 | 거절 | 의도별 에이전트 -> verify -> (통과 | 재시도 | 포기)).
+질문 -> route -> (되묻기 | 거절 | 없는 지표 안내 | 의도별 에이전트 -> verify -> (통과 | 재시도 | 포기)).
 
 - 에이전트는 의도마다 하위 그래프(plan -> query -> write)입니다. 쓸 수 있는 질의가 의도마다 달라서(INTENT_TOOLS)
   작은 모델이 고를 것이 2~4개로 줄고, Verifier의 검사 기준도 의도별로 갈립니다.
@@ -12,6 +12,8 @@
   관계 후 비교: 첫 조회가 찾은 방법 목록(among)으로 둘째 질의의 후보를 좁힙니다.
   비교 후 관계: 첫 조회의 1위(또는 기준보다 높은 방법 몇 개)를 방법 이름(entities)으로 넘겨 관계를 조회합니다.
   같은 관계를 두 방법에 묻는 질문(둘 다 비교한 논문)은 관계 에이전트가 두 번 조회해 겹치는 방법만 남깁니다.
+- 결과 표에 없는 지표(R@2, MdR 등)만 물은 비교 질문은 조회하지 않고 코드가 안내합니다(status no_metric).
+  모델에 맡기면 다른 지표로 바꿔 조회하고, 그 순위를 물은 지표의 답처럼 내기도 했습니다.
 - 되묻기는 지금은 되묻는 문장을 답으로 돌려줍니다(status ask_back). LangGraph의 interrupt는 화면 단계에서 붙입니다.
 """
 import json
@@ -324,8 +326,10 @@ class Agent:
 
     def __init__(self, client: KBClient, datasets: dict, router: Optional[router_mod.Router], mode: str = "hybrid",
                  verify: bool = True, max_retries: int = MAX_RETRIES, judge: bool = False, judge_chat=None,
-                 hints: bool = True, chain: bool = False, lessons=None, catalog=None):
+                 hints: bool = True, chain: bool = False, lessons=None, catalog=None, metric_guard: bool = True):
+        """metric_guard: 결과 표에 없는 지표(R@2, MdR 등)를 물은 비교 질문을 코드가 안내합니다. catalog가 있을 때만 씁니다."""
         self.catalog = catalog
+        self.metric_guard = bool(catalog) and metric_guard
         self.client, self.datasets, self.router, self.mode = client, datasets, router, mode
         self.lessons = lessons
         self.verify, self.max_retries = verify, max_retries
@@ -369,6 +373,21 @@ class Agent:
 
     async def reject(self, s: State) -> dict:
         return {"final": {"status": "rejected", "answer": s["decision"]["message"], "intent": s["intent"]}}
+
+    def missing_metrics(self, s: State) -> tuple:
+        """비교가 들어간 질문이 말한 지표 (있는 것, 없는 것). 끄거나 비교가 없으면 빈 목록."""
+        d = s["decision"]
+        if not self.metric_guard or d["action"] != "route" or "comparison" not in (d.get("steps") or [d["intent"]]):
+            return [], []
+        return reading.metrics_in(s["question"])
+
+    async def no_metric(self, s: State) -> dict:
+        return {"final": {"status": "no_metric", "answer": reading.missing_metric_text(s["question"], self.missing_metrics(s)[1]),
+                          "intent": s["intent"]}}
+
+    def with_metric_note(self, s: State, answer: str) -> str:
+        missing = self.missing_metrics(s)[1]
+        return f"{reading.missing_metric_note(missing)}\n\n{answer}" if missing else answer
 
     def agent_node(self, intent: str):
         async def run(s: State) -> dict:
@@ -425,7 +444,7 @@ class Agent:
                 "citations": {}, "among": None, "entities": None, "trace": [span("reclassify", t0, u0, from_intent=s["intent"], to_intent=new)]}
 
     async def finish(self, s: State) -> dict:
-        return {"final": {"status": "answered", "answer": s["answer"], "intent": s["intent"],
+        return {"final": {"status": "answered", "answer": self.with_metric_note(s, s["answer"]), "intent": s["intent"],
                           "attempts": s.get("attempts", 0), "reclassified": s.get("reclassified", False)}}
 
     async def give_up(self, s: State) -> dict:
@@ -433,7 +452,7 @@ class Agent:
         text, (kept, dropped) = verifier.salvage(s["answer"], s["question"], s["rows"], s["notes"], s["plan"]["metric"],
                                                  s["given"], s["pages"], s["material"])
         status = "partial" if kept else "unknown"
-        return {"final": {"status": status, "answer": text, "intent": s["intent"], "attempts": s.get("attempts", 0),
+        return {"final": {"status": status, "answer": self.with_metric_note(s, text), "intent": s["intent"], "attempts": s.get("attempts", 0),
                           "reclassified": s.get("reclassified", False), "kept_items": kept, "dropped_items": dropped},
                 "trace": [span("give_up", t0, u0, kept=kept, dropped=dropped)]}
 
@@ -441,6 +460,7 @@ class Agent:
     def _build(self):
         g = StateGraph(State)
         for name, fn in (("route", self.route), ("lookup", self.lookup), ("ask_back", self.ask_back), ("reject", self.reject),
+                         ("no_metric", self.no_metric),
                          ("verify", self.verify_node), ("retry", self.retry), ("reclassify", self.reclassify),
                          ("finish", self.finish), ("give_up", self.give_up)):
             g.add_node(name, fn)
@@ -451,6 +471,9 @@ class Agent:
 
         def after_route(s: State) -> str:
             action = s["decision"]["action"]
+            known, missing = self.missing_metrics(s)
+            if missing and not known:
+                return "no_metric"
             if self.chain and action == "route" and len(s["decision"].get("steps") or []) == 2:
                 return "lookup"
             return {"ask_back": "ask_back", "reject": "reject"}.get(action, f"agent_{s['intent']}")
@@ -465,13 +488,14 @@ class Agent:
 
         g.add_edge(START, "route")
         g.add_conditional_edges("route", after_route, {"ask_back": "ask_back", "reject": "reject", "lookup": "lookup",
+                                                       "no_metric": "no_metric",
                                                        **agent_nodes})
         g.add_conditional_edges("lookup", lambda s: f"agent_{s['intent']}", agent_nodes)
         g.add_conditional_edges("verify", after_verify, {"finish": "finish", "retry": "retry", "give_up": "give_up",
                                                          "reclassify": "reclassify"})
         g.add_conditional_edges("retry", lambda s: f"agent_{s['intent']}", agent_nodes)
         g.add_conditional_edges("reclassify", lambda s: f"agent_{s['intent']}", agent_nodes)
-        for end in ("ask_back", "reject", "finish", "give_up"):
+        for end in ("ask_back", "reject", "no_metric", "finish", "give_up"):
             g.add_edge(end, END)
         return g.compile()
 

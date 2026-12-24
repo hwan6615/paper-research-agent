@@ -140,3 +140,47 @@ async def test_agent_reads_the_question_when_it_has_a_catalog(monkeypatch, catal
     assert (new["plan"]["method"], new["plan"]["metric"], new["plan"]["direction"]) == ("X-Pool", "R@5", "video-to-text")
     assert "# How to read the question" in prompts[0] and "X-CLIP" in prompts[0]
     assert old["plan"]["method"] == "엑스풀" and "# How to read the question" not in prompts[1]
+
+
+# ---------- 지식 베이스에 없는 지표 ----------
+
+@pytest.mark.parametrize("question, known, missing", [
+    ("DiDeMo에서 CLIP4Clip보다 R@2이 높은 방법은?", [], ["R@2"]),
+    ("MSVD에서 X-Pool의 recall@50은?", [], ["R@50"]),
+    ("VATEX R@100 1위는?", [], ["R@100"]),
+    ("MSR-VTT에서 MdR 상위 5개 방법은?", [], ["MdR"]),
+    ("LSMDC에서 평균 순위가 가장 좋은 방법은?", [], ["MnR"]),
+    ("CAMoE의 MSVD 평균 랭크는?", [], ["MnR"]),
+    ("Flickr30K에서 Precision@5와 Hit@3 1위는?", [], ["Precision@5", "Hit@3"]),
+    ("Rsum이랑 nDCG 1위는?", [], ["Rsum", "nDCG"]),
+    ("MSVD에서 R@1과 MdR을 보여줘", ["R@1"], ["MdR"]),
+    ("X-CLIP의 R@1/5/50은?", ["R@1", "R@5"], ["R@50"]),
+])
+def test_metrics_missing_from_the_kb_are_found(question, known, missing):
+    assert reading.metrics_in(question) == (known, missing)
+
+
+@pytest.mark.parametrize("question", [
+    "MSR-VTT에서 상위 3개 방법 보여줘.", "MV-test1k에서 R@10이 높은 방법은?", "Top-5 안에 드는 비율이 높은 방법은?",
+    "CLIP2Video의 R@1은?", "feature map을 쓰는 방법 중 R@5 1위는?", "평균적으로 순위가 높은 방법은?", "MSVD 순위 20위까지 보여줘",
+])
+def test_ordinary_questions_have_no_missing_metric(question):
+    assert reading.metrics_in(question)[1] == []
+
+
+def test_missing_metric_text_offers_the_same_question_with_r1():
+    text = reading.missing_metric_text("VATEX에서 R@2가 높은 방법은?", ["R@2"])
+    assert "R@2 기준으로는 답할 수 없습니다" in text and '"VATEX에서 R@1이 높은 방법은?"' in text
+    assert "위키" not in text and "위키에 MdR, MnR" in reading.missing_metric_text("MSVD에서 MnR 1위는?", ["MnR"])
+    # 낮을수록 좋은 지표는 이름만 바꾸면 뜻이 뒤집히므로 정해 둔 예를 씁니다
+    assert "R@1이 가장 높은" in reading.missing_metric_text("MSVD에서 MdR이 가장 낮은 방법은?", ["MdR"])
+
+
+# 없는 지표를 일부러 묻는 data/agent/metric_questions.json은 넣지 않습니다.
+def test_questions_used_so_far_are_not_stopped_by_the_metric_rule():
+    seen = {q["question"] for f in ("seed", "test", "test2", "test_decision")
+            for q in router_mod.load_questions(router_mod.ROOT / "data" / "router" / f"{f}.txt")}
+    for path in (router_mod.ROOT / "data" / "agent").glob("questions*.json"):
+        seen |= {e["question"] for e in json.loads(path.read_text(encoding="utf-8"))}
+    assert len(seen) > 500
+    assert [q for q in seen if reading.metrics_in(q)[1]] == ["COCO 객체 탐지에서 mAP가 가장 높은 모델은?"]  # 범위 밖 질문

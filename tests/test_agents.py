@@ -659,3 +659,34 @@ async def test_static_lessons_do_not_need_the_store_to_match(monkeypatch):
         out = await run_agent(monkeypatch, model, "relation", Q_REL, lessons=memory_mod.Lessons(mem, "static"))
     assert memory_mod.PLAN_RULES["direction_mismatch"] in model.of("plan")[0]
     assert memory_mod.WRITE_RULES["unsupported"] in model.of("answer")[0] and out["status"] == "answered"
+
+
+# ---------- 지식 베이스에 없는 지표 ----------
+
+async def catalog_of():
+    async with KBClient(mcp) as client:
+        return agents.reading.Catalog(await client.methods(), await client.datasets())
+
+
+async def test_a_missing_metric_is_answered_by_code_without_a_lookup(monkeypatch):
+    model = FakeModel([], [])
+    for steps in (["comparison"], ["relation", "comparison"]):
+        out = await run_agent(monkeypatch, model, "comparison", "DiDeMo에서 CLIP4Clip보다 R@2이 높은 방법은?",
+                              catalog=await catalog_of(), chain=True, steps=steps)
+        assert out["status"] == "no_metric" and "R@2 기준으로는 답할 수 없습니다" in out["answer"]
+        assert model.calls == [] and out["drafts"] == []
+
+
+async def test_missing_metric_rule_leaves_other_questions_alone(monkeypatch):
+    method = await first_row_method()
+    for question, kw in ((Q_REL + " MdR", {"catalog": await catalog_of()}), (Q_REL, {})):
+        out = await run_agent(monkeypatch, FakeModel([REL_PLAN], [f"- {method} [1]"]), "relation", question, **kw)
+        assert out["status"] == "answered" and "참고: 비교에 쓰는" not in out["answer"]
+
+
+async def test_a_known_metric_is_answered_with_a_note_about_the_missing_one():
+    async with KBClient(mcp) as client:
+        agent = agents.Agent(client, await client.datasets(), None, catalog=await catalog_of())
+    s = {"question": "MSVD에서 X-Pool의 R@1과 MnR은?", "decision": {"action": "route", "intent": "comparison", "steps": []}}
+    note = agent.with_metric_note(s, "답")
+    assert note.startswith("참고: 비교에 쓰는 결과 표에는") and "MnR" in note and "위키" in note and note.endswith("\n\n답")

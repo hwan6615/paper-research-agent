@@ -9,7 +9,7 @@ import re
 import unicodedata
 
 from . import names
-from .kbdefs import ROOT
+from .kbdefs import METRICS, ROOT
 
 ALIASES = ROOT / "data" / "aliases_ko.json"
 HANGUL = re.compile("[가-힣]")
@@ -52,6 +52,56 @@ def stated_metric(question: str):
 def expected_metric(question: str):
     """질의가 써야 하는 지표. 말했으면 그것, 지표를 말하는 낱말이 없으면 R@1, 알 수 없으면 None(검사하지 않음)."""
     return stated_metric(question) or (None if re.search(RANK_WORDS, question, re.I) else "R@1")
+
+
+# 비교에 쓰는 결과 표에 없는 지표. 위키에는 일부 논문의 MdR, MnR이 있지만 순위를 매길 만큼 모여 있지 않습니다.
+# 'accuracy'나 '정확도'는 성능을 두루 뜻하는 말로도 써서 넣지 않았습니다.
+RECALL_AT = re.compile(r"(?<![A-Za-z])(?:R\s*(?:@|at\s)|(?:recall|리콜)\s*(?:@|at\s)?)\s*(\d+(?:\s*/\s*\d+)*)(?![A-Za-z\d])", re.I)
+TOP_ACCURACY = re.compile(r"(?<![A-Za-z])(?:top|톱)\s*-?\s*(\d+)\s*(?:정확도|적중률|accuracy)", re.I)
+PRECISION_HIT = re.compile(r"(?<![A-Za-z])(precision|hits?|p)\s*@\s*(\d+)", re.I)
+OTHER_METRICS = (
+    ("MdR", r"(?i:(?<![A-Za-z])(?:MdR|MedR|median\s*rank)(?![A-Za-z]))|중앙값|중간\s*순위"),
+    ("MnR", r"(?i:(?<![A-Za-z])(?:MnR|MeanR|mean\s*rank)(?![A-Za-z]))|평균\s*(?:검색\s*)?(?:순위|랭크)|순위\s*평균"),
+    ("Rsum", r"(?i:(?<![A-Za-z])(?:R[\s\-@]?sum|sum[\s\-]?R)(?![A-Za-z]))|(?i:recall|리콜)\s*(?:의\s*)?합"),
+    ("mAP", r"(?<![A-Za-z])(?:mAP|MAP)(?![A-Za-z])|(?i:mean\s*average\s*precision)|평균\s*정밀도"),
+    ("nDCG", r"(?i:(?<![A-Za-z])n?DCG(?![A-Za-z]))"),
+    ("MRR", r"(?i:(?<![A-Za-z])MRR(?![A-Za-z]))|(?i:mean\s*reciprocal\s*rank)"),
+    ("기하 평균", r"기하\s*평균|(?i:geometric\s*mean)"))
+
+
+def metrics_in(question: str) -> tuple:
+    """질문이 이름을 말한 지표를 (결과 표에 있는 것, 없는 것)으로 나눕니다.
+    'MdR 상위 5개'의 5를 R@5로 읽지 않도록, 풀어 쓴 표현(stated_metric)은 보지 않습니다."""
+    found = [f"R@{int(k)}" for m in RECALL_AT.finditer(question) for k in re.findall(r"\d+", m.group(1))]
+    found += [f"R@{int(m.group(1))}" for m in TOP_ACCURACY.finditer(question)]
+    found += [f"{'Hit' if m.group(1).lower().startswith('h') else 'Precision'}@{int(m.group(2))}"
+              for m in PRECISION_HIT.finditer(question)]
+    found += [name for name, rx in OTHER_METRICS if re.search(rx, question)]
+    found = list(dict.fromkeys(found))
+    return [m for m in found if m in METRICS], [m for m in found if m not in METRICS]
+
+
+def wiki_hint(missing: list) -> str:
+    return " 일부 논문은 위키에 MdR, MnR이 적혀 있습니다." if {"MdR", "MnR"} & set(missing) else ""
+
+
+def missing_metric_text(question: str, missing: list) -> str:
+    """없는 지표만 물은 질문의 답. 코드가 고정된 문장으로 만듭니다(모델이 만들지 않음)."""
+    example = "MSR-VTT에서 R@1이 가장 높은 방법은?"
+    hits = list(RECALL_AT.finditer(question))
+    if len(missing) == 1 and len(hits) == 1 and "/" not in hits[0].group(1):  # R@K는 숫자만 바꾸면 뜻이 그대로입니다.
+        tail = question[hits[0].end():]
+        for a, b in (("가", "이"), ("는", "은"), ("를", "을"), ("와", "과")):
+            tail = re.sub(rf"^{a}(?=[\s?]|$)", b, tail)
+        example = question[:hits[0].start()] + "R@1" + tail
+    return (f"비교에 쓰는 결과 표에는 {', '.join(METRICS)}만 있어 {', '.join(missing)} 기준으로는 답할 수 없습니다."
+            f' 이 중 하나로 다시 물어 주세요. 예: "{example}"{wiki_hint(missing)}')
+
+
+def missing_metric_note(missing: list) -> str:
+    """있는 지표와 함께 물은 질문의 답에 붙이는 한 줄."""
+    return (f"참고: 비교에 쓰는 결과 표에는 {', '.join(METRICS)}만 있어 {', '.join(missing)} 기준의 순위나 비교는 확인할 수 없습니다."
+            f"{wiki_hint(missing)}")
 
 
 V = r"(?:영상|비디오|동영상|화면|장면)"
