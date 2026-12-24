@@ -37,8 +37,8 @@ Aliases: Mean Rank, MeanR
 - X-Pool achieves an MnR of 53.2 on LSMDC (Test set). (evidence: LSMDC Dataset table: 'MnR ↓ | 53.2')
 
 ## From [[CenterCLIP: Token Clustering for Efficient Text-Video Retrieval]]
-- CenterCLIP (k-medoids++, B₆-4,49) on MSR-VTT achieves an MnR of 17.7. (evidence: Table 3(a))
-- CenterCLIP (spectral, B₆-3,49) on ActivityNet achieves an MnR of 6.9. (evidence: Table 2)
+- CenterCLIP (k-medoids++, B₆-4,49) on MSR-VTT achieves an MnR of 15.3. (evidence: Table 3(a))
+- CenterCLIP (spectral, B₆-3,49) on ActivityNet achieves an MnR of 6.7. (evidence: Table 2)
 - The metric is used to evaluate retrieval performance in the Text → Video direction. (evidence: Tables 1, 2, 3(a), 3(b))
 
 ## From [[Video-Text Retrieval by Supervised Sparse Multi-Grained Learning]]
