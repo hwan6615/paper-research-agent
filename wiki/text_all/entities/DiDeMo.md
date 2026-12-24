@@ -74,7 +74,6 @@ Aliases: (none)
 - HBI achieves an R@1 of 46.9 for Text-to-Video retrieval on this dataset. (evidence: Table 2 (a))
 
 ## From [[VLAB: Enhancing Video Language Pre-training by Feature Adapting and Blending]]
-- VLAB achieves 78.2% accuracy on DiDeMo for video question answering. (evidence: Table 1 in Section 4.3)
 - VLAB achieves 224.6 (R1+R5+R10) on DiDeMo for text-to-video retrieval. (evidence: Table 3 in Section 4.3)
 
 ## From [[Unified Coarse-to-Fine Alignment for Video-Text Retrieval]]

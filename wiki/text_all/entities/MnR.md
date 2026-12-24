@@ -37,7 +37,7 @@ Aliases: Mean Rank, MeanR
 - X-Pool achieves an MnR of 53.2 on LSMDC (Test set). (evidence: LSMDC Dataset table: 'MnR ↓ | 53.2')
 
 ## From [[CenterCLIP: Token Clustering for Efficient Text-Video Retrieval]]
-- CenterCLIP (k-medoids++, B₆-4,49) on MSR-VTT achieves an MnR of 15.3. (evidence: Table 3(a))
+- CenterCLIP (k-medoids++, B₆-4,49) on MSR-VTT achieves an MnR of 15.3. (evidence: Table 3(b))
 - CenterCLIP (spectral, B₆-15,49) on ActivityNet achieves an MnR of 6.7. (evidence: Table 2)
 - The metric is used to evaluate retrieval performance in the Text → Video direction. (evidence: Tables 1, 2, 3(a), 3(b))
 
@@ -51,7 +51,7 @@ Aliases: Mean Rank, MeanR
 
 ## From [[Unified Coarse-to-Fine Alignment for Video-Text Retrieval]]
 - UCoFiA achieves an MnR of 12.9 on MSR-VTT text-to-video retrieval. (evidence: Table: Additional Metrics and Settings (MSR-VTT Text-to-video))
-- UCoFiA achieves an MnR of 6.4 on ActivityNet video-to-text retrieval. (evidence: Table: Additional Metrics and Settings (ActivityNet Video-to-text))
+- UCoFiA achieves an MnR of 6.7 on ActivityNet video-to-text retrieval. (evidence: Table: Additional Metrics and Settings (ActivityNet Video-to-text))
 
 ## From [[Dual-Modal Attention-Enhanced Text-Video Retrieval with Triplet Partial Margin Contrastive Learning]]
 - Used as a primary evaluation metric alongside R@1, R@5, R@10, MdR, and rsum. (evidence: Table 1, Table 2, Table 3, Table 4)

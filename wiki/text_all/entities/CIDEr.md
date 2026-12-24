@@ -10,4 +10,4 @@ Aliases: (none)
 - CIDEr is used as a metric for video captioning tasks on the MSR-VTT dataset. (evidence: Table 5 header and rows)
 
 ## From [[VLAB: Enhancing Video Language Pre-training by Feature Adapting and Blending]]
-- VLAB achieves 68.0 CIDEr on MSRVTT and 86.9 on MSVD for captioning. (evidence: Table 2 in Section 4.3)
+- VLAB achieves 72.5 CIDEr on MSRVTT and 174.1 on MSVD for captioning. (evidence: Table 2 in Section 4.3)

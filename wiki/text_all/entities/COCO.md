@@ -26,4 +26,4 @@ Aliases: MSCoCo
 
 ## From [[Prototype-based Aleatoric Uncertainty Quantification for Cross-modal Retrieval]]
 - Used for image-text retrieval experiments with splits of 113,287 training images and 5,000 validation/testing images (MS-COCO 1K). (evidence: Table 4)
-- PAU achieves an R@1 of 67.7 on the Image-to-text direction. (evidence: Table 4)
+- PAU achieves an R@1 of 80.4 on the Image-to-text direction. (evidence: Table 4)

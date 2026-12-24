@@ -5,7 +5,7 @@ Aliases: (none)
 
 ## From [[Frozen in Time: A Joint Video and Image Encoder for End-to-End Retrieval]]
 - Frozen in Time achieves R@1 of 54.2 (Text-to-Image) on the Standard Split. (evidence: Results -> Flickr30K table)
-- Frozen in Time achieves R@1 of 61.0 (Text-to-Image) when trained with CC3M, WebVid-2M, and COCO. (evidence: Results -> Flickr30K table)
+- Frozen in Time achieves R@1 of 61.0 (Text-to-Image) when trained with CC3M and WebVid-2M. (evidence: Results -> Flickr30K table)
 
 ## From [[COTS: Collaborative Two-Stream Vision-Language Pre-Training Model for Cross-Modal Retrieval]]
 - COTS achieves state-of-the-art results on image-text retrieval on the Flickr30K dataset. (evidence: [[Summary]])

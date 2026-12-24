@@ -51,7 +51,7 @@ Aliases: MSVC
 - Achieves 29.7% Rank@1 for Text-to-Video and 30.1% for Video-to-Text. (evidence: Results table: Rows for LSMDC.)
 
 ## From [[CenterCLIP: Token Clustering for Efficient Text-Video Retrieval]]
-- CenterCLIP (k-medoids++, B₆-6,49) achieves an R@1 of 21.9% on the Text → Video retrieval direction. (evidence: Table 3(a))
+- CenterCLIP (k-medoids++, B₆-6,49) achieves an R@1 of 21.9% on the Text → Video retrieval direction. (evidence: Table 4)
 - The method reduces memory cost by 32% compared to the baseline on this dataset. (evidence: Notes)
 - CenterCLIP accelerates inference speed by 6% in the best situation on this dataset. (evidence: Notes)
 

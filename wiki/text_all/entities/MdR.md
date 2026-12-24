@@ -23,7 +23,6 @@ Aliases: Median Rank
 ## From [[Improving Video-Text Retrieval by Multi-Stream Corpus Alignment and Dual Softmax Loss]]
 - CAMoE achieves 2.0 on MSR-VTT Text-to-Video Retrieval. (evidence: Results - MSR-VTT table)
 - CAMoE+DSL achieves 2.0 on MSR-VTT Text-to-Video Retrieval. (evidence: Results - MSR-VTT table)
-- CAMoE achieves 56.5 on LSMDC Text-to-Video Retrieval. (evidence: Results - LSMDC table)
 
 ## From [[CLIP2TV: Align, Match and Distill for Video-Text Retrieval]]
 - Table 1 reports MdR scores of 2.0, 2.0, 1.0, and 1.0 for different configurations. (evidence: Table 1)

@@ -42,7 +42,7 @@ Aliases: (none)
 ## From [[Lightweight Attentional Feature Fusion: A New Baseline for Text-to-Video Retrieval]]
 - The paper evaluates LAFF on the MSR-VTT dataset using the MV-test3k split (6,513 train / 497 val / 2,990 test). (evidence: Table 4)
 - LAFF achieves an mAP of 0.358 on MSR-VTT using all features (bow, w2v, gru, clip, bert) in a text-to-video retrieval setting. (evidence: Table 4)
-- The paper also reports results for LAFF on the MV-test1k split of MSR-VTT with an mAP of 0.358. (evidence: Table 7)
+- The paper also reports results for LAFF on the MV-test1k split of MSR-VTT with an R@1 of 42.2. (evidence: Table 7)
 
 ## From [[Cross Modal Retrieval with Querybank Normalisation]]
 - Used for Text-Video Retrieval experiments with a 1k-A test split. (evidence: Table 4)
@@ -55,7 +55,7 @@ Aliases: (none)
 
 ## From [[MDMMT-2: Multidomain Multimodal Transformer for Video Retrieval, One More Step Towards Generalization]]
 - The model achieves R@1 of 46.5±0.8 on the full(7k) split. (evidence: Table 11)
-- The model achieves R@1 of 33.4±0.1 on the full clean split. (evidence: Table 12)
+- The model achieves R@1 of 33.4±0.1 on the full split. (evidence: Table 12)
 
 ## From [[Disentangled Representation Learning for Text-Video Retrieval]]
 - The model achieves 53.3% Text to Video R@1 on the 1k-A test split. (evidence: MSR-VTT Results Table: 'Ours | WTI + ViT-B/16 + QB-Norm | ... | 53.3 | ... | CLIP [35] | 1k-A (9,000 videos train, 1,000 test)')
@@ -74,7 +74,7 @@ Aliases: (none)
 - COTS achieves new state-of-the-art results on the MSR-VTT dataset for text-to-video retrieval. (evidence: [[Section 4.3]])
 
 ## From [[CenterCLIP: Token Clustering for Efficient Text-Video Retrieval]]
-- CenterCLIP achieves an R@1 of 43.6% on the Text → Video retrieval direction. (evidence: Table 3(a))
+- CenterCLIP achieves an R@1 of 43.6% on the Text → Video retrieval direction. (evidence: Table 3(b))
 - The method reduces memory cost by 32% compared to the baseline on this dataset. (evidence: Notes)
 - CenterCLIP accelerates inference speed by 6% in the best situation on this dataset. (evidence: Notes)
 
@@ -133,8 +133,8 @@ Aliases: (none)
 
 ## From [[VLAB: Enhancing Video Language Pre-training by Feature Adapting and Blending]]
 - VLAB achieves 49.0% accuracy on MSRVTT for video question answering. (evidence: Table 1 in Section 4.3)
-- VLAB achieves 54.3 BLEU@4, 32.7 METEOR, 67.9 ROUGE-L, and 68.0 CIDEr on MSRVTT for captioning. (evidence: Table 2 in Section 4.3)
-- VLAB achieves 87.0 (R1+R5+R10) on MSRVTT for text-to-video retrieval. (evidence: Table 3 in Section 4.3)
+- VLAB achieves 54.3 BLEU@4, 32.7 METEOR, 67.9 ROUGE-L, and 72.5 CIDEr on MSRVTT for captioning. (evidence: Table 2 in Section 4.3)
+- VLAB achieves 220.5 (R1+R5+R10) on MSRVTT for text-to-video retrieval. (evidence: Table 3 in Section 4.3)
 
 ## From [[Unified Coarse-to-Fine Alignment for Video-Text Retrieval]]
 - The model is trained on 9,000 videos from MSR-VTT and achieves an R@1 of 49.4% in text-to-video retrieval. (evidence: Table: Text-to-video Retrieval)

@@ -28,7 +28,7 @@ Aliases: ActivityNet Captions
 - Achieves 57.3% Rank@1 for Text-to-Video and 57.7% for Video-to-Text. (evidence: Results table: Rows for ActivityNet.)
 
 ## From [[CenterCLIP: Token Clustering for Efficient Text-Video Retrieval]]
-- CenterCLIP (k-medoids++, B₆-4,49) achieves an R@1 of 43.9% on the Text → Video retrieval direction. (evidence: Table 2)
+- CenterCLIP (k-medoids++, B₆-15,49) achieves an R@1 of 43.9% on the Text → Video retrieval direction. (evidence: Table 2)
 - On this dataset, CenterCLIP achieves a 35% reduction in memory cost and a 14% speedup of inference speed compared to the baseline at the best case. (evidence: Notes)
 - For ActivityNet, S=4 was used in the best cases for segment number. (evidence: Notes)
 

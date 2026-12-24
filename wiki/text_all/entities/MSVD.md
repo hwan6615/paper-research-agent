@@ -29,11 +29,11 @@ Aliases: MSVC
 
 ## From [[Lightweight Attentional Feature Fusion: A New Baseline for Text-to-Video Retrieval]]
 - LAFF is evaluated on the official MSVD split for text-to-video retrieval. (evidence: Table 7)
-- The method achieves an mAP of 0.358 on MSVD using all features (clip-ft, bow, w2v, gru). (evidence: Table 7)
+- The method achieves an R@1 of 45.2 on MSVD. (evidence: Table 7)
 
 ## From [[Cross Modal Retrieval with Querybank Normalisation]]
 - Used for Text-Video Retrieval experiments with a Standard test split. (evidence: Table 5)
-- Shows hubness skewness reduction from 0.939 to 0.509 after applying QB-Norm (Note: This fact is actually for MSR-VTT, MSVD data not explicitly listed in Hubness Reduction table but implied as a dataset used). (evidence: Table 5)
+- TT-CE+ with QB-Norm achieves an R@1 of 26.6 on MSVD, up from 25.4 without it. (evidence: Table 5)
 
 ## From [[Bridging Video-text Retrieval with Multiple Choice Questions]]
 - The method is evaluated on MSVD for text-to-video retrieval (zero-shot and fine-tune). (evidence: Results section: 'Text-to-Video Retrieval on MSVD (Zero-shot)' and 'Text-to-Video Retrieval on MSVD (Fine-tune)'.)
@@ -89,7 +89,7 @@ Aliases: MSVC
 
 ## From [[VLAB: Enhancing Video Language Pre-training by Feature Adapting and Blending]]
 - VLAB achieves 59.2% accuracy on MSVD for video question answering. (evidence: Table 1 in Section 4.3)
-- VLAB achieves 72.5 BLEU@4, 78.7 METEOR, 50.3 ROUGE-L, and 86.9 CIDEr on MSVD for captioning. (evidence: Table 2 in Section 4.3)
+- VLAB achieves 78.7 BLEU@4, 50.3 METEOR, 86.9 ROUGE-L, and 174.1 CIDEr on MSVD for captioning. (evidence: Table 2 in Section 4.3)
 - VLAB achieves 227.1 (R1+R5+R10) on MSVD for text-to-video retrieval. (evidence: Table 3 in Section 4.3)
 
 ## From [[Unified Coarse-to-Fine Alignment for Video-Text Retrieval]]

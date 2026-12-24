@@ -9,7 +9,7 @@ Aliases: (none)
 
 ## From [[Lightweight Attentional Feature Fusion: A New Baseline for Text-to-Video Retrieval]]
 - LAFF is evaluated on VATEX using the split defined in HGR [10]. (evidence: Table 7)
-- The method achieves an mAP of 0.358 on VATEX using all features (clip-ft, bow, w2v, gru). (evidence: Table 7)
+- The method achieves an R@1 of 57.7 on VATEX. (evidence: Table 7)
 
 ## From [[Cross Modal Retrieval with Querybank Normalisation]]
 - Used for Text-Video Retrieval experiments with a Standard test split. (evidence: Table 8)
