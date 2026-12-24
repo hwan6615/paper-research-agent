@@ -1,0 +1,625 @@
+{
+ "runs": {
+  "same_1": {
+   "n": 66,
+   "f1": 0.9050070866770472,
+   "tool_ok": 0.9696969696969697,
+   "args_ok": 0.9545454545454546,
+   "wall": 812.7
+  },
+  "same_2": {
+   "n": 66,
+   "f1": 0.9050070866770472,
+   "tool_ok": 0.9696969696969697,
+   "args_ok": 0.9545454545454546,
+   "wall": 814.0
+  },
+  "after_s1": {
+   "n": 66,
+   "f1": 0.8747040563740168,
+   "tool_ok": 0.9393939393939394,
+   "args_ok": 0.9242424242424242,
+   "wall": 820.1
+  },
+  "after_s2": {
+   "n": 66,
+   "f1": 0.8747040563740168,
+   "tool_ok": 0.9393939393939394,
+   "args_ok": 0.9242424242424242,
+   "wall": 809.4
+  },
+  "after_s3": {
+   "n": 66,
+   "f1": 0.8747040563740168,
+   "tool_ok": 0.9393939393939394,
+   "args_ok": 0.9242424242424242,
+   "wall": 866.6
+  },
+  "before_s1": {
+   "n": 66,
+   "f1": 0.8024938591638195,
+   "tool_ok": 0.9545454545454546,
+   "args_ok": 0.7575757575757576,
+   "wall": 959.7
+  },
+  "before_s2": {
+   "n": 66,
+   "f1": 0.8024938591638195,
+   "tool_ok": 0.9545454545454546,
+   "args_ok": 0.7575757575757576,
+   "wall": 961.4
+  },
+  "before_s3": {
+   "n": 66,
+   "f1": 0.8024938591638195,
+   "tool_ok": 0.9545454545454546,
+   "args_ok": 0.7575757575757576,
+   "wall": 947.7
+  },
+  "cold_1": {
+   "n": 66,
+   "f1": 0.889855571525532,
+   "tool_ok": 0.9545454545454546,
+   "args_ok": 0.9393939393939394,
+   "wall": 1956.1
+  },
+  "cold_2": {
+   "n": 20,
+   "f1": 0.9456900527009223,
+   "tool_ok": 1.0,
+   "args_ok": 1.0,
+   "wall": 688.4
+  }
+ },
+ "pairs": {
+  "same_1 / same_2": {
+   "n": 66,
+   "answer": 66,
+   "cited": 66,
+   "status": 66,
+   "f1": 66,
+   "stages": {
+    "route": 0,
+    "first_plan": 0,
+    "plan": 0,
+    "rows": 0,
+    "draft": 0,
+    "retry": 0
+   },
+   "differ": []
+  },
+  "same_1 / after_s1": {
+   "n": 66,
+   "answer": 64,
+   "cited": 64,
+   "status": 66,
+   "f1": 64,
+   "stages": {
+    "route": 0,
+    "first_plan": 2,
+    "plan": 1,
+    "rows": 0,
+    "draft": 0,
+    "retry": 0
+   },
+   "differ": [
+    [
+     "c09",
+     "plan"
+    ],
+    [
+     "m21",
+     "first_plan"
+    ],
+    [
+     "m23",
+     "first_plan"
+    ]
+   ]
+  },
+  "same_1 / after_s2": {
+   "n": 66,
+   "answer": 64,
+   "cited": 64,
+   "status": 66,
+   "f1": 64,
+   "stages": {
+    "route": 0,
+    "first_plan": 2,
+    "plan": 0,
+    "rows": 0,
+    "draft": 0,
+    "retry": 0
+   },
+   "differ": [
+    [
+     "m21",
+     "first_plan"
+    ],
+    [
+     "m23",
+     "first_plan"
+    ]
+   ]
+  },
+  "same_1 / after_s3": {
+   "n": 66,
+   "answer": 64,
+   "cited": 64,
+   "status": 66,
+   "f1": 64,
+   "stages": {
+    "route": 0,
+    "first_plan": 2,
+    "plan": 0,
+    "rows": 0,
+    "draft": 0,
+    "retry": 0
+   },
+   "differ": [
+    [
+     "m21",
+     "first_plan"
+    ],
+    [
+     "m23",
+     "first_plan"
+    ]
+   ]
+  },
+  "same_1 / cold_1": {
+   "n": 66,
+   "answer": 65,
+   "cited": 65,
+   "status": 66,
+   "f1": 65,
+   "stages": {
+    "route": 0,
+    "first_plan": 1,
+    "plan": 1,
+    "rows": 0,
+    "draft": 0,
+    "retry": 0
+   },
+   "differ": [
+    [
+     "c09",
+     "plan"
+    ],
+    [
+     "m23",
+     "first_plan"
+    ]
+   ]
+  },
+  "same_1 / cold_2": {
+   "n": 20,
+   "answer": 20,
+   "cited": 20,
+   "status": 20,
+   "f1": 20,
+   "stages": {
+    "route": 0,
+    "first_plan": 0,
+    "plan": 0,
+    "rows": 0,
+    "draft": 0,
+    "retry": 0
+   },
+   "differ": []
+  },
+  "same_2 / after_s1": {
+   "n": 66,
+   "answer": 64,
+   "cited": 64,
+   "status": 66,
+   "f1": 64,
+   "stages": {
+    "route": 0,
+    "first_plan": 2,
+    "plan": 1,
+    "rows": 0,
+    "draft": 0,
+    "retry": 0
+   },
+   "differ": [
+    [
+     "c09",
+     "plan"
+    ],
+    [
+     "m21",
+     "first_plan"
+    ],
+    [
+     "m23",
+     "first_plan"
+    ]
+   ]
+  },
+  "same_2 / after_s2": {
+   "n": 66,
+   "answer": 64,
+   "cited": 64,
+   "status": 66,
+   "f1": 64,
+   "stages": {
+    "route": 0,
+    "first_plan": 2,
+    "plan": 0,
+    "rows": 0,
+    "draft": 0,
+    "retry": 0
+   },
+   "differ": [
+    [
+     "m21",
+     "first_plan"
+    ],
+    [
+     "m23",
+     "first_plan"
+    ]
+   ]
+  },
+  "same_2 / after_s3": {
+   "n": 66,
+   "answer": 64,
+   "cited": 64,
+   "status": 66,
+   "f1": 64,
+   "stages": {
+    "route": 0,
+    "first_plan": 2,
+    "plan": 0,
+    "rows": 0,
+    "draft": 0,
+    "retry": 0
+   },
+   "differ": [
+    [
+     "m21",
+     "first_plan"
+    ],
+    [
+     "m23",
+     "first_plan"
+    ]
+   ]
+  },
+  "same_2 / cold_1": {
+   "n": 66,
+   "answer": 65,
+   "cited": 65,
+   "status": 66,
+   "f1": 65,
+   "stages": {
+    "route": 0,
+    "first_plan": 1,
+    "plan": 1,
+    "rows": 0,
+    "draft": 0,
+    "retry": 0
+   },
+   "differ": [
+    [
+     "c09",
+     "plan"
+    ],
+    [
+     "m23",
+     "first_plan"
+    ]
+   ]
+  },
+  "same_2 / cold_2": {
+   "n": 20,
+   "answer": 20,
+   "cited": 20,
+   "status": 20,
+   "f1": 20,
+   "stages": {
+    "route": 0,
+    "first_plan": 0,
+    "plan": 0,
+    "rows": 0,
+    "draft": 0,
+    "retry": 0
+   },
+   "differ": []
+  },
+  "after_s1 / after_s2": {
+   "n": 66,
+   "answer": 66,
+   "cited": 66,
+   "status": 66,
+   "f1": 66,
+   "stages": {
+    "route": 0,
+    "first_plan": 0,
+    "plan": 1,
+    "rows": 0,
+    "draft": 0,
+    "retry": 0
+   },
+   "differ": [
+    [
+     "c09",
+     "plan"
+    ]
+   ]
+  },
+  "after_s1 / after_s3": {
+   "n": 66,
+   "answer": 66,
+   "cited": 66,
+   "status": 66,
+   "f1": 66,
+   "stages": {
+    "route": 0,
+    "first_plan": 0,
+    "plan": 1,
+    "rows": 0,
+    "draft": 0,
+    "retry": 0
+   },
+   "differ": [
+    [
+     "c09",
+     "plan"
+    ]
+   ]
+  },
+  "after_s1 / cold_1": {
+   "n": 66,
+   "answer": 65,
+   "cited": 65,
+   "status": 66,
+   "f1": 65,
+   "stages": {
+    "route": 0,
+    "first_plan": 1,
+    "plan": 0,
+    "rows": 0,
+    "draft": 0,
+    "retry": 0
+   },
+   "differ": [
+    [
+     "m21",
+     "first_plan"
+    ]
+   ]
+  },
+  "after_s1 / cold_2": {
+   "n": 20,
+   "answer": 20,
+   "cited": 20,
+   "status": 20,
+   "f1": 20,
+   "stages": {
+    "route": 0,
+    "first_plan": 0,
+    "plan": 0,
+    "rows": 0,
+    "draft": 0,
+    "retry": 0
+   },
+   "differ": []
+  },
+  "after_s2 / after_s3": {
+   "n": 66,
+   "answer": 66,
+   "cited": 66,
+   "status": 66,
+   "f1": 66,
+   "stages": {
+    "route": 0,
+    "first_plan": 0,
+    "plan": 0,
+    "rows": 0,
+    "draft": 0,
+    "retry": 0
+   },
+   "differ": []
+  },
+  "after_s2 / cold_1": {
+   "n": 66,
+   "answer": 65,
+   "cited": 65,
+   "status": 66,
+   "f1": 65,
+   "stages": {
+    "route": 0,
+    "first_plan": 1,
+    "plan": 1,
+    "rows": 0,
+    "draft": 0,
+    "retry": 0
+   },
+   "differ": [
+    [
+     "m21",
+     "first_plan"
+    ],
+    [
+     "c09",
+     "plan"
+    ]
+   ]
+  },
+  "after_s2 / cold_2": {
+   "n": 20,
+   "answer": 20,
+   "cited": 20,
+   "status": 20,
+   "f1": 20,
+   "stages": {
+    "route": 0,
+    "first_plan": 0,
+    "plan": 0,
+    "rows": 0,
+    "draft": 0,
+    "retry": 0
+   },
+   "differ": []
+  },
+  "after_s3 / cold_1": {
+   "n": 66,
+   "answer": 65,
+   "cited": 65,
+   "status": 66,
+   "f1": 65,
+   "stages": {
+    "route": 0,
+    "first_plan": 1,
+    "plan": 1,
+    "rows": 0,
+    "draft": 0,
+    "retry": 0
+   },
+   "differ": [
+    [
+     "m21",
+     "first_plan"
+    ],
+    [
+     "c09",
+     "plan"
+    ]
+   ]
+  },
+  "after_s3 / cold_2": {
+   "n": 20,
+   "answer": 20,
+   "cited": 20,
+   "status": 20,
+   "f1": 20,
+   "stages": {
+    "route": 0,
+    "first_plan": 0,
+    "plan": 0,
+    "rows": 0,
+    "draft": 0,
+    "retry": 0
+   },
+   "differ": []
+  },
+  "before_s1 / before_s2": {
+   "n": 66,
+   "answer": 64,
+   "cited": 66,
+   "status": 65,
+   "f1": 66,
+   "stages": {
+    "route": 0,
+    "first_plan": 0,
+    "plan": 0,
+    "rows": 0,
+    "draft": 2,
+    "retry": 0
+   },
+   "differ": [
+    [
+     "c05",
+     "draft"
+    ],
+    [
+     "c08",
+     "draft"
+    ]
+   ]
+  },
+  "before_s1 / before_s3": {
+   "n": 66,
+   "answer": 65,
+   "cited": 66,
+   "status": 65,
+   "f1": 66,
+   "stages": {
+    "route": 0,
+    "first_plan": 0,
+    "plan": 0,
+    "rows": 0,
+    "draft": 1,
+    "retry": 0
+   },
+   "differ": [
+    [
+     "c08",
+     "draft"
+    ]
+   ]
+  },
+  "before_s2 / before_s3": {
+   "n": 66,
+   "answer": 65,
+   "cited": 66,
+   "status": 66,
+   "f1": 66,
+   "stages": {
+    "route": 0,
+    "first_plan": 0,
+    "plan": 0,
+    "rows": 0,
+    "draft": 1,
+    "retry": 0
+   },
+   "differ": [
+    [
+     "c05",
+     "draft"
+    ]
+   ]
+  },
+  "cold_1 / cold_2": {
+   "n": 20,
+   "answer": 20,
+   "cited": 20,
+   "status": 20,
+   "f1": 20,
+   "stages": {
+    "route": 0,
+    "first_plan": 0,
+    "plan": 0,
+    "rows": 0,
+    "draft": 0,
+    "retry": 0
+   },
+   "differ": []
+  }
+ },
+ "effect": {
+  "per_seed": {
+   "1": {
+    "diff": 0.07221019721019721,
+    "ci": [
+     -0.009848484848484853,
+     0.16245791245791244
+    ]
+   },
+   "2": {
+    "diff": 0.07221019721019721,
+    "ci": [
+     -0.009848484848484853,
+     0.16245791245791244
+    ]
+   },
+   "3": {
+    "diff": 0.07221019721019721,
+    "ci": [
+     -0.009848484848484853,
+     0.16245791245791244
+    ]
+   }
+  },
+  "mean": 0.07221019721019721,
+  "ci": [
+   -0.009848484848484851,
+   0.16245791245791244
+  ],
+  "n": 66
+ },
+ "moved_after": {},
+ "moved_before": {}
+}
