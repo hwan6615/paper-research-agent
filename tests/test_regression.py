@@ -1,7 +1,7 @@
 """0단계 회귀 테스트: ontology-llm-wiki의 판정 질문 19개 kb 답과 옮긴 코드를 비교합니다.
 
 - 결정적(오프라인) 테스트: 기존 답의 plan으로 kb_ask.run을 돌립니다. 모델 호출이 없어 항상 같아야 합니다.
-    1. 원본 HEAD(1906a95) 코드가 낸 행과 완전히 같다(이식이 질의 코드를 바꾸지 않았다)
+    1. 원본 HEAD(1906a95) 코드가 지금 그래프로 낸 행과 완전히 같다(이식이 질의 코드를 바꾸지 않았다)
     2. 기존 답의 근거와 달라지는 질문은 known_drift.json에 원인과 함께 적힌 것뿐이다
 - 저장된 실행 결과(eval/runs/repro_run1.jsonl)를 기존 답과 비교하는 테스트도 오프라인입니다.
 - 실제 Ollama로 19개를 다시 묻는 테스트는 pytest -m ollama 로만 돕니다.
@@ -16,6 +16,7 @@ from paper_research_agent import kb_ask, repro
 GOLDEN = Path(__file__).parent / "golden"
 KNOWN = json.loads((GOLDEN / "known_drift.json").read_text(encoding="utf-8"))
 DRIFT = KNOWN["drift"]  # 기존 plan으로 run()을 돌려도 근거가 달라지는 질문
+NOW = {**DRIFT, **KNOWN["after_corrections"]}  # 그래프의 결과를 고친 뒤(kb/corrections.json)의 지금 상태
 LIVE_DRIFT = {**DRIFT, **KNOWN["live_only"]}  # 모델이 plan을 새로 만드는 실행에서 달라지는 질문
 RUNS = Path(repro.ROOT) / "eval" / "runs"
 
@@ -46,7 +47,7 @@ def test_rows_equal_original_head_output(kb):
 def test_rows_differ_from_baseline_only_where_known(kb):
     """기존 답의 근거와 달라지는 질문은 known_drift.json에 적힌 것과 정확히 같다(새로 깨지지도, 몰래 고쳐지지도 않음)."""
     differing = {r["id"] for r in repro.rows_check(kb) if not r["match"]}
-    assert differing == set(DRIFT), (sorted(differing - set(DRIFT)), sorted(set(DRIFT) - differing))
+    assert differing == set(NOW), (sorted(differing - set(NOW)), sorted(set(NOW) - differing))
 
 
 def test_signature_ignores_wording():

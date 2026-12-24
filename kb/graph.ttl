@@ -204,18 +204,6 @@ kb:r10 a kb:Result ;
     kb:split "" .
 
 kb:r100 a kb:Result ;
-    kb:Rat1 33.3 ;
-    kb:Rat10 76.3 ;
-    kb:Rat5 63.7 ;
-    kb:datasetName "MSR-VTT" ;
-    kb:direction "text-to-video" ;
-    kb:evidence "2112.12777 Table 4" ;
-    kb:ofMethod kb:m_paper_2112_12777 ;
-    kb:onDataset kb:d_msrvtt ;
-    kb:setting "TT-CE+ backbone" ;
-    kb:split "1k-A split" .
-
-kb:r101 a kb:Result ;
     kb:Rat1 47.2 ;
     kb:Rat10 83.0 ;
     kb:Rat5 73.0 ;
@@ -227,7 +215,7 @@ kb:r101 a kb:Result ;
     kb:setting "CLIP2Video backbone" ;
     kb:split "1k-A split" .
 
-kb:r102 a kb:Result ;
+kb:r101 a kb:Result ;
     kb:Rat1 26.6 ;
     kb:Rat10 71.8 ;
     kb:Rat5 58.5 ;
@@ -239,7 +227,7 @@ kb:r102 a kb:Result ;
     kb:setting "TT-CE+ backbone" ;
     kb:split "standard split" .
 
-kb:r103 a kb:Result ;
+kb:r102 a kb:Result ;
     kb:Rat1 47.6 ;
     kb:Rat10 86.1 ;
     kb:Rat5 77.6 ;
@@ -251,7 +239,7 @@ kb:r103 a kb:Result ;
     kb:setting "CLIP2Video backbone" ;
     kb:split "standard split" .
 
-kb:r104 a kb:Result ;
+kb:r103 a kb:Result ;
     kb:Rat1 20.7 ;
     kb:Rat10 59.8 ;
     kb:Rat5 46.6 ;
@@ -263,7 +251,7 @@ kb:r104 a kb:Result ;
     kb:setting "CE+ backbone" ;
     kb:split "paragraph video retrieval protocol" .
 
-kb:r105 a kb:Result ;
+kb:r104 a kb:Result ;
     kb:Rat1 24.2 ;
     kb:Rat10 64.4 ;
     kb:Rat5 50.8 ;
@@ -275,7 +263,7 @@ kb:r105 a kb:Result ;
     kb:setting "TT-CE+ backbone" ;
     kb:split "paragraph video retrieval protocol" .
 
-kb:r106 a kb:Result ;
+kb:r105 a kb:Result ;
     kb:Rat1 16.4 ;
     kb:Rat10 44.9 ;
     kb:Rat5 34.8 ;
@@ -287,7 +275,7 @@ kb:r106 a kb:Result ;
     kb:setting "CE+ backbone" ;
     kb:split "official splits" .
 
-kb:r107 a kb:Result ;
+kb:r106 a kb:Result ;
     kb:Rat1 17.8 ;
     kb:Rat10 47.6 ;
     kb:Rat5 37.7 ;
@@ -299,7 +287,7 @@ kb:r107 a kb:Result ;
     kb:setting "TT-CE+ backbone" ;
     kb:split "official splits" .
 
-kb:r108 a kb:Result ;
+kb:r107 a kb:Result ;
     kb:Rat1 54.8 ;
     kb:Rat10 93.8 ;
     kb:Rat5 88.2 ;
@@ -311,7 +299,7 @@ kb:r108 a kb:Result ;
     kb:setting "TT-CE+ backbone" ;
     kb:split "official splits" .
 
-kb:r109 a kb:Result ;
+kb:r108 a kb:Result ;
     kb:Rat1 58.8 ;
     kb:Rat10 93.8 ;
     kb:Rat5 88.3 ;
@@ -321,6 +309,18 @@ kb:r109 a kb:Result ;
     kb:ofMethod kb:m_paper_2112_12777 ;
     kb:onDataset kb:d_vatex ;
     kb:setting "CLIP2Video backbone" ;
+    kb:split "official splits" .
+
+kb:r109 a kb:Result ;
+    kb:Rat1 15.1 ;
+    kb:Rat10 51.2 ;
+    kb:Rat5 38.3 ;
+    kb:datasetName "QuerYD" ;
+    kb:direction "text-to-video" ;
+    kb:evidence "2112.12777 Table 9" ;
+    kb:ofMethod kb:m_paper_2112_12777 ;
+    kb:onDataset kb:d_queryd ;
+    kb:setting "TT-CE+ backbone" ;
     kb:split "official splits" .
 
 kb:r11 a kb:Result ;
@@ -336,18 +336,6 @@ kb:r11 a kb:Result ;
     kb:split "" .
 
 kb:r110 a kb:Result ;
-    kb:Rat1 15.1 ;
-    kb:Rat10 51.2 ;
-    kb:Rat5 38.3 ;
-    kb:datasetName "QuerYD" ;
-    kb:direction "text-to-video" ;
-    kb:evidence "2112.12777 Table 9" ;
-    kb:ofMethod kb:m_paper_2112_12777 ;
-    kb:onDataset kb:d_queryd ;
-    kb:setting "TT-CE+ backbone" ;
-    kb:split "official splits" .
-
-kb:r111 a kb:Result ;
     kb:Rat1 23.9 ;
     kb:Rat10 71.6 ;
     kb:Rat5 57.1 ;
@@ -356,10 +344,10 @@ kb:r111 a kb:Result ;
     kb:evidence "2112.12777 Table 13" ;
     kb:ofMethod kb:m_paper_2112_12777 ;
     kb:onDataset kb:d_audiocaps ;
-    kb:setting "AR-MoEE backbone" ;
+    kb:setting "AR-CE backbone" ;
     kb:split "training/validation/test splits" .
 
-kb:r112 a kb:Result ;
+kb:r111 a kb:Result ;
     kb:Rat1 17.0 ;
     kb:Rat10 54.1 ;
     kb:Rat5 41.3 ;
@@ -371,7 +359,7 @@ kb:r112 a kb:Result ;
     kb:setting "In Domain (MSR-VTT) with k=1" ;
     kb:split "full split" .
 
-kb:r113 a kb:Result ;
+kb:r112 a kb:Result ;
     kb:Rat1 17.1 ;
     kb:Rat10 54.5 ;
     kb:Rat5 41.7 ;
@@ -383,7 +371,7 @@ kb:r113 a kb:Result ;
     kb:setting "In Domain (MSR-VTT) with k=2" ;
     kb:split "full split" .
 
-kb:r114 a kb:Result ;
+kb:r113 a kb:Result ;
     kb:Rat1 17.1 ;
     kb:Rat10 54.6 ;
     kb:Rat5 41.8 ;
@@ -395,7 +383,7 @@ kb:r114 a kb:Result ;
     kb:setting "In Domain (MSR-VTT) with k=3" ;
     kb:split "full split" .
 
-kb:r115 a kb:Result ;
+kb:r114 a kb:Result ;
     kb:Rat1 17.1 ;
     kb:Rat10 54.7 ;
     kb:Rat5 41.9 ;
@@ -407,7 +395,7 @@ kb:r115 a kb:Result ;
     kb:setting "In Domain (MSR-VTT) with k=5" ;
     kb:split "full split" .
 
-kb:r116 a kb:Result ;
+kb:r115 a kb:Result ;
     kb:Rat1 17.1 ;
     kb:Rat10 54.7 ;
     kb:Rat5 41.9 ;
@@ -419,7 +407,7 @@ kb:r116 a kb:Result ;
     kb:setting "In Domain (MSR-VTT) with k=10" ;
     kb:split "full split" .
 
-kb:r117 a kb:Result ;
+kb:r116 a kb:Result ;
     kb:Rat1 14.9 ;
     kb:Rat10 51.2 ;
     kb:Rat5 38.3 ;
@@ -431,7 +419,7 @@ kb:r117 a kb:Result ;
     kb:setting "Far Domain (LSMDC) with k=1" ;
     kb:split "full split" .
 
-kb:r118 a kb:Result ;
+kb:r117 a kb:Result ;
     kb:Rat1 14.8 ;
     kb:Rat10 51.0 ;
     kb:Rat5 38.0 ;
@@ -443,7 +431,7 @@ kb:r118 a kb:Result ;
     kb:setting "Far Domain (LSMDC) with k=2" ;
     kb:split "full split" .
 
-kb:r119 a kb:Result ;
+kb:r118 a kb:Result ;
     kb:Rat1 14.7 ;
     kb:Rat10 50.9 ;
     kb:Rat5 37.9 ;
@@ -453,6 +441,18 @@ kb:r119 a kb:Result ;
     kb:ofMethod kb:m_paper_2112_12777 ;
     kb:onDataset kb:d_msrvtt ;
     kb:setting "Far Domain (LSMDC) with k=3" ;
+    kb:split "full split" .
+
+kb:r119 a kb:Result ;
+    kb:Rat1 14.6 ;
+    kb:Rat10 50.8 ;
+    kb:Rat5 37.8 ;
+    kb:datasetName "MSR-VTT" ;
+    kb:direction "text-to-video" ;
+    kb:evidence "2112.12777 Table 14" ;
+    kb:ofMethod kb:m_paper_2112_12777 ;
+    kb:onDataset kb:d_msrvtt ;
+    kb:setting "Far Domain (LSMDC) with k=5" ;
     kb:split "full split" .
 
 kb:r12 a kb:Result ;
@@ -468,18 +468,6 @@ kb:r12 a kb:Result ;
     kb:split "" .
 
 kb:r120 a kb:Result ;
-    kb:Rat1 14.6 ;
-    kb:Rat10 50.8 ;
-    kb:Rat5 37.8 ;
-    kb:datasetName "MSR-VTT" ;
-    kb:direction "text-to-video" ;
-    kb:evidence "2112.12777 Table 14" ;
-    kb:ofMethod kb:m_paper_2112_12777 ;
-    kb:onDataset kb:d_msrvtt ;
-    kb:setting "Far Domain (LSMDC) with k=5" ;
-    kb:split "full split" .
-
-kb:r121 a kb:Result ;
     kb:Rat1 14.5 ;
     kb:Rat10 50.4 ;
     kb:Rat5 37.5 ;
@@ -491,7 +479,7 @@ kb:r121 a kb:Result ;
     kb:setting "Far Domain (LSMDC) with k=10" ;
     kb:split "full split" .
 
-kb:r122 a kb:Result ;
+kb:r121 a kb:Result ;
     kb:Rat1 16.4 ;
     kb:Rat10 53.0 ;
     kb:Rat5 40.3 ;
@@ -503,7 +491,7 @@ kb:r122 a kb:Result ;
     kb:setting "CE+ backbone" ;
     kb:split "full split" .
 
-kb:r123 a kb:Result ;
+kb:r122 a kb:Result ;
     kb:Rat1 17.3 ;
     kb:Rat10 54.9 ;
     kb:Rat5 42.1 ;
@@ -515,7 +503,7 @@ kb:r123 a kb:Result ;
     kb:setting "TT-CE+ backbone" ;
     kb:split "full split" .
 
-kb:r124 a kb:Result ;
+kb:r123 a kb:Result ;
     kb:Rat1 29.6 ;
     kb:Rat10 65.3 ;
     kb:Rat5 54.5 ;
@@ -527,7 +515,7 @@ kb:r124 a kb:Result ;
     kb:setting "CLIP4Clip backbone" ;
     kb:split "full split" .
 
-kb:r125 a kb:Result ;
+kb:r124 a kb:Result ;
     kb:Rat1 20.7 ;
     kb:Rat10 59.8 ;
     kb:Rat5 46.6 ;
@@ -539,7 +527,7 @@ kb:r125 a kb:Result ;
     kb:setting "CE+ backbone" ;
     kb:split "paragraph video retrieval protocol" .
 
-kb:r126 a kb:Result ;
+kb:r125 a kb:Result ;
     kb:Rat1 24.2 ;
     kb:Rat10 64.4 ;
     kb:Rat5 50.8 ;
@@ -551,7 +539,7 @@ kb:r126 a kb:Result ;
     kb:setting "TT-CE+ backbone" ;
     kb:split "paragraph video retrieval protocol" .
 
-kb:r127 a kb:Result ;
+kb:r126 a kb:Result ;
     kb:Rat1 43.3 ;
     kb:Rat10 80.8 ;
     kb:Rat5 71.4 ;
@@ -563,7 +551,7 @@ kb:r127 a kb:Result ;
     kb:setting "CLIP4Clip backbone" ;
     kb:split "paragraph video retrieval protocol" .
 
-kb:r128 a kb:Result ;
+kb:r127 a kb:Result ;
     kb:Rat1 16.4 ;
     kb:Rat10 44.9 ;
     kb:Rat5 34.8 ;
@@ -575,7 +563,7 @@ kb:r128 a kb:Result ;
     kb:setting "CE+ backbone" ;
     kb:split "official splits" .
 
-kb:r129 a kb:Result ;
+kb:r128 a kb:Result ;
     kb:Rat1 17.8 ;
     kb:Rat10 47.6 ;
     kb:Rat5 37.7 ;
@@ -586,6 +574,18 @@ kb:r129 a kb:Result ;
     kb:onDataset kb:d_lsmdc ;
     kb:setting "TT-CE+ backbone" ;
     kb:split "official splits" .
+
+kb:r129 a kb:Result ;
+    kb:Rat1 26.0 ;
+    kb:Rat10 56.4 ;
+    kb:Rat5 46.4 ;
+    kb:datasetName "MSR-VTT" ;
+    kb:direction "text-to-video" ;
+    kb:evidence "2201.04850 Table 1" ;
+    kb:ofMethod kb:m_paper_2201_04850 ;
+    kb:onDataset kb:d_msrvtt ;
+    kb:setting "zero-shot" ;
+    kb:split "" .
 
 kb:r13 a kb:Result ;
     kb:Rat1 5.97 ;
@@ -600,18 +600,6 @@ kb:r13 a kb:Result ;
     kb:split "" .
 
 kb:r130 a kb:Result ;
-    kb:Rat1 26.0 ;
-    kb:Rat10 56.4 ;
-    kb:Rat5 46.4 ;
-    kb:datasetName "MSR-VTT" ;
-    kb:direction "text-to-video" ;
-    kb:evidence "2201.04850 Table 1" ;
-    kb:ofMethod kb:m_paper_2201_04850 ;
-    kb:onDataset kb:d_msrvtt ;
-    kb:setting "zero-shot" ;
-    kb:split "" .
-
-kb:r131 a kb:Result ;
     kb:Rat1 37.6 ;
     kb:Rat10 75.1 ;
     kb:Rat5 64.8 ;
@@ -623,33 +611,34 @@ kb:r131 a kb:Result ;
     kb:setting "fine-tune" ;
     kb:split "" .
 
-kb:r132 a kb:Result ;
-    kb:Rat1 12.2 ;
-    kb:Rat10 32.2 ;
-    kb:Rat5 25.9 ;
+kb:r131 a kb:Result ;
+    kb:Rat1 43.6 ;
+    kb:Rat10 84.9 ;
+    kb:Rat5 74.9 ;
     kb:datasetName "MSVD" ;
     kb:direction "text-to-video" ;
     kb:evidence "2201.04850 Table 2" ;
     kb:ofMethod kb:m_paper_2201_04850 ;
     kb:onDataset kb:d_msvd ;
     kb:setting "zero-shot" ;
+    kb:split "" .
+
+kb:r132 a kb:Result ;
+    kb:Rat1 52.0 ;
+    kb:Rat10 90.0 ;
+    kb:Rat5 82.8 ;
+    kb:datasetName "MSVD" ;
+    kb:direction "text-to-video" ;
+    kb:evidence "2201.04850 Table 2" ;
+    kb:ofMethod kb:m_paper_2201_04850 ;
+    kb:onDataset kb:d_msvd ;
+    kb:setting "fine-tune" ;
     kb:split "" .
 
 kb:r133 a kb:Result ;
-    kb:Rat1 17.9 ;
-    kb:Rat10 44.5 ;
-    kb:Rat5 35.4 ;
-    kb:datasetName "MSVD" ;
-    kb:direction "text-to-video" ;
-    kb:evidence "2201.04850 Table 2" ;
-    kb:ofMethod kb:m_paper_2201_04850 ;
-    kb:onDataset kb:d_msvd ;
-    kb:setting "fine-tune" ;
-    kb:split "" .
-
-kb:r134 a kb:Result ;
-    kb:Rat1 16.6 ;
-    kb:Rat5 46.9 ;
+    kb:Rat1 12.2 ;
+    kb:Rat10 32.2 ;
+    kb:Rat5 25.9 ;
     kb:datasetName "LSMDC" ;
     kb:direction "text-to-video" ;
     kb:evidence "2201.04850 Table 2" ;
@@ -658,10 +647,10 @@ kb:r134 a kb:Result ;
     kb:setting "zero-shot" ;
     kb:split "" .
 
-kb:r135 a kb:Result ;
-    kb:Rat1 21.1 ;
-    kb:Rat10 56.2 ;
-    kb:Rat5 46.0 ;
+kb:r134 a kb:Result ;
+    kb:Rat1 17.9 ;
+    kb:Rat10 44.5 ;
+    kb:Rat5 35.4 ;
     kb:datasetName "LSMDC" ;
     kb:direction "text-to-video" ;
     kb:evidence "2201.04850 Table 2" ;
@@ -670,43 +659,7 @@ kb:r135 a kb:Result ;
     kb:setting "fine-tune" ;
     kb:split "" .
 
-kb:r136 a kb:Result ;
-    kb:Rat1 3.4 ;
-    kb:Rat10 11.6 ;
-    kb:Rat5 7.3 ;
-    kb:datasetName "HowTo100M" ;
-    kb:direction "text-to-video" ;
-    kb:evidence "2201.04850 Table 3" ;
-    kb:ofMethod kb:m_paper_2201_04850 ;
-    kb:onDataset kb:d_howto100m ;
-    kb:setting "zero-shot (1M videos)" ;
-    kb:split "" .
-
-kb:r137 a kb:Result ;
-    kb:Rat1 15.9 ;
-    kb:Rat10 40.2 ;
-    kb:Rat5 28.6 ;
-    kb:datasetName "HowTo100M" ;
-    kb:direction "text-to-video" ;
-    kb:evidence "2201.04850 Table 3" ;
-    kb:ofMethod kb:m_paper_2201_04850 ;
-    kb:onDataset kb:d_howto100m ;
-    kb:setting "zero-shot (50K videos)" ;
-    kb:split "" .
-
-kb:r138 a kb:Result ;
-    kb:Rat1 31.6 ;
-    kb:Rat10 65.2 ;
-    kb:Rat5 50.9 ;
-    kb:datasetName "HowTo100M" ;
-    kb:direction "text-to-video" ;
-    kb:evidence "2201.04850 Table 3" ;
-    kb:ofMethod kb:m_paper_2201_04850 ;
-    kb:onDataset kb:d_howto100m ;
-    kb:setting "zero-shot (5K videos)" ;
-    kb:split "" .
-
-kb:r139 a kb:Result ;
+kb:r135 a kb:Result ;
     kb:Rat1 46.5 ;
     kb:Rat10 83.3 ;
     kb:Rat5 74.3 ;
@@ -717,6 +670,54 @@ kb:r139 a kb:Result ;
     kb:onDataset kb:d_msrvtt ;
     kb:setting "MDMMT-2 full (Ours)" ;
     kb:split "full(7k)" .
+
+kb:r136 a kb:Result ;
+    kb:Rat1 48.5 ;
+    kb:Rat10 83.9 ;
+    kb:Rat5 75.4 ;
+    kb:datasetName "MSR-VTT-1k-A" ;
+    kb:direction "text-to-video" ;
+    kb:evidence "2203.07086 Table 11" ;
+    kb:ofMethod kb:m_paper_2203_07086 ;
+    kb:onDataset kb:d_msrvtt ;
+    kb:setting "MDMMT-2 1k-A (Ours)" ;
+    kb:split "1k-A(9k)" .
+
+kb:r137 a kb:Result ;
+    kb:Rat1 33.3 ;
+    kb:Rat10 70.2 ;
+    kb:Rat5 59.8 ;
+    kb:datasetName "MSR-VTT" ;
+    kb:direction "text-to-video" ;
+    kb:evidence "2203.07086 Table 12" ;
+    kb:ofMethod kb:m_paper_2203_07086 ;
+    kb:onDataset kb:d_msrvtt ;
+    kb:setting "MDMMT-2 (Ours)" ;
+    kb:split "full clean" .
+
+kb:r138 a kb:Result ;
+    kb:Rat1 26.9 ;
+    kb:Rat10 55.9 ;
+    kb:Rat5 46.7 ;
+    kb:datasetName "LSMDC" ;
+    kb:direction "text-to-video" ;
+    kb:evidence "2203.07086 Table 13" ;
+    kb:ofMethod kb:m_paper_2203_07086 ;
+    kb:onDataset kb:d_lsmdc ;
+    kb:setting "MDMMT-2 (Ours)" ;
+    kb:split "" .
+
+kb:r139 a kb:Result ;
+    kb:Rat1 56.8 ;
+    kb:Rat10 89.2 ;
+    kb:Rat5 83.1 ;
+    kb:datasetName "MSVD" ;
+    kb:direction "text-to-video" ;
+    kb:evidence "2203.07086 Table 14" ;
+    kb:ofMethod kb:m_paper_2203_07086 ;
+    kb:onDataset kb:d_msvd ;
+    kb:setting "MDMMT-2 (Ours)" ;
+    kb:split "" .
 
 kb:r14 a kb:Result ;
     kb:Rat1 3.01 ;
@@ -731,54 +732,6 @@ kb:r14 a kb:Result ;
     kb:split "" .
 
 kb:r140 a kb:Result ;
-    kb:Rat1 48.5 ;
-    kb:Rat10 83.9 ;
-    kb:Rat5 75.4 ;
-    kb:datasetName "MSR-VTT-1k-A" ;
-    kb:direction "text-to-video" ;
-    kb:evidence "2203.07086 Table 11" ;
-    kb:ofMethod kb:m_paper_2203_07086 ;
-    kb:onDataset kb:d_msrvtt ;
-    kb:setting "MDMMT-2 1k-A (Ours)" ;
-    kb:split "1k-A(9k)" .
-
-kb:r141 a kb:Result ;
-    kb:Rat1 33.3 ;
-    kb:Rat10 70.2 ;
-    kb:Rat5 59.8 ;
-    kb:datasetName "MSR-VTT" ;
-    kb:direction "text-to-video" ;
-    kb:evidence "2203.07086 Table 12" ;
-    kb:ofMethod kb:m_paper_2203_07086 ;
-    kb:onDataset kb:d_msrvtt ;
-    kb:setting "MDMMT-2 (Ours)" ;
-    kb:split "full clean" .
-
-kb:r142 a kb:Result ;
-    kb:Rat1 26.9 ;
-    kb:Rat10 55.9 ;
-    kb:Rat5 46.7 ;
-    kb:datasetName "LSMDC" ;
-    kb:direction "text-to-video" ;
-    kb:evidence "2203.07086 Table 13" ;
-    kb:ofMethod kb:m_paper_2203_07086 ;
-    kb:onDataset kb:d_lsmdc ;
-    kb:setting "MDMMT-2 (Ours)" ;
-    kb:split "" .
-
-kb:r143 a kb:Result ;
-    kb:Rat1 56.8 ;
-    kb:Rat10 89.2 ;
-    kb:Rat5 83.1 ;
-    kb:datasetName "MSVD" ;
-    kb:direction "text-to-video" ;
-    kb:evidence "2203.07086 Table 14" ;
-    kb:ofMethod kb:m_paper_2203_07086 ;
-    kb:onDataset kb:d_msvd ;
-    kb:setting "MDMMT-2 (Ours)" ;
-    kb:split "" .
-
-kb:r144 a kb:Result ;
     kb:Rat1 32.0 ;
     kb:Rat10 74.8 ;
     kb:Rat5 64.0 ;
@@ -790,7 +743,7 @@ kb:r144 a kb:Result ;
     kb:setting "MDMMT-2 (Ours)" ;
     kb:split "" .
 
-kb:r145 a kb:Result ;
+kb:r141 a kb:Result ;
     kb:Rat1 25.5 ;
     kb:Rat10 55.7 ;
     kb:Rat5 46.1 ;
@@ -802,7 +755,7 @@ kb:r145 a kb:Result ;
     kb:setting "MDMMT-2 (Ours)" ;
     kb:split "" .
 
-kb:r146 a kb:Result ;
+kb:r142 a kb:Result ;
     kb:Rat1 47.4 ;
     kb:Rat10 83.8 ;
     kb:Rat5 74.6 ;
@@ -814,7 +767,7 @@ kb:r146 a kb:Result ;
     kb:setting "Ours" ;
     kb:split "1K validation set" .
 
-kb:r147 a kb:Result ;
+kb:r143 a kb:Result ;
     kb:Rat1 50.2 ;
     kb:Rat10 84.7 ;
     kb:Rat5 76.5 ;
@@ -826,7 +779,7 @@ kb:r147 a kb:Result ;
     kb:setting "Ours +ViT-B/16" ;
     kb:split "1K validation set" .
 
-kb:r148 a kb:Result ;
+kb:r144 a kb:Result ;
     kb:Rat1 53.3 ;
     kb:Rat10 87.6 ;
     kb:Rat5 80.3 ;
@@ -838,7 +791,7 @@ kb:r148 a kb:Result ;
     kb:setting "Ours +QB-Norm [3]" ;
     kb:split "1K validation set" .
 
-kb:r149 a kb:Result ;
+kb:r145 a kb:Result ;
     kb:Rat1 45.3 ;
     kb:Rat10 83.3 ;
     kb:Rat5 73.9 ;
@@ -849,6 +802,54 @@ kb:r149 a kb:Result ;
     kb:onDataset kb:d_msrvtt ;
     kb:setting "Ours" ;
     kb:split "1K validation set" .
+
+kb:r146 a kb:Result ;
+    kb:Rat1 48.9 ;
+    kb:Rat10 85.4 ;
+    kb:Rat5 76.3 ;
+    kb:datasetName "MSR-VTT" ;
+    kb:direction "video-to-text" ;
+    kb:evidence "2203.07111 Table 4" ;
+    kb:ofMethod kb:m_paper_2203_07111 ;
+    kb:onDataset kb:d_msrvtt ;
+    kb:setting "Ours +ViT-B/16" ;
+    kb:split "1K validation set" .
+
+kb:r147 a kb:Result ;
+    kb:Rat1 56.2 ;
+    kb:Rat10 87.4 ;
+    kb:Rat5 79.9 ;
+    kb:datasetName "MSR-VTT" ;
+    kb:direction "video-to-text" ;
+    kb:evidence "2203.07111 Table 4" ;
+    kb:ofMethod kb:m_paper_2203_07111 ;
+    kb:onDataset kb:d_msrvtt ;
+    kb:setting "Ours +QB-Norm [3]" ;
+    kb:split "1K validation set" .
+
+kb:r148 a kb:Result ;
+    kb:Rat1 48.3 ;
+    kb:Rat10 87.3 ;
+    kb:Rat5 79.1 ;
+    kb:datasetName "MSVD" ;
+    kb:direction "text-to-video" ;
+    kb:evidence "2203.07111 Table 5" ;
+    kb:ofMethod kb:m_paper_2203_07111 ;
+    kb:onDataset kb:d_msvd ;
+    kb:setting "Ours" ;
+    kb:split "validation set" .
+
+kb:r149 a kb:Result ;
+    kb:Rat1 50.0 ;
+    kb:Rat10 89.5 ;
+    kb:Rat5 81.5 ;
+    kb:datasetName "MSVD" ;
+    kb:direction "text-to-video" ;
+    kb:evidence "2203.07111 Table 5" ;
+    kb:ofMethod kb:m_paper_2203_07111 ;
+    kb:onDataset kb:d_msvd ;
+    kb:setting "Ours +ViT-B/16" ;
+    kb:split "validation set" .
 
 kb:r15 a kb:Result ;
     kb:Rat1 3.13 ;
@@ -863,54 +864,6 @@ kb:r15 a kb:Result ;
     kb:split "" .
 
 kb:r150 a kb:Result ;
-    kb:Rat1 48.9 ;
-    kb:Rat10 85.4 ;
-    kb:Rat5 76.3 ;
-    kb:datasetName "MSR-VTT" ;
-    kb:direction "video-to-text" ;
-    kb:evidence "2203.07111 Table 4" ;
-    kb:ofMethod kb:m_paper_2203_07111 ;
-    kb:onDataset kb:d_msrvtt ;
-    kb:setting "Ours +ViT-B/16" ;
-    kb:split "1K validation set" .
-
-kb:r151 a kb:Result ;
-    kb:Rat1 56.2 ;
-    kb:Rat10 87.4 ;
-    kb:Rat5 79.9 ;
-    kb:datasetName "MSR-VTT" ;
-    kb:direction "video-to-text" ;
-    kb:evidence "2203.07111 Table 4" ;
-    kb:ofMethod kb:m_paper_2203_07111 ;
-    kb:onDataset kb:d_msrvtt ;
-    kb:setting "Ours +QB-Norm [3]" ;
-    kb:split "1K validation set" .
-
-kb:r152 a kb:Result ;
-    kb:Rat1 48.3 ;
-    kb:Rat10 87.3 ;
-    kb:Rat5 79.1 ;
-    kb:datasetName "MSVD" ;
-    kb:direction "text-to-video" ;
-    kb:evidence "2203.07111 Table 5" ;
-    kb:ofMethod kb:m_paper_2203_07111 ;
-    kb:onDataset kb:d_msvd ;
-    kb:setting "Ours" ;
-    kb:split "validation set" .
-
-kb:r153 a kb:Result ;
-    kb:Rat1 50.0 ;
-    kb:Rat10 89.5 ;
-    kb:Rat5 81.5 ;
-    kb:datasetName "MSVD" ;
-    kb:direction "text-to-video" ;
-    kb:evidence "2203.07111 Table 5" ;
-    kb:ofMethod kb:m_paper_2203_07111 ;
-    kb:onDataset kb:d_msvd ;
-    kb:setting "Ours +ViT-B/16" ;
-    kb:split "validation set" .
-
-kb:r154 a kb:Result ;
     kb:Rat1 62.3 ;
     kb:Rat10 92.2 ;
     kb:Rat5 86.3 ;
@@ -922,7 +875,7 @@ kb:r154 a kb:Result ;
     kb:setting "Ours" ;
     kb:split "validation set" .
 
-kb:r155 a kb:Result ;
+kb:r151 a kb:Result ;
     kb:Rat1 68.7 ;
     kb:Rat10 95.6 ;
     kb:Rat5 92.5 ;
@@ -934,7 +887,7 @@ kb:r155 a kb:Result ;
     kb:setting "Ours +ViT-B/16" ;
     kb:split "validation set" .
 
-kb:r156 a kb:Result ;
+kb:r152 a kb:Result ;
     kb:Rat1 63.5 ;
     kb:Rat10 96.5 ;
     kb:Rat5 91.7 ;
@@ -946,7 +899,7 @@ kb:r156 a kb:Result ;
     kb:setting "Ours" ;
     kb:split "validation set" .
 
-kb:r157 a kb:Result ;
+kb:r153 a kb:Result ;
     kb:Rat1 65.7 ;
     kb:Rat10 96.7 ;
     kb:Rat5 92.6 ;
@@ -958,7 +911,7 @@ kb:r157 a kb:Result ;
     kb:setting "Ours +ViT-B/16" ;
     kb:split "validation set" .
 
-kb:r158 a kb:Result ;
+kb:r154 a kb:Result ;
     kb:Rat1 77.0 ;
     kb:Rat10 99.4 ;
     kb:Rat5 98.0 ;
@@ -970,7 +923,7 @@ kb:r158 a kb:Result ;
     kb:setting "Ours" ;
     kb:split "validation set" .
 
-kb:r159 a kb:Result ;
+kb:r155 a kb:Result ;
     kb:Rat1 80.1 ;
     kb:Rat10 99.5 ;
     kb:Rat5 98.5 ;
@@ -979,6 +932,54 @@ kb:r159 a kb:Result ;
     kb:evidence "2203.07111 Table 5" ;
     kb:ofMethod kb:m_paper_2203_07111 ;
     kb:onDataset kb:d_vatex ;
+    kb:setting "Ours +ViT-B/16" ;
+    kb:split "validation set" .
+
+kb:r156 a kb:Result ;
+    kb:Rat1 24.9 ;
+    kb:Rat10 55.3 ;
+    kb:Rat5 45.7 ;
+    kb:datasetName "LSMDC" ;
+    kb:direction "text-to-video" ;
+    kb:evidence "2203.07111 Table 5" ;
+    kb:ofMethod kb:m_paper_2203_07111 ;
+    kb:onDataset kb:d_lsmdc ;
+    kb:setting "Ours" ;
+    kb:split "validation set" .
+
+kb:r157 a kb:Result ;
+    kb:Rat1 26.5 ;
+    kb:Rat10 56.8 ;
+    kb:Rat5 47.6 ;
+    kb:datasetName "LSMDC" ;
+    kb:direction "text-to-video" ;
+    kb:evidence "2203.07111 Table 5" ;
+    kb:ofMethod kb:m_paper_2203_07111 ;
+    kb:onDataset kb:d_lsmdc ;
+    kb:setting "Ours +ViT-B/16" ;
+    kb:split "validation set" .
+
+kb:r158 a kb:Result ;
+    kb:Rat1 24.9 ;
+    kb:Rat10 53.8 ;
+    kb:Rat5 44.1 ;
+    kb:datasetName "LSMDC" ;
+    kb:direction "video-to-text" ;
+    kb:evidence "2203.07111 Table 5" ;
+    kb:ofMethod kb:m_paper_2203_07111 ;
+    kb:onDataset kb:d_lsmdc ;
+    kb:setting "Ours" ;
+    kb:split "validation set" .
+
+kb:r159 a kb:Result ;
+    kb:Rat1 27.0 ;
+    kb:Rat10 55.4 ;
+    kb:Rat5 45.7 ;
+    kb:datasetName "LSMDC" ;
+    kb:direction "video-to-text" ;
+    kb:evidence "2203.07111 Table 5" ;
+    kb:ofMethod kb:m_paper_2203_07111 ;
+    kb:onDataset kb:d_lsmdc ;
     kb:setting "Ours +ViT-B/16" ;
     kb:split "validation set" .
 
@@ -991,58 +992,10 @@ kb:r16 a kb:Result ;
     kb:evidence "2103.05457 Table 2" ;
     kb:ofMethod kb:m_paper_2103_05457 ;
     kb:onDataset kb:d_rudder ;
-    kb:setting "heuristically annotated Rudder dataset" ;
+    kb:setting "PO(M), manually annotated partial samples, human annotated Rudder dataset" ;
     kb:split "" .
 
 kb:r160 a kb:Result ;
-    kb:Rat1 24.9 ;
-    kb:Rat10 55.3 ;
-    kb:Rat5 45.7 ;
-    kb:datasetName "LSMDC" ;
-    kb:direction "text-to-video" ;
-    kb:evidence "2203.07111 Table 5" ;
-    kb:ofMethod kb:m_paper_2203_07111 ;
-    kb:onDataset kb:d_lsmdc ;
-    kb:setting "Ours" ;
-    kb:split "validation set" .
-
-kb:r161 a kb:Result ;
-    kb:Rat1 26.5 ;
-    kb:Rat10 56.8 ;
-    kb:Rat5 47.6 ;
-    kb:datasetName "LSMDC" ;
-    kb:direction "text-to-video" ;
-    kb:evidence "2203.07111 Table 5" ;
-    kb:ofMethod kb:m_paper_2203_07111 ;
-    kb:onDataset kb:d_lsmdc ;
-    kb:setting "Ours +ViT-B/16" ;
-    kb:split "validation set" .
-
-kb:r162 a kb:Result ;
-    kb:Rat1 24.9 ;
-    kb:Rat10 53.8 ;
-    kb:Rat5 44.1 ;
-    kb:datasetName "LSMDC" ;
-    kb:direction "video-to-text" ;
-    kb:evidence "2203.07111 Table 5" ;
-    kb:ofMethod kb:m_paper_2203_07111 ;
-    kb:onDataset kb:d_lsmdc ;
-    kb:setting "Ours" ;
-    kb:split "validation set" .
-
-kb:r163 a kb:Result ;
-    kb:Rat1 27.0 ;
-    kb:Rat10 55.4 ;
-    kb:Rat5 45.7 ;
-    kb:datasetName "LSMDC" ;
-    kb:direction "video-to-text" ;
-    kb:evidence "2203.07111 Table 5" ;
-    kb:ofMethod kb:m_paper_2203_07111 ;
-    kb:onDataset kb:d_lsmdc ;
-    kb:setting "Ours +ViT-B/16" ;
-    kb:split "validation set" .
-
-kb:r164 a kb:Result ;
     kb:Rat1 44.2 ;
     kb:Rat10 86.1 ;
     kb:Rat5 74.5 ;
@@ -1054,7 +1007,7 @@ kb:r164 a kb:Result ;
     kb:setting "Ours" ;
     kb:split "val1" .
 
-kb:r165 a kb:Result ;
+kb:r161 a kb:Result ;
     kb:Rat1 46.2 ;
     kb:Rat10 88.2 ;
     kb:Rat5 77.3 ;
@@ -1066,7 +1019,7 @@ kb:r165 a kb:Result ;
     kb:setting "Ours +ViT-B/16" ;
     kb:split "val1" .
 
-kb:r166 a kb:Result ;
+kb:r162 a kb:Result ;
     kb:Rat1 42.2 ;
     kb:Rat10 86.2 ;
     kb:Rat5 74.0 ;
@@ -1078,7 +1031,7 @@ kb:r166 a kb:Result ;
     kb:setting "Ours" ;
     kb:split "val1" .
 
-kb:r167 a kb:Result ;
+kb:r163 a kb:Result ;
     kb:Rat1 45.7 ;
     kb:Rat10 87.8 ;
     kb:Rat5 76.5 ;
@@ -1090,7 +1043,7 @@ kb:r167 a kb:Result ;
     kb:setting "Ours +ViT-B/16" ;
     kb:split "val1" .
 
-kb:r168 a kb:Result ;
+kb:r164 a kb:Result ;
     kb:Rat1 47.9 ;
     kb:Rat10 82.7 ;
     kb:Rat5 73.8 ;
@@ -1102,7 +1055,7 @@ kb:r168 a kb:Result ;
     kb:setting "Ours" ;
     kb:split "validation set" .
 
-kb:r169 a kb:Result ;
+kb:r165 a kb:Result ;
     kb:Rat1 49.0 ;
     kb:Rat10 84.5 ;
     kb:Rat5 76.5 ;
@@ -1114,19 +1067,7 @@ kb:r169 a kb:Result ;
     kb:setting "Ours +ViT-B/16" ;
     kb:split "validation set" .
 
-kb:r17 a kb:Result ;
-    kb:Rat1 3.87 ;
-    kb:Rat10 19.09 ;
-    kb:Rat5 12.13 ;
-    kb:datasetName "Rudder" ;
-    kb:direction "video-to-text" ;
-    kb:evidence "2103.05457 Table 2" ;
-    kb:ofMethod kb:m_paper_2103_05457 ;
-    kb:onDataset kb:d_rudder ;
-    kb:setting "heuristically annotated Rudder dataset" ;
-    kb:split "" .
-
-kb:r170 a kb:Result ;
+kb:r166 a kb:Result ;
     kb:Rat1 45.4 ;
     kb:Rat10 82.1 ;
     kb:Rat5 72.6 ;
@@ -1138,7 +1079,7 @@ kb:r170 a kb:Result ;
     kb:setting "Ours" ;
     kb:split "validation set" .
 
-kb:r171 a kb:Result ;
+kb:r167 a kb:Result ;
     kb:Rat1 49.9 ;
     kb:Rat10 83.3 ;
     kb:Rat5 75.4 ;
@@ -1150,7 +1091,7 @@ kb:r171 a kb:Result ;
     kb:setting "Ours +ViT-B/16" ;
     kb:split "validation set" .
 
-kb:r172 a kb:Result ;
+kb:r168 a kb:Result ;
     kb:Rat1 46.9 ;
     kb:Rat10 82.2 ;
     kb:Rat5 72.8 ;
@@ -1162,7 +1103,7 @@ kb:r172 a kb:Result ;
     kb:setting "" ;
     kb:split "9k-Train" .
 
-kb:r173 a kb:Result ;
+kb:r169 a kb:Result ;
     kb:Rat1 43.9 ;
     kb:Rat10 82.3 ;
     kb:Rat5 72.5 ;
@@ -1174,7 +1115,19 @@ kb:r173 a kb:Result ;
     kb:setting "" ;
     kb:split "7k-Train" .
 
-kb:r174 a kb:Result ;
+kb:r17 a kb:Result ;
+    kb:Rat1 3.87 ;
+    kb:Rat10 19.09 ;
+    kb:Rat5 12.13 ;
+    kb:datasetName "Rudder" ;
+    kb:direction "video-to-text" ;
+    kb:evidence "2103.05457 Table 2" ;
+    kb:ofMethod kb:m_paper_2103_05457 ;
+    kb:onDataset kb:d_rudder ;
+    kb:setting "PO(M), manually annotated partial samples, human annotated Rudder dataset" ;
+    kb:split "" .
+
+kb:r170 a kb:Result ;
     kb:Rat1 47.2 ;
     kb:Rat10 86.0 ;
     kb:Rat5 77.4 ;
@@ -1186,7 +1139,7 @@ kb:r174 a kb:Result ;
     kb:setting "" ;
     kb:split "test" .
 
-kb:r175 a kb:Result ;
+kb:r171 a kb:Result ;
     kb:Rat1 25.2 ;
     kb:Rat10 53.5 ;
     kb:Rat5 43.7 ;
@@ -1198,7 +1151,7 @@ kb:r175 a kb:Result ;
     kb:setting "" ;
     kb:split "test" .
 
-kb:r176 a kb:Result ;
+kb:r172 a kb:Result ;
     kb:Rat1 44.4 ;
     kb:Rat10 84.0 ;
     kb:Rat5 73.3 ;
@@ -1210,7 +1163,7 @@ kb:r176 a kb:Result ;
     kb:setting "" ;
     kb:split "9k-Train" .
 
-kb:r177 a kb:Result ;
+kb:r173 a kb:Result ;
     kb:Rat1 66.4 ;
     kb:Rat10 94.2 ;
     kb:Rat5 90.0 ;
@@ -1222,7 +1175,7 @@ kb:r177 a kb:Result ;
     kb:setting "" ;
     kb:split "test" .
 
-kb:r178 a kb:Result ;
+kb:r174 a kb:Result ;
     kb:Rat1 22.7 ;
     kb:Rat10 51.2 ;
     kb:Rat5 42.6 ;
@@ -1234,7 +1187,7 @@ kb:r178 a kb:Result ;
     kb:setting "" ;
     kb:split "test" .
 
-kb:r179 a kb:Result ;
+kb:r175 a kb:Result ;
     kb:Rat1 55.0 ;
     kb:Rat10 86.8 ;
     kb:Rat5 80.4 ;
@@ -1244,7 +1197,57 @@ kb:r179 a kb:Result ;
     kb:ofMethod kb:m_paper_2204_03382 ;
     kb:onDataset kb:d_msrvtt ;
     kb:setting "Ours+B/16+DSL" ;
-    kb:split "standard full split" .
+    kb:split "1K" ;
+    kb:warning "split unclear in the paper: the text says standard full split, the caption of Table 2 says MSR-VTT 1K" .
+
+kb:r176 a kb:Result ;
+    kb:Rat1 55.5 ;
+    kb:Rat10 85.8 ;
+    kb:Rat5 78.4 ;
+    kb:datasetName "MSR-VTT" ;
+    kb:direction "video-to-text" ;
+    kb:evidence "2204.03382 Table 2" ;
+    kb:ofMethod kb:m_paper_2204_03382 ;
+    kb:onDataset kb:d_msrvtt ;
+    kb:setting "Ours+B/16+DSL" ;
+    kb:split "1K" ;
+    kb:warning "split unclear in the paper: the text says standard full split, the caption of Table 2 says MSR-VTT 1K" .
+
+kb:r177 a kb:Result ;
+    kb:Rat1 58.2 ;
+    kb:Rat10 90.1 ;
+    kb:Rat5 83.5 ;
+    kb:datasetName "MSVD" ;
+    kb:direction "text-to-video" ;
+    kb:evidence "2204.03382 Table 3" ;
+    kb:ofMethod kb:m_paper_2204_03382 ;
+    kb:onDataset kb:d_msvd ;
+    kb:setting "Ours+L/14+DSL" ;
+    kb:split "standard split" .
+
+kb:r178 a kb:Result ;
+    kb:Rat1 69.1 ;
+    kb:Rat10 95.0 ;
+    kb:Rat5 91.5 ;
+    kb:datasetName "MSVD" ;
+    kb:direction "video-to-text" ;
+    kb:evidence "2204.03382 Table 3" ;
+    kb:ofMethod kb:m_paper_2204_03382 ;
+    kb:onDataset kb:d_msvd ;
+    kb:setting "Ours+L/14+DSL" ;
+    kb:split "standard split" .
+
+kb:r179 a kb:Result ;
+    kb:Rat1 29.7 ;
+    kb:Rat10 55.4 ;
+    kb:Rat5 46.4 ;
+    kb:datasetName "LSMDC" ;
+    kb:direction "text-to-video" ;
+    kb:evidence "2204.03382 Table 4" ;
+    kb:ofMethod kb:m_paper_2204_03382 ;
+    kb:onDataset kb:d_lsmdc ;
+    kb:setting "Ours+L/14+DSL" ;
+    kb:split "standard split" .
 
 kb:r18 a kb:Result ;
     kb:Rat1 4.12 ;
@@ -1259,54 +1262,6 @@ kb:r18 a kb:Result ;
     kb:split "" .
 
 kb:r180 a kb:Result ;
-    kb:Rat1 55.5 ;
-    kb:Rat10 85.8 ;
-    kb:Rat5 78.4 ;
-    kb:datasetName "MSR-VTT" ;
-    kb:direction "video-to-text" ;
-    kb:evidence "2204.03382 Table 2" ;
-    kb:ofMethod kb:m_paper_2204_03382 ;
-    kb:onDataset kb:d_msrvtt ;
-    kb:setting "Ours+B/16+DSL" ;
-    kb:split "standard full split" .
-
-kb:r181 a kb:Result ;
-    kb:Rat1 58.2 ;
-    kb:Rat10 90.1 ;
-    kb:Rat5 83.5 ;
-    kb:datasetName "MSVD" ;
-    kb:direction "text-to-video" ;
-    kb:evidence "2204.03382 Table 3" ;
-    kb:ofMethod kb:m_paper_2204_03382 ;
-    kb:onDataset kb:d_msvd ;
-    kb:setting "Ours+L/14+DSL" ;
-    kb:split "standard split" .
-
-kb:r182 a kb:Result ;
-    kb:Rat1 69.1 ;
-    kb:Rat10 95.0 ;
-    kb:Rat5 91.5 ;
-    kb:datasetName "MSVD" ;
-    kb:direction "video-to-text" ;
-    kb:evidence "2204.03382 Table 3" ;
-    kb:ofMethod kb:m_paper_2204_03382 ;
-    kb:onDataset kb:d_msvd ;
-    kb:setting "Ours+L/14+DSL" ;
-    kb:split "standard split" .
-
-kb:r183 a kb:Result ;
-    kb:Rat1 29.7 ;
-    kb:Rat10 55.4 ;
-    kb:Rat5 46.4 ;
-    kb:datasetName "LSMDC" ;
-    kb:direction "text-to-video" ;
-    kb:evidence "2204.03382 Table 4" ;
-    kb:ofMethod kb:m_paper_2204_03382 ;
-    kb:onDataset kb:d_lsmdc ;
-    kb:setting "Ours+L/14+DSL" ;
-    kb:split "standard split" .
-
-kb:r184 a kb:Result ;
     kb:Rat1 30.1 ;
     kb:Rat10 55.7 ;
     kb:Rat5 47.5 ;
@@ -1318,7 +1273,7 @@ kb:r184 a kb:Result ;
     kb:setting "Ours+L/14+DSL" ;
     kb:split "standard split" .
 
-kb:r185 a kb:Result ;
+kb:r181 a kb:Result ;
     kb:Rat1 52.1 ;
     kb:Rat10 85.7 ;
     kb:Rat5 78.2 ;
@@ -1330,7 +1285,7 @@ kb:r185 a kb:Result ;
     kb:setting "Ours+B/16+DSL" ;
     kb:split "standard split" .
 
-kb:r186 a kb:Result ;
+kb:r182 a kb:Result ;
     kb:Rat1 54.8 ;
     kb:Rat10 87.2 ;
     kb:Rat5 79.9 ;
@@ -1342,7 +1297,7 @@ kb:r186 a kb:Result ;
     kb:setting "Ours+B/16+DSL" ;
     kb:split "standard split" .
 
-kb:r187 a kb:Result ;
+kb:r183 a kb:Result ;
     kb:Rat1 57.3 ;
     kb:Rat10 93.1 ;
     kb:Rat5 84.8 ;
@@ -1354,7 +1309,7 @@ kb:r187 a kb:Result ;
     kb:setting "Ours+B/16+DSL" ;
     kb:split "standard split" .
 
-kb:r188 a kb:Result ;
+kb:r184 a kb:Result ;
     kb:Rat1 57.7 ;
     kb:Rat10 93.9 ;
     kb:Rat5 85.7 ;
@@ -1366,16 +1321,64 @@ kb:r188 a kb:Result ;
     kb:setting "Ours+B/16+DSL" ;
     kb:split "standard split" .
 
-kb:r189 a kb:Result ;
-    kb:Rat1 66.9 ;
-    kb:Rat10 94.0 ;
-    kb:Rat5 88.8 ;
+kb:r185 a kb:Result ;
+    kb:Rat1 88.2 ;
+    kb:Rat10 99.7 ;
+    kb:Rat5 98.5 ;
+    kb:datasetName "Flickr30K (1K)" ;
+    kb:direction "video-to-text" ;
+    kb:evidence "2204.07441 Table 1" ;
+    kb:ofMethod kb:m_paper_2204_07441 ;
+    kb:onDataset kb:d_flickr30k ;
+    kb:setting "COTS (ours) with 5.3M PT Pairs" ;
+    kb:split "" .
+
+kb:r186 a kb:Result ;
+    kb:Rat1 50.5 ;
+    kb:Rat10 86.1 ;
+    kb:Rat5 77.6 ;
+    kb:datasetName "MSCOCO (5K)" ;
+    kb:direction "text-to-video" ;
+    kb:evidence "2204.07441 Table 1" ;
+    kb:ofMethod kb:m_paper_2204_07441 ;
+    kb:onDataset kb:d_mscoco ;
+    kb:setting "COTS (ours) with 5.3M PT Pairs" ;
+    kb:split "" .
+
+kb:r187 a kb:Result ;
+    kb:Rat1 75.2 ;
+    kb:Rat10 96.5 ;
+    kb:Rat5 93.6 ;
     kb:datasetName "Flickr30K (1K)" ;
     kb:direction "text-to-video" ;
     kb:evidence "2204.07441 Table 1" ;
     kb:ofMethod kb:m_paper_2204_07441 ;
     kb:onDataset kb:d_flickr30k ;
     kb:setting "COTS (ours) with 5.3M PT Pairs" ;
+    kb:split "" .
+
+kb:r188 a kb:Result ;
+    kb:Rat1 66.9 ;
+    kb:Rat10 94.0 ;
+    kb:Rat5 88.8 ;
+    kb:datasetName "MSCOCO (5K)" ;
+    kb:direction "video-to-text" ;
+    kb:evidence "2204.07441 Table 1" ;
+    kb:ofMethod kb:m_paper_2204_07441 ;
+    kb:onDataset kb:d_mscoco ;
+    kb:setting "COTS (ours) with 5.3M PT Pairs" ;
+    kb:split "" .
+
+kb:r189 a kb:Result ;
+    kb:Rat1 76.5 ;
+    kb:Rat10 96.6 ;
+    kb:Rat5 93.9 ;
+    kb:datasetName "Flickr30K (1K)" ;
+    kb:direction "text-to-video" ;
+    kb:evidence "2204.07441 Table 1" ;
+    kb:ofMethod kb:m_paper_2204_07441 ;
+    kb:onDataset kb:d_flickr30k ;
+    kb:setting "COTS (ours) with 15.3M PT Pairs" ;
     kb:split "" .
 
 kb:r19 a kb:Result ;
@@ -1391,90 +1394,42 @@ kb:r19 a kb:Result ;
     kb:split "" .
 
 kb:r190 a kb:Result ;
-    kb:Rat1 50.5 ;
-    kb:Rat10 86.1 ;
-    kb:Rat5 77.6 ;
+    kb:Rat1 69.0 ;
+    kb:Rat10 94.9 ;
+    kb:Rat5 90.4 ;
+    kb:datasetName "MSCOCO (5K)" ;
+    kb:direction "video-to-text" ;
+    kb:evidence "2204.07441 Table 1" ;
+    kb:ofMethod kb:m_paper_2204_07441 ;
+    kb:onDataset kb:d_mscoco ;
+    kb:setting "COTS (ours) with 15.3M PT Pairs" ;
+    kb:split "" .
+
+kb:r191 a kb:Result ;
+    kb:Rat1 78.3 ;
+    kb:Rat10 97.2 ;
+    kb:Rat5 94.9 ;
     kb:datasetName "Flickr30K (1K)" ;
     kb:direction "text-to-video" ;
     kb:evidence "2204.07441 Table 1" ;
     kb:ofMethod kb:m_paper_2204_07441 ;
     kb:onDataset kb:d_flickr30k ;
-    kb:setting "COTS (ours) with 5.3M PT Pairs" ;
-    kb:split "" .
-
-kb:r191 a kb:Result ;
-    kb:Rat1 75.2 ;
-    kb:Rat10 96.5 ;
-    kb:Rat5 93.6 ;
-    kb:datasetName "MSCOCO (5K)" ;
-    kb:direction "text-to-video" ;
-    kb:evidence "2204.07441 Table 1" ;
-    kb:ofMethod kb:m_paper_2204_07441 ;
-    kb:onDataset kb:d_mscoco ;
-    kb:setting "COTS (ours) with 5.3M PT Pairs" ;
-    kb:split "" .
-
-kb:r192 a kb:Result ;
-    kb:Rat1 66.9 ;
-    kb:Rat10 94.0 ;
-    kb:Rat5 88.8 ;
-    kb:datasetName "MSCOCO (5K)" ;
-    kb:direction "text-to-video" ;
-    kb:evidence "2204.07441 Table 1" ;
-    kb:ofMethod kb:m_paper_2204_07441 ;
-    kb:onDataset kb:d_mscoco ;
-    kb:setting "COTS (ours) with 5.3M PT Pairs" ;
-    kb:split "" .
-
-kb:r193 a kb:Result ;
-    kb:Rat1 76.5 ;
-    kb:Rat10 96.6 ;
-    kb:Rat5 93.9 ;
-    kb:datasetName "MSCOCO (5K)" ;
-    kb:direction "text-to-video" ;
-    kb:evidence "2204.07441 Table 1" ;
-    kb:ofMethod kb:m_paper_2204_07441 ;
-    kb:onDataset kb:d_mscoco ;
-    kb:setting "COTS (ours) with 15.3M PT Pairs" ;
-    kb:split "" .
-
-kb:r194 a kb:Result ;
-    kb:Rat1 69.0 ;
-    kb:Rat10 94.9 ;
-    kb:Rat5 90.4 ;
-    kb:datasetName "MSCOCO (5K)" ;
-    kb:direction "text-to-video" ;
-    kb:evidence "2204.07441 Table 1" ;
-    kb:ofMethod kb:m_paper_2204_07441 ;
-    kb:onDataset kb:d_mscoco ;
-    kb:setting "COTS (ours) with 15.3M PT Pairs" ;
-    kb:split "" .
-
-kb:r195 a kb:Result ;
-    kb:Rat1 78.3 ;
-    kb:Rat10 97.2 ;
-    kb:Rat5 94.9 ;
-    kb:datasetName "MSCOCO (5K)" ;
-    kb:direction "text-to-video" ;
-    kb:evidence "2204.07441 Table 1" ;
-    kb:ofMethod kb:m_paper_2204_07441 ;
-    kb:onDataset kb:d_mscoco ;
     kb:setting "COTS† (ours) with 15.3M PT Pairs (Ensemble)" ;
     kb:split "" .
 
-kb:r196 a kb:Result ;
+kb:r192 a kb:Result ;
     kb:Rat1 70.6 ;
     kb:Rat10 95.3 ;
     kb:Rat5 91.0 ;
     kb:datasetName "MSCOCO (5K)" ;
-    kb:direction "text-to-video" ;
+    kb:direction "video-to-text" ;
     kb:evidence "2204.07441 Table 1" ;
     kb:ofMethod kb:m_paper_2204_07441 ;
     kb:onDataset kb:d_mscoco ;
     kb:setting "COTS† (ours) with 15.3M PT Pairs (Ensemble)" ;
     kb:split "" .
 
-kb:r197 a kb:Result ;
+kb:r193 a kb:Result ;
     kb:Rat1 29.0 ;
     kb:Rat10 67.7 ;
     kb:Rat5 57.0 ;
@@ -1486,7 +1441,7 @@ kb:r197 a kb:Result ;
     kb:setting "COTS (ours) with 5.3M PT Pairs" ;
     kb:split "7K split" .
 
-kb:r198 a kb:Result ;
+kb:r194 a kb:Result ;
     kb:Rat1 32.1 ;
     kb:Rat10 70.2 ;
     kb:Rat5 60.8 ;
@@ -1498,7 +1453,7 @@ kb:r198 a kb:Result ;
     kb:setting "COTS (ours) with 15.3M PT Pairs" ;
     kb:split "7K split" .
 
-kb:r199 a kb:Result ;
+kb:r195 a kb:Result ;
     kb:Rat1 33.1 ;
     kb:Rat10 72.8 ;
     kb:Rat5 61.3 ;
@@ -1509,6 +1464,54 @@ kb:r199 a kb:Result ;
     kb:onDataset kb:d_msrvtt ;
     kb:setting "COTS (ours) with 5.3M PT Pairs" ;
     kb:split "1KA split" .
+
+kb:r196 a kb:Result ;
+    kb:Rat1 36.8 ;
+    kb:Rat10 73.2 ;
+    kb:Rat5 63.8 ;
+    kb:datasetName "MSR-VTT" ;
+    kb:direction "text-to-video" ;
+    kb:evidence "2204.07441 Table 4" ;
+    kb:ofMethod kb:m_paper_2204_07441 ;
+    kb:onDataset kb:d_msrvtt ;
+    kb:setting "COTS (ours) with 15.3M PT Pairs" ;
+    kb:split "1KA split" .
+
+kb:r197 a kb:Result ;
+    kb:Rat1 47.6 ;
+    kb:Rat10 86.0 ;
+    kb:Rat5 77.5 ;
+    kb:datasetName "MSVD" ;
+    kb:direction "text-to-video" ;
+    kb:evidence "2205.00823 Table 1" ;
+    kb:ofMethod kb:m_paper_2205_00823 ;
+    kb:onDataset kb:d_msvd ;
+    kb:setting "CenterCLIP (k-medoids++, B_{6}-4,49 )" ;
+    kb:split "" .
+
+kb:r198 a kb:Result ;
+    kb:Rat1 47.3 ;
+    kb:Rat10 85.6 ;
+    kb:Rat5 76.8 ;
+    kb:datasetName "MSVD" ;
+    kb:direction "text-to-video" ;
+    kb:evidence "2205.00823 Table 1" ;
+    kb:ofMethod kb:m_paper_2205_00823 ;
+    kb:onDataset kb:d_msvd ;
+    kb:setting "CenterCLIP (k-medoids++, B_{6}-3,49 )" ;
+    kb:split "" .
+
+kb:r199 a kb:Result ;
+    kb:Rat1 47.4 ;
+    kb:Rat10 85.2 ;
+    kb:Rat5 76.5 ;
+    kb:datasetName "MSVD" ;
+    kb:direction "text-to-video" ;
+    kb:evidence "2205.00823 Table 1" ;
+    kb:ofMethod kb:m_paper_2205_00823 ;
+    kb:onDataset kb:d_msvd ;
+    kb:setting "CenterCLIP (spectral, B_{6}-4,49 )" ;
+    kb:split "" .
 
 kb:r2 a kb:Result ;
     kb:Rat1 27.2 ;
@@ -1532,57 +1535,9 @@ kb:r20 a kb:Result ;
     kb:ofMethod kb:m_paper_2103_10699 ;
     kb:onDataset kb:d_msrvtt ;
     kb:setting "OursMDMMT(MALVYMTS) L9H8 CLIP+irCSN152+audio" ;
-    kb:split "full clean" .
+    kb:split "full" .
 
 kb:r200 a kb:Result ;
-    kb:Rat1 36.8 ;
-    kb:Rat10 73.2 ;
-    kb:Rat5 63.8 ;
-    kb:datasetName "MSR-VTT" ;
-    kb:direction "text-to-video" ;
-    kb:evidence "2204.07441 Table 4" ;
-    kb:ofMethod kb:m_paper_2204_07441 ;
-    kb:onDataset kb:d_msrvtt ;
-    kb:setting "COTS (ours) with 15.3M PT Pairs" ;
-    kb:split "1KA split" .
-
-kb:r201 a kb:Result ;
-    kb:Rat1 47.6 ;
-    kb:Rat10 86.0 ;
-    kb:Rat5 77.5 ;
-    kb:datasetName "MSVD" ;
-    kb:direction "text-to-video" ;
-    kb:evidence "2205.00823 Table 1" ;
-    kb:ofMethod kb:m_paper_2205_00823 ;
-    kb:onDataset kb:d_msvd ;
-    kb:setting "CenterCLIP (k-medoids++, B_{6}-4,49 )" ;
-    kb:split "" .
-
-kb:r202 a kb:Result ;
-    kb:Rat1 47.3 ;
-    kb:Rat10 85.6 ;
-    kb:Rat5 76.8 ;
-    kb:datasetName "MSVD" ;
-    kb:direction "text-to-video" ;
-    kb:evidence "2205.00823 Table 1" ;
-    kb:ofMethod kb:m_paper_2205_00823 ;
-    kb:onDataset kb:d_msvd ;
-    kb:setting "CenterCLIP (k-medoids++, B_{6}-3,49 )" ;
-    kb:split "" .
-
-kb:r203 a kb:Result ;
-    kb:Rat1 47.4 ;
-    kb:Rat10 85.2 ;
-    kb:Rat5 76.5 ;
-    kb:datasetName "MSVD" ;
-    kb:direction "text-to-video" ;
-    kb:evidence "2205.00823 Table 1" ;
-    kb:ofMethod kb:m_paper_2205_00823 ;
-    kb:onDataset kb:d_msvd ;
-    kb:setting "CenterCLIP (spectral, B_{6}-4,49 )" ;
-    kb:split "" .
-
-kb:r204 a kb:Result ;
     kb:Rat1 47.3 ;
     kb:Rat10 86.0 ;
     kb:Rat5 76.9 ;
@@ -1594,7 +1549,7 @@ kb:r204 a kb:Result ;
     kb:setting "CenterCLIP (spectral, B_{6}-3,49 )" ;
     kb:split "" .
 
-kb:r205 a kb:Result ;
+kb:r201 a kb:Result ;
     kb:Rat1 43.9 ;
     kb:Rat10 85.2 ;
     kb:Rat5 75.3 ;
@@ -1606,7 +1561,7 @@ kb:r205 a kb:Result ;
     kb:setting "CenterCLIP (k-medoids++, B_{6}-{15},49 )" ;
     kb:split "" .
 
-kb:r206 a kb:Result ;
+kb:r202 a kb:Result ;
     kb:Rat1 43.5 ;
     kb:Rat10 85.9 ;
     kb:Rat5 75.0 ;
@@ -1618,7 +1573,7 @@ kb:r206 a kb:Result ;
     kb:setting "CenterCLIP (k-medoids++, B_{6}-{12},49 )" ;
     kb:split "" .
 
-kb:r207 a kb:Result ;
+kb:r203 a kb:Result ;
     kb:Rat1 43.5 ;
     kb:Rat10 85.4 ;
     kb:Rat5 75.1 ;
@@ -1630,7 +1585,7 @@ kb:r207 a kb:Result ;
     kb:setting "CenterCLIP (spectral, B_{6}-{20},49 )" ;
     kb:split "" .
 
-kb:r208 a kb:Result ;
+kb:r204 a kb:Result ;
     kb:Rat1 43.9 ;
     kb:Rat10 85.8 ;
     kb:Rat5 74.6 ;
@@ -1642,7 +1597,7 @@ kb:r208 a kb:Result ;
     kb:setting "CenterCLIP (spectral, B_{6}-{15},49 )" ;
     kb:split "" .
 
-kb:r209 a kb:Result ;
+kb:r205 a kb:Result ;
     kb:Rat1 46.2 ;
     kb:Rat10 87.6 ;
     kb:Rat5 77.0 ;
@@ -1654,19 +1609,7 @@ kb:r209 a kb:Result ;
     kb:setting "CenterCLIP (k-medoids++, B_{6}-{15},160 , ViT-B/16)" ;
     kb:split "" .
 
-kb:r21 a kb:Result ;
-    kb:Rat1 21.7 ;
-    kb:Rat10 59.8 ;
-    kb:Rat5 47.6 ;
-    kb:datasetName "MSRVTT" ;
-    kb:direction "text-to-video" ;
-    kb:evidence "2103.10699 Table 7" ;
-    kb:ofMethod kb:m_paper_2103_10699 ;
-    kb:onDataset kb:d_msrvtt ;
-    kb:setting "OursMDMMT(MALVYMTS) L9H8 CLIP+audio" ;
-    kb:split "full clean" .
-
-kb:r210 a kb:Result ;
+kb:r206 a kb:Result ;
     kb:Rat1 43.5 ;
     kb:Rat10 79.7 ;
     kb:Rat5 68.5 ;
@@ -1678,7 +1621,7 @@ kb:r210 a kb:Result ;
     kb:setting "CenterCLIP (k-medoids++, B_{6}-3,49 )" ;
     kb:split "training-7K" .
 
-kb:r211 a kb:Result ;
+kb:r207 a kb:Result ;
     kb:Rat1 43.4 ;
     kb:Rat10 79.8 ;
     kb:Rat5 70.5 ;
@@ -1690,7 +1633,7 @@ kb:r211 a kb:Result ;
     kb:setting "CenterCLIP (spectral, B_{6}-4,49 )" ;
     kb:split "training-7K" .
 
-kb:r212 a kb:Result ;
+kb:r208 a kb:Result ;
     kb:Rat1 47.5 ;
     kb:Rat10 82.5 ;
     kb:Rat5 74.4 ;
@@ -1702,7 +1645,7 @@ kb:r212 a kb:Result ;
     kb:setting "CenterCLIP (k-medoids++, B_{6}-4,160 )" ;
     kb:split "training-7K" .
 
-kb:r213 a kb:Result ;
+kb:r209 a kb:Result ;
     kb:Rat1 43.6 ;
     kb:Rat10 81.2 ;
     kb:Rat5 71.4 ;
@@ -1714,7 +1657,19 @@ kb:r213 a kb:Result ;
     kb:setting "CenterCLIP (k-medoids++, B_{6}-4,49 )" ;
     kb:split "training-9K" .
 
-kb:r214 a kb:Result ;
+kb:r21 a kb:Result ;
+    kb:Rat1 21.7 ;
+    kb:Rat10 59.8 ;
+    kb:Rat5 47.6 ;
+    kb:datasetName "MSRVTT" ;
+    kb:direction "text-to-video" ;
+    kb:evidence "2103.10699 Table 7" ;
+    kb:ofMethod kb:m_paper_2103_10699 ;
+    kb:onDataset kb:d_msrvtt ;
+    kb:setting "OursMDMMT(MALVYMTS) L9H8 CLIP+audio" ;
+    kb:split "full" .
+
+kb:r210 a kb:Result ;
     kb:Rat1 44.0 ;
     kb:Rat10 81.4 ;
     kb:Rat5 70.7 ;
@@ -1726,7 +1681,7 @@ kb:r214 a kb:Result ;
     kb:setting "CenterCLIP (k-medoids++, B_{6}-3,49 )" ;
     kb:split "training-9K" .
 
-kb:r215 a kb:Result ;
+kb:r211 a kb:Result ;
     kb:Rat1 43.6 ;
     kb:Rat10 80.6 ;
     kb:Rat5 71.7 ;
@@ -1738,7 +1693,7 @@ kb:r215 a kb:Result ;
     kb:setting "CenterCLIP (spectral, B_{6}-4,49 )" ;
     kb:split "training-9K" .
 
-kb:r216 a kb:Result ;
+kb:r212 a kb:Result ;
     kb:Rat1 44.2 ;
     kb:Rat10 82.1 ;
     kb:Rat5 71.6 ;
@@ -1750,7 +1705,7 @@ kb:r216 a kb:Result ;
     kb:setting "CenterCLIP (spectral, B_{6}-3,49 )" ;
     kb:split "training-9K" .
 
-kb:r217 a kb:Result ;
+kb:r213 a kb:Result ;
     kb:Rat1 48.4 ;
     kb:Rat10 82.0 ;
     kb:Rat5 73.8 ;
@@ -1762,7 +1717,7 @@ kb:r217 a kb:Result ;
     kb:setting "CenterCLIP (k-medoids++, B_{6}-4,160 )" ;
     kb:split "training-9K" .
 
-kb:r218 a kb:Result ;
+kb:r214 a kb:Result ;
     kb:Rat1 21.9 ;
     kb:Rat10 50.7 ;
     kb:Rat5 41.1 ;
@@ -1774,7 +1729,7 @@ kb:r218 a kb:Result ;
     kb:setting "CenterCLIP (k-medoids++, B_{6}-6,49 )" ;
     kb:split "" .
 
-kb:r219 a kb:Result ;
+kb:r215 a kb:Result ;
     kb:Rat1 21.7 ;
     kb:Rat10 49.8 ;
     kb:Rat5 39.8 ;
@@ -1786,19 +1741,7 @@ kb:r219 a kb:Result ;
     kb:setting "CenterCLIP (k-medoids++, B_{6}-4,49 )" ;
     kb:split "" .
 
-kb:r22 a kb:Result ;
-    kb:Rat1 15.7 ;
-    kb:Rat10 51.1 ;
-    kb:Rat5 38.8 ;
-    kb:datasetName "MSRVTT" ;
-    kb:direction "text-to-video" ;
-    kb:evidence "2103.10699 Table 7" ;
-    kb:ofMethod kb:m_paper_2103_10699 ;
-    kb:onDataset kb:d_msrvtt ;
-    kb:setting "OursMDMMT(MALVYMTS) L9H8 irCSN152+audio" ;
-    kb:split "full clean" .
-
-kb:r220 a kb:Result ;
+kb:r216 a kb:Result ;
     kb:Rat1 21.6 ;
     kb:Rat10 49.3 ;
     kb:Rat5 40.9 ;
@@ -1810,7 +1753,7 @@ kb:r220 a kb:Result ;
     kb:setting "CenterCLIP (spectral, B_{6}-6,49 )" ;
     kb:split "" .
 
-kb:r221 a kb:Result ;
+kb:r217 a kb:Result ;
     kb:Rat1 21.4 ;
     kb:Rat10 49.4 ;
     kb:Rat5 39.7 ;
@@ -1822,7 +1765,7 @@ kb:r221 a kb:Result ;
     kb:setting "CenterCLIP (spectral, B_{6}-4,49 )" ;
     kb:split "" .
 
-kb:r222 a kb:Result ;
+kb:r218 a kb:Result ;
     kb:Rat1 24.2 ;
     kb:Rat10 55.9 ;
     kb:Rat5 46.2 ;
@@ -1834,22 +1777,34 @@ kb:r222 a kb:Result ;
     kb:setting "CenterCLIP (k-medoids++, B_{6}-4,160 )" ;
     kb:split "" .
 
-kb:r223 a kb:Result ;
+kb:r219 a kb:Result ;
     kb:Rat1 89.8 ;
     kb:Rat10 99.8 ;
     kb:Rat5 98.8 ;
     kb:datasetName "Flickr30K" ;
-    kb:direction "text-to-video" ;
+    kb:direction "video-to-text" ;
     kb:evidence "2205.01917 Table 3" ;
     kb:ofMethod kb:m_paper_2205_01917 ;
     kb:onDataset kb:d_flickr30k ;
     kb:setting "CoCa-Base" ;
     kb:split "1K test set" .
 
-kb:r224 a kb:Result ;
-    kb:Rat1 63.8 ;
-    kb:Rat10 90.7 ;
-    kb:Rat5 84.7 ;
+kb:r22 a kb:Result ;
+    kb:Rat1 15.7 ;
+    kb:Rat10 51.1 ;
+    kb:Rat5 38.8 ;
+    kb:datasetName "MSRVTT" ;
+    kb:direction "text-to-video" ;
+    kb:evidence "2103.10699 Table 7" ;
+    kb:ofMethod kb:m_paper_2103_10699 ;
+    kb:onDataset kb:d_msrvtt ;
+    kb:setting "OursMDMMT(MALVYMTS) L9H8 irCSN152+audio" ;
+    kb:split "full" .
+
+kb:r220 a kb:Result ;
+    kb:Rat1 76.8 ;
+    kb:Rat10 96.8 ;
+    kb:Rat5 93.7 ;
     kb:datasetName "Flickr30K" ;
     kb:direction "text-to-video" ;
     kb:evidence "2205.01917 Table 3" ;
@@ -1858,19 +1813,19 @@ kb:r224 a kb:Result ;
     kb:setting "CoCa-Base" ;
     kb:split "1K test set" .
 
-kb:r225 a kb:Result ;
+kb:r221 a kb:Result ;
     kb:Rat1 91.4 ;
     kb:Rat10 99.9 ;
     kb:Rat5 99.2 ;
     kb:datasetName "Flickr30K" ;
-    kb:direction "text-to-video" ;
+    kb:direction "video-to-text" ;
     kb:evidence "2205.01917 Table 3" ;
     kb:ofMethod kb:m_paper_2205_01917 ;
     kb:onDataset kb:d_flickr30k ;
     kb:setting "CoCa-Large" ;
     kb:split "1K test set" .
 
-kb:r226 a kb:Result ;
+kb:r222 a kb:Result ;
     kb:Rat1 79.0 ;
     kb:Rat10 97.4 ;
     kb:Rat5 95.1 ;
@@ -1882,19 +1837,19 @@ kb:r226 a kb:Result ;
     kb:setting "CoCa-Large" ;
     kb:split "1K test set" .
 
-kb:r227 a kb:Result ;
+kb:r223 a kb:Result ;
     kb:Rat1 92.5 ;
     kb:Rat10 99.9 ;
     kb:Rat5 99.5 ;
     kb:datasetName "Flickr30K" ;
-    kb:direction "text-to-video" ;
+    kb:direction "video-to-text" ;
     kb:evidence "2205.01917 Table 3" ;
     kb:ofMethod kb:m_paper_2205_01917 ;
     kb:onDataset kb:d_flickr30k ;
     kb:setting "CoCa" ;
     kb:split "1K test set" .
 
-kb:r228 a kb:Result ;
+kb:r224 a kb:Result ;
     kb:Rat1 80.4 ;
     kb:Rat10 97.7 ;
     kb:Rat5 95.7 ;
@@ -1906,16 +1861,64 @@ kb:r228 a kb:Result ;
     kb:setting "CoCa" ;
     kb:split "1K test set" .
 
-kb:r229 a kb:Result ;
+kb:r225 a kb:Result ;
     kb:Rat1 63.8 ;
     kb:Rat10 90.7 ;
     kb:Rat5 84.7 ;
+    kb:datasetName "MSCOCO" ;
+    kb:direction "video-to-text" ;
+    kb:evidence "2205.01917 Table 3" ;
+    kb:ofMethod kb:m_paper_2205_01917 ;
+    kb:onDataset kb:d_mscoco ;
+    kb:setting "CoCa-Base" ;
+    kb:split "5K test set" .
+
+kb:r226 a kb:Result ;
+    kb:Rat1 47.5 ;
+    kb:Rat10 80.9 ;
+    kb:Rat5 72.4 ;
     kb:datasetName "MSCOCO" ;
     kb:direction "text-to-video" ;
     kb:evidence "2205.01917 Table 3" ;
     kb:ofMethod kb:m_paper_2205_01917 ;
     kb:onDataset kb:d_mscoco ;
     kb:setting "CoCa-Base" ;
+    kb:split "5K test set" .
+
+kb:r227 a kb:Result ;
+    kb:Rat1 65.4 ;
+    kb:Rat10 91.4 ;
+    kb:Rat5 85.6 ;
+    kb:datasetName "MSCOCO" ;
+    kb:direction "video-to-text" ;
+    kb:evidence "2205.01917 Table 3" ;
+    kb:ofMethod kb:m_paper_2205_01917 ;
+    kb:onDataset kb:d_mscoco ;
+    kb:setting "CoCa-Large" ;
+    kb:split "5K test set" .
+
+kb:r228 a kb:Result ;
+    kb:Rat1 50.1 ;
+    kb:Rat10 81.8 ;
+    kb:Rat5 73.8 ;
+    kb:datasetName "MSCOCO" ;
+    kb:direction "text-to-video" ;
+    kb:evidence "2205.01917 Table 3" ;
+    kb:ofMethod kb:m_paper_2205_01917 ;
+    kb:onDataset kb:d_mscoco ;
+    kb:setting "CoCa-Large" ;
+    kb:split "5K test set" .
+
+kb:r229 a kb:Result ;
+    kb:Rat1 66.3 ;
+    kb:Rat10 91.8 ;
+    kb:Rat5 86.2 ;
+    kb:datasetName "MSCOCO" ;
+    kb:direction "video-to-text" ;
+    kb:evidence "2205.01917 Table 3" ;
+    kb:ofMethod kb:m_paper_2205_01917 ;
+    kb:onDataset kb:d_mscoco ;
+    kb:setting "CoCa" ;
     kb:split "5K test set" .
 
 kb:r23 a kb:Result ;
@@ -1931,54 +1934,6 @@ kb:r23 a kb:Result ;
     kb:split "1k-A" .
 
 kb:r230 a kb:Result ;
-    kb:Rat1 47.5 ;
-    kb:Rat10 80.9 ;
-    kb:Rat5 72.4 ;
-    kb:datasetName "MSCOCO" ;
-    kb:direction "text-to-video" ;
-    kb:evidence "2205.01917 Table 3" ;
-    kb:ofMethod kb:m_paper_2205_01917 ;
-    kb:onDataset kb:d_mscoco ;
-    kb:setting "CoCa-Base" ;
-    kb:split "5K test set" .
-
-kb:r231 a kb:Result ;
-    kb:Rat1 65.4 ;
-    kb:Rat10 91.4 ;
-    kb:Rat5 85.6 ;
-    kb:datasetName "MSCOCO" ;
-    kb:direction "text-to-video" ;
-    kb:evidence "2205.01917 Table 3" ;
-    kb:ofMethod kb:m_paper_2205_01917 ;
-    kb:onDataset kb:d_mscoco ;
-    kb:setting "CoCa-Large" ;
-    kb:split "5K test set" .
-
-kb:r232 a kb:Result ;
-    kb:Rat1 50.1 ;
-    kb:Rat10 81.8 ;
-    kb:Rat5 73.8 ;
-    kb:datasetName "MSCOCO" ;
-    kb:direction "text-to-video" ;
-    kb:evidence "2205.01917 Table 3" ;
-    kb:ofMethod kb:m_paper_2205_01917 ;
-    kb:onDataset kb:d_mscoco ;
-    kb:setting "CoCa-Large" ;
-    kb:split "5K test set" .
-
-kb:r233 a kb:Result ;
-    kb:Rat1 66.3 ;
-    kb:Rat10 91.8 ;
-    kb:Rat5 86.2 ;
-    kb:datasetName "MSCOCO" ;
-    kb:direction "text-to-video" ;
-    kb:evidence "2205.01917 Table 3" ;
-    kb:ofMethod kb:m_paper_2205_01917 ;
-    kb:onDataset kb:d_mscoco ;
-    kb:setting "CoCa" ;
-    kb:split "5K test set" .
-
-kb:r234 a kb:Result ;
     kb:Rat1 51.2 ;
     kb:Rat10 82.0 ;
     kb:Rat5 74.2 ;
@@ -1990,7 +1945,7 @@ kb:r234 a kb:Result ;
     kb:setting "CoCa" ;
     kb:split "5K test set" .
 
-kb:r235 a kb:Result ;
+kb:r231 a kb:Result ;
     kb:Rat1 6.3 ;
     kb:Rat10 25.2 ;
     kb:Rat5 16.9 ;
@@ -2002,7 +1957,7 @@ kb:r235 a kb:Result ;
     kb:setting "Resnet-152 (ImageNet) + ResNeXt-101 (Kinetics)" ;
     kb:split "Validation Set" .
 
-kb:r236 a kb:Result ;
+kb:r232 a kb:Result ;
     kb:Rat1 21.1 ;
     kb:Rat10 63.1 ;
     kb:Rat5 50.0 ;
@@ -2014,7 +1969,7 @@ kb:r236 a kb:Result ;
     kb:setting "Resnet-152 (ImageNet) + ResNeXt-101 (Kinetics)" ;
     kb:split "1k-B Split" .
 
-kb:r237 a kb:Result ;
+kb:r233 a kb:Result ;
     kb:Rat1 10.7 ;
     kb:Rat10 41.2 ;
     kb:Rat5 29.6 ;
@@ -2026,7 +1981,7 @@ kb:r237 a kb:Result ;
     kb:setting "Resnet-152 (ImageNet) + ResNeXt-101 (Kinetics)" ;
     kb:split "Full Split" .
 
-kb:r238 a kb:Result ;
+kb:r234 a kb:Result ;
     kb:Rat1 4.9 ;
     kb:Rat10 24.1 ;
     kb:Rat5 15.9 ;
@@ -2038,7 +1993,7 @@ kb:r238 a kb:Result ;
     kb:setting "Resnet-152 (ImageNet) + ResNeXt-101 (Kinetics)" ;
     kb:split "Validation Set" .
 
-kb:r239 a kb:Result ;
+kb:r235 a kb:Result ;
     kb:Rat1 27.9 ;
     kb:Rat10 73.1 ;
     kb:Rat5 58.5 ;
@@ -2049,6 +2004,54 @@ kb:r239 a kb:Result ;
     kb:onDataset kb:d_msrvtt ;
     kb:setting "Resnet-152 (ImageNet) + ResNeXt-101 (Kinetics)" ;
     kb:split "1k-B Split" .
+
+kb:r236 a kb:Result ;
+    kb:Rat1 46.1 ;
+    kb:Rat10 83.1 ;
+    kb:Rat5 73.0 ;
+    kb:datasetName "MSR-VTT" ;
+    kb:direction "text-to-video" ;
+    kb:evidence "2207.07285 Table 1" ;
+    kb:ofMethod kb:m_paper_2207_07285 ;
+    kb:onDataset kb:d_msrvtt ;
+    kb:setting "ViT-B/32" ;
+    kb:split "" .
+
+kb:r237 a kb:Result ;
+    kb:Rat1 49.3 ;
+    kb:Rat10 84.8 ;
+    kb:Rat5 75.8 ;
+    kb:datasetName "MSR-VTT" ;
+    kb:direction "text-to-video" ;
+    kb:evidence "2207.07285 Table 1" ;
+    kb:ofMethod kb:m_paper_2207_07285 ;
+    kb:onDataset kb:d_msrvtt ;
+    kb:setting "ViT-B/16" ;
+    kb:split "" .
+
+kb:r238 a kb:Result ;
+    kb:Rat1 46.8 ;
+    kb:Rat10 84.0 ;
+    kb:Rat5 73.3 ;
+    kb:datasetName "MSR-VTT" ;
+    kb:direction "video-to-text" ;
+    kb:evidence "2207.07285 Table 1" ;
+    kb:ofMethod kb:m_paper_2207_07285 ;
+    kb:onDataset kb:d_msrvtt ;
+    kb:setting "ViT-B/32" ;
+    kb:split "" .
+
+kb:r239 a kb:Result ;
+    kb:Rat1 48.9 ;
+    kb:Rat10 84.5 ;
+    kb:Rat5 76.8 ;
+    kb:datasetName "MSR-VTT" ;
+    kb:direction "video-to-text" ;
+    kb:evidence "2207.07285 Table 1" ;
+    kb:ofMethod kb:m_paper_2207_07285 ;
+    kb:onDataset kb:d_msrvtt ;
+    kb:setting "ViT-B/16" ;
+    kb:split "" .
 
 kb:r24 a kb:Result ;
     kb:Rat1 38.9 ;
@@ -2063,54 +2066,6 @@ kb:r24 a kb:Result ;
     kb:split "1k-A" .
 
 kb:r240 a kb:Result ;
-    kb:Rat1 46.1 ;
-    kb:Rat10 83.1 ;
-    kb:Rat5 73.0 ;
-    kb:datasetName "MSR-VTT" ;
-    kb:direction "text-to-video" ;
-    kb:evidence "2207.07285 Table 1" ;
-    kb:ofMethod kb:m_paper_2207_07285 ;
-    kb:onDataset kb:d_msrvtt ;
-    kb:setting "ViT-B/32" ;
-    kb:split "" .
-
-kb:r241 a kb:Result ;
-    kb:Rat1 49.3 ;
-    kb:Rat10 84.8 ;
-    kb:Rat5 75.8 ;
-    kb:datasetName "MSR-VTT" ;
-    kb:direction "text-to-video" ;
-    kb:evidence "2207.07285 Table 1" ;
-    kb:ofMethod kb:m_paper_2207_07285 ;
-    kb:onDataset kb:d_msrvtt ;
-    kb:setting "ViT-B/16" ;
-    kb:split "" .
-
-kb:r242 a kb:Result ;
-    kb:Rat1 46.8 ;
-    kb:Rat10 84.0 ;
-    kb:Rat5 73.3 ;
-    kb:datasetName "MSR-VTT" ;
-    kb:direction "video-to-text" ;
-    kb:evidence "2207.07285 Table 1" ;
-    kb:ofMethod kb:m_paper_2207_07285 ;
-    kb:onDataset kb:d_msrvtt ;
-    kb:setting "ViT-B/32" ;
-    kb:split "" .
-
-kb:r243 a kb:Result ;
-    kb:Rat1 48.9 ;
-    kb:Rat10 84.5 ;
-    kb:Rat5 76.8 ;
-    kb:datasetName "MSR-VTT" ;
-    kb:direction "video-to-text" ;
-    kb:evidence "2207.07285 Table 1" ;
-    kb:ofMethod kb:m_paper_2207_07285 ;
-    kb:onDataset kb:d_msrvtt ;
-    kb:setting "ViT-B/16" ;
-    kb:split "" .
-
-kb:r244 a kb:Result ;
     kb:Rat1 47.1 ;
     kb:Rat5 77.8 ;
     kb:datasetName "MSVD" ;
@@ -2121,7 +2076,7 @@ kb:r244 a kb:Result ;
     kb:setting "ViT-B/32" ;
     kb:split "" .
 
-kb:r245 a kb:Result ;
+kb:r241 a kb:Result ;
     kb:Rat1 50.4 ;
     kb:Rat5 80.6 ;
     kb:datasetName "MSVD" ;
@@ -2132,7 +2087,7 @@ kb:r245 a kb:Result ;
     kb:setting "ViT-B/16" ;
     kb:split "" .
 
-kb:r246 a kb:Result ;
+kb:r242 a kb:Result ;
     kb:Rat1 60.9 ;
     kb:Rat5 87.8 ;
     kb:datasetName "MSVD" ;
@@ -2143,7 +2098,7 @@ kb:r246 a kb:Result ;
     kb:setting "ViT-B/32" ;
     kb:split "" .
 
-kb:r247 a kb:Result ;
+kb:r243 a kb:Result ;
     kb:Rat1 66.8 ;
     kb:Rat5 90.4 ;
     kb:datasetName "MSVD" ;
@@ -2154,7 +2109,7 @@ kb:r247 a kb:Result ;
     kb:setting "ViT-B/16" ;
     kb:split "" .
 
-kb:r248 a kb:Result ;
+kb:r244 a kb:Result ;
     kb:Rat1 23.3 ;
     kb:Rat5 43.0 ;
     kb:datasetName "LSMDC" ;
@@ -2165,7 +2120,7 @@ kb:r248 a kb:Result ;
     kb:setting "ViT-B/32" ;
     kb:split "" .
 
-kb:r249 a kb:Result ;
+kb:r245 a kb:Result ;
     kb:Rat1 26.1 ;
     kb:Rat5 48.4 ;
     kb:datasetName "LSMDC" ;
@@ -2173,6 +2128,50 @@ kb:r249 a kb:Result ;
     kb:evidence "2207.07285 Table 3" ;
     kb:ofMethod kb:m_paper_2207_07285 ;
     kb:onDataset kb:d_lsmdc ;
+    kb:setting "ViT-B/16" ;
+    kb:split "" .
+
+kb:r246 a kb:Result ;
+    kb:Rat1 22.5 ;
+    kb:Rat5 42.2 ;
+    kb:datasetName "LSMDC" ;
+    kb:direction "video-to-text" ;
+    kb:evidence "2207.07285 Table 3" ;
+    kb:ofMethod kb:m_paper_2207_07285 ;
+    kb:onDataset kb:d_lsmdc ;
+    kb:setting "ViT-B/32" ;
+    kb:split "" .
+
+kb:r247 a kb:Result ;
+    kb:Rat1 26.9 ;
+    kb:Rat5 46.2 ;
+    kb:datasetName "LSMDC" ;
+    kb:direction "video-to-text" ;
+    kb:evidence "2207.07285 Table 3" ;
+    kb:ofMethod kb:m_paper_2207_07285 ;
+    kb:onDataset kb:d_lsmdc ;
+    kb:setting "ViT-B/16" ;
+    kb:split "" .
+
+kb:r248 a kb:Result ;
+    kb:Rat1 45.2 ;
+    kb:Rat5 74.0 ;
+    kb:datasetName "DiDeMo" ;
+    kb:direction "text-to-video" ;
+    kb:evidence "2207.07285 Table 4" ;
+    kb:ofMethod kb:m_paper_2207_07285 ;
+    kb:onDataset kb:d_didemo ;
+    kb:setting "ViT-B/32" ;
+    kb:split "" .
+
+kb:r249 a kb:Result ;
+    kb:Rat1 47.8 ;
+    kb:Rat5 79.3 ;
+    kb:datasetName "DiDeMo" ;
+    kb:direction "text-to-video" ;
+    kb:evidence "2207.07285 Table 4" ;
+    kb:ofMethod kb:m_paper_2207_07285 ;
+    kb:onDataset kb:d_didemo ;
     kb:setting "ViT-B/16" ;
     kb:split "" .
 
@@ -2189,50 +2188,6 @@ kb:r25 a kb:Result ;
     kb:split "1k-A" .
 
 kb:r250 a kb:Result ;
-    kb:Rat1 22.5 ;
-    kb:Rat5 42.2 ;
-    kb:datasetName "LSMDC" ;
-    kb:direction "video-to-text" ;
-    kb:evidence "2207.07285 Table 3" ;
-    kb:ofMethod kb:m_paper_2207_07285 ;
-    kb:onDataset kb:d_lsmdc ;
-    kb:setting "ViT-B/32" ;
-    kb:split "" .
-
-kb:r251 a kb:Result ;
-    kb:Rat1 26.9 ;
-    kb:Rat5 46.2 ;
-    kb:datasetName "LSMDC" ;
-    kb:direction "video-to-text" ;
-    kb:evidence "2207.07285 Table 3" ;
-    kb:ofMethod kb:m_paper_2207_07285 ;
-    kb:onDataset kb:d_lsmdc ;
-    kb:setting "ViT-B/16" ;
-    kb:split "" .
-
-kb:r252 a kb:Result ;
-    kb:Rat1 45.2 ;
-    kb:Rat5 74.0 ;
-    kb:datasetName "DiDeMo" ;
-    kb:direction "text-to-video" ;
-    kb:evidence "2207.07285 Table 4" ;
-    kb:ofMethod kb:m_paper_2207_07285 ;
-    kb:onDataset kb:d_didemo ;
-    kb:setting "ViT-B/32" ;
-    kb:split "" .
-
-kb:r253 a kb:Result ;
-    kb:Rat1 47.8 ;
-    kb:Rat5 79.3 ;
-    kb:datasetName "DiDeMo" ;
-    kb:direction "text-to-video" ;
-    kb:evidence "2207.07285 Table 4" ;
-    kb:ofMethod kb:m_paper_2207_07285 ;
-    kb:onDataset kb:d_didemo ;
-    kb:setting "ViT-B/16" ;
-    kb:split "" .
-
-kb:r254 a kb:Result ;
     kb:Rat1 43.1 ;
     kb:Rat5 72.2 ;
     kb:datasetName "DiDeMo" ;
@@ -2243,7 +2198,7 @@ kb:r254 a kb:Result ;
     kb:setting "ViT-B/32" ;
     kb:split "" .
 
-kb:r255 a kb:Result ;
+kb:r251 a kb:Result ;
     kb:Rat1 47.8 ;
     kb:Rat5 76.8 ;
     kb:datasetName "DiDeMo" ;
@@ -2254,7 +2209,7 @@ kb:r255 a kb:Result ;
     kb:setting "ViT-B/16" ;
     kb:split "" .
 
-kb:r256 a kb:Result ;
+kb:r252 a kb:Result ;
     kb:Rat1 44.3 ;
     kb:Rat5 74.1 ;
     kb:datasetName "ActivityNet" ;
@@ -2265,7 +2220,7 @@ kb:r256 a kb:Result ;
     kb:setting "ViT-B/32" ;
     kb:split "" .
 
-kb:r257 a kb:Result ;
+kb:r253 a kb:Result ;
     kb:Rat1 46.2 ;
     kb:Rat5 75.5 ;
     kb:datasetName "ActivityNet" ;
@@ -2276,7 +2231,7 @@ kb:r257 a kb:Result ;
     kb:setting "ViT-B/16" ;
     kb:split "" .
 
-kb:r258 a kb:Result ;
+kb:r254 a kb:Result ;
     kb:Rat1 43.9 ;
     kb:Rat5 73.9 ;
     kb:datasetName "ActivityNet" ;
@@ -2287,7 +2242,7 @@ kb:r258 a kb:Result ;
     kb:setting "ViT-B/32" ;
     kb:split "" .
 
-kb:r259 a kb:Result ;
+kb:r255 a kb:Result ;
     kb:Rat1 46.4 ;
     kb:Rat5 75.9 ;
     kb:datasetName "ActivityNet" ;
@@ -2296,6 +2251,54 @@ kb:r259 a kb:Result ;
     kb:ofMethod kb:m_paper_2207_07285 ;
     kb:onDataset kb:d_activitynet ;
     kb:setting "ViT-B/16" ;
+    kb:split "" .
+
+kb:r256 a kb:Result ;
+    kb:Rat1 57.7 ;
+    kb:Rat10 88.2 ;
+    kb:Rat5 80.5 ;
+    kb:datasetName "MSR-VTT Retrieval" ;
+    kb:direction "text-to-video" ;
+    kb:evidence "2209.06430 Table 7" ;
+    kb:ofMethod kb:m_paper_2209_06430 ;
+    kb:onDataset kb:d_msrvtt ;
+    kb:setting "Ours*" ;
+    kb:split "" .
+
+kb:r257 a kb:Result ;
+    kb:Rat1 50.1 ;
+    kb:Rat10 84.6 ;
+    kb:Rat5 74.8 ;
+    kb:datasetName "MSR-VTT Retrieval" ;
+    kb:direction "text-to-video" ;
+    kb:evidence "2209.06430 Table 7" ;
+    kb:ofMethod kb:m_paper_2209_06430 ;
+    kb:onDataset kb:d_msrvtt ;
+    kb:setting "Ours" ;
+    kb:split "" .
+
+kb:r258 a kb:Result ;
+    kb:Rat1 61.4 ;
+    kb:Rat10 92.6 ;
+    kb:Rat5 85.7 ;
+    kb:datasetName "ActivityNet Captions Retrieval" ;
+    kb:direction "text-to-video" ;
+    kb:evidence "2209.06430 Table 7" ;
+    kb:ofMethod kb:m_paper_2209_06430 ;
+    kb:onDataset kb:d_activitynet ;
+    kb:setting "Ours*" ;
+    kb:split "" .
+
+kb:r259 a kb:Result ;
+    kb:Rat1 53.4 ;
+    kb:Rat10 90.0 ;
+    kb:Rat5 81.4 ;
+    kb:datasetName "ActivityNet Captions Retrieval" ;
+    kb:direction "text-to-video" ;
+    kb:evidence "2209.06430 Table 7" ;
+    kb:ofMethod kb:m_paper_2209_06430 ;
+    kb:onDataset kb:d_activitynet ;
+    kb:setting "Ours" ;
     kb:split "" .
 
 kb:r26 a kb:Result ;
@@ -2311,54 +2314,6 @@ kb:r26 a kb:Result ;
     kb:split "1k-B" .
 
 kb:r260 a kb:Result ;
-    kb:Rat1 57.7 ;
-    kb:Rat10 88.2 ;
-    kb:Rat5 80.5 ;
-    kb:datasetName "MSR-VTT Retrieval" ;
-    kb:direction "text-to-video" ;
-    kb:evidence "2209.06430 Table 7" ;
-    kb:ofMethod kb:m_paper_2209_06430 ;
-    kb:onDataset kb:d_msrvtt ;
-    kb:setting "Ours*" ;
-    kb:split "" .
-
-kb:r261 a kb:Result ;
-    kb:Rat1 50.1 ;
-    kb:Rat10 84.6 ;
-    kb:Rat5 74.8 ;
-    kb:datasetName "MSR-VTT Retrieval" ;
-    kb:direction "text-to-video" ;
-    kb:evidence "2209.06430 Table 7" ;
-    kb:ofMethod kb:m_paper_2209_06430 ;
-    kb:onDataset kb:d_msrvtt ;
-    kb:setting "Ours" ;
-    kb:split "" .
-
-kb:r262 a kb:Result ;
-    kb:Rat1 61.4 ;
-    kb:Rat10 92.6 ;
-    kb:Rat5 85.7 ;
-    kb:datasetName "ActivityNet Captions Retrieval" ;
-    kb:direction "text-to-video" ;
-    kb:evidence "2209.06430 Table 7" ;
-    kb:ofMethod kb:m_paper_2209_06430 ;
-    kb:onDataset kb:d_activitynet ;
-    kb:setting "Ours*" ;
-    kb:split "" .
-
-kb:r263 a kb:Result ;
-    kb:Rat1 53.4 ;
-    kb:Rat10 90.0 ;
-    kb:Rat5 81.4 ;
-    kb:datasetName "ActivityNet Captions Retrieval" ;
-    kb:direction "text-to-video" ;
-    kb:evidence "2209.06430 Table 7" ;
-    kb:ofMethod kb:m_paper_2209_06430 ;
-    kb:onDataset kb:d_activitynet ;
-    kb:setting "Ours" ;
-    kb:split "" .
-
-kb:r264 a kb:Result ;
     kb:Rat1 53.8 ;
     kb:Rat10 86.5 ;
     kb:Rat5 79.6 ;
@@ -2370,7 +2325,7 @@ kb:r264 a kb:Result ;
     kb:setting "Ours*" ;
     kb:split "" .
 
-kb:r265 a kb:Result ;
+kb:r261 a kb:Result ;
     kb:Rat1 48.6 ;
     kb:Rat10 84.4 ;
     kb:Rat5 77.1 ;
@@ -2382,7 +2337,7 @@ kb:r265 a kb:Result ;
     kb:setting "Ours" ;
     kb:split "" .
 
-kb:r266 a kb:Result ;
+kb:r262 a kb:Result ;
     kb:Rat1 26.0 ;
     kb:Rat10 54.9 ;
     kb:Rat5 46.4 ;
@@ -2394,7 +2349,7 @@ kb:r266 a kb:Result ;
     kb:setting "Ours*" ;
     kb:split "" .
 
-kb:r267 a kb:Result ;
+kb:r263 a kb:Result ;
     kb:Rat1 25.6 ;
     kb:Rat10 54.4 ;
     kb:Rat5 45.3 ;
@@ -2406,7 +2361,7 @@ kb:r267 a kb:Result ;
     kb:setting "Ours" ;
     kb:split "" .
 
-kb:r268 a kb:Result ;
+kb:r264 a kb:Result ;
     kb:Rat1 51.6 ;
     kb:Rat10 85.3 ;
     kb:Rat5 78.1 ;
@@ -2418,15 +2373,63 @@ kb:r268 a kb:Result ;
     kb:setting "EMCL-Net (Ours)††" ;
     kb:split "" .
 
-kb:r269 a kb:Result ;
-    kb:Rat1 25.9 ;
-    kb:Rat10 53.7 ;
-    kb:Rat5 46.4 ;
+kb:r265 a kb:Result ;
+    kb:Rat1 51.8 ;
+    kb:Rat10 88.0 ;
+    kb:Rat5 80.2 ;
     kb:datasetName "MSR-VTT" ;
     kb:direction "video-to-text" ;
     kb:evidence "2211.11427 Table 1" ;
     kb:ofMethod kb:m_paper_2211_11427 ;
     kb:onDataset kb:d_msrvtt ;
+    kb:setting "EMCL-Net (Ours)††" ;
+    kb:split "" .
+
+kb:r266 a kb:Result ;
+    kb:Rat1 50.6 ;
+    kb:Rat5 78.7 ;
+    kb:datasetName "ActivityNet" ;
+    kb:direction "text-to-video" ;
+    kb:evidence "2211.11427 Table 1" ;
+    kb:ofMethod kb:m_paper_2211_11427 ;
+    kb:onDataset kb:d_activitynet ;
+    kb:setting "EMCL-Net (Ours)††" ;
+    kb:split "" ;
+    kb:warning "R@10 removed: the table has no R@10 column there (the model read 98.1)" .
+
+kb:r267 a kb:Result ;
+    kb:Rat1 50.6 ;
+    kb:Rat5 78.9 ;
+    kb:datasetName "ActivityNet" ;
+    kb:direction "video-to-text" ;
+    kb:evidence "2211.11427 Table 1" ;
+    kb:ofMethod kb:m_paper_2211_11427 ;
+    kb:onDataset kb:d_activitynet ;
+    kb:setting "EMCL-Net (Ours)††" ;
+    kb:split "" ;
+    kb:warning "R@10 removed: the table has no R@10 column there (the model read 98.4)" .
+
+kb:r268 a kb:Result ;
+    kb:Rat1 25.9 ;
+    kb:Rat10 53.7 ;
+    kb:Rat5 46.4 ;
+    kb:datasetName "LSMDC" ;
+    kb:direction "text-to-video" ;
+    kb:evidence "2211.11427 Table 1" ;
+    kb:ofMethod kb:m_paper_2211_11427 ;
+    kb:onDataset kb:d_lsmdc ;
+    kb:setting "EMCL-Net (Ours)††" ;
+    kb:split "" .
+
+kb:r269 a kb:Result ;
+    kb:Rat1 26.7 ;
+    kb:Rat10 54.4 ;
+    kb:Rat5 44.7 ;
+    kb:datasetName "LSMDC" ;
+    kb:direction "video-to-text" ;
+    kb:evidence "2211.11427 Table 1" ;
+    kb:ofMethod kb:m_paper_2211_11427 ;
+    kb:onDataset kb:d_lsmdc ;
     kb:setting "EMCL-Net (Ours)††" ;
     kb:split "" .
 
@@ -2443,54 +2446,6 @@ kb:r27 a kb:Result ;
     kb:split "1k-B" .
 
 kb:r270 a kb:Result ;
-    kb:Rat1 50.6 ;
-    kb:Rat5 78.7 ;
-    kb:datasetName "ActivityNet" ;
-    kb:direction "text-to-video" ;
-    kb:evidence "2211.11427 Table 1" ;
-    kb:ofMethod kb:m_paper_2211_11427 ;
-    kb:onDataset kb:d_activitynet ;
-    kb:setting "EMCL-Net (Ours)††" ;
-    kb:split "" ;
-    kb:warning "R@10 removed: the table has no R@10 column there (the model read 98.1)" .
-
-kb:r271 a kb:Result ;
-    kb:Rat1 50.6 ;
-    kb:Rat10 98.4 ;
-    kb:Rat5 78.9 ;
-    kb:datasetName "ActivityNet" ;
-    kb:direction "video-to-text" ;
-    kb:evidence "2211.11427 Table 1" ;
-    kb:ofMethod kb:m_paper_2211_11427 ;
-    kb:onDataset kb:d_activitynet ;
-    kb:setting "EMCL-Net (Ours)††" ;
-    kb:split "" .
-
-kb:r272 a kb:Result ;
-    kb:Rat1 23.9 ;
-    kb:Rat10 50.9 ;
-    kb:Rat5 42.4 ;
-    kb:datasetName "LSMDC" ;
-    kb:direction "text-to-video" ;
-    kb:evidence "2211.11427 Table 1" ;
-    kb:ofMethod kb:m_paper_2211_11427 ;
-    kb:onDataset kb:d_lsmdc ;
-    kb:setting "EMCL-Net (Ours)††" ;
-    kb:split "" .
-
-kb:r273 a kb:Result ;
-    kb:Rat1 25.9 ;
-    kb:Rat10 53.7 ;
-    kb:Rat5 46.4 ;
-    kb:datasetName "LSMDC" ;
-    kb:direction "video-to-text" ;
-    kb:evidence "2211.11427 Table 1" ;
-    kb:ofMethod kb:m_paper_2211_11427 ;
-    kb:onDataset kb:d_lsmdc ;
-    kb:setting "EMCL-Net (Ours)††" ;
-    kb:split "" .
-
-kb:r274 a kb:Result ;
     kb:Rat1 38.9 ;
     kb:Rat10 73.9 ;
     kb:Rat5 63.1 ;
@@ -2502,7 +2457,7 @@ kb:r274 a kb:Result ;
     kb:setting "" ;
     kb:split "" .
 
-kb:r275 a kb:Result ;
+kb:r271 a kb:Result ;
     kb:Rat1 30.6 ;
     kb:Rat10 74.7 ;
     kb:Rat5 60.5 ;
@@ -2514,7 +2469,7 @@ kb:r275 a kb:Result ;
     kb:setting "4 frames" ;
     kb:split "" .
 
-kb:r276 a kb:Result ;
+kb:r272 a kb:Result ;
     kb:Rat1 36.7 ;
     kb:Rat10 75.3 ;
     kb:Rat5 64.5 ;
@@ -2526,7 +2481,7 @@ kb:r276 a kb:Result ;
     kb:setting "4 frames" ;
     kb:split "" .
 
-kb:r277 a kb:Result ;
+kb:r273 a kb:Result ;
     kb:Rat1 36.9 ;
     kb:Rat10 75.7 ;
     kb:Rat5 65.1 ;
@@ -2538,7 +2493,7 @@ kb:r277 a kb:Result ;
     kb:setting "4 frames" ;
     kb:split "" .
 
-kb:r278 a kb:Result ;
+kb:r274 a kb:Result ;
     kb:Rat1 34.4 ;
     kb:Rat10 78.3 ;
     kb:Rat5 64.8 ;
@@ -2550,7 +2505,7 @@ kb:r278 a kb:Result ;
     kb:setting "8 frames" ;
     kb:split "" .
 
-kb:r279 a kb:Result ;
+kb:r275 a kb:Result ;
     kb:Rat1 38.1 ;
     kb:Rat10 76.8 ;
     kb:Rat5 65.7 ;
@@ -2560,6 +2515,52 @@ kb:r279 a kb:Result ;
     kb:ofMethod kb:m_paper_2212_00986 ;
     kb:onDataset kb:d_didemo ;
     kb:setting "8 frames" ;
+    kb:split "" .
+
+kb:r276 a kb:Result ;
+    kb:Rat1 39.3 ;
+    kb:Rat10 79.4 ;
+    kb:Rat5 67.5 ;
+    kb:datasetName "MSVD(10s)" ;
+    kb:direction "text-to-video" ;
+    kb:evidence "2212.00986 Table 2" ;
+    kb:ofMethod kb:m_paper_2212_00986 ;
+    kb:onDataset kb:d_msvd ;
+    kb:setting "8 frames" ;
+    kb:split "" .
+
+kb:r277 a kb:Result ;
+    kb:Rat1 79.3 ;
+    kb:Rat10 97.2 ;
+    kb:Rat5 94.7 ;
+    kb:datasetName "Flickr30k" ;
+    kb:direction "text-to-video" ;
+    kb:evidence "2212.00986 Table 3" ;
+    kb:ofMethod kb:m_paper_2212_00986 ;
+    kb:onDataset kb:d_flickr30k ;
+    kb:setting "" ;
+    kb:split "" .
+
+kb:r278 a kb:Result ;
+    kb:Rat1 51.2 ;
+    kb:Rat5 78.8 ;
+    kb:datasetName "SSv2-Label" ;
+    kb:direction "text-to-video" ;
+    kb:evidence "2212.05051 Table 5" ;
+    kb:ofMethod kb:m_paper_2212_05051 ;
+    kb:onDataset kb:d_ssv2label ;
+    kb:setting "5M corpus" ;
+    kb:split "" .
+
+kb:r279 a kb:Result ;
+    kb:Rat1 82.2 ;
+    kb:Rat5 98.9 ;
+    kb:datasetName "SSv2-Template" ;
+    kb:direction "text-to-video" ;
+    kb:evidence "2212.05051 Table 5" ;
+    kb:ofMethod kb:m_paper_2212_05051 ;
+    kb:onDataset kb:d_ssv2template ;
+    kb:setting "5M corpus" ;
     kb:split "" .
 
 kb:r28 a kb:Result ;
@@ -2575,52 +2576,6 @@ kb:r28 a kb:Result ;
     kb:split "1k-B" .
 
 kb:r280 a kb:Result ;
-    kb:Rat1 39.3 ;
-    kb:Rat10 79.4 ;
-    kb:Rat5 67.5 ;
-    kb:datasetName "MSVD(10s)" ;
-    kb:direction "text-to-video" ;
-    kb:evidence "2212.00986 Table 2" ;
-    kb:ofMethod kb:m_paper_2212_00986 ;
-    kb:onDataset kb:d_msvd ;
-    kb:setting "8 frames" ;
-    kb:split "" .
-
-kb:r281 a kb:Result ;
-    kb:Rat1 79.3 ;
-    kb:Rat10 97.2 ;
-    kb:Rat5 94.7 ;
-    kb:datasetName "Flickr30k" ;
-    kb:direction "text-to-video" ;
-    kb:evidence "2212.00986 Table 3" ;
-    kb:ofMethod kb:m_paper_2212_00986 ;
-    kb:onDataset kb:d_flickr30k ;
-    kb:setting "" ;
-    kb:split "" .
-
-kb:r282 a kb:Result ;
-    kb:Rat1 51.2 ;
-    kb:Rat5 78.8 ;
-    kb:datasetName "SSv2-Label" ;
-    kb:direction "text-to-video" ;
-    kb:evidence "2212.05051 Table 5" ;
-    kb:ofMethod kb:m_paper_2212_05051 ;
-    kb:onDataset kb:d_ssv2label ;
-    kb:setting "5M corpus" ;
-    kb:split "" .
-
-kb:r283 a kb:Result ;
-    kb:Rat1 82.2 ;
-    kb:Rat5 98.9 ;
-    kb:datasetName "SSv2-Template" ;
-    kb:direction "text-to-video" ;
-    kb:evidence "2212.05051 Table 5" ;
-    kb:ofMethod kb:m_paper_2212_05051 ;
-    kb:onDataset kb:d_ssv2template ;
-    kb:setting "5M corpus" ;
-    kb:split "" .
-
-kb:r284 a kb:Result ;
     kb:Rat1 53.0 ;
     kb:Rat5 80.8 ;
     kb:datasetName "SSv2-Label" ;
@@ -2631,7 +2586,7 @@ kb:r284 a kb:Result ;
     kb:setting "17M corpus" ;
     kb:split "" .
 
-kb:r285 a kb:Result ;
+kb:r281 a kb:Result ;
     kb:Rat1 86.2 ;
     kb:Rat5 99.4 ;
     kb:datasetName "SSv2-Template" ;
@@ -2642,7 +2597,7 @@ kb:r285 a kb:Result ;
     kb:setting "17M corpus" ;
     kb:split "" .
 
-kb:r286 a kb:Result ;
+kb:r282 a kb:Result ;
     kb:Rat1 53.1 ;
     kb:Rat5 81.8 ;
     kb:datasetName "SSv2-Label" ;
@@ -2653,7 +2608,7 @@ kb:r286 a kb:Result ;
     kb:setting "25M corpus" ;
     kb:split "" .
 
-kb:r287 a kb:Result ;
+kb:r283 a kb:Result ;
     kb:Rat1 83.3 ;
     kb:Rat5 100.0 ;
     kb:datasetName "SSv2-Template" ;
@@ -2664,7 +2619,7 @@ kb:r287 a kb:Result ;
     kb:setting "25M corpus" ;
     kb:split "" .
 
-kb:r288 a kb:Result ;
+kb:r284 a kb:Result ;
     kb:Rat1 52.0 ;
     kb:Rat10 87.5 ;
     kb:Rat5 79.4 ;
@@ -2676,7 +2631,7 @@ kb:r288 a kb:Result ;
     kb:setting "" ;
     kb:split "" .
 
-kb:r289 a kb:Result ;
+kb:r285 a kb:Result ;
     kb:Rat1 49.3 ;
     kb:Rat10 83.8 ;
     kb:Rat5 74.3 ;
@@ -2687,6 +2642,54 @@ kb:r289 a kb:Result ;
     kb:onDataset kb:d_msrvtt ;
     kb:setting "ViT-B/32" ;
     kb:split "validation set" .
+
+kb:r286 a kb:Result ;
+    kb:Rat1 51.4 ;
+    kb:Rat10 83.9 ;
+    kb:Rat5 75.7 ;
+    kb:datasetName "MSR-VTT" ;
+    kb:direction "text-to-video" ;
+    kb:evidence "2301.00184 Table 2" ;
+    kb:ofMethod kb:m_paper_2301_00184 ;
+    kb:onDataset kb:d_msrvtt ;
+    kb:setting "ViT-B/16" ;
+    kb:split "validation set" .
+
+kb:r287 a kb:Result ;
+    kb:Rat1 51.8 ;
+    kb:Rat10 88.3 ;
+    kb:Rat5 80.8 ;
+    kb:datasetName "MSVD" ;
+    kb:direction "text-to-video" ;
+    kb:evidence "2301.00184 Table 3" ;
+    kb:ofMethod kb:m_paper_2301_00184 ;
+    kb:onDataset kb:d_msvd ;
+    kb:setting "ViT-B/16" ;
+    kb:split "" .
+
+kb:r288 a kb:Result ;
+    kb:Rat1 66.6 ;
+    kb:Rat10 97.0 ;
+    kb:Rat5 93.1 ;
+    kb:datasetName "VATEX" ;
+    kb:direction "text-to-video" ;
+    kb:evidence "2301.00184 Table 4" ;
+    kb:ofMethod kb:m_paper_2301_00184 ;
+    kb:onDataset kb:d_vatex ;
+    kb:setting "ViT-B/16" ;
+    kb:split "" .
+
+kb:r289 a kb:Result ;
+    kb:Rat1 46.9 ;
+    kb:Rat10 82.8 ;
+    kb:Rat5 72.8 ;
+    kb:datasetName "MSR-VTT" ;
+    kb:direction "text-to-video" ;
+    kb:evidence "2301.11116 Table 1" ;
+    kb:ofMethod kb:m_paper_2301_11116 ;
+    kb:onDataset kb:d_msrvtt ;
+    kb:setting "STAN-self-B/32" ;
+    kb:split "Test-1k-A" .
 
 kb:r29 a kb:Result ;
     kb:Rat1 18.8 ;
@@ -2701,123 +2704,123 @@ kb:r29 a kb:Result ;
     kb:split "public test" .
 
 kb:r290 a kb:Result ;
-    kb:Rat1 51.4 ;
-    kb:Rat10 83.9 ;
-    kb:Rat5 75.7 ;
-    kb:datasetName "MSR-VTT" ;
-    kb:direction "text-to-video" ;
-    kb:evidence "2301.00184 Table 2" ;
-    kb:ofMethod kb:m_paper_2301_00184 ;
-    kb:onDataset kb:d_msrvtt ;
-    kb:setting "ViT-B/16" ;
-    kb:split "validation set" .
-
-kb:r291 a kb:Result ;
-    kb:Rat1 51.8 ;
-    kb:Rat10 88.3 ;
-    kb:Rat5 80.8 ;
-    kb:datasetName "MSVD" ;
-    kb:direction "text-to-video" ;
-    kb:evidence "2301.00184 Table 3" ;
-    kb:ofMethod kb:m_paper_2301_00184 ;
-    kb:onDataset kb:d_msvd ;
-    kb:setting "ViT-B/16" ;
-    kb:split "" .
-
-kb:r292 a kb:Result ;
-    kb:Rat1 66.6 ;
-    kb:Rat10 97.0 ;
-    kb:Rat5 93.1 ;
-    kb:datasetName "VATEX" ;
-    kb:direction "text-to-video" ;
-    kb:evidence "2301.00184 Table 4" ;
-    kb:ofMethod kb:m_paper_2301_00184 ;
-    kb:onDataset kb:d_vatex ;
-    kb:setting "ViT-B/16" ;
-    kb:split "" .
-
-kb:r293 a kb:Result ;
-    kb:Rat1 46.9 ;
-    kb:Rat10 82.8 ;
-    kb:Rat5 72.8 ;
-    kb:datasetName "MSR-VTT" ;
-    kb:direction "video-to-text" ;
-    kb:evidence "2301.11116 Table 1" ;
-    kb:ofMethod kb:m_paper_2301_11116 ;
-    kb:onDataset kb:d_msrvtt ;
-    kb:setting "STAN-self-B/32" ;
-    kb:split "Test-1k-A" .
-
-kb:r294 a kb:Result ;
     kb:Rat1 46.6 ;
     kb:Rat10 82.2 ;
     kb:Rat5 72.8 ;
     kb:datasetName "MSR-VTT" ;
-    kb:direction "video-to-text" ;
+    kb:direction "text-to-video" ;
     kb:evidence "2301.11116 Table 1" ;
     kb:ofMethod kb:m_paper_2301_11116 ;
     kb:onDataset kb:d_msrvtt ;
     kb:setting "STAN-conv-B/32" ;
     kb:split "Test-1k-A" .
 
-kb:r295 a kb:Result ;
+kb:r291 a kb:Result ;
     kb:Rat1 49.0 ;
     kb:Rat10 83.5 ;
     kb:Rat5 74.8 ;
     kb:datasetName "MSR-VTT" ;
-    kb:direction "video-to-text" ;
+    kb:direction "text-to-video" ;
     kb:evidence "2301.11116 Table 1" ;
     kb:ofMethod kb:m_paper_2301_11116 ;
     kb:onDataset kb:d_msrvtt ;
     kb:setting "STAN-self-B/32*" ;
     kb:split "Test-1k-A" .
 
-kb:r296 a kb:Result ;
+kb:r292 a kb:Result ;
     kb:Rat1 50.0 ;
     kb:Rat10 84.1 ;
     kb:Rat5 75.2 ;
     kb:datasetName "MSR-VTT" ;
-    kb:direction "video-to-text" ;
+    kb:direction "text-to-video" ;
     kb:evidence "2301.11116 Table 1" ;
     kb:ofMethod kb:m_paper_2301_11116 ;
     kb:onDataset kb:d_msrvtt ;
     kb:setting "STAN-self-B/16" ;
     kb:split "Test-1k-A" .
 
-kb:r297 a kb:Result ;
+kb:r293 a kb:Result ;
     kb:Rat1 54.1 ;
     kb:Rat10 87.8 ;
     kb:Rat5 79.5 ;
     kb:datasetName "MSR-VTT" ;
-    kb:direction "video-to-text" ;
+    kb:direction "text-to-video" ;
     kb:evidence "2301.11116 Table 1" ;
     kb:ofMethod kb:m_paper_2301_11116 ;
     kb:onDataset kb:d_msrvtt ;
     kb:setting "STAN-self-B/16*" ;
     kb:split "Test-1k-A" .
 
-kb:r298 a kb:Result ;
+kb:r294 a kb:Result ;
     kb:Rat1 46.2 ;
     kb:Rat10 80.0 ;
     kb:Rat5 70.4 ;
     kb:datasetName "DiDemo" ;
-    kb:direction "video-to-text" ;
+    kb:direction "text-to-video" ;
     kb:evidence "2301.11116 Table 2" ;
     kb:ofMethod kb:m_paper_2301_11116 ;
     kb:onDataset kb:d_didemo ;
     kb:setting "STAN-self-B/32" ;
     kb:split "" .
 
-kb:r299 a kb:Result ;
+kb:r295 a kb:Result ;
     kb:Rat1 46.5 ;
     kb:Rat10 80.9 ;
     kb:Rat5 71.5 ;
     kb:datasetName "DiDemo" ;
-    kb:direction "video-to-text" ;
+    kb:direction "text-to-video" ;
     kb:evidence "2301.11116 Table 2" ;
     kb:ofMethod kb:m_paper_2301_11116 ;
     kb:onDataset kb:d_didemo ;
     kb:setting "STAN-conv-B/32" ;
+    kb:split "" .
+
+kb:r296 a kb:Result ;
+    kb:Rat1 51.3 ;
+    kb:Rat10 83.4 ;
+    kb:Rat5 75.1 ;
+    kb:datasetName "DiDemo" ;
+    kb:direction "text-to-video" ;
+    kb:evidence "2301.11116 Table 2" ;
+    kb:ofMethod kb:m_paper_2301_11116 ;
+    kb:onDataset kb:d_didemo ;
+    kb:setting "STAN-conv-B/32*" ;
+    kb:split "" .
+
+kb:r297 a kb:Result ;
+    kb:Rat1 49.4 ;
+    kb:Rat10 84.5 ;
+    kb:Rat5 74.9 ;
+    kb:datasetName "DiDemo" ;
+    kb:direction "text-to-video" ;
+    kb:evidence "2301.11116 Table 2" ;
+    kb:ofMethod kb:m_paper_2301_11116 ;
+    kb:onDataset kb:d_didemo ;
+    kb:setting "STAN-conv-B/16" ;
+    kb:split "" .
+
+kb:r298 a kb:Result ;
+    kb:Rat1 54.6 ;
+    kb:Rat10 85.1 ;
+    kb:Rat5 78.4 ;
+    kb:datasetName "DiDemo" ;
+    kb:direction "text-to-video" ;
+    kb:evidence "2301.11116 Table 2" ;
+    kb:ofMethod kb:m_paper_2301_11116 ;
+    kb:onDataset kb:d_didemo ;
+    kb:setting "STAN-conv-B/16*" ;
+    kb:split "" .
+
+kb:r299 a kb:Result ;
+    kb:Rat1 23.7 ;
+    kb:Rat10 51.8 ;
+    kb:Rat5 42.7 ;
+    kb:datasetName "LSMDC" ;
+    kb:direction "text-to-video" ;
+    kb:evidence "2301.11116 Table 3" ;
+    kb:ofMethod kb:m_paper_2301_11116 ;
+    kb:onDataset kb:d_lsmdc ;
+    kb:setting "STAN-self-B/32" ;
     kb:split "" .
 
 kb:r3 a kb:Result ;
@@ -2845,102 +2848,54 @@ kb:r30 a kb:Result ;
     kb:split "public test" .
 
 kb:r300 a kb:Result ;
-    kb:Rat1 51.3 ;
-    kb:Rat10 83.4 ;
-    kb:Rat5 75.1 ;
-    kb:datasetName "DiDemo" ;
-    kb:direction "video-to-text" ;
-    kb:evidence "2301.11116 Table 2" ;
-    kb:ofMethod kb:m_paper_2301_11116 ;
-    kb:onDataset kb:d_didemo ;
-    kb:setting "STAN-conv-B/32*" ;
-    kb:split "" .
-
-kb:r301 a kb:Result ;
-    kb:Rat1 49.4 ;
-    kb:Rat10 84.5 ;
-    kb:Rat5 74.9 ;
-    kb:datasetName "DiDemo" ;
-    kb:direction "video-to-text" ;
-    kb:evidence "2301.11116 Table 2" ;
-    kb:ofMethod kb:m_paper_2301_11116 ;
-    kb:onDataset kb:d_didemo ;
-    kb:setting "STAN-conv-B/16" ;
-    kb:split "" .
-
-kb:r302 a kb:Result ;
-    kb:Rat1 54.6 ;
-    kb:Rat10 85.1 ;
-    kb:Rat5 78.4 ;
-    kb:datasetName "DiDemo" ;
-    kb:direction "video-to-text" ;
-    kb:evidence "2301.11116 Table 2" ;
-    kb:ofMethod kb:m_paper_2301_11116 ;
-    kb:onDataset kb:d_didemo ;
-    kb:setting "STAN-conv-B/16*" ;
-    kb:split "" .
-
-kb:r303 a kb:Result ;
-    kb:Rat1 23.7 ;
-    kb:Rat10 51.8 ;
-    kb:Rat5 42.7 ;
-    kb:datasetName "LSMDC" ;
-    kb:direction "video-to-text" ;
-    kb:evidence "2301.11116 Table 3" ;
-    kb:ofMethod kb:m_paper_2301_11116 ;
-    kb:onDataset kb:d_lsmdc ;
-    kb:setting "STAN-self-B/32" ;
-    kb:split "" .
-
-kb:r304 a kb:Result ;
     kb:Rat1 23.1 ;
     kb:Rat10 51.0 ;
     kb:Rat5 42.2 ;
     kb:datasetName "LSMDC" ;
-    kb:direction "video-to-text" ;
+    kb:direction "text-to-video" ;
     kb:evidence "2301.11116 Table 3" ;
     kb:ofMethod kb:m_paper_2301_11116 ;
     kb:onDataset kb:d_lsmdc ;
     kb:setting "STAN-conv-B/32" ;
     kb:split "" .
 
-kb:r305 a kb:Result ;
+kb:r301 a kb:Result ;
     kb:Rat1 26.2 ;
     kb:Rat10 53.9 ;
     kb:Rat5 46.0 ;
     kb:datasetName "LSMDC" ;
-    kb:direction "video-to-text" ;
+    kb:direction "text-to-video" ;
     kb:evidence "2301.11116 Table 3" ;
     kb:ofMethod kb:m_paper_2301_11116 ;
     kb:onDataset kb:d_lsmdc ;
     kb:setting "STAN-self-B/32*" ;
     kb:split "" .
 
-kb:r306 a kb:Result ;
+kb:r302 a kb:Result ;
     kb:Rat1 27.1 ;
     kb:Rat10 58.7 ;
     kb:Rat5 49.3 ;
     kb:datasetName "LSMDC" ;
-    kb:direction "video-to-text" ;
+    kb:direction "text-to-video" ;
     kb:evidence "2301.11116 Table 3" ;
     kb:ofMethod kb:m_paper_2301_11116 ;
     kb:onDataset kb:d_lsmdc ;
     kb:setting "STAN-self-B/16" ;
     kb:split "" .
 
-kb:r307 a kb:Result ;
+kb:r303 a kb:Result ;
     kb:Rat1 29.2 ;
     kb:Rat10 58.8 ;
     kb:Rat5 49.5 ;
     kb:datasetName "LSMDC" ;
-    kb:direction "video-to-text" ;
+    kb:direction "text-to-video" ;
     kb:evidence "2301.11116 Table 3" ;
     kb:ofMethod kb:m_paper_2301_11116 ;
     kb:onDataset kb:d_lsmdc ;
     kb:setting "STAN-self-B/16*" ;
     kb:split "" .
 
-kb:r308 a kb:Result ;
+kb:r304 a kb:Result ;
     kb:Rat1 49.1 ;
     kb:Rat10 82.8 ;
     kb:Rat5 73.9 ;
@@ -2952,7 +2907,7 @@ kb:r308 a kb:Result ;
     kb:setting "ViT-B/32" ;
     kb:split "training-9k / test 1k-A" .
 
-kb:r309 a kb:Result ;
+kb:r305 a kb:Result ;
     kb:Rat1 49.8 ;
     kb:Rat10 83.9 ;
     kb:Rat5 75.1 ;
@@ -2963,6 +2918,54 @@ kb:r309 a kb:Result ;
     kb:onDataset kb:d_msrvtt ;
     kb:setting "ViT-B/16" ;
     kb:split "training-9k / test 1k-A" .
+
+kb:r306 a kb:Result ;
+    kb:Rat1 46.9 ;
+    kb:Rat10 82.1 ;
+    kb:Rat5 73.8 ;
+    kb:datasetName "MSR-VTT" ;
+    kb:direction "video-to-text" ;
+    kb:evidence "2302.09473 Table 1" ;
+    kb:ofMethod kb:m_paper_2302_09473 ;
+    kb:onDataset kb:d_msrvtt ;
+    kb:setting "ViT-B/32" ;
+    kb:split "training-9k / test 1k-A" .
+
+kb:r307 a kb:Result ;
+    kb:Rat1 47.3 ;
+    kb:Rat10 84.3 ;
+    kb:Rat5 76.0 ;
+    kb:datasetName "MSR-VTT" ;
+    kb:direction "video-to-text" ;
+    kb:evidence "2302.09473 Table 1" ;
+    kb:ofMethod kb:m_paper_2302_09473 ;
+    kb:onDataset kb:d_msrvtt ;
+    kb:setting "ViT-B/16" ;
+    kb:split "training-9k / test 1k-A" .
+
+kb:r308 a kb:Result ;
+    kb:Rat1 47.3 ;
+    kb:Rat10 85.7 ;
+    kb:Rat5 78.8 ;
+    kb:datasetName "MSVD" ;
+    kb:direction "text-to-video" ;
+    kb:evidence "2302.09473 Table 2" ;
+    kb:ofMethod kb:m_paper_2302_09473 ;
+    kb:onDataset kb:d_msvd ;
+    kb:setting "" ;
+    kb:split "" .
+
+kb:r309 a kb:Result ;
+    kb:Rat1 45.0 ;
+    kb:Rat10 85.7 ;
+    kb:Rat5 75.5 ;
+    kb:datasetName "ActivityNet" ;
+    kb:direction "text-to-video" ;
+    kb:evidence "2302.09473 Table 2" ;
+    kb:ofMethod kb:m_paper_2302_09473 ;
+    kb:onDataset kb:d_activitynet ;
+    kb:setting "" ;
+    kb:split "val1" .
 
 kb:r31 a kb:Result ;
     kb:Rat1 13.1 ;
@@ -2977,54 +2980,6 @@ kb:r31 a kb:Result ;
     kb:split "public test" .
 
 kb:r310 a kb:Result ;
-    kb:Rat1 46.9 ;
-    kb:Rat10 82.1 ;
-    kb:Rat5 73.8 ;
-    kb:datasetName "MSR-VTT" ;
-    kb:direction "video-to-text" ;
-    kb:evidence "2302.09473 Table 1" ;
-    kb:ofMethod kb:m_paper_2302_09473 ;
-    kb:onDataset kb:d_msrvtt ;
-    kb:setting "ViT-B/32" ;
-    kb:split "training-9k / test 1k-A" .
-
-kb:r311 a kb:Result ;
-    kb:Rat1 47.3 ;
-    kb:Rat10 84.3 ;
-    kb:Rat5 76.0 ;
-    kb:datasetName "MSR-VTT" ;
-    kb:direction "video-to-text" ;
-    kb:evidence "2302.09473 Table 1" ;
-    kb:ofMethod kb:m_paper_2302_09473 ;
-    kb:onDataset kb:d_msrvtt ;
-    kb:setting "ViT-B/16" ;
-    kb:split "training-9k / test 1k-A" .
-
-kb:r312 a kb:Result ;
-    kb:Rat1 47.3 ;
-    kb:Rat10 85.7 ;
-    kb:Rat5 78.8 ;
-    kb:datasetName "MSVD" ;
-    kb:direction "text-to-video" ;
-    kb:evidence "2302.09473 Table 2" ;
-    kb:ofMethod kb:m_paper_2302_09473 ;
-    kb:onDataset kb:d_msvd ;
-    kb:setting "" ;
-    kb:split "" .
-
-kb:r313 a kb:Result ;
-    kb:Rat1 45.0 ;
-    kb:Rat10 85.7 ;
-    kb:Rat5 75.5 ;
-    kb:datasetName "ActivityNet" ;
-    kb:direction "text-to-video" ;
-    kb:evidence "2302.09473 Table 2" ;
-    kb:ofMethod kb:m_paper_2302_09473 ;
-    kb:onDataset kb:d_activitynet ;
-    kb:setting "" ;
-    kb:split "val1" .
-
-kb:r314 a kb:Result ;
     kb:Rat1 49.0 ;
     kb:Rat10 82.7 ;
     kb:Rat5 75.2 ;
@@ -3036,7 +2991,7 @@ kb:r314 a kb:Result ;
     kb:setting "" ;
     kb:split "1k-A split" .
 
-kb:r315 a kb:Result ;
+kb:r311 a kb:Result ;
     kb:Rat1 47.7 ;
     kb:Rat10 84.5 ;
     kb:Rat5 73.8 ;
@@ -3048,7 +3003,7 @@ kb:r315 a kb:Result ;
     kb:setting "" ;
     kb:split "1k-A split" .
 
-kb:r316 a kb:Result ;
+kb:r312 a kb:Result ;
     kb:Rat1 24.4 ;
     kb:Rat10 54.3 ;
     kb:Rat5 43.1 ;
@@ -3060,7 +3015,7 @@ kb:r316 a kb:Result ;
     kb:setting "" ;
     kb:split "" .
 
-kb:r317 a kb:Result ;
+kb:r313 a kb:Result ;
     kb:Rat1 46.6 ;
     kb:Rat10 84.1 ;
     kb:Rat5 75.9 ;
@@ -3072,7 +3027,7 @@ kb:r317 a kb:Result ;
     kb:setting "" ;
     kb:split "" .
 
-kb:r318 a kb:Result ;
+kb:r314 a kb:Result ;
     kb:Rat1 45.8 ;
     kb:Rat10 86.3 ;
     kb:Rat5 75.6 ;
@@ -3084,7 +3039,7 @@ kb:r318 a kb:Result ;
     kb:setting "" ;
     kb:split "val1" .
 
-kb:r319 a kb:Result ;
+kb:r315 a kb:Result ;
     kb:Rat1 46.7 ;
     kb:Rat10 82.7 ;
     kb:Rat5 74.7 ;
@@ -3095,6 +3050,54 @@ kb:r319 a kb:Result ;
     kb:onDataset kb:d_didemo ;
     kb:setting "" ;
     kb:split "" .
+
+kb:r316 a kb:Result ;
+    kb:Rat1 33.2 ;
+    kb:Rat10 68.4 ;
+    kb:Rat5 59.3 ;
+    kb:datasetName "MSRVTT->DiDeMo" ;
+    kb:direction "text-to-video" ;
+    kb:evidence "2303.09867 Table 5" ;
+    kb:ofMethod kb:m_paper_2303_09867 ;
+    kb:onDataset kb:d_msrvttdidemo ;
+    kb:setting "" ;
+    kb:split "" .
+
+kb:r317 a kb:Result ;
+    kb:Rat1 17.1 ;
+    kb:Rat10 41.0 ;
+    kb:Rat5 32.4 ;
+    kb:datasetName "MSRVTT->LSMDC" ;
+    kb:direction "text-to-video" ;
+    kb:evidence "2303.09867 Table 5" ;
+    kb:ofMethod kb:m_paper_2303_09867 ;
+    kb:onDataset kb:d_msrvttlsmdc ;
+    kb:setting "" ;
+    kb:split "" .
+
+kb:r318 a kb:Result ;
+    kb:Rat1 31.5 ;
+    kb:Rat10 73.8 ;
+    kb:Rat5 60.0 ;
+    kb:datasetName "MSRVTT->ActivityNet Captions" ;
+    kb:direction "text-to-video" ;
+    kb:evidence "2303.09867 Table B" ;
+    kb:ofMethod kb:m_paper_2303_09867 ;
+    kb:onDataset kb:d_msrvttactivitynetcaptions ;
+    kb:setting "" ;
+    kb:split "" .
+
+kb:r319 a kb:Result ;
+    kb:Rat1 48.6 ;
+    kb:Rat10 83.4 ;
+    kb:Rat5 74.6 ;
+    kb:datasetName "MSRVTT" ;
+    kb:direction "text-to-video" ;
+    kb:evidence "2303.14369 Table 2" ;
+    kb:ofMethod kb:m_paper_2303_14369 ;
+    kb:onDataset kb:d_msrvtt ;
+    kb:setting "" ;
+    kb:split "1K-A testing split" .
 
 kb:r32 a kb:Result ;
     kb:Rat1 20.1 ;
@@ -3109,54 +3112,6 @@ kb:r32 a kb:Result ;
     kb:split "test (val1+val2 sampled)" .
 
 kb:r320 a kb:Result ;
-    kb:Rat1 33.2 ;
-    kb:Rat10 68.4 ;
-    kb:Rat5 59.3 ;
-    kb:datasetName "MSRVTT->DiDeMo" ;
-    kb:direction "text-to-video" ;
-    kb:evidence "2303.09867 Table 5" ;
-    kb:ofMethod kb:m_paper_2303_09867 ;
-    kb:onDataset kb:d_msrvttdidemo ;
-    kb:setting "" ;
-    kb:split "" .
-
-kb:r321 a kb:Result ;
-    kb:Rat1 17.1 ;
-    kb:Rat10 41.0 ;
-    kb:Rat5 32.4 ;
-    kb:datasetName "MSRVTT->LSMDC" ;
-    kb:direction "text-to-video" ;
-    kb:evidence "2303.09867 Table 5" ;
-    kb:ofMethod kb:m_paper_2303_09867 ;
-    kb:onDataset kb:d_msrvttlsmdc ;
-    kb:setting "" ;
-    kb:split "" .
-
-kb:r322 a kb:Result ;
-    kb:Rat1 31.5 ;
-    kb:Rat10 73.8 ;
-    kb:Rat5 60.0 ;
-    kb:datasetName "MSRVTT->ActivityNet Captions" ;
-    kb:direction "text-to-video" ;
-    kb:evidence "2303.09867 Table B" ;
-    kb:ofMethod kb:m_paper_2303_09867 ;
-    kb:onDataset kb:d_msrvttactivitynetcaptions ;
-    kb:setting "" ;
-    kb:split "" .
-
-kb:r323 a kb:Result ;
-    kb:Rat1 48.6 ;
-    kb:Rat10 83.4 ;
-    kb:Rat5 74.6 ;
-    kb:datasetName "MSRVTT" ;
-    kb:direction "text-to-video" ;
-    kb:evidence "2303.14369 Table 2" ;
-    kb:ofMethod kb:m_paper_2303_14369 ;
-    kb:onDataset kb:d_msrvtt ;
-    kb:setting "" ;
-    kb:split "1K-A testing split" .
-
-kb:r324 a kb:Result ;
     kb:Rat1 46.8 ;
     kb:Rat10 84.3 ;
     kb:Rat5 74.3 ;
@@ -3168,7 +3123,7 @@ kb:r324 a kb:Result ;
     kb:setting "" ;
     kb:split "1K-A testing split" .
 
-kb:r325 a kb:Result ;
+kb:r321 a kb:Result ;
     kb:Rat1 42.2 ;
     kb:Rat10 84.6 ;
     kb:Rat5 73.0 ;
@@ -3180,7 +3135,7 @@ kb:r325 a kb:Result ;
     kb:setting "" ;
     kb:split "5K val1 split" .
 
-kb:r326 a kb:Result ;
+kb:r322 a kb:Result ;
     kb:Rat1 42.4 ;
     kb:Rat10 86.0 ;
     kb:Rat5 73.0 ;
@@ -3192,7 +3147,7 @@ kb:r326 a kb:Result ;
     kb:setting "" ;
     kb:split "5K val1 split" .
 
-kb:r327 a kb:Result ;
+kb:r323 a kb:Result ;
     kb:Rat1 46.9 ;
     kb:Rat10 82.7 ;
     kb:Rat5 74.9 ;
@@ -3204,7 +3159,7 @@ kb:r327 a kb:Result ;
     kb:setting "" ;
     kb:split "" .
 
-kb:r328 a kb:Result ;
+kb:r324 a kb:Result ;
     kb:Rat1 46.2 ;
     kb:Rat10 82.7 ;
     kb:Rat5 73.0 ;
@@ -3216,7 +3171,7 @@ kb:r328 a kb:Result ;
     kb:setting "" ;
     kb:split "" .
 
-kb:r329 a kb:Result ;
+kb:r325 a kb:Result ;
     kb:Rat1 55.1 ;
     kb:Rat10 87.6 ;
     kb:Rat5 78.8 ;
@@ -3227,6 +3182,52 @@ kb:r329 a kb:Result ;
     kb:onDataset kb:d_msrvtt ;
     kb:setting "{VLAB}_{{G}}" ;
     kb:split "" .
+
+kb:r326 a kb:Result ;
+    kb:Rat1 57.5 ;
+    kb:Rat10 89.9 ;
+    kb:Rat5 83.6 ;
+    kb:datasetName "MSVD" ;
+    kb:direction "text-to-video" ;
+    kb:evidence "2305.13167 Table 3" ;
+    kb:ofMethod kb:m_paper_2305_13167 ;
+    kb:onDataset kb:d_msvd ;
+    kb:setting "{VLAB}_{{G}}" ;
+    kb:split "" .
+
+kb:r327 a kb:Result ;
+    kb:Rat1 56.8 ;
+    kb:Rat10 88.7 ;
+    kb:Rat5 81.6 ;
+    kb:datasetName "DIDEMO" ;
+    kb:direction "text-to-video" ;
+    kb:evidence "2305.13167 Table 3" ;
+    kb:ofMethod kb:m_paper_2305_13167 ;
+    kb:onDataset kb:d_didemo ;
+    kb:setting "{VLAB}_{{G}}" ;
+    kb:split "" .
+
+kb:r328 a kb:Result ;
+    kb:Rat1 49.4 ;
+    kb:Rat5 72.1 ;
+    kb:datasetName "MSR-VTT" ;
+    kb:direction "text-to-video" ;
+    kb:evidence "2309.10091 Table 1" ;
+    kb:ofMethod kb:m_paper_2309_10091 ;
+    kb:onDataset kb:d_msrvtt ;
+    kb:setting "" ;
+    kb:split "1kA test set" .
+
+kb:r329 a kb:Result ;
+    kb:Rat1 45.7 ;
+    kb:Rat5 76.0 ;
+    kb:datasetName "ActivityNet" ;
+    kb:direction "text-to-video" ;
+    kb:evidence "2309.10091 Table 1" ;
+    kb:ofMethod kb:m_paper_2309_10091 ;
+    kb:onDataset kb:d_activitynet ;
+    kb:setting "" ;
+    kb:split "val1 split" .
 
 kb:r33 a kb:Result ;
     kb:Rat1 17.7 ;
@@ -3241,52 +3242,6 @@ kb:r33 a kb:Result ;
     kb:split "test (val1+val2 sampled)" .
 
 kb:r330 a kb:Result ;
-    kb:Rat1 57.5 ;
-    kb:Rat10 89.9 ;
-    kb:Rat5 83.6 ;
-    kb:datasetName "MSVD" ;
-    kb:direction "text-to-video" ;
-    kb:evidence "2305.13167 Table 3" ;
-    kb:ofMethod kb:m_paper_2305_13167 ;
-    kb:onDataset kb:d_msvd ;
-    kb:setting "{VLAB}_{{G}}" ;
-    kb:split "" .
-
-kb:r331 a kb:Result ;
-    kb:Rat1 56.8 ;
-    kb:Rat10 88.7 ;
-    kb:Rat5 81.6 ;
-    kb:datasetName "DIDEMO" ;
-    kb:direction "text-to-video" ;
-    kb:evidence "2305.13167 Table 3" ;
-    kb:ofMethod kb:m_paper_2305_13167 ;
-    kb:onDataset kb:d_didemo ;
-    kb:setting "{VLAB}_{{G}}" ;
-    kb:split "" .
-
-kb:r332 a kb:Result ;
-    kb:Rat1 49.4 ;
-    kb:Rat5 72.1 ;
-    kb:datasetName "MSR-VTT" ;
-    kb:direction "text-to-video" ;
-    kb:evidence "2309.10091 Table 1" ;
-    kb:ofMethod kb:m_paper_2309_10091 ;
-    kb:onDataset kb:d_msrvtt ;
-    kb:setting "" ;
-    kb:split "1kA test set" .
-
-kb:r333 a kb:Result ;
-    kb:Rat1 45.7 ;
-    kb:Rat5 76.0 ;
-    kb:datasetName "ActivityNet" ;
-    kb:direction "text-to-video" ;
-    kb:evidence "2309.10091 Table 1" ;
-    kb:ofMethod kb:m_paper_2309_10091 ;
-    kb:onDataset kb:d_activitynet ;
-    kb:setting "" ;
-    kb:split "val1 split" .
-
-kb:r334 a kb:Result ;
     kb:Rat1 46.5 ;
     kb:Rat5 74.8 ;
     kb:datasetName "DiDeMo" ;
@@ -3297,7 +3252,7 @@ kb:r334 a kb:Result ;
     kb:setting "" ;
     kb:split "test set" .
 
-kb:r335 a kb:Result ;
+kb:r331 a kb:Result ;
     kb:Rat1 47.4 ;
     kb:Rat5 77.6 ;
     kb:datasetName "MSVD" ;
@@ -3308,7 +3263,7 @@ kb:r335 a kb:Result ;
     kb:setting "" ;
     kb:split "" .
 
-kb:r336 a kb:Result ;
+kb:r332 a kb:Result ;
     kb:Rat1 61.1 ;
     kb:Rat5 90.5 ;
     kb:datasetName "VATEX" ;
@@ -3319,7 +3274,7 @@ kb:r336 a kb:Result ;
     kb:setting "" ;
     kb:split "" .
 
-kb:r337 a kb:Result ;
+kb:r333 a kb:Result ;
     kb:Rat1 47.1 ;
     kb:Rat5 74.3 ;
     kb:datasetName "MSR-VTT" ;
@@ -3330,7 +3285,7 @@ kb:r337 a kb:Result ;
     kb:setting "" ;
     kb:split "" .
 
-kb:r338 a kb:Result ;
+kb:r334 a kb:Result ;
     kb:Rat1 46.3 ;
     kb:Rat5 76.5 ;
     kb:datasetName "ActivityNet" ;
@@ -3341,7 +3296,7 @@ kb:r338 a kb:Result ;
     kb:setting "" ;
     kb:split "" .
 
-kb:r339 a kb:Result ;
+kb:r335 a kb:Result ;
     kb:Rat1 46.0 ;
     kb:Rat5 71.9 ;
     kb:datasetName "DiDeMo" ;
@@ -3350,6 +3305,54 @@ kb:r339 a kb:Result ;
     kb:ofMethod kb:m_paper_2309_10091 ;
     kb:onDataset kb:d_didemo ;
     kb:setting "" ;
+    kb:split "" .
+
+kb:r336 a kb:Result ;
+    kb:Rat1 49.9 ;
+    kb:Rat10 85.5 ;
+    kb:Rat5 75.8 ;
+    kb:datasetName "MSR-VTT-1kA" ;
+    kb:direction "text-to-video" ;
+    kb:evidence "2309.11082 Table 1" ;
+    kb:ofMethod kb:m_paper_2309_11082 ;
+    kb:onDataset kb:d_msrvtt ;
+    kb:setting "Ourswti" ;
+    kb:split "" .
+
+kb:r337 a kb:Result ;
+    kb:Rat1 49.6 ;
+    kb:Rat10 85.0 ;
+    kb:Rat5 76.3 ;
+    kb:datasetName "MSR-VTT-1kA" ;
+    kb:direction "video-to-text" ;
+    kb:evidence "2309.11082 Table 1" ;
+    kb:ofMethod kb:m_paper_2309_11082 ;
+    kb:onDataset kb:d_msrvtt ;
+    kb:setting "Ourswti" ;
+    kb:split "" .
+
+kb:r338 a kb:Result ;
+    kb:Rat1 46.9 ;
+    kb:Rat10 85.6 ;
+    kb:Rat5 76.8 ;
+    kb:datasetName "MSVD" ;
+    kb:direction "text-to-video" ;
+    kb:evidence "2309.11082 Table 2" ;
+    kb:ofMethod kb:m_paper_2309_11082 ;
+    kb:onDataset kb:d_msvd ;
+    kb:setting "Ourswti" ;
+    kb:split "" .
+
+kb:r339 a kb:Result ;
+    kb:Rat1 46.7 ;
+    kb:Rat10 84.0 ;
+    kb:Rat5 75.6 ;
+    kb:datasetName "DiDeMo" ;
+    kb:direction "text-to-video" ;
+    kb:evidence "2309.11082 Table 3" ;
+    kb:ofMethod kb:m_paper_2309_11082 ;
+    kb:onDataset kb:d_didemo ;
+    kb:setting "Ourswti" ;
     kb:split "" .
 
 kb:r34 a kb:Result ;
@@ -3365,54 +3368,6 @@ kb:r34 a kb:Result ;
     kb:split "test (val1+val2 sampled)" .
 
 kb:r340 a kb:Result ;
-    kb:Rat1 49.9 ;
-    kb:Rat10 85.5 ;
-    kb:Rat5 75.8 ;
-    kb:datasetName "MSR-VTT-1kA" ;
-    kb:direction "text-to-video" ;
-    kb:evidence "2309.11082 Table 1" ;
-    kb:ofMethod kb:m_paper_2309_11082 ;
-    kb:onDataset kb:d_msrvtt ;
-    kb:setting "Ourswti" ;
-    kb:split "" .
-
-kb:r341 a kb:Result ;
-    kb:Rat1 49.6 ;
-    kb:Rat10 85.0 ;
-    kb:Rat5 76.3 ;
-    kb:datasetName "MSR-VTT-1kA" ;
-    kb:direction "video-to-text" ;
-    kb:evidence "2309.11082 Table 1" ;
-    kb:ofMethod kb:m_paper_2309_11082 ;
-    kb:onDataset kb:d_msrvtt ;
-    kb:setting "Ourswti" ;
-    kb:split "" .
-
-kb:r342 a kb:Result ;
-    kb:Rat1 46.9 ;
-    kb:Rat10 85.6 ;
-    kb:Rat5 76.8 ;
-    kb:datasetName "MSVD" ;
-    kb:direction "text-to-video" ;
-    kb:evidence "2309.11082 Table 2" ;
-    kb:ofMethod kb:m_paper_2309_11082 ;
-    kb:onDataset kb:d_msvd ;
-    kb:setting "Ourswti" ;
-    kb:split "" .
-
-kb:r343 a kb:Result ;
-    kb:Rat1 46.7 ;
-    kb:Rat10 84.0 ;
-    kb:Rat5 75.6 ;
-    kb:datasetName "DiDeMo" ;
-    kb:direction "text-to-video" ;
-    kb:evidence "2309.11082 Table 3" ;
-    kb:ofMethod kb:m_paper_2309_11082 ;
-    kb:onDataset kb:d_didemo ;
-    kb:setting "Ourswti" ;
-    kb:split "" .
-
-kb:r344 a kb:Result ;
     kb:Rat1 44.9 ;
     kb:Rat10 86.5 ;
     kb:Rat5 76.1 ;
@@ -3424,7 +3379,7 @@ kb:r344 a kb:Result ;
     kb:setting "Ourswti" ;
     kb:split "" .
 
-kb:r345 a kb:Result ;
+kb:r341 a kb:Result ;
     kb:Rat1 48.5 ;
     kb:Rat10 82.5 ;
     kb:Rat5 72.7 ;
@@ -3436,7 +3391,7 @@ kb:r345 a kb:Result ;
     kb:setting "" ;
     kb:split "" .
 
-kb:r346 a kb:Result ;
+kb:r342 a kb:Result ;
     kb:Rat1 48.3 ;
     kb:Rat10 83.2 ;
     kb:Rat5 73.0 ;
@@ -3448,7 +3403,7 @@ kb:r346 a kb:Result ;
     kb:setting "" ;
     kb:split "" .
 
-kb:r347 a kb:Result ;
+kb:r343 a kb:Result ;
     kb:Rat1 47.3 ;
     kb:Rat10 85.5 ;
     kb:Rat5 77.4 ;
@@ -3460,7 +3415,7 @@ kb:r347 a kb:Result ;
     kb:setting "" ;
     kb:split "" .
 
-kb:r348 a kb:Result ;
+kb:r344 a kb:Result ;
     kb:Rat1 68.9 ;
     kb:Rat10 97.1 ;
     kb:Rat5 93.1 ;
@@ -3472,7 +3427,7 @@ kb:r348 a kb:Result ;
     kb:setting "" ;
     kb:split "" .
 
-kb:r349 a kb:Result ;
+kb:r345 a kb:Result ;
     kb:Rat1 48.6 ;
     kb:Rat10 84.5 ;
     kb:Rat5 76.0 ;
@@ -3483,6 +3438,54 @@ kb:r349 a kb:Result ;
     kb:onDataset kb:d_didemo ;
     kb:setting "" ;
     kb:split "" .
+
+kb:r346 a kb:Result ;
+    kb:Rat1 48.1 ;
+    kb:Rat10 85.7 ;
+    kb:Rat5 74.2 ;
+    kb:datasetName "DiDeMo" ;
+    kb:direction "video-to-text" ;
+    kb:evidence "2309.17093 Table 3" ;
+    kb:ofMethod kb:m_paper_2309_17093 ;
+    kb:onDataset kb:d_didemo ;
+    kb:setting "" ;
+    kb:split "" .
+
+kb:r347 a kb:Result ;
+    kb:Rat1 80.4 ;
+    kb:Rat10 98.5 ;
+    kb:Rat5 96.2 ;
+    kb:datasetName "MS-COCO" ;
+    kb:direction "video-to-text" ;
+    kb:evidence "2309.17093 Table 4" ;
+    kb:ofMethod kb:m_paper_2309_17093 ;
+    kb:onDataset kb:d_mscoco ;
+    kb:setting "" ;
+    kb:split "1K" .
+
+kb:r348 a kb:Result ;
+    kb:Rat1 67.7 ;
+    kb:Rat10 96.6 ;
+    kb:Rat5 91.8 ;
+    kb:datasetName "MS-COCO" ;
+    kb:direction "text-to-video" ;
+    kb:evidence "2309.17093 Table 4" ;
+    kb:ofMethod kb:m_paper_2309_17093 ;
+    kb:onDataset kb:d_mscoco ;
+    kb:setting "" ;
+    kb:split "1K" .
+
+kb:r349 a kb:Result ;
+    kb:Rat1 63.6 ;
+    kb:Rat10 92.2 ;
+    kb:Rat5 85.2 ;
+    kb:datasetName "MS-COCO" ;
+    kb:direction "video-to-text" ;
+    kb:evidence "2309.17093 Table 4" ;
+    kb:ofMethod kb:m_paper_2309_17093 ;
+    kb:onDataset kb:d_mscoco ;
+    kb:setting "" ;
+    kb:split "5K" .
 
 kb:r35 a kb:Result ;
     kb:Rat1 25.5 ;
@@ -3497,54 +3500,6 @@ kb:r35 a kb:Result ;
     kb:split "1K-A" .
 
 kb:r350 a kb:Result ;
-    kb:Rat1 48.1 ;
-    kb:Rat10 85.7 ;
-    kb:Rat5 74.2 ;
-    kb:datasetName "DiDeMo" ;
-    kb:direction "video-to-text" ;
-    kb:evidence "2309.17093 Table 3" ;
-    kb:ofMethod kb:m_paper_2309_17093 ;
-    kb:onDataset kb:d_didemo ;
-    kb:setting "" ;
-    kb:split "" .
-
-kb:r351 a kb:Result ;
-    kb:Rat1 80.4 ;
-    kb:Rat10 98.5 ;
-    kb:Rat5 96.2 ;
-    kb:datasetName "MS-COCO" ;
-    kb:direction "text-to-video" ;
-    kb:evidence "2309.17093 Table 4" ;
-    kb:ofMethod kb:m_paper_2309_17093 ;
-    kb:onDataset kb:d_mscoco ;
-    kb:setting "" ;
-    kb:split "1K" .
-
-kb:r352 a kb:Result ;
-    kb:Rat1 67.7 ;
-    kb:Rat10 96.6 ;
-    kb:Rat5 91.8 ;
-    kb:datasetName "MS-COCO" ;
-    kb:direction "text-to-video" ;
-    kb:evidence "2309.17093 Table 4" ;
-    kb:ofMethod kb:m_paper_2309_17093 ;
-    kb:onDataset kb:d_mscoco ;
-    kb:setting "" ;
-    kb:split "1K" .
-
-kb:r353 a kb:Result ;
-    kb:Rat1 63.6 ;
-    kb:Rat10 92.2 ;
-    kb:Rat5 85.2 ;
-    kb:datasetName "MS-COCO" ;
-    kb:direction "text-to-video" ;
-    kb:evidence "2309.17093 Table 4" ;
-    kb:ofMethod kb:m_paper_2309_17093 ;
-    kb:onDataset kb:d_mscoco ;
-    kb:setting "" ;
-    kb:split "5K" .
-
-kb:r354 a kb:Result ;
     kb:Rat1 46.8 ;
     kb:Rat10 83.7 ;
     kb:Rat5 74.4 ;
@@ -3556,7 +3511,7 @@ kb:r354 a kb:Result ;
     kb:setting "" ;
     kb:split "5K" .
 
-kb:r355 a kb:Result ;
+kb:r351 a kb:Result ;
     kb:Rat1 28.0 ;
     kb:Rat10 64.9 ;
     kb:Rat5 53.8 ;
@@ -3568,7 +3523,7 @@ kb:r355 a kb:Result ;
     kb:setting "LAFF" ;
     kb:split "" .
 
-kb:r356 a kb:Result ;
+kb:r352 a kb:Result ;
     kb:Rat1 42.2 ;
     kb:Rat10 81.2 ;
     kb:Rat5 70.7 ;
@@ -3580,7 +3535,7 @@ kb:r356 a kb:Result ;
     kb:setting "LAFF" ;
     kb:split "" .
 
-kb:r357 a kb:Result ;
+kb:r353 a kb:Result ;
     kb:Rat1 24.1 ;
     kb:Rat10 54.3 ;
     kb:Rat5 44.7 ;
@@ -3592,7 +3547,7 @@ kb:r357 a kb:Result ;
     kb:setting "LAFF" ;
     kb:split "" .
 
-kb:r358 a kb:Result ;
+kb:r354 a kb:Result ;
     kb:Rat1 57.7 ;
     kb:Rat10 95.9 ;
     kb:Rat5 91.3 ;
@@ -3604,7 +3559,7 @@ kb:r358 a kb:Result ;
     kb:setting "LAFF" ;
     kb:split "" .
 
-kb:r359 a kb:Result ;
+kb:r355 a kb:Result ;
     kb:Rat1 29.1 ;
     kb:Rat10 65.8 ;
     kb:Rat5 54.9 ;
@@ -3613,6 +3568,54 @@ kb:r359 a kb:Result ;
     kb:evidence "2112.01832 Table 7 (read by code)" ;
     kb:ofMethod kb:m_paper_2112_01832 ;
     kb:onDataset kb:d_mvtest3k ;
+    kb:setting "LAFF-ml" ;
+    kb:split "" .
+
+kb:r356 a kb:Result ;
+    kb:Rat1 42.6 ;
+    kb:Rat10 81.0 ;
+    kb:Rat5 71.8 ;
+    kb:datasetName "MV-test1k" ;
+    kb:direction "text-to-video" ;
+    kb:evidence "2112.01832 Table 7 (read by code)" ;
+    kb:ofMethod kb:m_paper_2112_01832 ;
+    kb:onDataset kb:d_mvtest1k ;
+    kb:setting "LAFF-ml" ;
+    kb:split "" .
+
+kb:r357 a kb:Result ;
+    kb:Rat1 45.4 ;
+    kb:Rat10 84.6 ;
+    kb:Rat5 76.0 ;
+    kb:datasetName "MSVD" ;
+    kb:direction "text-to-video" ;
+    kb:evidence "2112.01832 Table 7 (read by code)" ;
+    kb:ofMethod kb:m_paper_2112_01832 ;
+    kb:onDataset kb:d_msvd ;
+    kb:setting "LAFF-ml" ;
+    kb:split "" .
+
+kb:r358 a kb:Result ;
+    kb:Rat1 24.5 ;
+    kb:Rat10 54.5 ;
+    kb:Rat5 45.0 ;
+    kb:datasetName "TGIF" ;
+    kb:direction "text-to-video" ;
+    kb:evidence "2112.01832 Table 7 (read by code)" ;
+    kb:ofMethod kb:m_paper_2112_01832 ;
+    kb:onDataset kb:d_tgif ;
+    kb:setting "LAFF-ml" ;
+    kb:split "" .
+
+kb:r359 a kb:Result ;
+    kb:Rat1 59.1 ;
+    kb:Rat10 96.3 ;
+    kb:Rat5 91.7 ;
+    kb:datasetName "VATEX" ;
+    kb:direction "text-to-video" ;
+    kb:evidence "2112.01832 Table 7 (read by code)" ;
+    kb:ofMethod kb:m_paper_2112_01832 ;
+    kb:onDataset kb:d_vatex ;
     kb:setting "LAFF-ml" ;
     kb:split "" .
 
@@ -3629,54 +3632,6 @@ kb:r36 a kb:Result ;
     kb:split "1K-A" .
 
 kb:r360 a kb:Result ;
-    kb:Rat1 42.6 ;
-    kb:Rat10 81.0 ;
-    kb:Rat5 71.8 ;
-    kb:datasetName "MV-test1k" ;
-    kb:direction "text-to-video" ;
-    kb:evidence "2112.01832 Table 7 (read by code)" ;
-    kb:ofMethod kb:m_paper_2112_01832 ;
-    kb:onDataset kb:d_mvtest1k ;
-    kb:setting "LAFF-ml" ;
-    kb:split "" .
-
-kb:r361 a kb:Result ;
-    kb:Rat1 45.4 ;
-    kb:Rat10 84.6 ;
-    kb:Rat5 76.0 ;
-    kb:datasetName "MSVD" ;
-    kb:direction "text-to-video" ;
-    kb:evidence "2112.01832 Table 7 (read by code)" ;
-    kb:ofMethod kb:m_paper_2112_01832 ;
-    kb:onDataset kb:d_msvd ;
-    kb:setting "LAFF-ml" ;
-    kb:split "" .
-
-kb:r362 a kb:Result ;
-    kb:Rat1 24.5 ;
-    kb:Rat10 54.5 ;
-    kb:Rat5 45.0 ;
-    kb:datasetName "TGIF" ;
-    kb:direction "text-to-video" ;
-    kb:evidence "2112.01832 Table 7 (read by code)" ;
-    kb:ofMethod kb:m_paper_2112_01832 ;
-    kb:onDataset kb:d_tgif ;
-    kb:setting "LAFF-ml" ;
-    kb:split "" .
-
-kb:r363 a kb:Result ;
-    kb:Rat1 59.1 ;
-    kb:Rat10 96.3 ;
-    kb:Rat5 91.7 ;
-    kb:datasetName "VATEX" ;
-    kb:direction "text-to-video" ;
-    kb:evidence "2112.01832 Table 7 (read by code)" ;
-    kb:ofMethod kb:m_paper_2112_01832 ;
-    kb:onDataset kb:d_vatex ;
-    kb:setting "LAFF-ml" ;
-    kb:split "" .
-
-kb:r364 a kb:Result ;
     kb:Rat1 45.8 ;
     kb:Rat10 82.0 ;
     kb:Rat5 71.5 ;
@@ -3688,7 +3643,7 @@ kb:r364 a kb:Result ;
     kb:setting "LAFF" ;
     kb:split "" .
 
-kb:r365 a kb:Result ;
+kb:r361 a kb:Result ;
     kb:Rat1 45.4 ;
     kb:Rat10 84.1 ;
     kb:Rat5 75.5 ;
@@ -3700,7 +3655,7 @@ kb:r365 a kb:Result ;
     kb:setting "LAFF" ;
     kb:split "" .
 
-kb:r366 a kb:Result ;
+kb:r362 a kb:Result ;
     kb:Rat1 58.3 ;
     kb:Rat10 96.3 ;
     kb:Rat5 91.7 ;
@@ -3712,7 +3667,7 @@ kb:r366 a kb:Result ;
     kb:setting "LAFF" ;
     kb:split "" .
 
-kb:r367 a kb:Result ;
+kb:r363 a kb:Result ;
     kb:Rat1 43.8 ;
     kb:Rat10 79.5 ;
     kb:Rat5 70.3 ;
@@ -3724,7 +3679,7 @@ kb:r367 a kb:Result ;
     kb:setting "VindLU: #Data 5M, #Frames 4, Time 15" ;
     kb:split "" .
 
-kb:r368 a kb:Result ;
+kb:r364 a kb:Result ;
     kb:Rat1 54.6 ;
     kb:Rat10 89.0 ;
     kb:Rat5 81.3 ;
@@ -3736,7 +3691,7 @@ kb:r368 a kb:Result ;
     kb:setting "VindLU: #Data 5M, #Frames 4, Time 15" ;
     kb:split "" .
 
-kb:r369 a kb:Result ;
+kb:r365 a kb:Result ;
     kb:Rat1 51.1 ;
     kb:Rat10 88.4 ;
     kb:Rat5 79.2 ;
@@ -3746,6 +3701,54 @@ kb:r369 a kb:Result ;
     kb:ofMethod kb:m_paper_2212_05051 ;
     kb:onDataset kb:d_activitynet ;
     kb:setting "VindLU: #Data 5M, #Frames 4, Time 15" ;
+    kb:split "" .
+
+kb:r366 a kb:Result ;
+    kb:Rat1 45.3 ;
+    kb:Rat10 79.6 ;
+    kb:Rat5 69.9 ;
+    kb:datasetName "MSRVTT" ;
+    kb:direction "text-to-video" ;
+    kb:evidence "2212.05051 Table 4 (read by code)" ;
+    kb:ofMethod kb:m_paper_2212_05051 ;
+    kb:onDataset kb:d_msrvtt ;
+    kb:setting "VindLU: 17M, 38 (merged cells: these values belong to some of the columns #Data, #Frames, Time; which value belongs to which column is unknown)" ;
+    kb:split "" .
+
+kb:r367 a kb:Result ;
+    kb:Rat1 59.2 ;
+    kb:Rat10 89.5 ;
+    kb:Rat5 84.1 ;
+    kb:datasetName "DiDeMo" ;
+    kb:direction "text-to-video" ;
+    kb:evidence "2212.05051 Table 4 (read by code)" ;
+    kb:ofMethod kb:m_paper_2212_05051 ;
+    kb:onDataset kb:d_didemo ;
+    kb:setting "VindLU: 17M, 38 (merged cells: these values belong to some of the columns #Data, #Frames, Time; which value belongs to which column is unknown)" ;
+    kb:split "" .
+
+kb:r368 a kb:Result ;
+    kb:Rat1 54.4 ;
+    kb:Rat10 89.0 ;
+    kb:Rat5 80.7 ;
+    kb:datasetName "ActivityNet-Captions" ;
+    kb:direction "text-to-video" ;
+    kb:evidence "2212.05051 Table 4 (read by code)" ;
+    kb:ofMethod kb:m_paper_2212_05051 ;
+    kb:onDataset kb:d_activitynet ;
+    kb:setting "VindLU: 17M, 38 (merged cells: these values belong to some of the columns #Data, #Frames, Time; which value belongs to which column is unknown)" ;
+    kb:split "" .
+
+kb:r369 a kb:Result ;
+    kb:Rat1 46.5 ;
+    kb:Rat10 80.4 ;
+    kb:Rat5 71.5 ;
+    kb:datasetName "MSRVTT" ;
+    kb:direction "text-to-video" ;
+    kb:evidence "2212.05051 Table 4 (read by code)" ;
+    kb:ofMethod kb:m_paper_2212_05051 ;
+    kb:onDataset kb:d_msrvtt ;
+    kb:setting "VindLU: 25M, 82 (merged cells: these values belong to some of the columns #Data, #Frames, Time; which value belongs to which column is unknown)" ;
     kb:split "" .
 
 kb:r37 a kb:Result ;
@@ -3761,54 +3764,6 @@ kb:r37 a kb:Result ;
     kb:split "1K-A" .
 
 kb:r370 a kb:Result ;
-    kb:Rat1 45.3 ;
-    kb:Rat10 79.6 ;
-    kb:Rat5 69.9 ;
-    kb:datasetName "MSRVTT" ;
-    kb:direction "text-to-video" ;
-    kb:evidence "2212.05051 Table 4 (read by code)" ;
-    kb:ofMethod kb:m_paper_2212_05051 ;
-    kb:onDataset kb:d_msrvtt ;
-    kb:setting "VindLU: 17M, 38 (merged cells: these values belong to some of the columns #Data, #Frames, Time; which value belongs to which column is unknown)" ;
-    kb:split "" .
-
-kb:r371 a kb:Result ;
-    kb:Rat1 59.2 ;
-    kb:Rat10 89.5 ;
-    kb:Rat5 84.1 ;
-    kb:datasetName "DiDeMo" ;
-    kb:direction "text-to-video" ;
-    kb:evidence "2212.05051 Table 4 (read by code)" ;
-    kb:ofMethod kb:m_paper_2212_05051 ;
-    kb:onDataset kb:d_didemo ;
-    kb:setting "VindLU: 17M, 38 (merged cells: these values belong to some of the columns #Data, #Frames, Time; which value belongs to which column is unknown)" ;
-    kb:split "" .
-
-kb:r372 a kb:Result ;
-    kb:Rat1 54.4 ;
-    kb:Rat10 89.0 ;
-    kb:Rat5 80.7 ;
-    kb:datasetName "ActivityNet-Captions" ;
-    kb:direction "text-to-video" ;
-    kb:evidence "2212.05051 Table 4 (read by code)" ;
-    kb:ofMethod kb:m_paper_2212_05051 ;
-    kb:onDataset kb:d_activitynet ;
-    kb:setting "VindLU: 17M, 38 (merged cells: these values belong to some of the columns #Data, #Frames, Time; which value belongs to which column is unknown)" ;
-    kb:split "" .
-
-kb:r373 a kb:Result ;
-    kb:Rat1 46.5 ;
-    kb:Rat10 80.4 ;
-    kb:Rat5 71.5 ;
-    kb:datasetName "MSRVTT" ;
-    kb:direction "text-to-video" ;
-    kb:evidence "2212.05051 Table 4 (read by code)" ;
-    kb:ofMethod kb:m_paper_2212_05051 ;
-    kb:onDataset kb:d_msrvtt ;
-    kb:setting "VindLU: 25M, 82 (merged cells: these values belong to some of the columns #Data, #Frames, Time; which value belongs to which column is unknown)" ;
-    kb:split "" .
-
-kb:r374 a kb:Result ;
     kb:Rat1 61.2 ;
     kb:Rat10 91.0 ;
     kb:Rat5 85.8 ;
@@ -3820,7 +3775,7 @@ kb:r374 a kb:Result ;
     kb:setting "VindLU: 25M, 82 (merged cells: these values belong to some of the columns #Data, #Frames, Time; which value belongs to which column is unknown)" ;
     kb:split "" .
 
-kb:r375 a kb:Result ;
+kb:r371 a kb:Result ;
     kb:Rat1 55.0 ;
     kb:Rat10 89.7 ;
     kb:Rat5 81.4 ;
@@ -3832,7 +3787,7 @@ kb:r375 a kb:Result ;
     kb:setting "VindLU: 25M, 82 (merged cells: these values belong to some of the columns #Data, #Frames, Time; which value belongs to which column is unknown)" ;
     kb:split "" .
 
-kb:r376 a kb:Result ;
+kb:r372 a kb:Result ;
     kb:Rat1 48.8 ;
     kb:Rat10 82.2 ;
     kb:Rat5 72.4 ;
@@ -3844,7 +3799,7 @@ kb:r376 a kb:Result ;
     kb:setting "VindLU-L: #Data 25M, #Frames 4, Time 178" ;
     kb:split "" .
 
-kb:r377 a kb:Result ;
+kb:r373 a kb:Result ;
     kb:Rat1 59.8 ;
     kb:Rat10 91.5 ;
     kb:Rat5 86.6 ;
@@ -3856,7 +3811,7 @@ kb:r377 a kb:Result ;
     kb:setting "VindLU-L: #Data 25M, #Frames 4, Time 178" ;
     kb:split "" .
 
-kb:r378 a kb:Result ;
+kb:r374 a kb:Result ;
     kb:Rat1 55.9 ;
     kb:Rat10 90.9 ;
     kb:Rat5 82.3 ;
@@ -3866,6 +3821,66 @@ kb:r378 a kb:Result ;
     kb:ofMethod kb:m_paper_2212_05051 ;
     kb:onDataset kb:d_activitynet ;
     kb:setting "VindLU-L: #Data 25M, #Frames 4, Time 178" ;
+    kb:split "" .
+
+kb:r375 a kb:Result ;
+    kb:Rat1 44.5 ;
+    kb:Rat10 81.6 ;
+    kb:Rat5 71.4 ;
+    kb:datasetName "MSR-VTT" ;
+    kb:direction "text-to-video" ;
+    kb:evidence "2104.08860 Table 1" ;
+    kb:ofMethod kb:m_paper_2104_08860 ;
+    kb:onDataset kb:d_msrvtt ;
+    kb:setting "(Ours)-seqTransf" ;
+    kb:split "Training-9K" .
+
+kb:r376 a kb:Result ;
+    kb:Rat1 22.6 ;
+    kb:Rat10 49.1 ;
+    kb:Rat5 41.0 ;
+    kb:datasetName "LSMDC" ;
+    kb:direction "text-to-video" ;
+    kb:evidence "2104.08860 Table 3" ;
+    kb:ofMethod kb:m_paper_2104_08860 ;
+    kb:onDataset kb:d_lsmdc ;
+    kb:setting "(Ours)-seqTransf" ;
+    kb:split "" .
+
+kb:r377 a kb:Result ;
+    kb:Rat1 43.1 ;
+    kb:Rat10 81.2 ;
+    kb:Rat5 70.5 ;
+    kb:datasetName "MSR-VTT" ;
+    kb:direction "video-to-text" ;
+    kb:evidence "2104.08860 Table A1" ;
+    kb:ofMethod kb:m_paper_2104_08860 ;
+    kb:onDataset kb:d_msrvtt ;
+    kb:setting "(Ours)-meanP" ;
+    kb:split "Training-9K" .
+
+kb:r378 a kb:Result ;
+    kb:Rat1 62.0 ;
+    kb:Rat10 92.6 ;
+    kb:Rat5 87.3 ;
+    kb:datasetName "MSVD" ;
+    kb:direction "video-to-text" ;
+    kb:evidence "2104.08860 Table A2" ;
+    kb:ofMethod kb:m_paper_2104_08860 ;
+    kb:onDataset kb:d_msvd ;
+    kb:setting "(Ours)-seqTransf" ;
+    kb:split "" .
+
+kb:r379 a kb:Result ;
+    kb:Rat1 20.9 ;
+    kb:Rat10 49.1 ;
+    kb:Rat5 40.7 ;
+    kb:datasetName "LSMDC" ;
+    kb:direction "video-to-text" ;
+    kb:evidence "2104.08860 Table A3" ;
+    kb:ofMethod kb:m_paper_2104_08860 ;
+    kb:onDataset kb:d_lsmdc ;
+    kb:setting "(Ours)-seqLSTM" ;
     kb:split "" .
 
 kb:r38 a kb:Result ;
@@ -3880,6 +3895,128 @@ kb:r38 a kb:Result ;
     kb:setting "CC3M,WV-2M" ;
     kb:split "zero-shot" .
 
+kb:r380 a kb:Result ;
+    kb:Rat1 42.6 ;
+    kb:Rat10 85.6 ;
+    kb:Rat5 73.4 ;
+    kb:datasetName "ActivityNet" ;
+    kb:direction "video-to-text" ;
+    kb:evidence "2104.08860 Table A4" ;
+    kb:ofMethod kb:m_paper_2104_08860 ;
+    kb:onDataset kb:d_activitynet ;
+    kb:setting "(Ours)-seqLSTM" ;
+    kb:split "" .
+
+kb:r381 a kb:Result ;
+    kb:Rat1 42.5 ;
+    kb:Rat10 80.2 ;
+    kb:Rat5 70.6 ;
+    kb:datasetName "DiDeMo" ;
+    kb:direction "video-to-text" ;
+    kb:evidence "2104.08860 Table A5" ;
+    kb:ofMethod kb:m_paper_2104_08860 ;
+    kb:onDataset kb:d_didemo ;
+    kb:setting "(Ours)-meanP" ;
+    kb:split "" .
+
+kb:r382 a kb:Result ;
+    kb:Rat1 22.4 ;
+    kb:Rat10 49.5 ;
+    kb:Rat5 40.1 ;
+    kb:datasetName "LSMDC" ;
+    kb:direction "text-to-video" ;
+    kb:evidence "2112.12777 Table 18" ;
+    kb:ofMethod kb:m_paper_2112_12777 ;
+    kb:onDataset kb:d_lsmdc ;
+    kb:setting "CLIP4Clip (+QB-Norm)" ;
+    kb:split "" .
+
+kb:r383 a kb:Result ;
+    kb:Rat1 53.9 ;
+    kb:Rat10 88.1 ;
+    kb:Rat5 80.5 ;
+    kb:datasetName "MSCoCo" ;
+    kb:direction "text-to-video" ;
+    kb:evidence "2112.12777 Table 10" ;
+    kb:ofMethod kb:m_paper_2112_12777 ;
+    kb:onDataset kb:d_mscoco ;
+    kb:setting "MMT-Oscar (+QB-Norm)" ;
+    kb:split "5k split" .
+
+kb:r384 a kb:Result ;
+    kb:Rat1 37.0 ;
+    kb:Rat10 73.9 ;
+    kb:Rat5 62.2 ;
+    kb:datasetName "DiDeMo" ;
+    kb:direction "text-to-video" ;
+    kb:evidence "2201.04850 Table 2" ;
+    kb:ofMethod kb:m_paper_2201_04850 ;
+    kb:onDataset kb:d_didemo ;
+    kb:setting "fine-tune" ;
+    kb:split "" .
+
+kb:r385 a kb:Result ;
+    kb:Rat1 44.9 ;
+    kb:Rat10 80.3 ;
+    kb:Rat5 71.9 ;
+    kb:datasetName "MSR-VTT" ;
+    kb:direction "text-to-video" ;
+    kb:evidence "2201.04850 Table 6" ;
+    kb:ofMethod kb:m_paper_2201_04850 ;
+    kb:onDataset kb:d_msrvtt ;
+    kb:setting "fine-tune, initialized from CLIP" ;
+    kb:split "" .
+
+kb:r386 a kb:Result ;
+    kb:Rat1 54.4 ;
+    kb:Rat10 89.4 ;
+    kb:Rat5 82.8 ;
+    kb:datasetName "MSVD" ;
+    kb:direction "text-to-video" ;
+    kb:evidence "2201.04850 Table 6" ;
+    kb:ofMethod kb:m_paper_2201_04850 ;
+    kb:onDataset kb:d_msvd ;
+    kb:setting "fine-tune, initialized from CLIP" ;
+    kb:split "" .
+
+kb:r387 a kb:Result ;
+    kb:Rat1 21.8 ;
+    kb:Rat10 50.6 ;
+    kb:Rat5 41.1 ;
+    kb:datasetName "LSMDC" ;
+    kb:direction "text-to-video" ;
+    kb:evidence "2201.04850 Table 6" ;
+    kb:ofMethod kb:m_paper_2201_04850 ;
+    kb:onDataset kb:d_lsmdc ;
+    kb:setting "fine-tune, initialized from CLIP" ;
+    kb:split "" .
+
+kb:r388 a kb:Result ;
+    kb:Rat1 62.9 ;
+    kb:Rat10 90.8 ;
+    kb:Rat5 84.5 ;
+    kb:datasetName "MSR-VTT" ;
+    kb:direction "text-to-video" ;
+    kb:evidence "2204.03382 Table 2" ;
+    kb:ofMethod kb:m_paper_2204_03382 ;
+    kb:onDataset kb:d_msrvtt ;
+    kb:setting "Ourshuge" ;
+    kb:split "1K" ;
+    kb:warning "split unclear in the paper: the text says standard full split, the caption of Table 2 says MSR-VTT 1K" .
+
+kb:r389 a kb:Result ;
+    kb:Rat1 64.8 ;
+    kb:Rat10 91.1 ;
+    kb:Rat5 84.9 ;
+    kb:datasetName "MSR-VTT" ;
+    kb:direction "video-to-text" ;
+    kb:evidence "2204.03382 Table 2" ;
+    kb:ofMethod kb:m_paper_2204_03382 ;
+    kb:onDataset kb:d_msrvtt ;
+    kb:setting "Ourshuge" ;
+    kb:split "1K" ;
+    kb:warning "split unclear in the paper: the text says standard full split, the caption of Table 2 says MSR-VTT 1K" .
+
 kb:r39 a kb:Result ;
     kb:Rat1 24.7 ;
     kb:Rat10 57.2 ;
@@ -3891,6 +4028,126 @@ kb:r39 a kb:Result ;
     kb:onDataset kb:d_msrvtt ;
     kb:setting "CC3M,WV-2M,COCO" ;
     kb:split "zero-shot" .
+
+kb:r390 a kb:Result ;
+    kb:Rat1 59.0 ;
+    kb:Rat10 90.3 ;
+    kb:Rat5 84.0 ;
+    kb:datasetName "MSVD" ;
+    kb:direction "text-to-video" ;
+    kb:evidence "2204.03382 Table 3" ;
+    kb:ofMethod kb:m_paper_2204_03382 ;
+    kb:onDataset kb:d_msvd ;
+    kb:setting "Ourshuge" ;
+    kb:split "standard split" .
+
+kb:r391 a kb:Result ;
+    kb:Rat1 73.0 ;
+    kb:Rat10 96.6 ;
+    kb:Rat5 94.5 ;
+    kb:datasetName "MSVD" ;
+    kb:direction "video-to-text" ;
+    kb:evidence "2204.03382 Table 3" ;
+    kb:ofMethod kb:m_paper_2204_03382 ;
+    kb:onDataset kb:d_msvd ;
+    kb:setting "Ourshuge" ;
+    kb:split "standard split" .
+
+kb:r392 a kb:Result ;
+    kb:Rat1 40.4 ;
+    kb:Rat10 92.8 ;
+    kb:Rat5 80.1 ;
+    kb:datasetName "LSMDC" ;
+    kb:direction "text-to-video" ;
+    kb:evidence "2204.03382 Table 4" ;
+    kb:ofMethod kb:m_paper_2204_03382 ;
+    kb:onDataset kb:d_lsmdc ;
+    kb:setting "Ourshuge" ;
+    kb:split "standard split" .
+
+kb:r393 a kb:Result ;
+    kb:Rat1 34.6 ;
+    kb:Rat10 91.8 ;
+    kb:Rat5 71.8 ;
+    kb:datasetName "LSMDC" ;
+    kb:direction "video-to-text" ;
+    kb:evidence "2204.03382 Table 4" ;
+    kb:ofMethod kb:m_paper_2204_03382 ;
+    kb:onDataset kb:d_lsmdc ;
+    kb:setting "Ourshuge" ;
+    kb:split "standard split" .
+
+kb:r394 a kb:Result ;
+    kb:Rat1 52.7 ;
+    kb:Rat10 85.2 ;
+    kb:Rat5 77.8 ;
+    kb:datasetName "DiDemo" ;
+    kb:direction "text-to-video" ;
+    kb:evidence "2204.03382 Table 5" ;
+    kb:ofMethod kb:m_paper_2204_03382 ;
+    kb:onDataset kb:d_didemo ;
+    kb:setting "Ourshuge" ;
+    kb:split "standard split" .
+
+kb:r395 a kb:Result ;
+    kb:Rat1 59.2 ;
+    kb:Rat10 93.4 ;
+    kb:Rat5 86.1 ;
+    kb:datasetName "ActivityNet" ;
+    kb:direction "text-to-video" ;
+    kb:evidence "2204.03382 Table 6" ;
+    kb:ofMethod kb:m_paper_2204_03382 ;
+    kb:onDataset kb:d_activitynet ;
+    kb:setting "Ourshuge" ;
+    kb:split "standard split" .
+
+kb:r396 a kb:Result ;
+    kb:Rat1 60.1 ;
+    kb:Rat10 94.4 ;
+    kb:Rat5 87.5 ;
+    kb:datasetName "ActivityNet" ;
+    kb:direction "video-to-text" ;
+    kb:evidence "2204.03382 Table 6" ;
+    kb:ofMethod kb:m_paper_2204_03382 ;
+    kb:onDataset kb:d_activitynet ;
+    kb:setting "Ourshuge" ;
+    kb:split "standard split" .
+
+kb:r397 a kb:Result ;
+    kb:Rat1 50.6 ;
+    kb:Rat10 88.4 ;
+    kb:Rat5 80.3 ;
+    kb:datasetName "MSVD" ;
+    kb:direction "text-to-video" ;
+    kb:evidence "2205.00823 Table 1" ;
+    kb:ofMethod kb:m_paper_2205_00823 ;
+    kb:onDataset kb:d_msvd ;
+    kb:setting "CenterCLIP (k-medoids++, B_{6}-4,160 )" ;
+    kb:split "" .
+
+kb:r398 a kb:Result ;
+    kb:Rat1 68.4 ;
+    kb:Rat10 95.0 ;
+    kb:Rat5 90.1 ;
+    kb:datasetName "MSVD" ;
+    kb:direction "video-to-text" ;
+    kb:evidence "2205.00823 Table 1" ;
+    kb:ofMethod kb:m_paper_2205_00823 ;
+    kb:onDataset kb:d_msvd ;
+    kb:setting "CenterCLIP (k-medoids++, B_{6}-4,160 )" ;
+    kb:split "" .
+
+kb:r399 a kb:Result ;
+    kb:Rat1 46.7 ;
+    kb:Rat10 88.0 ;
+    kb:Rat5 77.1 ;
+    kb:datasetName "ActivityNet" ;
+    kb:direction "video-to-text" ;
+    kb:evidence "2205.00823 Table 2" ;
+    kb:ofMethod kb:m_paper_2205_00823 ;
+    kb:onDataset kb:d_activitynet ;
+    kb:setting "CenterCLIP (k-medoids++, B_{6}-{15},160 , ViT-B/16)" ;
+    kb:split "" .
 
 kb:r4 a kb:Result ;
     kb:Rat1 37.0 ;
@@ -3916,6 +4173,126 @@ kb:r40 a kb:Result ;
     kb:setting "" ;
     kb:split "test" .
 
+kb:r400 a kb:Result ;
+    kb:Rat1 47.7 ;
+    kb:Rat10 83.3 ;
+    kb:Rat5 75.0 ;
+    kb:datasetName "MSR-VTT" ;
+    kb:direction "video-to-text" ;
+    kb:evidence "2205.00823 Table 3" ;
+    kb:ofMethod kb:m_paper_2205_00823 ;
+    kb:onDataset kb:d_msrvtt ;
+    kb:setting "CenterCLIP (k-medoids++, B_{6}-4,160 )" ;
+    kb:split "training-9K" .
+
+kb:r401 a kb:Result ;
+    kb:Rat1 24.5 ;
+    kb:Rat10 55.8 ;
+    kb:Rat5 46.4 ;
+    kb:datasetName "LSMDC" ;
+    kb:direction "video-to-text" ;
+    kb:evidence "2205.00823 Table 4" ;
+    kb:ofMethod kb:m_paper_2205_00823 ;
+    kb:onDataset kb:d_lsmdc ;
+    kb:setting "CenterCLIP (k-medoids++, B_{6}-4,160 )" ;
+    kb:split "" .
+
+kb:r402 a kb:Result ;
+    kb:Rat1 30.0 ;
+    kb:Rat10 61.6 ;
+    kb:Rat5 52.4 ;
+    kb:datasetName "MSR-VTT" ;
+    kb:direction "text-to-video" ;
+    kb:evidence "2205.01917 Table 5" ;
+    kb:ofMethod kb:m_paper_2205_01917 ;
+    kb:onDataset kb:d_msrvtt ;
+    kb:setting "CoCa (subset), zero-shot" ;
+    kb:split "Full test set" .
+
+kb:r403 a kb:Result ;
+    kb:Rat1 49.9 ;
+    kb:Rat10 81.4 ;
+    kb:Rat5 73.4 ;
+    kb:datasetName "MSR-VTT" ;
+    kb:direction "video-to-text" ;
+    kb:evidence "2205.01917 Table 5" ;
+    kb:ofMethod kb:m_paper_2205_01917 ;
+    kb:onDataset kb:d_msrvtt ;
+    kb:setting "CoCa (subset), zero-shot" ;
+    kb:split "Full test set" .
+
+kb:r404 a kb:Result ;
+    kb:Rat1 55.3 ;
+    kb:Rat10 89.3 ;
+    kb:Rat5 82.0 ;
+    kb:datasetName "DiDeMo Retrieval" ;
+    kb:direction "text-to-video" ;
+    kb:evidence "2209.06430 Table 8" ;
+    kb:ofMethod kb:m_paper_2209_06430 ;
+    kb:onDataset kb:d_didemo ;
+    kb:setting "Ours*, ViT-B/16" ;
+    kb:split "" .
+
+kb:r405 a kb:Result ;
+    kb:Rat1 30.7 ;
+    kb:Rat10 60.6 ;
+    kb:Rat5 51.4 ;
+    kb:datasetName "LSMDC Retrieval" ;
+    kb:direction "text-to-video" ;
+    kb:evidence "2209.06430 Table 8" ;
+    kb:ofMethod kb:m_paper_2209_06430 ;
+    kb:onDataset kb:d_lsmdc ;
+    kb:setting "Ours*, ViT-B/16" ;
+    kb:split "" .
+
+kb:r406 a kb:Result ;
+    kb:Rat1 49.0 ;
+    kb:Rat10 85.0 ;
+    kb:Rat5 75.2 ;
+    kb:datasetName "MSR-VTT" ;
+    kb:direction "video-to-text" ;
+    kb:evidence "2301.00184 Table 2" ;
+    kb:ofMethod kb:m_paper_2301_00184 ;
+    kb:onDataset kb:d_msrvtt ;
+    kb:setting "ViT-B/16" ;
+    kb:split "validation set" .
+
+kb:r407 a kb:Result ;
+    kb:Rat1 51.5 ;
+    kb:Rat10 88.5 ;
+    kb:Rat5 80.4 ;
+    kb:datasetName "MSVD" ;
+    kb:direction "text-to-video" ;
+    kb:evidence "2301.11116 Table 9" ;
+    kb:ofMethod kb:m_paper_2301_11116 ;
+    kb:onDataset kb:d_msvd ;
+    kb:setting "STAN-conv-B/16" ;
+    kb:split "" .
+
+kb:r408 a kb:Result ;
+    kb:Rat1 23.0 ;
+    kb:Rat10 51.5 ;
+    kb:Rat5 43.5 ;
+    kb:datasetName "LSMDC" ;
+    kb:direction "video-to-text" ;
+    kb:evidence "2303.09867 Table A" ;
+    kb:ofMethod kb:m_paper_2303_09867 ;
+    kb:onDataset kb:d_lsmdc ;
+    kb:setting "" ;
+    kb:split "" .
+
+kb:r409 a kb:Result ;
+    kb:Rat1 61.9 ;
+    kb:Rat10 92.9 ;
+    kb:Rat5 88.3 ;
+    kb:datasetName "MSVD" ;
+    kb:direction "video-to-text" ;
+    kb:evidence "2303.09867 Table A" ;
+    kb:ofMethod kb:m_paper_2303_09867 ;
+    kb:onDataset kb:d_msvd ;
+    kb:setting "" ;
+    kb:split "" .
+
 kb:r41 a kb:Result ;
     kb:Rat1 31.0 ;
     kb:Rat10 72.4 ;
@@ -3928,6 +4305,126 @@ kb:r41 a kb:Result ;
     kb:setting "" ;
     kb:split "test" .
 
+kb:r410 a kb:Result ;
+    kb:Rat1 43.8 ;
+    kb:Rat10 86.7 ;
+    kb:Rat5 75.3 ;
+    kb:datasetName "ActivityNet Captions" ;
+    kb:direction "video-to-text" ;
+    kb:evidence "2303.09867 Table A" ;
+    kb:ofMethod kb:m_paper_2303_09867 ;
+    kb:onDataset kb:d_activitynet ;
+    kb:setting "" ;
+    kb:split "val1" .
+
+kb:r411 a kb:Result ;
+    kb:Rat1 46.2 ;
+    kb:Rat10 82.2 ;
+    kb:Rat5 74.3 ;
+    kb:datasetName "DiDeMo" ;
+    kb:direction "video-to-text" ;
+    kb:evidence "2303.09867 Table A" ;
+    kb:ofMethod kb:m_paper_2303_09867 ;
+    kb:onDataset kb:d_didemo ;
+    kb:setting "" ;
+    kb:split "" .
+
+kb:r412 a kb:Result ;
+    kb:Rat1 51.3 ;
+    kb:Rat10 85.2 ;
+    kb:Rat5 75.1 ;
+    kb:datasetName "MSR-VTT" ;
+    kb:direction "text-to-video" ;
+    kb:evidence "2309.10091 Table 11" ;
+    kb:ofMethod kb:m_paper_2309_10091 ;
+    kb:onDataset kb:d_msrvtt ;
+    kb:setting "UCoFiA with CLIP-ViP" ;
+    kb:split "1kA test set" .
+
+kb:r413 a kb:Result ;
+    kb:Rat1 49.1 ;
+    kb:Rat10 83.8 ;
+    kb:Rat5 77.0 ;
+    kb:datasetName "MSR-VTT" ;
+    kb:direction "video-to-text" ;
+    kb:evidence "2309.10091 Table 8" ;
+    kb:ofMethod kb:m_paper_2309_10091 ;
+    kb:onDataset kb:d_msrvtt ;
+    kb:setting "ViT-16" ;
+    kb:split "1kA test set" .
+
+kb:r414 a kb:Result ;
+    kb:Rat1 53.1 ;
+    kb:Rat10 86.2 ;
+    kb:Rat5 78.2 ;
+    kb:datasetName "MSR-VTT" ;
+    kb:direction "text-to-video" ;
+    kb:evidence "2302.09473 Table 1" ;
+    kb:ofMethod kb:m_paper_2302_09473 ;
+    kb:onDataset kb:d_msrvtt ;
+    kb:setting "S3MA† ViT-B/16" ;
+    kb:split "training-9k / test 1k-A" .
+
+kb:r415 a kb:Result ;
+    kb:Rat1 52.7 ;
+    kb:Rat10 86.3 ;
+    kb:Rat5 79.2 ;
+    kb:datasetName "MSR-VTT" ;
+    kb:direction "video-to-text" ;
+    kb:evidence "2302.09473 Table 1" ;
+    kb:ofMethod kb:m_paper_2302_09473 ;
+    kb:onDataset kb:d_msrvtt ;
+    kb:setting "S3MA† ViT-B/16" ;
+    kb:split "training-9k / test 1k-A" .
+
+kb:r416 a kb:Result ;
+    kb:Rat1 55.5 ;
+    kb:Rat10 87.1 ;
+    kb:Rat5 79.4 ;
+    kb:datasetName "MSR-VTT-1kA" ;
+    kb:direction "text-to-video" ;
+    kb:evidence "2309.11082 Table 9" ;
+    kb:ofMethod kb:m_paper_2309_11082 ;
+    kb:onDataset kb:d_msrvtt ;
+    kb:setting "Ours∗ with DSL, ViT-B/16" ;
+    kb:split "" .
+
+kb:r417 a kb:Result ;
+    kb:Rat1 48.7 ;
+    kb:Rat10 86.3 ;
+    kb:Rat5 78.4 ;
+    kb:datasetName "MSVD" ;
+    kb:direction "text-to-video" ;
+    kb:evidence "2309.11082 Table 9" ;
+    kb:ofMethod kb:m_paper_2309_11082 ;
+    kb:onDataset kb:d_msvd ;
+    kb:setting "Ours∗ with DSL, ViT-B/32" ;
+    kb:split "" .
+
+kb:r418 a kb:Result ;
+    kb:Rat1 52.7 ;
+    kb:Rat10 86.6 ;
+    kb:Rat5 79.3 ;
+    kb:datasetName "DiDeMo" ;
+    kb:direction "text-to-video" ;
+    kb:evidence "2309.11082 Table 9" ;
+    kb:ofMethod kb:m_paper_2309_11082 ;
+    kb:onDataset kb:d_didemo ;
+    kb:setting "Ours∗ with DSL, ViT-B/32" ;
+    kb:split "" .
+
+kb:r419 a kb:Result ;
+    kb:Rat1 53.4 ;
+    kb:Rat10 89.2 ;
+    kb:Rat5 80.7 ;
+    kb:datasetName "ActivityNet" ;
+    kb:direction "text-to-video" ;
+    kb:evidence "2309.11082 Table 9" ;
+    kb:ofMethod kb:m_paper_2309_11082 ;
+    kb:onDataset kb:d_activitynet ;
+    kb:setting "Ours∗ with DSL, ViT-B/32" ;
+    kb:split "" .
+
 kb:r42 a kb:Result ;
     kb:Rat1 34.6 ;
     kb:Rat10 74.7 ;
@@ -3939,6 +4436,30 @@ kb:r42 a kb:Result ;
     kb:onDataset kb:d_didemo ;
     kb:setting "GT prop." ;
     kb:split "test" .
+
+kb:r420 a kb:Result ;
+    kb:Rat1 91.7 ;
+    kb:Rat10 99.9 ;
+    kb:Rat5 99.0 ;
+    kb:datasetName "Flickr30K (1K)" ;
+    kb:direction "video-to-text" ;
+    kb:evidence "2204.07441 Table 1" ;
+    kb:ofMethod kb:m_paper_2204_07441 ;
+    kb:onDataset kb:d_flickr30k ;
+    kb:setting "COTS† (ours) with 15.3M PT Pairs (Ensemble)" ;
+    kb:split "" .
+
+kb:r421 a kb:Result ;
+    kb:Rat1 53.7 ;
+    kb:Rat10 87.8 ;
+    kb:Rat5 80.2 ;
+    kb:datasetName "MSCOCO (5K)" ;
+    kb:direction "text-to-video" ;
+    kb:evidence "2204.07441 Table 1" ;
+    kb:ofMethod kb:m_paper_2204_07441 ;
+    kb:onDataset kb:d_mscoco ;
+    kb:setting "COTS† (ours) with 15.3M PT Pairs (Ensemble)" ;
+    kb:split "" .
 
 kb:r43 a kb:Result ;
     kb:Rat1 21.1 ;
@@ -4312,18 +4833,6 @@ kb:r70 a kb:Result ;
     kb:split "" .
 
 kb:r71 a kb:Result ;
-    kb:Rat1 24.1 ;
-    kb:Rat10 54.3 ;
-    kb:Rat5 44.7 ;
-    kb:datasetName "VATEX" ;
-    kb:direction "text-to-video" ;
-    kb:evidence "2112.01832 Table 7" ;
-    kb:ofMethod kb:m_paper_2112_01832 ;
-    kb:onDataset kb:d_vatex ;
-    kb:setting "LAFF" ;
-    kb:split "" .
-
-kb:r72 a kb:Result ;
     kb:Rat1 33.3 ;
     kb:Rat10 76.3 ;
     kb:Rat5 63.7 ;
@@ -4335,7 +4844,7 @@ kb:r72 a kb:Result ;
     kb:setting "TT-CE+ (+QB-Norm)" ;
     kb:split "" .
 
-kb:r73 a kb:Result ;
+kb:r72 a kb:Result ;
     kb:Rat1 47.2 ;
     kb:Rat10 83.0 ;
     kb:Rat5 73.0 ;
@@ -4347,7 +4856,7 @@ kb:r73 a kb:Result ;
     kb:setting "CLIP2Video (+QB-Norm)" ;
     kb:split "" .
 
-kb:r74 a kb:Result ;
+kb:r73 a kb:Result ;
     kb:Rat1 26.6 ;
     kb:Rat10 71.8 ;
     kb:Rat5 58.5 ;
@@ -4359,7 +4868,7 @@ kb:r74 a kb:Result ;
     kb:setting "TT-CE+ (+QB-Norm)" ;
     kb:split "" .
 
-kb:r75 a kb:Result ;
+kb:r74 a kb:Result ;
     kb:Rat1 47.6 ;
     kb:Rat10 86.1 ;
     kb:Rat5 77.6 ;
@@ -4371,7 +4880,7 @@ kb:r75 a kb:Result ;
     kb:setting "CLIP2Video (+QB-Norm)" ;
     kb:split "" .
 
-kb:r76 a kb:Result ;
+kb:r75 a kb:Result ;
     kb:Rat1 24.2 ;
     kb:Rat10 64.4 ;
     kb:Rat5 50.8 ;
@@ -4383,7 +4892,7 @@ kb:r76 a kb:Result ;
     kb:setting "TT-CE+ (+QB-Norm)" ;
     kb:split "" .
 
-kb:r77 a kb:Result ;
+kb:r76 a kb:Result ;
     kb:Rat1 20.7 ;
     kb:Rat10 59.8 ;
     kb:Rat5 46.6 ;
@@ -4395,7 +4904,7 @@ kb:r77 a kb:Result ;
     kb:setting "CE+ (+QB-Norm)" ;
     kb:split "" .
 
-kb:r78 a kb:Result ;
+kb:r77 a kb:Result ;
     kb:Rat1 17.8 ;
     kb:Rat10 47.6 ;
     kb:Rat5 37.7 ;
@@ -4407,7 +4916,7 @@ kb:r78 a kb:Result ;
     kb:setting "TT-CE+ (QB-Norm)" ;
     kb:split "" .
 
-kb:r79 a kb:Result ;
+kb:r78 a kb:Result ;
     kb:Rat1 16.4 ;
     kb:Rat10 44.9 ;
     kb:Rat5 34.8 ;
@@ -4417,6 +4926,18 @@ kb:r79 a kb:Result ;
     kb:ofMethod kb:m_paper_2112_12777 ;
     kb:onDataset kb:d_lsmdc ;
     kb:setting "CE+ (QB-Norm)" ;
+    kb:split "" .
+
+kb:r79 a kb:Result ;
+    kb:Rat1 54.8 ;
+    kb:Rat10 93.8 ;
+    kb:Rat5 88.2 ;
+    kb:datasetName "VaTeX" ;
+    kb:direction "text-to-video" ;
+    kb:evidence "2112.12777 Table 8" ;
+    kb:ofMethod kb:m_paper_2112_12777 ;
+    kb:onDataset kb:d_vatex ;
+    kb:setting "TT-CE+ (+QB-Norm)" ;
     kb:split "" .
 
 kb:r8 a kb:Result ;
@@ -4432,18 +4953,6 @@ kb:r8 a kb:Result ;
     kb:split "" .
 
 kb:r80 a kb:Result ;
-    kb:Rat1 54.8 ;
-    kb:Rat10 93.8 ;
-    kb:Rat5 88.2 ;
-    kb:datasetName "VaTeX" ;
-    kb:direction "text-to-video" ;
-    kb:evidence "2112.12777 Table 8" ;
-    kb:ofMethod kb:m_paper_2112_12777 ;
-    kb:onDataset kb:d_vatex ;
-    kb:setting "TT-CE+ (+QB-Norm)" ;
-    kb:split "" .
-
-kb:r81 a kb:Result ;
     kb:Rat1 58.8 ;
     kb:Rat10 93.8 ;
     kb:Rat5 88.3 ;
@@ -4455,7 +4964,7 @@ kb:r81 a kb:Result ;
     kb:setting "CLIP2Video (+QB-Norm)" ;
     kb:split "" .
 
-kb:r82 a kb:Result ;
+kb:r81 a kb:Result ;
     kb:Rat1 15.1 ;
     kb:Rat10 51.2 ;
     kb:Rat5 38.3 ;
@@ -4467,7 +4976,7 @@ kb:r82 a kb:Result ;
     kb:setting "TT-CE+ (+QB-Norm)" ;
     kb:split "" .
 
-kb:r83 a kb:Result ;
+kb:r82 a kb:Result ;
     kb:Rat1 14.1 ;
     kb:Rat10 51.1 ;
     kb:Rat5 38.6 ;
@@ -4479,7 +4988,7 @@ kb:r83 a kb:Result ;
     kb:setting "CE+ (+QB-Norm)" ;
     kb:split "" .
 
-kb:r84 a kb:Result ;
+kb:r83 a kb:Result ;
     kb:Rat1 23.9 ;
     kb:Rat10 71.6 ;
     kb:Rat5 57.1 ;
@@ -4491,7 +5000,7 @@ kb:r84 a kb:Result ;
     kb:setting "AR [86]-CE (+QB-Norm)" ;
     kb:split "" .
 
-kb:r85 a kb:Result ;
+kb:r84 a kb:Result ;
     kb:Rat1 17.3 ;
     kb:Rat10 54.9 ;
     kb:Rat5 42.1 ;
@@ -4503,7 +5012,7 @@ kb:r85 a kb:Result ;
     kb:setting "TT-CE+ (+QB-Norm)" ;
     kb:split "" .
 
-kb:r86 a kb:Result ;
+kb:r85 a kb:Result ;
     kb:Rat1 29.6 ;
     kb:Rat10 65.3 ;
     kb:Rat5 54.5 ;
@@ -4515,7 +5024,7 @@ kb:r86 a kb:Result ;
     kb:setting "CLIP4Clip (+QB-Norm)" ;
     kb:split "" .
 
-kb:r87 a kb:Result ;
+kb:r86 a kb:Result ;
     kb:Rat1 24.2 ;
     kb:Rat10 64.4 ;
     kb:Rat5 50.8 ;
@@ -4527,7 +5036,7 @@ kb:r87 a kb:Result ;
     kb:setting "TT-CE+ (+QB-Norm)" ;
     kb:split "" .
 
-kb:r88 a kb:Result ;
+kb:r87 a kb:Result ;
     kb:Rat1 43.3 ;
     kb:Rat10 80.8 ;
     kb:Rat5 71.4 ;
@@ -4539,7 +5048,7 @@ kb:r88 a kb:Result ;
     kb:setting "CLIP4Clip (+QB-Norm)" ;
     kb:split "" .
 
-kb:r89 a kb:Result ;
+kb:r88 a kb:Result ;
     kb:Rat1 41.4 ;
     kb:Rat5 71.4 ;
     kb:datasetName "ActivityNet" ;
@@ -4550,6 +5059,18 @@ kb:r89 a kb:Result ;
     kb:setting "CLIP4Clip (+QB-Norm)" ;
     kb:split "" ;
     kb:warning "table relabeled by code: the model wrote Table 18 (LSMDC), the values are in Table 19 (ActivityNet); R@10 removed: the table has no R@10 column there (the model read 97.6)" .
+
+kb:r89 a kb:Result ;
+    kb:Rat1 27.0 ;
+    kb:Rat5 60.6 ;
+    kb:datasetName "ActivityNet" ;
+    kb:direction "text-to-video" ;
+    kb:evidence "2112.12777 Table 19" ;
+    kb:ofMethod kb:m_paper_2112_12777 ;
+    kb:onDataset kb:d_activitynet ;
+    kb:setting "TT-CE+ (+QB-Norm)" ;
+    kb:split "" ;
+    kb:warning "R@10 removed: the table has no R@10 column there (the model read 96.8)" .
 
 kb:r9 a kb:Result ;
     kb:Rat1 3.01 ;
@@ -4564,18 +5085,6 @@ kb:r9 a kb:Result ;
     kb:split "" .
 
 kb:r90 a kb:Result ;
-    kb:Rat1 27.0 ;
-    kb:Rat5 60.6 ;
-    kb:datasetName "ActivityNet" ;
-    kb:direction "text-to-video" ;
-    kb:evidence "2112.12777 Table 19" ;
-    kb:ofMethod kb:m_paper_2112_12777 ;
-    kb:onDataset kb:d_activitynet ;
-    kb:setting "TT-CE+ (+QB-Norm)" ;
-    kb:split "" ;
-    kb:warning "R@10 removed: the table has no R@10 column there (the model read 96.8)" .
-
-kb:r91 a kb:Result ;
     kb:Rat1 30.1 ;
     kb:Rat10 73.2 ;
     kb:Rat5 61.4 ;
@@ -4587,7 +5096,7 @@ kb:r91 a kb:Result ;
     kb:setting "TT-CE+ (+QB-Norm)" ;
     kb:split "" .
 
-kb:r92 a kb:Result ;
+kb:r91 a kb:Result ;
     kb:Rat1 28.6 ;
     kb:Rat10 71.4 ;
     kb:Rat5 58.9 ;
@@ -4599,7 +5108,7 @@ kb:r92 a kb:Result ;
     kb:setting "CE+ (+QB-Norm)" ;
     kb:split "" .
 
-kb:r93 a kb:Result ;
+kb:r92 a kb:Result ;
     kb:Rat1 17.3 ;
     kb:Rat10 54.9 ;
     kb:Rat5 42.1 ;
@@ -4611,7 +5120,7 @@ kb:r93 a kb:Result ;
     kb:setting "Training set querybank" ;
     kb:split "full split" .
 
-kb:r94 a kb:Result ;
+kb:r93 a kb:Result ;
     kb:Rat1 16.6 ;
     kb:Rat10 53.7 ;
     kb:Rat5 40.8 ;
@@ -4623,7 +5132,7 @@ kb:r94 a kb:Result ;
     kb:setting "Val set querybank" ;
     kb:split "full split" .
 
-kb:r95 a kb:Result ;
+kb:r94 a kb:Result ;
     kb:Rat1 17.5 ;
     kb:Rat10 55.1 ;
     kb:Rat5 42.4 ;
@@ -4635,7 +5144,7 @@ kb:r95 a kb:Result ;
     kb:setting "Test set querybank" ;
     kb:split "full split" .
 
-kb:r96 a kb:Result ;
+kb:r95 a kb:Result ;
     kb:Rat1 17.0 ;
     kb:Rat10 54.1 ;
     kb:Rat5 41.3 ;
@@ -4647,7 +5156,7 @@ kb:r96 a kb:Result ;
     kb:setting "In Domain (MSR-VTT)" ;
     kb:split "full split" .
 
-kb:r97 a kb:Result ;
+kb:r96 a kb:Result ;
     kb:Rat1 16.7 ;
     kb:Rat10 54.0 ;
     kb:Rat5 41.1 ;
@@ -4659,7 +5168,7 @@ kb:r97 a kb:Result ;
     kb:setting "Close Domain (MSVD)" ;
     kb:split "full split" .
 
-kb:r98 a kb:Result ;
+kb:r97 a kb:Result ;
     kb:Rat1 14.9 ;
     kb:Rat10 51.2 ;
     kb:Rat5 38.3 ;
@@ -4671,7 +5180,7 @@ kb:r98 a kb:Result ;
     kb:setting "Far Domain (LSMDC)" ;
     kb:split "full split" .
 
-kb:r99 a kb:Result ;
+kb:r98 a kb:Result ;
     kb:Rat1 14.9 ;
     kb:Rat10 51.5 ;
     kb:Rat5 38.3 ;
@@ -4682,6 +5191,18 @@ kb:r99 a kb:Result ;
     kb:onDataset kb:d_msrvtt ;
     kb:setting "Adversarial (MSR-VTT)" ;
     kb:split "full split" .
+
+kb:r99 a kb:Result ;
+    kb:Rat1 33.3 ;
+    kb:Rat10 76.3 ;
+    kb:Rat5 63.7 ;
+    kb:datasetName "MSR-VTT" ;
+    kb:direction "text-to-video" ;
+    kb:evidence "2112.12777 Table 4" ;
+    kb:ofMethod kb:m_paper_2112_12777 ;
+    kb:onDataset kb:d_msrvtt ;
+    kb:setting "TT-CE+ backbone" ;
+    kb:split "1k-A split" .
 
 kb:d_msrvttactivitynetcaptions a kb:Dataset ;
     rdfs:label "MSRVTT->ActivityNet Captions" .
@@ -5687,9 +6208,6 @@ kb:m_ref_visualbertpretrainingwithinjectedlanguagesemanticsforvideotextretrieval
     kb:alias "MILES" ;
     kb:reference "Miles: Visual bert pre-training with injected language semantics for video-text retrieval" .
 
-kb:d_howto100m a kb:Dataset ;
-    rdfs:label "HowTo100M" .
-
 kb:d_mvtest1k a kb:Dataset ;
     rdfs:label "MV-test1k" .
 
@@ -5868,6 +6386,36 @@ kb:m_paper_2206_12845 a kb:Method ;
         kb:m_ref_tokenawarecascadecontrastivelearningforvideotextalignment,
         kb:m_ref_usewhatyouhavevideoretrievalusingrepresentationsfromcollaborativeexperts .
 
+kb:m_ref_exploringunifiedvideolanguagepretraining a kb:Method ;
+    rdfs:label "All-in-One" ;
+    kb:alias "All-in-One" ;
+    kb:reference "All in one: Exploring unified video-language pre-training" .
+
+kb:m_ref_globallocalsequencealignmentfortextvideoretrieval a kb:Method ;
+    rdfs:label "T2VLAD" ;
+    kb:alias "T2VLAD" ;
+    kb:reference "T2vlad: Global-local sequence alignment for text-video retrieval" .
+
+kb:m_ref_learningatextvideoembeddingbywatchinghundredmillionnarratedvideoclips a kb:Method ;
+    rdfs:label "HT100M" ;
+    kb:alias "HT",
+        "HT MIL-NCE",
+        "HT-pretrained",
+        "HT100M" ;
+    kb:reference "Howto100m: Learning a text-video embedding by watching hundred million narrated video clips" .
+
+kb:m_ref_learningjointembeddingwithmultimodalcuesforcrossmodalvideotextretrieval a kb:Method ;
+    rdfs:label "Multi Cues" ;
+    kb:alias "Multi Cues",
+        "Multi Cuesa" ;
+    kb:reference "Learning joint embedding with multimodal cues for cross-modal video-text retrieval" .
+
+kb:m_ref_pretrainingofdeepbidirectionaltransformersforlanguageunderstanding a kb:Method ;
+    rdfs:label "BERT" ;
+    kb:alias "BERT",
+        "BERT-BASE" ;
+    kb:reference "BERT: Pre-training of Deep Bidirectional Transformers for Language Understanding" .
+
 kb:m_paper_2301_00184 a kb:Method ;
     rdfs:label "Cap4Video" ;
     kb:alias "Cap4Video" ;
@@ -5904,80 +6452,6 @@ kb:m_paper_2301_00184 a kb:Method ;
         kb:m_ref_tokenshiftandselectiontransformerfortextvideoretrieval,
         kb:m_ref_usewhatyouhavevideoretrievalusingrepresentationsfromcollaborativeexperts,
         kb:m_ref_zeroshotvideocaptioningwithevolvingpseudotokens .
-
-kb:m_paper_2309_11082 a kb:Method ;
-    rdfs:label "Dual-Modal Attention-Enhanced Text-Video Retrieval with Triplet Partial Margin Contrastive Learning" ;
-    kb:alias "DMAE",
-        "Dual-Modal Attention-Enhanced Text-Video Retrieval with Triplet Partial Margin Contrastive Learning",
-        "NegNCE",
-        "TPM-CL" ;
-    kb:buildsOn kb:m_ref_learningtransferablevisualmodelsfromnaturallanguagesupervision,
-        kb:m_ref_representationlearningwithcontrastivepredictivecoding ;
-    kb:comparedWith kb:m_name_clipvitb16,
-        kb:m_name_clipvitb32,
-        kb:m_paper_2104_08860,
-        kb:m_paper_2111_05610,
-        kb:m_paper_2203_07111,
-        kb:m_paper_2203_15086,
-        kb:m_paper_2205_00823,
-        kb:m_paper_2207_07285,
-        kb:m_ref_tokenshiftandselectiontransformerfortextvideoretrieval .
-
-kb:m_ref_exploringunifiedvideolanguagepretraining a kb:Method ;
-    rdfs:label "All-in-One" ;
-    kb:alias "All-in-One" ;
-    kb:reference "All in one: Exploring unified video-language pre-training" .
-
-kb:m_ref_globallocalsequencealignmentfortextvideoretrieval a kb:Method ;
-    rdfs:label "T2VLAD" ;
-    kb:alias "T2VLAD" ;
-    kb:reference "T2vlad: Global-local sequence alignment for text-video retrieval" .
-
-kb:m_ref_learningatextvideoembeddingbywatchinghundredmillionnarratedvideoclips a kb:Method ;
-    rdfs:label "HT100M" ;
-    kb:alias "HT",
-        "HT MIL-NCE",
-        "HT-pretrained",
-        "HT100M" ;
-    kb:reference "Howto100m: Learning a text-video embedding by watching hundred million narrated video clips" .
-
-kb:m_ref_learningjointembeddingwithmultimodalcuesforcrossmodalvideotextretrieval a kb:Method ;
-    rdfs:label "Multi Cues" ;
-    kb:alias "Multi Cues",
-        "Multi Cuesa" ;
-    kb:reference "Learning joint embedding with multimodal cues for cross-modal video-text retrieval" .
-
-kb:m_ref_pretrainingofdeepbidirectionaltransformersforlanguageunderstanding a kb:Method ;
-    rdfs:label "BERT" ;
-    kb:alias "BERT",
-        "BERT-BASE" ;
-    kb:reference "BERT: Pre-training of Deep Bidirectional Transformers for Language Understanding" .
-
-kb:m_paper_2302_09473 a kb:Method ;
-    rdfs:label "S3MA" ;
-    kb:alias "S3MA",
-        "Supervised Shared Sparse Multi-grained Alignment framework" ;
-    kb:buildsOn kb:m_name_discretecodebook,
-        kb:m_ref_learningtransferablevisualmodelsfromnaturallanguagesupervision ;
-    kb:comparedWith kb:m_name_aligntell,
-        kb:m_name_discretecodebook,
-        kb:m_name_evo,
-        kb:m_name_hise,
-        kb:m_name_litevls,
-        kb:m_name_ncl,
-        kb:m_name_oatrans,
-        kb:m_name_rap,
-        kb:m_name_table,
-        kb:m_name_vcm,
-        kb:m_name_vop,
-        kb:m_paper_2104_08860,
-        kb:m_paper_2203_15086,
-        kb:m_paper_2205_00823,
-        kb:m_paper_2207_07285,
-        kb:m_ref_contrastivepretrainingforzeroshotvideotextunderstanding,
-        kb:m_ref_hierarchicalencoderforvideo_languageomnirepresentationpretraining,
-        kb:m_ref_taskagnosticvideolanguagemodelpretrainingforvideounderstanding,
-        kb:m_ref_tokenshiftandselectiontransformerfortextvideoretrieval .
 
 kb:m_ref_learningaudiovisuallanguagerepresentationsfrominstructionalvideos a kb:Method ;
     rdfs:label "AVLnet" ;
@@ -6141,25 +6615,31 @@ kb:m_paper_2212_00986 a kb:Method ;
         kb:m_ref_visionandlanguagetransformerwithoutconvolutionorregionsupervision,
         kb:m_ref_visualbertpretrainingwithinjectedlanguagesemanticsforvideotextretrieval .
 
-kb:m_paper_2309_10091 a kb:Method ;
-    rdfs:label "UCoFiA" ;
-    kb:alias "UCoFiA",
-        "Unified Coarse-to-fine Alignment model" ;
-    kb:buildsOn kb:m_name_tokenshiftmodule,
-        kb:m_ref_languagemodelsareunsupervisedmultitasklearners,
-        kb:m_ref_lightspeedcomputationofoptimaltransport ;
-    kb:comparedWith kb:m_paper_2104_00650,
+kb:m_paper_2302_09473 a kb:Method ;
+    rdfs:label "S3MA" ;
+    kb:alias "S3MA",
+        "Supervised Shared Sparse Multi-grained Alignment framework" ;
+    kb:buildsOn kb:m_name_discretecodebook,
+        kb:m_ref_learningtransferablevisualmodelsfromnaturallanguagesupervision ;
+    kb:comparedWith kb:m_name_aligntell,
+        kb:m_name_discretecodebook,
+        kb:m_name_evo,
+        kb:m_name_hise,
+        kb:m_name_litevls,
+        kb:m_name_ncl,
+        kb:m_name_oatrans,
+        kb:m_name_rap,
+        kb:m_name_table,
+        kb:m_name_vcm,
+        kb:m_name_vop,
         kb:m_paper_2104_08860,
-        kb:m_paper_2109_04290,
         kb:m_paper_2203_15086,
+        kb:m_paper_2205_00823,
         kb:m_paper_2207_07285,
-        kb:m_paper_2212_05051,
-        kb:m_ref_exploringunifiedvideolanguagepretraining,
-        kb:m_ref_multimodaltransformerforvideoretrieval,
-        kb:m_ref_revealingsingleframebiasforvideoandlanguagelearning,
-        kb:m_ref_supportsetbottlenecksforvideotextrepresentationlearning,
-        kb:m_ref_tokenshiftandselectiontransformerfortextvideoretrieval,
-        kb:m_ref_usewhatyouhavevideoretrievalusingrepresentationsfromcollaborativeexperts .
+        kb:m_ref_contrastivepretrainingforzeroshotvideotextunderstanding,
+        kb:m_ref_hierarchicalencoderforvideo_languageomnirepresentationpretraining,
+        kb:m_ref_taskagnosticvideolanguagemodelpretrainingforvideounderstanding,
+        kb:m_ref_tokenshiftandselectiontransformerfortextvideoretrieval .
 
 kb:m_ref_animageisworth16x16wordstransformersforimagerecognitionatscale a kb:Method ;
     rdfs:label "Vit" ;
@@ -6168,47 +6648,22 @@ kb:m_ref_animageisworth16x16wordstransformersforimagerecognitionatscale a kb:Met
         "Vit" ;
     kb:reference "An image is worth 16x16 words: Transformers for image recognition at scale" .
 
-kb:m_paper_2209_06430 a kb:Method ;
-    rdfs:label "CLIP-ViP" ;
-    kb:alias "CLIP-ViP",
-        "Omnisource Cross-modal Learning (OCL) method equipped with a Video Proxy mechanism" ;
-    kb:buildsOn kb:m_ref_learningtransferablevisualmodelsfromnaturallanguagesupervision ;
-    kb:comparedWith kb:m_paper_2104_00650,
+kb:m_paper_2309_11082 a kb:Method ;
+    rdfs:label "Dual-Modal Attention-Enhanced Text-Video Retrieval with Triplet Partial Margin Contrastive Learning" ;
+    kb:alias "DMAE",
+        "Dual-Modal Attention-Enhanced Text-Video Retrieval with Triplet Partial Margin Contrastive Learning",
+        "NegNCE",
+        "TPM-CL" ;
+    kb:buildsOn kb:m_ref_learningtransferablevisualmodelsfromnaturallanguagesupervision,
+        kb:m_ref_representationlearningwithcontrastivepredictivecoding ;
+    kb:comparedWith kb:m_name_clipvitb16,
+        kb:m_name_clipvitb32,
         kb:m_paper_2104_08860,
-        kb:m_paper_2106_11097,
-        kb:m_paper_2109_04290,
         kb:m_paper_2111_05610,
-        kb:m_paper_2201_04850,
         kb:m_paper_2203_07111,
         kb:m_paper_2203_15086,
         kb:m_paper_2205_00823,
-        kb:m_ref_advancinghighresolutionvideolanguagerepresentationwithlargescalevideotranscripti,
-        kb:m_ref_anewfoundationmodelforcomputervision,
-        kb:m_ref_clipbertforvideoandlanguagelearningviasparsesampling,
-        kb:m_ref_contrastivepretrainingforzeroshotvideotextunderstanding,
-        kb:m_ref_exploringunifiedvideolanguagepretraining,
-        kb:m_ref_multimodaltransformerforvideoretrieval,
-        kb:m_ref_supportsetbottlenecksforvideotextrepresentationlearning,
-        kb:m_ref_taskagnosticvideolanguagemodelpretrainingforvideounderstanding .
-
-kb:m_paper_2303_09867 a kb:Method ;
-    rdfs:label "DiffusionRet" ;
-    kb:alias "DiffusionRet" ;
-    kb:buildsOn kb:m_name_diffusionmodel,
-        kb:m_ref_animageisworth16x16wordstransformersforimagerecognitionatscale,
-        kb:m_ref_learningtransferablevisualmodelsfromnaturallanguagesupervision ;
-    kb:comparedWith kb:m_paper_2104_00650,
-        kb:m_paper_2104_08860,
-        kb:m_paper_2203_15086,
-        kb:m_paper_2211_11427,
-        kb:m_paper_2303_14369,
-        kb:m_ref_clipbertforvideoandlanguagelearningviasparsesampling,
-        kb:m_ref_crossmodalgeneralizeddistillationfortextvideoretrieval,
-        kb:m_ref_globallocalsequencealignmentfortextvideoretrieval,
-        kb:m_ref_integratingmultimodaltagsforvideotextretrieval,
-        kb:m_ref_multimodaltransformerforvideoretrieval,
-        kb:m_ref_supportsetbottlenecksforvideotextrepresentationlearning,
-        kb:m_ref_textvideoretrievalwithdisentangledconceptualizationandsettosetalignment,
+        kb:m_paper_2207_07285,
         kb:m_ref_tokenshiftandselectiontransformerfortextvideoretrieval .
 
 kb:m_ref_aunifiedvideoandlanguagepretrainingmodelformultimodalunderstandingandgeneration a kb:Method ;
@@ -6216,11 +6671,6 @@ kb:m_ref_aunifiedvideoandlanguagepretrainingmodelformultimodalunderstandingandge
     kb:alias "UniVL",
         "UniVLj" ;
     kb:reference "UniVL: A unified video and language pre-training model for multimodal understanding and generation" .
-
-kb:d_flickr30k a kb:Dataset ;
-    rdfs:label "Flickr30K",
-        "Flickr30K (1K)",
-        "Flickr30k" .
 
 kb:m_paper_2111_05610 a kb:Method ;
     rdfs:label "CLIP2TV" ;
@@ -6243,25 +6693,24 @@ kb:m_paper_2111_05610 a kb:Method ;
         kb:m_ref_tokenawarecascadecontrastivelearningforvideotextalignment,
         kb:m_ref_usewhatyouhavevideoretrievalusingrepresentationsfromcollaborativeexperts .
 
-kb:m_paper_2204_03382 a kb:Method ;
-    rdfs:label "Hierarchical Cross-Modal Interaction" ;
-    kb:alias "HCMI",
-        "Hierarchical Cross-Modal Interaction" ;
-    kb:buildsOn kb:m_paper_2104_08860,
-        kb:m_paper_2203_07111,
-        kb:m_ref_learningtransferablevisualmodelsfromnaturallanguagesupervision ;
-    kb:comparedWith kb:m_paper_2103_10699,
-        kb:m_paper_2104_00650,
+kb:m_paper_2309_10091 a kb:Method ;
+    rdfs:label "UCoFiA" ;
+    kb:alias "UCoFiA",
+        "Unified Coarse-to-fine Alignment model" ;
+    kb:buildsOn kb:m_name_tokenshiftmodule,
+        kb:m_ref_languagemodelsareunsupervisedmultitasklearners,
+        kb:m_ref_lightspeedcomputationofoptimaltransport ;
+    kb:comparedWith kb:m_paper_2104_00650,
         kb:m_paper_2104_08860,
-        kb:m_paper_2106_11097,
         kb:m_paper_2109_04290,
-        kb:m_paper_2111_05610,
-        kb:m_paper_2203_07086,
-        kb:m_paper_2203_07111,
-        kb:m_ref_aunifiedvideoandlanguagepretrainingmodelformultimodalunderstandingandgeneration,
-        kb:m_ref_clipbertforvideoandlanguagelearningviasparsesampling,
-        kb:m_ref_hierarchicalencoderforvideo_languageomnirepresentationpretraining,
+        kb:m_paper_2203_15086,
+        kb:m_paper_2207_07285,
+        kb:m_paper_2212_05051,
+        kb:m_ref_exploringunifiedvideolanguagepretraining,
+        kb:m_ref_multimodaltransformerforvideoretrieval,
+        kb:m_ref_revealingsingleframebiasforvideoandlanguagelearning,
         kb:m_ref_supportsetbottlenecksforvideotextrepresentationlearning,
+        kb:m_ref_tokenshiftandselectiontransformerfortextvideoretrieval,
         kb:m_ref_usewhatyouhavevideoretrievalusingrepresentationsfromcollaborativeexperts .
 
 kb:m_paper_2309_17093 a kb:Method ;
@@ -6310,6 +6759,29 @@ kb:m_paper_2109_04290 a kb:Method ;
         kb:m_ref_learningtransferablevisualmodelsfromnaturallanguagesupervision,
         kb:m_ref_multimodaltransformerforvideoretrieval .
 
+kb:m_paper_2209_06430 a kb:Method ;
+    rdfs:label "CLIP-ViP" ;
+    kb:alias "CLIP-ViP",
+        "Omnisource Cross-modal Learning (OCL) method equipped with a Video Proxy mechanism" ;
+    kb:buildsOn kb:m_ref_learningtransferablevisualmodelsfromnaturallanguagesupervision ;
+    kb:comparedWith kb:m_paper_2104_00650,
+        kb:m_paper_2104_08860,
+        kb:m_paper_2106_11097,
+        kb:m_paper_2109_04290,
+        kb:m_paper_2111_05610,
+        kb:m_paper_2201_04850,
+        kb:m_paper_2203_07111,
+        kb:m_paper_2203_15086,
+        kb:m_paper_2205_00823,
+        kb:m_ref_advancinghighresolutionvideolanguagerepresentationwithlargescalevideotranscripti,
+        kb:m_ref_anewfoundationmodelforcomputervision,
+        kb:m_ref_clipbertforvideoandlanguagelearningviasparsesampling,
+        kb:m_ref_contrastivepretrainingforzeroshotvideotextunderstanding,
+        kb:m_ref_exploringunifiedvideolanguagepretraining,
+        kb:m_ref_multimodaltransformerforvideoretrieval,
+        kb:m_ref_supportsetbottlenecksforvideotextrepresentationlearning,
+        kb:m_ref_taskagnosticvideolanguagemodelpretrainingforvideounderstanding .
+
 kb:m_paper_2103_05457 a kb:Method ;
     rdfs:label "Partial Order Contrastive Loss" ;
     kb:alias "PO",
@@ -6327,6 +6799,69 @@ kb:m_paper_2103_05457 a kb:Method ;
         kb:m_ref_crossmodalandhierarchicalmodelingofvideoandtext,
         kb:m_ref_translatingvideostonaturallanguageusingdeeprecurrentneuralnetworks,
         kb:m_ref_usewhatyouhavevideoretrievalusingrepresentationsfromcollaborativeexperts .
+
+kb:d_flickr30k a kb:Dataset ;
+    rdfs:label "Flickr30K",
+        "Flickr30K (1K)",
+        "Flickr30k" .
+
+kb:m_paper_2303_09867 a kb:Method ;
+    rdfs:label "DiffusionRet" ;
+    kb:alias "DiffusionRet" ;
+    kb:buildsOn kb:m_name_diffusionmodel,
+        kb:m_ref_animageisworth16x16wordstransformersforimagerecognitionatscale,
+        kb:m_ref_learningtransferablevisualmodelsfromnaturallanguagesupervision ;
+    kb:comparedWith kb:m_paper_2104_00650,
+        kb:m_paper_2104_08860,
+        kb:m_paper_2203_15086,
+        kb:m_paper_2211_11427,
+        kb:m_paper_2303_14369,
+        kb:m_ref_clipbertforvideoandlanguagelearningviasparsesampling,
+        kb:m_ref_crossmodalgeneralizeddistillationfortextvideoretrieval,
+        kb:m_ref_globallocalsequencealignmentfortextvideoretrieval,
+        kb:m_ref_integratingmultimodaltagsforvideotextretrieval,
+        kb:m_ref_multimodaltransformerforvideoretrieval,
+        kb:m_ref_supportsetbottlenecksforvideotextrepresentationlearning,
+        kb:m_ref_textvideoretrievalwithdisentangledconceptualizationandsettosetalignment,
+        kb:m_ref_tokenshiftandselectiontransformerfortextvideoretrieval .
+
+kb:d_vatex a kb:Dataset ;
+    rdfs:label "VATEX",
+        "VaTeX" .
+
+kb:m_paper_2201_04850 a kb:Method ;
+    rdfs:label "Multiple Choice Questions" ;
+    kb:alias "BridgeFormer",
+        "MCQ",
+        "Multiple Choice Questions" ;
+    kb:buildsOn kb:m_name_dualencoderframework,
+        kb:m_ref_animageisworth16x16wordstransformersforimagerecognitionatscale,
+        kb:m_ref_distilbertadistilledversionofbertsmallerfastercheaperandlighter,
+        kb:m_ref_learningtransferablevisualmodelsfromnaturallanguagesupervision ;
+    kb:comparedWith kb:m_name_mvcgc,
+        kb:m_name_xdck,
+        kb:m_name_xdcr,
+        kb:m_paper_2104_00650,
+        kb:m_ref_aunifiedvideoandlanguagepretrainingmodelformultimodalunderstandingandgeneration,
+        kb:m_ref_clipbertforvideoandlanguagelearningviasparsesampling,
+        kb:m_ref_contrastivepretrainingforzeroshotvideotextunderstanding,
+        kb:m_ref_cyclecontrastforselfsupervisedvideorepresentationlearning,
+        kb:m_ref_endtoendlearningofvisualrepresentationsfromuncuratedinstructionalvideos,
+        kb:m_ref_evolvinglossesforunsupervisedvideorepresentationlearning,
+        kb:m_ref_hierarchicalencoderforvideo_languageomnirepresentationpretraining,
+        kb:m_ref_learningaudiovisuallanguagerepresentationsfrominstructionalvideos,
+        kb:m_ref_learninggloballocalvideotextrepresentations,
+        kb:m_ref_learningvideorepresentationsusingcontrastivebidirectionaltransformer,
+        kb:m_ref_memoryaugmenteddensepredictivecodingforvideorepresentationlearning,
+        kb:m_ref_multimodalclusteringnetworksforselfsupervisedlearningfromunlabeledvideos,
+        kb:m_ref_multimodaltransformerforvideoretrieval,
+        kb:m_ref_noiseestimationusingdensityestimationforselfsupervisedmultimodallearning,
+        kb:m_ref_selfsupervisedcotrainingforvideorepresentationlearning,
+        kb:m_ref_selfsupervisedmultimodalversatilenetworks,
+        kb:m_ref_supportsetbottlenecksforvideotextrepresentationlearning,
+        kb:m_ref_taskagnosticvideolanguagemodelpretrainingforvideounderstanding,
+        kb:m_ref_tokenawarecascadecontrastivelearningforvideotextalignment,
+        kb:m_ref_transformersformultimodalselfsupervisedlearningfromrawvideoaudioandtext .
 
 kb:m_paper_2204_07441 a kb:Method ;
     rdfs:label "COTS" ;
@@ -6400,40 +6935,6 @@ kb:m_paper_2205_01917 a kb:Method ;
         kb:m_ref_visionandlanguagerepresentationlearningwithmomentumdistillation,
         kb:m_ref_zeroshottransferwithlockedimagetexttuning .
 
-kb:m_paper_2201_04850 a kb:Method ;
-    rdfs:label "Multiple Choice Questions" ;
-    kb:alias "BridgeFormer",
-        "MCQ",
-        "Multiple Choice Questions" ;
-    kb:buildsOn kb:m_name_dualencoderframework,
-        kb:m_ref_animageisworth16x16wordstransformersforimagerecognitionatscale,
-        kb:m_ref_distilbertadistilledversionofbertsmallerfastercheaperandlighter,
-        kb:m_ref_learningtransferablevisualmodelsfromnaturallanguagesupervision ;
-    kb:comparedWith kb:m_name_mvcgc,
-        kb:m_name_xdck,
-        kb:m_name_xdcr,
-        kb:m_paper_2104_00650,
-        kb:m_ref_aunifiedvideoandlanguagepretrainingmodelformultimodalunderstandingandgeneration,
-        kb:m_ref_clipbertforvideoandlanguagelearningviasparsesampling,
-        kb:m_ref_contrastivepretrainingforzeroshotvideotextunderstanding,
-        kb:m_ref_cyclecontrastforselfsupervisedvideorepresentationlearning,
-        kb:m_ref_endtoendlearningofvisualrepresentationsfromuncuratedinstructionalvideos,
-        kb:m_ref_evolvinglossesforunsupervisedvideorepresentationlearning,
-        kb:m_ref_hierarchicalencoderforvideo_languageomnirepresentationpretraining,
-        kb:m_ref_learningaudiovisuallanguagerepresentationsfrominstructionalvideos,
-        kb:m_ref_learninggloballocalvideotextrepresentations,
-        kb:m_ref_learningvideorepresentationsusingcontrastivebidirectionaltransformer,
-        kb:m_ref_memoryaugmenteddensepredictivecodingforvideorepresentationlearning,
-        kb:m_ref_multimodalclusteringnetworksforselfsupervisedlearningfromunlabeledvideos,
-        kb:m_ref_multimodaltransformerforvideoretrieval,
-        kb:m_ref_noiseestimationusingdensityestimationforselfsupervisedmultimodallearning,
-        kb:m_ref_selfsupervisedcotrainingforvideorepresentationlearning,
-        kb:m_ref_selfsupervisedmultimodalversatilenetworks,
-        kb:m_ref_supportsetbottlenecksforvideotextrepresentationlearning,
-        kb:m_ref_taskagnosticvideolanguagemodelpretrainingforvideounderstanding,
-        kb:m_ref_tokenawarecascadecontrastivelearningforvideotextalignment,
-        kb:m_ref_transformersformultimodalselfsupervisedlearningfromrawvideoaudioandtext .
-
 kb:m_ref_clipbertforvideoandlanguagelearningviasparsesampling a kb:Method ;
     rdfs:label "ClipBERT" ;
     kb:alias "ClipBERT",
@@ -6443,11 +6944,8 @@ kb:m_ref_clipbertforvideoandlanguagelearningviasparsesampling a kb:Method ;
 kb:d_mscoco a kb:Dataset ;
     rdfs:label "MS-COCO",
         "MSCOCO",
-        "MSCOCO (5K)" .
-
-kb:d_vatex a kb:Dataset ;
-    rdfs:label "VATEX",
-        "VaTeX" .
+        "MSCOCO (5K)",
+        "MSCoCo" .
 
 kb:m_paper_2102_12443 a kb:Method ;
     rdfs:label "CLIP" ;
@@ -6503,6 +7001,23 @@ kb:m_paper_2106_11097 a kb:Method ;
         kb:m_ref_unifyingvisualsemanticembeddingswithmultimodalneurallanguagemodels,
         kb:m_ref_usewhatyouhavevideoretrievalusingrepresentationsfromcollaborativeexperts .
 
+kb:m_paper_2112_01832 a kb:Method ;
+    rdfs:label "LAFF" ;
+    kb:alias "LAFF",
+        "Lightweight Attentional Feature Fusion" ;
+    kb:buildsOn kb:m_name_mixtureofexpertsmoe,
+        kb:m_name_multiheadselfattentionmhsa,
+        kb:m_ref_attentionbaseddeepmultipleinstancelearning ;
+    kb:comparedWith kb:m_name_clipft,
+        kb:m_paper_2106_11097,
+        kb:m_ref_dualencodingforvideoretrievalbytext,
+        kb:m_ref_fullydeeplearningforadhocvideosearch,
+        kb:m_ref_jointembeddingswithmultimodalcuesforvideotextretrieval,
+        kb:m_ref_multimodaltransformerforvideoretrieval,
+        kb:m_ref_noiseestimationusingdensityestimationforselfsupervisedmultimodallearning,
+        kb:m_ref_sentenceencoderassemblyforvideoretrievalbytextualqueries,
+        kb:m_ref_supportsetbottlenecksforvideotextrepresentationlearning .
+
 kb:m_paper_2203_15086 a kb:Method ;
     rdfs:label "X-Pool" ;
     kb:alias "X-Pool",
@@ -6547,22 +7062,26 @@ kb:m_paper_2301_11116 a kb:Method ;
         kb:m_ref_promptingvisuallanguagemodelsforefficientvideounderstanding,
         kb:m_ref_towardsaunifiedvideolanguagealignmentandfusionmodel .
 
-kb:m_paper_2112_01832 a kb:Method ;
-    rdfs:label "LAFF" ;
-    kb:alias "LAFF",
-        "Lightweight Attentional Feature Fusion" ;
-    kb:buildsOn kb:m_name_mixtureofexpertsmoe,
-        kb:m_name_multiheadselfattentionmhsa,
-        kb:m_ref_attentionbaseddeepmultipleinstancelearning ;
-    kb:comparedWith kb:m_name_clipft,
+kb:m_paper_2204_03382 a kb:Method ;
+    rdfs:label "Hierarchical Cross-Modal Interaction" ;
+    kb:alias "HCMI",
+        "Hierarchical Cross-Modal Interaction" ;
+    kb:buildsOn kb:m_paper_2104_08860,
+        kb:m_paper_2203_07111,
+        kb:m_ref_learningtransferablevisualmodelsfromnaturallanguagesupervision ;
+    kb:comparedWith kb:m_paper_2103_10699,
+        kb:m_paper_2104_00650,
+        kb:m_paper_2104_08860,
         kb:m_paper_2106_11097,
-        kb:m_ref_dualencodingforvideoretrievalbytext,
-        kb:m_ref_fullydeeplearningforadhocvideosearch,
-        kb:m_ref_jointembeddingswithmultimodalcuesforvideotextretrieval,
-        kb:m_ref_multimodaltransformerforvideoretrieval,
-        kb:m_ref_noiseestimationusingdensityestimationforselfsupervisedmultimodallearning,
-        kb:m_ref_sentenceencoderassemblyforvideoretrievalbytextualqueries,
-        kb:m_ref_supportsetbottlenecksforvideotextrepresentationlearning .
+        kb:m_paper_2109_04290,
+        kb:m_paper_2111_05610,
+        kb:m_paper_2203_07086,
+        kb:m_paper_2203_07111,
+        kb:m_ref_aunifiedvideoandlanguagepretrainingmodelformultimodalunderstandingandgeneration,
+        kb:m_ref_clipbertforvideoandlanguagelearningviasparsesampling,
+        kb:m_ref_hierarchicalencoderforvideo_languageomnirepresentationpretraining,
+        kb:m_ref_supportsetbottlenecksforvideotextrepresentationlearning,
+        kb:m_ref_usewhatyouhavevideoretrievalusingrepresentationsfromcollaborativeexperts .
 
 kb:m_ref_usewhatyouhavevideoretrievalusingrepresentationsfromcollaborativeexperts a kb:Method ;
     rdfs:label "CE" ;
@@ -6663,6 +7182,27 @@ kb:m_ref_learningtransferablevisualmodelsfromnaturallanguagesupervision a kb:Met
     kb:alias "CLIP",
         "CLIP (ViT-B/32)" .
 
+kb:m_paper_2203_07111 a kb:Method ;
+    rdfs:label "disentangled representation" ;
+    kb:alias "DCR",
+        "DRL",
+        "DRL-B/16",
+        "WTI",
+        "disentangled representation" ;
+    kb:buildsOn kb:m_ref_animageisworth16x16wordstransformersforimagerecognitionatscale,
+        kb:m_ref_learningtransferablevisualmodelsfromnaturallanguagesupervision,
+        kb:m_ref_pretrainingofdeepbidirectionaltransformersforlanguageunderstanding ;
+    kb:comparedWith kb:m_paper_2104_00650,
+        kb:m_paper_2104_08860,
+        kb:m_ref_aunifiedvideoandlanguagepretrainingmodelformultimodalunderstandingandgeneration,
+        kb:m_ref_clipbertforvideoandlanguagelearningviasparsesampling,
+        kb:m_ref_hierarchicalencoderforvideo_languageomnirepresentationpretraining,
+        kb:m_ref_learningtransferablevisualmodelsfromnaturallanguagesupervision,
+        kb:m_ref_multimodaltransformerforvideoretrieval,
+        kb:m_ref_multimodaltransformerforvideoretrieval_mdmmt,
+        kb:m_ref_supportsetbottlenecksforvideotextrepresentationlearning,
+        kb:m_ref_usewhatyouhavevideoretrievalusingrepresentationsfromcollaborativeexperts .
+
 kb:m_paper_2205_00823 a kb:Method ;
     rdfs:label "CenterCLIP" ;
     kb:alias "CCLIP-B/16",
@@ -6683,6 +7223,39 @@ kb:m_paper_2205_00823 a kb:Method ;
         kb:m_ref_multimodaltransformerforvideoretrieval,
         kb:m_ref_supportsetbottlenecksforvideotextrepresentationlearning,
         kb:m_ref_usewhatyouhavevideoretrievalusingrepresentationsfromcollaborativeexperts .
+
+kb:m_paper_2104_00650 a kb:Method ;
+    rdfs:label "Frozen in Time" ;
+    kb:alias "FROZEN",
+        "Frozen in Time",
+        "Frozenf",
+        "Frozent",
+        "dual encoder architecture" ;
+    kb:buildsOn kb:m_name_dividedspacetimeattention,
+        kb:m_ref_isspacetimeattentionallyouneedforvideounderstanding ;
+    kb:comparedWith kb:m_ref_ajointsequencefusionmodelforvideoquestionansweringandretrieval,
+        kb:m_ref_aunifiedvideoandlanguagepretrainingmodelformultimodalunderstandingandgeneration,
+        kb:m_ref_clipbertforvideoandlanguagelearningviasparsesampling,
+        kb:m_ref_crossmodalandhierarchicalmodelingofvideoandtext,
+        kb:m_ref_globallocalsequencealignmentfortextvideoretrieval,
+        kb:m_ref_hierarchicalencoderforvideo_languageomnirepresentationpretraining,
+        kb:m_ref_improvingvisualsemanticembeddingswithhardnegatives,
+        kb:m_ref_iterativematchingwithrecurrentattentionmemoryforcrossmodalimagetextretrieval,
+        kb:m_ref_learningatextvideoembeddingbywatchinghundredmillionnarratedvideoclips,
+        kb:m_ref_learningatextvideoembeddingfromincompleteandheterogeneousdata,
+        kb:m_ref_learningaudiovisuallanguagerepresentationsfrominstructionalvideos,
+        kb:m_ref_learninggloballocalvideotextrepresentations,
+        kb:m_ref_learningjointembeddingwithmultimodalcuesforcrossmodalvideotextretrieval,
+        kb:m_ref_multimodaltransformerforvideoretrieval,
+        kb:m_ref_multimodaltransformerforvideoretrieval_mmthowto100m,
+        kb:m_ref_noiseestimationusingdensityestimationforselfsupervisedmultimodallearning,
+        kb:m_ref_similarityreasoningandfiltrationforimagetextmatching,
+        kb:m_ref_stackedcrossattentionforimagetextmatching,
+        kb:m_ref_supportsetbottlenecksforvideotextrepresentationlearning,
+        kb:m_ref_translatingvideostonaturallanguageusingdeeprecurrentneuralnetworks,
+        kb:m_ref_unifyingvisualsemanticembeddingswithmultimodalneurallanguagemodels,
+        kb:m_ref_usewhatyouhavevideoretrievalusingrepresentationsfromcollaborativeexperts,
+        kb:m_ref_videounderstandingasmachinetranslation .
 
 kb:m_paper_2104_08860 a kb:Method ;
     rdfs:label "CLIP4Clip" ;
@@ -6726,60 +7299,6 @@ kb:m_paper_2104_08860 a kb:Method ;
         kb:m_ref_unifyingvisualsemanticembeddingswithmultimodalneurallanguagemodels,
         kb:m_ref_usewhatyouhavevideoretrievalusingrepresentationsfromcollaborativeexperts .
 
-kb:m_paper_2203_07111 a kb:Method ;
-    rdfs:label "disentangled representation" ;
-    kb:alias "DCR",
-        "DRL",
-        "DRL-B/16",
-        "WTI",
-        "disentangled representation" ;
-    kb:buildsOn kb:m_ref_animageisworth16x16wordstransformersforimagerecognitionatscale,
-        kb:m_ref_learningtransferablevisualmodelsfromnaturallanguagesupervision,
-        kb:m_ref_pretrainingofdeepbidirectionaltransformersforlanguageunderstanding ;
-    kb:comparedWith kb:m_paper_2104_00650,
-        kb:m_paper_2104_08860,
-        kb:m_ref_aunifiedvideoandlanguagepretrainingmodelformultimodalunderstandingandgeneration,
-        kb:m_ref_clipbertforvideoandlanguagelearningviasparsesampling,
-        kb:m_ref_hierarchicalencoderforvideo_languageomnirepresentationpretraining,
-        kb:m_ref_learningtransferablevisualmodelsfromnaturallanguagesupervision,
-        kb:m_ref_multimodaltransformerforvideoretrieval,
-        kb:m_ref_multimodaltransformerforvideoretrieval_mdmmt,
-        kb:m_ref_supportsetbottlenecksforvideotextrepresentationlearning,
-        kb:m_ref_usewhatyouhavevideoretrievalusingrepresentationsfromcollaborativeexperts .
-
-kb:m_paper_2104_00650 a kb:Method ;
-    rdfs:label "Frozen in Time" ;
-    kb:alias "FROZEN",
-        "Frozen in Time",
-        "Frozenf",
-        "Frozent",
-        "dual encoder architecture" ;
-    kb:buildsOn kb:m_name_dividedspacetimeattention,
-        kb:m_ref_isspacetimeattentionallyouneedforvideounderstanding ;
-    kb:comparedWith kb:m_ref_ajointsequencefusionmodelforvideoquestionansweringandretrieval,
-        kb:m_ref_aunifiedvideoandlanguagepretrainingmodelformultimodalunderstandingandgeneration,
-        kb:m_ref_clipbertforvideoandlanguagelearningviasparsesampling,
-        kb:m_ref_crossmodalandhierarchicalmodelingofvideoandtext,
-        kb:m_ref_globallocalsequencealignmentfortextvideoretrieval,
-        kb:m_ref_hierarchicalencoderforvideo_languageomnirepresentationpretraining,
-        kb:m_ref_improvingvisualsemanticembeddingswithhardnegatives,
-        kb:m_ref_iterativematchingwithrecurrentattentionmemoryforcrossmodalimagetextretrieval,
-        kb:m_ref_learningatextvideoembeddingbywatchinghundredmillionnarratedvideoclips,
-        kb:m_ref_learningatextvideoembeddingfromincompleteandheterogeneousdata,
-        kb:m_ref_learningaudiovisuallanguagerepresentationsfrominstructionalvideos,
-        kb:m_ref_learninggloballocalvideotextrepresentations,
-        kb:m_ref_learningjointembeddingwithmultimodalcuesforcrossmodalvideotextretrieval,
-        kb:m_ref_multimodaltransformerforvideoretrieval,
-        kb:m_ref_multimodaltransformerforvideoretrieval_mmthowto100m,
-        kb:m_ref_noiseestimationusingdensityestimationforselfsupervisedmultimodallearning,
-        kb:m_ref_similarityreasoningandfiltrationforimagetextmatching,
-        kb:m_ref_stackedcrossattentionforimagetextmatching,
-        kb:m_ref_supportsetbottlenecksforvideotextrepresentationlearning,
-        kb:m_ref_translatingvideostonaturallanguageusingdeeprecurrentneuralnetworks,
-        kb:m_ref_unifyingvisualsemanticembeddingswithmultimodalneurallanguagemodels,
-        kb:m_ref_usewhatyouhavevideoretrievalusingrepresentationsfromcollaborativeexperts,
-        kb:m_ref_videounderstandingasmachinetranslation .
-
 kb:d_activitynet a kb:Dataset ;
     rdfs:label "ActivityNet",
         "ActivityNet Captions",
@@ -6791,16 +7310,16 @@ kb:d_msvd a kb:Dataset ;
     rdfs:label "MSVD",
         "MSVD(10s)" .
 
-kb:d_lsmdc a kb:Dataset ;
-    rdfs:label "LSMDC",
-        "LSMDC Retrieval" .
-
 kb:d_didemo a kb:Dataset ;
     rdfs:label "DIDEMO",
         "DiDeMo",
         "DiDeMo Retrieval",
         "DiDeMo(28s)",
         "DiDemo" .
+
+kb:d_lsmdc a kb:Dataset ;
+    rdfs:label "LSMDC",
+        "LSMDC Retrieval" .
 
 kb:m_paper_2112_12777 a kb:Method ;
     rdfs:label "Querybank Normalisation" ;
