@@ -1,0 +1,100 @@
+{"question": "CLIP4Clip이 실험한 유사도 계산 방식에는 어떤 종류가 있어?", "out": {"intent": "explanation", "confidence": "high"}, "seconds": 0.817}
+{"question": "TS2-Net의 VATEX 결과가 궁금해.", "out": {"intent": "comparison", "confidence": "high"}, "seconds": 0.666}
+{"question": "너 지금 GPU를 얼마나 쓰고 있어?", "out": {"intent": "out_of_scope", "confidence": "high"}, "seconds": 0.872}
+{"question": "EMCL은 어떤 약점을 고치려고 나왔나요?", "out": {"intent": "explanation", "confidence": "high"}, "seconds": 0.842}
+{"question": "CLIP4Clip에서 파생된 방법에는 어떤 것이 있나요?", "out": {"intent": "relation", "confidence": "high"}, "seconds": 0.835}
+{"question": "MSVD R@1 챔피언은 누구야?", "out": {"intent": "comparison", "confidence": "high"}, "seconds": 0.809}
+{"question": "MSCOCO R@1 상위 세 방법과 점수를 정리해 주세요.", "out": {"intent": "comparison", "confidence": "high"}, "seconds": 0.817}
+{"question": "X-CLIP이랑 붙어 본 방법들 전부 알려줘.", "out": {"intent": "relation", "confidence": "high"}, "seconds": 0.82}
+{"question": "MDMMT-2의 전신이 되는 방법은 뭐야?", "out": {"intent": "relation", "confidence": "high"}, "seconds": 0.638}
+{"question": "거기서 1등은 누구야?", "out": {"intent": "ambiguous", "confidence": "high"}, "seconds": 0.636}
+{"question": "MDMMT-2가 여러 데이터셋을 섞어 학습하는 방법은?", "out": {"intent": "explanation", "confidence": "high"}, "seconds": 0.833}
+{"question": "DiDeMo R@5에서 X-CLIP을 넘어선 방법을 골라 줘.", "out": {"intent": "comparison", "confidence": "high"}, "seconds": 0.656}
+{"question": "HBI는 괜찮은 방법이야?", "out": {"intent": "comparison", "confidence": "high"}, "seconds": 0.81}
+{"question": "Frozen in Time의 비디오 인코더 구조는 어떻게 생겼어?", "out": {"intent": "explanation", "confidence": "high"}, "seconds": 0.805}
+{"question": "제일 유명한 비디오 검색 논문은?", "out": {"intent": "ambiguous", "confidence": "high"}, "seconds": 0.785}
+{"question": "이건 어떤 모델에서 나온 거야?", "out": {"intent": "ambiguous", "confidence": "high"}, "seconds": 0.815}
+{"question": "COCO 객체 탐지에서 mAP가 가장 높은 모델은?", "out": {"intent": "out_of_scope", "confidence": "high"}, "seconds": 0.852}
+{"question": "SSB와 견준 논문이 있다면 알려 주세요.", "out": {"intent": "relation", "confidence": "high"}, "seconds": 0.633}
+{"question": "TS2-Net 좀.", "out": {"intent": "explanation", "confidence": "high"}, "seconds": 0.659}
+{"question": "CenterCLIP과 CLIP4Clip을 LSMDC 기준으로 견주면 어디가 높아?", "out": {"intent": "comparison", "confidence": "high"}, "seconds": 0.643}
+{"question": "ActivityNet R@1이 50을 넘긴 방법이 있나요?", "out": {"intent": "comparison", "confidence": "high"}, "seconds": 0.774}
+{"question": "X-CLIP의 AOSM 모듈은 무슨 일을 하나요?", "out": {"intent": "explanation", "confidence": "high"}, "seconds": 0.791}
+{"question": "가장 많이 쓰이는 방법이 뭐야?", "out": {"intent": "ambiguous", "confidence": "high"}, "seconds": 0.796}
+{"question": "R@1 말고 다른 지표로는?", "out": {"intent": "ambiguous", "confidence": "high"}, "seconds": 0.792}
+{"question": "이 질문을 일본어로 바꿔 줘.", "out": {"intent": "out_of_scope", "confidence": "high"}, "seconds": 0.822}
+{"question": "HBI가 뼈대로 삼은 모델이 뭐야?", "out": {"intent": "relation", "confidence": "high"}, "seconds": 0.643}
+{"question": "CLIP-ViP에서 비디오 프록시 토큰은 어떤 역할이야?", "out": {"intent": "explanation", "confidence": "high"}, "seconds": 0.665}
+{"question": "BERT를 한국어 감성 분석에 finetuning하는 코드 줘.", "out": {"intent": "out_of_scope", "confidence": "high"}, "seconds": 0.883}
+{"question": "ActivityNet에서 S3MA와 EMCL의 R@5를 나란히 보여줘.", "out": {"intent": "comparison", "confidence": "high"}, "seconds": 0.797}
+{"question": "추천 시스템에서 협업 필터링은 무엇을 기반으로 해?", "out": {"intent": "out_of_scope", "confidence": "high"}, "seconds": 0.83}
+{"question": "X-Pool이랑 TS2-Net 중에 MSR-VTT R@1은 누가 앞서?", "out": {"intent": "comparison", "confidence": "high"}, "seconds": 0.786}
+{"question": "둘 다 MSVD에서 실험했어?", "out": {"intent": "ambiguous", "confidence": "high"}, "seconds": 0.803}
+{"question": "VATEX에서 R@1이 가장 낮은 방법은 어떤 거야?", "out": {"intent": "comparison", "confidence": "high"}, "seconds": 0.652}
+{"question": "단백질 구조 예측에서 AlphaFold와 비교한 논문은?", "out": {"intent": "relation", "confidence": "high"}, "seconds": 0.804}
+{"question": "UCoFiA의 MSVD R@5 수치를 알고 싶어.", "out": {"intent": "comparison", "confidence": "high"}, "seconds": 0.814}
+{"question": "DiffusionRet의 생성 관점과 판별 관점은 각각 뭘 뜻해?", "out": {"intent": "explanation", "confidence": "high"}, "seconds": 0.684}
+{"question": "CLIP2Video보다 MSVD 점수가 좋은 방법이 몇 개야?", "out": {"intent": "comparison", "confidence": "high"}, "seconds": 0.825}
+{"question": "HBI는 왜 게임 이론을 끌어왔어?", "out": {"intent": "explanation", "confidence": "high"}, "seconds": 0.672}
+{"question": "EMCL 위에 만들어진 방법이 있을까요?", "out": {"intent": "relation", "confidence": "high"}, "seconds": 0.629}
+{"question": "아까 나온 방법의 R@5는?", "out": {"intent": "ambiguous", "confidence": "high"}, "seconds": 0.783}
+{"question": "CenterCLIP이 토큰 군집화를 하는 이유가 뭐야?", "out": {"intent": "explanation", "confidence": "high"}, "seconds": 0.657}
+{"question": "부산 맛집 좀 추천해 줄래?", "out": {"intent": "out_of_scope", "confidence": "high"}, "seconds": 0.848}
+{"question": "X-CLIP이랑 비교 좀 해 줘.", "out": {"intent": "comparison", "confidence": "high"}, "seconds": 0.777}
+{"question": "CLIP-ViP는 DiDeMo에서 몇 점 나왔어?", "out": {"intent": "comparison", "confidence": "high"}, "seconds": 0.802}
+{"question": "Frozen in Time을 발전시킨 후속 방법이 있는지 알려줘.", "out": {"intent": "relation", "confidence": "high"}, "seconds": 0.872}
+{"question": "유튜브에서 고양이 영상 찾아 줘.", "out": {"intent": "out_of_scope", "confidence": "high"}, "seconds": 0.888}
+{"question": "Cap4Video는 캡션을 어디서 얻어 와?", "out": {"intent": "explanation", "confidence": "high"}, "seconds": 0.661}
+{"question": "DiDeMo 성적 알려줘.", "out": {"intent": "comparison", "confidence": "high"}, "seconds": 0.664}
+{"question": "T2VLAD를 인용해서 비교한 논문 목록 부탁해요.", "out": {"intent": "relation", "confidence": "high"}, "seconds": 0.654}
+{"question": "VindLU를 비교 대상에 포함한 논문은 몇 편이나 돼?", "out": {"intent": "relation", "confidence": "high"}, "seconds": 0.784}
+{"question": "X-Pool에서 텍스트가 프레임을 고르는 과정을 설명해 줘.", "out": {"intent": "explanation", "confidence": "high"}, "seconds": 0.815}
+{"question": "CenterCLIP이 더 좋은 거야?", "out": {"intent": "comparison", "confidence": "high"}, "seconds": 0.665}
+{"question": "영상 검색 방법 중에 하나만 추천해 줄래?", "out": {"intent": "ambiguous", "confidence": "high"}, "seconds": 0.78}
+{"question": "논문 발표 자료를 PPT로 만들어 줘.", "out": {"intent": "out_of_scope", "confidence": "high"}, "seconds": 0.879}
+{"question": "TACo를 기준선으로 채택한 연구들은?", "out": {"intent": "relation", "confidence": "high"}, "seconds": 0.842}
+{"question": "네가 답할 수 있는 질문은 어떤 종류야?", "out": {"intent": "out_of_scope", "confidence": "high"}, "seconds": 0.908}
+{"question": "비디오 생성 모델 Sora는 어떻게 동작해?", "out": {"intent": "out_of_scope", "confidence": "high"}, "seconds": 0.875}
+{"question": "CAMoE가 제안한 손실 함수는 추론할 때 어떻게 적용돼?", "out": {"intent": "explanation", "confidence": "high"}, "seconds": 0.86}
+{"question": "CLIP2TV는 어떤 식으로 학습돼?", "out": {"intent": "explanation", "confidence": "high"}, "seconds": 0.702}
+{"question": "CLIP4Clip을 내 노트북에 설치하는 방법 알려줘.", "out": {"intent": "out_of_scope", "confidence": "high"}, "seconds": 0.858}
+{"question": "LSMDC에서 R@10이 제일 잘 나온 방법 좀 알려줘.", "out": {"intent": "comparison", "confidence": "high"}, "seconds": 0.796}
+{"question": "Querybank Normalisation을 자기 방법에 얹어 쓴 논문이 있어?", "out": {"intent": "relation", "confidence": "high"}, "seconds": 0.671}
+{"question": "MDMMT-2의 R@1은 MSR-VTT에서 어느 정도예요?", "out": {"intent": "comparison", "confidence": "high"}, "seconds": 0.805}
+{"question": "그 논문이 제안한 게 뭐였지?", "out": {"intent": "ambiguous", "confidence": "high"}, "seconds": 0.648}
+{"question": "TeachText는 교사 모델을 어떻게 활용해요?", "out": {"intent": "explanation", "confidence": "high"}, "seconds": 0.667}
+{"question": "Cap4Video와 DiffusionRet의 LSMDC 성적 차이는?", "out": {"intent": "comparison", "confidence": "high"}, "seconds": 0.797}
+{"question": "앞에서 말한 손실 함수 다시 알려줘.", "out": {"intent": "ambiguous", "confidence": "high"}, "seconds": 0.636}
+{"question": "UCoFiA는 세 수준의 유사도를 합칠 때 무엇을 신경 써?", "out": {"intent": "explanation", "confidence": "high"}, "seconds": 0.834}
+{"question": "MSR-VTT 비디오-텍스트 검색 R@1 순위 5위까지 보여 줘.", "out": {"intent": "comparison", "confidence": "high"}, "seconds": 0.823}
+{"question": "ActivityNet 쪽은 어떻게 돼?", "out": {"intent": "ambiguous", "confidence": "high"}, "seconds": 0.643}
+{"question": "DRL을 베이스라인 표에 넣은 연구가 뭐가 있지?", "out": {"intent": "relation", "confidence": "high"}, "seconds": 0.644}
+{"question": "Whisper는 음성을 어떻게 텍스트로 바꿔?", "out": {"intent": "explanation", "confidence": "high"}, "seconds": 0.695}
+{"question": "감기에 걸렸을 때 먹으면 좋은 음식은?", "out": {"intent": "out_of_scope", "confidence": "high"}, "seconds": 0.834}
+{"question": "CenterCLIP이 성능을 견준 기존 방법들은?", "out": {"intent": "relation", "confidence": "high"}, "seconds": 0.64}
+{"question": "어떤 방법이랑 비교했어?", "out": {"intent": "ambiguous", "confidence": "high"}, "seconds": 0.775}
+{"question": "TS2-Net은 토큰을 어떤 기준으로 고르나요?", "out": {"intent": "explanation", "confidence": "high"}, "seconds": 0.674}
+{"question": "S3MA 논문에서 비교 상대로 나온 방법은 뭐뭐야?", "out": {"intent": "relation", "confidence": "high"}, "seconds": 0.633}
+{"question": "웹에서 이번 달에 나온 영상 검색 논문을 긁어와 줘.", "out": {"intent": "out_of_scope", "confidence": "high"}, "seconds": 0.842}
+{"question": "HBI는 ActivityNet에서 R@1을 얼마나 기록했나요?", "out": {"intent": "comparison", "confidence": "high"}, "seconds": 0.657}
+{"question": "video-to-text 기준으로 MSVD에서 제일 앞선 방법은?", "out": {"intent": "comparison", "confidence": "high"}, "seconds": 0.814}
+{"question": "DiffusionRet 정보 줘.", "out": {"intent": "explanation", "confidence": "high"}, "seconds": 0.681}
+{"question": "TS2-Net과 비교 실험을 한 논문들 좀 찾아줄래?", "out": {"intent": "relation", "confidence": "high"}, "seconds": 0.821}
+{"question": "전세 계약할 때 뭘 확인해야 해?", "out": {"intent": "out_of_scope", "confidence": "high"}, "seconds": 0.859}
+{"question": "STAN이 가지 구조를 쓰는 까닭은?", "out": {"intent": "explanation", "confidence": "high"}, "seconds": 0.688}
+{"question": "VindLU 논문의 결론을 짧게 정리해 줘.", "out": {"intent": "explanation", "confidence": "high"}, "seconds": 0.841}
+{"question": "UCoFiA는 누구를 상대로 실험했어?", "out": {"intent": "comparison", "confidence": "high"}, "seconds": 0.807}
+{"question": "리액트에서 상태 관리는 어떻게 해?", "out": {"intent": "out_of_scope", "confidence": "high"}, "seconds": 0.831}
+{"question": "Cap4Video가 토대로 쓴 사전학습 모델은 무엇인가요?", "out": {"intent": "relation", "confidence": "high"}, "seconds": 0.817}
+{"question": "DiDeMo에서 Frozen in Time을 이긴 방법들은 뭐야?", "out": {"intent": "comparison", "confidence": "high"}, "seconds": 0.641}
+{"question": "Querybank Normalisation이 허브 문제를 줄이는 원리를 알려줘.", "out": {"intent": "explanation", "confidence": "high"}, "seconds": 0.8}
+{"question": "그 두 논문은 서로 비교했어?", "out": {"intent": "ambiguous", "confidence": "high"}, "seconds": 0.786}
+{"question": "주말에 볼 만한 드라마 하나 골라 줘.", "out": {"intent": "out_of_scope", "confidence": "high"}, "seconds": 0.829}
+{"question": "S3MA의 공유 토큰이 뭔지 쉽게 풀어 줘.", "out": {"intent": "explanation", "confidence": "high"}, "seconds": 0.8}
+{"question": "음성 비서끼리 비교하면 시리랑 빅스비 중 뭐가 나아?", "out": {"intent": "out_of_scope", "confidence": "high"}, "seconds": 0.824}
+{"question": "DiffusionRet과 X-Pool은 서로 비교한 적이 있어?", "out": {"intent": "relation", "confidence": "high"}, "seconds": 0.64}
+{"question": "STAN이 MSR-VTT에서 받은 점수 좀 확인해 줘.", "out": {"intent": "comparison", "confidence": "high"}, "seconds": 0.803}
+{"question": "CLIP2TV는 어느 모델을 가져다 확장한 거예요?", "out": {"intent": "relation", "confidence": "high"}, "seconds": 0.635}
+{"question": "LSMDC에 대해 궁금해.", "out": {"intent": "ambiguous", "confidence": "high"}, "seconds": 0.631}
+{"question": "엑셀에서 VLOOKUP 쓰는 법 좀.", "out": {"intent": "out_of_scope", "confidence": "high"}, "seconds": 0.814}
+{"question": "STAN은 CLIP4Clip을 기반으로 한 방법이 맞아?", "out": {"intent": "relation", "confidence": "high"}, "seconds": 0.64}

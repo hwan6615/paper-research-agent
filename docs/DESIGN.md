@@ -52,7 +52,7 @@ Verifier를 통과하지 못한 답은 같은 에이전트로 돌아가 다시 �
 
 - **의도 5개:** 관계(X와 비교한 논문은?), 비교(어느 방법이 더 높나?), 설명(이 방법은 무엇인가?), 범위 밖, 모호입니다. 기존 판정 질문이 이미 관계/비교/설명으로 나뉘어 있어 그 라벨을 그대로 씁니다.
 - **1차 판단:** 질문과 의도별 예시 질문의 bge-m3 유사도를 봅니다. 1위 점수가 임계값보다 높고 2위와 차이가 충분하면 바로 보냅니다.
-- **2차 판단:** 애매하면 로컬 LLM이 구조화 출력(의도 하나와 확신 정도)으로 분류합니다. 이 자리와 Verifier의 판단 부분에는 Jev와 비슷한 공개 의사결정 모델(Decision 1.0 소형)을 쓰고, 임베딩 분류와 로컬 LLM 분류를 비교 조건으로 둡니다.
+- **2차 판단:** 애매하면 로컬 LLM이 구조화 출력(의도 하나와 확신 정도)으로 분류합니다. 이 자리에 Jev와 비슷한 공개 의사결정 모델을 쓰는 방법도 비교했지만, 더 낫다고 할 수 없어 로컬 LLM을 유지합니다([비교 결과](RESULTS.md#의사결정-모델-비교)).
 - **되묻기:** 그래도 확신이 낮으면 LangGraph의 human-in-the-loop 기능으로 사용자에게 한 번 묻습니다.
 - **섞인 질문:** “CLIP4Clip과 비교한 논문 중 가장 높은 방법은?”처럼 두 의도가 섞이면 Router가 의도를 순서대로 내고, 에이전트를 차례로 부릅니다. 같은 판단 모델로 난이도도 정해, 어려운 다단계 질문만 Qwen4-35B 생각 모드로 답을 쓰게 합니다.
 
@@ -108,7 +108,7 @@ Verifier를 통과하지 못한 답은 같은 에이전트로 돌아가 다시 �
 | [Qwen4-35B-A3B](https://raw.githubusercontent.com/QwenLM/Qwen4/main/README.md) | 지금 공개된 유일한 Qwen4 오픈 모델(MoE, 토큰당 활성 약 3B, Apache 2.0). llama.cpp, Unsloth, Llama-Factory 지원. 공식 README는 더 작은 크기가 나올 예정이라고만 함 | [The Batch](https://www.deeplearning.ai/the-batch/local-models-shrinking-footprint/) 기준 3bit에 메모리 18GB 이상과 SSD 약 20GB, 4bit에 21\~25GB. 직접 측정(2026-12-13): IQ2\_M(25.5GB)이 RTX 3060 12GB + RAM 16GB에서 초당 43\~44토큰으로 돌아감. 생각 모드로 30문제 중 29개(qwen3.5:9b 생각 모드 18개). 다만 실행 중 RAM 2.5GB, VRAM 493MB만 남고 답에 한자가 섞이는 경우가 있음. finetuning은 어려움 | 적용 (어려운 질문의 답 작성), 소형 Qwen4가 나오면 finetuning 대상 |
 | [Qwen3.5 소형 모델](https://www.marktechpost.com/2026/03/02/alibaba-just-released-qwen-3-5-small-models-a-family-of-0-8b-to-9b-parameters-built-for-on-device-applications/) (0.8B / 2B / 4B / 9B) | 9B는 지금 지식 베이스를 만든 모델과 같음. 소형 Qwen4가 나올 때까지 finetuning 파이프라인을 이 모델로 먼저 만듦 | 4B LoRA는 여유, 9B QLoRA는 기존 7B QLoRA 최대 7.19GB로 미루어 가능할 것으로 추정 | 적용 (교체 가능하게) |
 | [EXAONE 4.0 1.2B](https://raw.githubusercontent.com/LG-AI-EXAONE/EXAONE-4.0/main/README.md) | 한국어 소형 모델, tool calling 지원(BFCL-v3 55.7). 비상업(NC) 라이선스 | 가벼움 | 비교 기준으로만 |
-| 공개 의사결정 모델 (Jev와 비슷한 방식) | 생성 없이 선택지 확률(Choice), 예/아니오 확률, 등급 점수만 냄. Router의 의도 판단과 Verifier의 판단 부분에 씀. 후보: [Decision 1.0](https://arxiv.org/pdf/2611.18629)(0.6B\~9B, Apache 2.0, 9B가 일부 항목에서 Jev보다 높음), [Nemotron 3.5 Decision](https://thenewstack.io/nvidia-nemotron-decision-model/)(8.5B, OpenMDW), [Strands Decider 2B](https://thenewstack.io/aws-decider-models-agents/)(라이선스 미확인) | Decision 1.0의 0.8B/2B/4B는 여유. Nemotron은 BF16 약 17GB라 넘침, NVFP4(4\~6GB)는 RTX 3060에서 지원되는지 확인 필요. 세 모델 모두 한국어 성능은 확인되지 않음 | 적용 (Decision 1.0 소형 우선) |
+| 공개 의사결정 모델 (Jev와 비슷한 방식) | 생성 없이 선택지 확률(Choice), 예/아니오 확률, 등급 점수만 냄. Router의 의도 판단과 Verifier의 판단 부분에 씀. 후보: [Decision 1.0](https://arxiv.org/pdf/2611.18629)(0.6B\~9B, Apache 2.0, 9B가 일부 항목에서 Jev보다 높음), [Nemotron 3.5 Decision](https://thenewstack.io/nvidia-nemotron-decision-model/)(8.5B, OpenMDW), [Strands Decider 2B](https://thenewstack.io/aws-decider-models-agents/)(라이선스 미확인) | Decision 1.0의 0.8B/2B/4B는 여유. Nemotron은 BF16 약 17GB라 넘침, NVFP4(4\~6GB)는 RTX 3060에서 지원되는지 확인 필요. 세 모델 모두 한국어 성능은 확인되지 않음 | 비교 뒤 쓰지 않음 (d1 3B와 Nemotron을 Router에서 비교, Decision 1.0은 재지 않음) |
 | 임베딩 기반 의도 분류 (semantic router) | 의도별 예시 질문을 bge-m3로 임베딩해 가장 가까운 의도를 고름. 의사결정 모델의 비교 기준이자, 한국어에서 의사결정 모델이 약할 때의 대안 | 수백 MB | 적용 |
 | [LangGraph v1](https://docs.langchain.com/oss/python/releases/langgraph-v1.md) | 체크포인트(대화 상태 저장)와 human-in-the-loop가 핵심 기능. 되묻기와 재시도 상태 관리에 씀 | 해당 없음 | 적용 |
 | GraphRAG 계열 ([GraphRAG-Bench 분석](https://arxiv.org/pdf/2506.05690), [LightRAG](https://arxiv.org/pdf/2410.05779v2.pdf)) | 분석 논문은 그래프가 여러 단계 추론과 요약에서 이기고 단일 사실 조회에서는 일반 RAG와 비슷하다고 보고함(기존 470문제 결과와 같은 방향). LightRAG는 엔티티/관계를 자동 추출하고 증분 갱신이 쉬움 | 9B로 추출 가능, 시간이 오래 걸림 | 선택 (설명 질문 비교 기준) |
@@ -160,7 +160,7 @@ OpenAI(gpt-4o-mini, text-embedding-3-small)와 Tavily 의존은 제외합니다.
 
 정한 것
 
-- **의사결정 모델:** Jev는 API 비용이 들어 쓰지 않고, Jev와 비슷한 공개 모델을 씁니다. 1순위는 Decision 1.0 소형(Apache 2.0)이고, 임베딩 분류와 로컬 LLM 분류를 비교 조건으로 둡니다.
+- **의사결정 모델:** Jev는 API 비용이 들어 쓰지 않고, Jev와 비슷한 공개 모델을 쓰려고 했습니다. 처음 1순위는 Decision 1.0 소형이었지만 Ollama에서 바로 쓸 수 있는 d1 3B와 Nemotron 3.5 Decision 8B를 비교했고, 결과에 따라 Router는 임베딩 + 9B를 유지합니다(2026-12-24).
 - **논문 묶음:** 기존 video retrieval 33편을 그대로 쓰고, 기존 판정 자산을 재사용합니다.
 - **finetuning 모델:** Qwen4 계열을 목표로 합니다. 지금 공개된 Qwen4는 35B-A3B 하나라 12GB에서는 학습이 어렵기 때문에, 파이프라인은 Qwen3.5 9B로 먼저 만들고 모델만 교체할 수 있게 짭니다. 답 작성은 직접 측정한 Qwen4-35B-A3B IQ2\_M을 어려운 질문에만 씁니다. 5단계에서 질의 고르기 finetuning은 하지 않기로 했습니다(README 5단계). 학습 파이프라인은 finetune/에 남깁니다.
 

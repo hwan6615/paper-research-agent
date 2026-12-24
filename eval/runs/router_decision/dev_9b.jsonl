@@ -1,0 +1,100 @@
+{"question": "LAFF 비교 논문", "out": {"intent": "relation", "confidence": "high"}, "seconds": 0.645}
+{"question": "COTS가 기반으로 한 모델?", "out": {"intent": "relation", "confidence": "high"}, "seconds": 0.642}
+{"question": "VLAB이랑 비교한 방법 목록 좀", "out": {"intent": "relation", "confidence": "high"}, "seconds": 0.648}
+{"question": "ClipBERT를 비교 대상으로 한 논문이 몇 편이야?", "out": {"intent": "relation", "confidence": "high"}, "seconds": 0.652}
+{"question": "CAMoE는 어떤 방법을 발전시킨 거야?", "out": {"intent": "relation", "confidence": "high"}, "seconds": 0.786}
+{"question": "S3MA와 비교된 논문 알려줘", "out": {"intent": "relation", "confidence": "high"}, "seconds": 0.684}
+{"question": "STAN과 비교 실험을 한 논문은 어디야?", "out": {"intent": "relation", "confidence": "high"}, "seconds": 0.646}
+{"question": "Hierarchical Banzhaf Interaction이 참고한 선행 방법은?", "out": {"intent": "relation", "confidence": "high"}, "seconds": 0.639}
+{"question": "UCoFiA는 무슨 모델을 확장한 거지?", "out": {"intent": "relation", "confidence": "high"}, "seconds": 0.638}
+{"question": "COTS를 기준 모델로 삼은 논문들", "out": {"intent": "relation", "confidence": "high"}, "seconds": 0.654}
+{"question": "RoME과 비교했던 방법을 모두 알고 싶어요.", "out": {"intent": "relation", "confidence": "high"}, "seconds": 0.645}
+{"question": "T2VLAD는 어떤 방법들과 비교됐어?", "out": {"intent": "relation", "confidence": "high"}, "seconds": 0.634}
+{"question": "CoCa를 확장한 텍스트-비디오 검색 방법이 있나?", "out": {"intent": "relation", "confidence": "high"}, "seconds": 0.634}
+{"question": "어떤 논문이 MMT와 겨뤘는지 찾아줄래?", "out": {"intent": "relation", "confidence": "high"}, "seconds": 0.786}
+{"question": "CLIP-ViP는 어떤 선행 연구 위에 쌓은 거야?", "out": {"intent": "relation", "confidence": "high"}, "seconds": 0.648}
+{"question": "LAFF의 비교 대상은 어떤 방법들이야?", "out": {"intent": "relation", "confidence": "high"}, "seconds": 0.644}
+{"question": "Partial Order Contrastive Loss와 비교한 연구는?", "out": {"intent": "relation", "confidence": "high"}, "seconds": 0.82}
+{"question": "VLAB과 UCoFiA 중 서로를 비교 대상으로 삼은 쪽이 있어?", "out": {"intent": "relation", "confidence": "high"}, "seconds": 0.813}
+{"question": "MCQ를 기반으로 삼은 방법이 있을까?", "out": {"intent": "relation", "confidence": "high"}, "seconds": 0.821}
+{"question": "ClipBERT를 바탕으로 만든 방법은?", "out": {"intent": "relation", "confidence": "high"}, "seconds": 0.806}
+{"question": "YouCook2 R@5 1위가 누구야?", "out": {"intent": "comparison", "confidence": "high"}, "seconds": 0.63}
+{"question": "VATEX에서 STAN보다 R@1이 높은 방법은?", "out": {"intent": "comparison", "confidence": "high"}, "seconds": 0.776}
+{"question": "COTS의 YouCook2 R@10 점수를 알려줘", "out": {"intent": "comparison", "confidence": "high"}, "seconds": 0.804}
+{"question": "TGIF에서 제일 높은 R@1은?", "out": {"intent": "comparison", "confidence": "high"}, "seconds": 0.773}
+{"question": "VLAB과 S3MA의 Flickr30K 결과 비교", "out": {"intent": "comparison", "confidence": "high"}, "seconds": 0.821}
+{"question": "어느 방법이 HowTo100M 기반 평가에서 R@1이 최고인가요?", "out": {"intent": "comparison", "confidence": "high"}, "seconds": 0.794}
+{"question": "CAMoE의 MSR-VTT R@1 수치가 몇이야?", "out": {"intent": "comparison", "confidence": "high"}, "seconds": 0.821}
+{"question": "RoME이 LAFF를 이긴 데이터셋이 있어?", "out": {"intent": "comparison", "confidence": "high"}, "seconds": 0.78}
+{"question": "AudioCaps에서 R@10이 가장 높은 방법은?", "out": {"intent": "comparison", "confidence": "high"}, "seconds": 0.793}
+{"question": "UCoFiA와 CLIP-ViP를 VATEX R@1로 비교해 주세요.", "out": {"intent": "comparison", "confidence": "high"}, "seconds": 0.662}
+{"question": "SSv2-Label 결과 중 1위는?", "out": {"intent": "comparison", "confidence": "high"}, "seconds": 0.645}
+{"question": "MSCOCO에서 R@1이 높은 방법 3개만 알려줘.", "out": {"intent": "comparison", "confidence": "high"}, "seconds": 0.812}
+{"question": "Contrastive Captioners가 MSCOCO에서 낸 성적은?", "out": {"intent": "comparison", "confidence": "high"}, "seconds": 0.822}
+{"question": "비디오-텍스트 R@5 기준 YouCook2 상위권 방법은?", "out": {"intent": "comparison", "confidence": "high"}, "seconds": 0.83}
+{"question": "S3MA가 COTS보다 R@1이 높은 데이터셋은 어디야?", "out": {"intent": "comparison", "confidence": "high"}, "seconds": 0.831}
+{"question": "Flickr30K에서 LAFF의 R@1이 몇 점이야?", "out": {"intent": "comparison", "confidence": "high"}, "seconds": 0.656}
+{"question": "QuerYD R@1 1등 방법과 그 점수는?", "out": {"intent": "comparison", "confidence": "high"}, "seconds": 0.779}
+{"question": "Hierarchical Banzhaf Interaction의 MSR-VTT R@5는 얼마인가요?", "out": {"intent": "comparison", "confidence": "high"}, "seconds": 0.79}
+{"question": "VATEX에서 RoME을 앞서는 방법이 있나요?", "out": {"intent": "comparison", "confidence": "high"}, "seconds": 0.638}
+{"question": "LSMDC에서 VLAB의 R@10은 몇이야?", "out": {"intent": "comparison", "confidence": "high"}, "seconds": 0.629}
+{"question": "COTS가 어떤 방법인지 설명해 줘.", "out": {"intent": "explanation", "confidence": "high"}, "seconds": 0.793}
+{"question": "S3MA 핵심이 뭐야?", "out": {"intent": "explanation", "confidence": "high"}, "seconds": 0.696}
+{"question": "CLIP-ViP의 사전학습 방식을 알고 싶어요.", "out": {"intent": "explanation", "confidence": "high"}, "seconds": 0.82}
+{"question": "LAFF의 구조를 풀어서 말해줄래?", "out": {"intent": "explanation", "confidence": "high"}, "seconds": 0.846}
+{"question": "RoME은 전문가를 어떻게 나눠?", "out": {"intent": "explanation", "confidence": "high"}, "seconds": 0.671}
+{"question": "VLAB이 하는 일을 쉽게 설명해 주세요.", "out": {"intent": "explanation", "confidence": "high"}, "seconds": 0.809}
+{"question": "UCoFiA에서 정렬 점수는 어떻게 계산돼?", "out": {"intent": "explanation", "confidence": "high"}, "seconds": 0.671}
+{"question": "STAN을 쓰면 무엇이 좋아지나요?", "out": {"intent": "explanation", "confidence": "high"}, "seconds": 0.802}
+{"question": "Partial Order Contrastive Loss의 동기가 뭐야?", "out": {"intent": "explanation", "confidence": "high"}, "seconds": 0.813}
+{"question": "MCQ 사전학습의 아이디어를 요약해 줘.", "out": {"intent": "explanation", "confidence": "high"}, "seconds": 0.835}
+{"question": "Prototype-based Aleatoric Uncertainty Quantification 논문은 무엇을 해결하려는 거야?", "out": {"intent": "explanation", "confidence": "high"}, "seconds": 0.805}
+{"question": "Hierarchical Banzhaf Interaction이 기존 상호작용 모델링과 다른 점은?", "out": {"intent": "explanation", "confidence": "high"}, "seconds": 0.827}
+{"question": "CAMoE는 어떤 구조로 되어 있나요?", "out": {"intent": "explanation", "confidence": "high"}, "seconds": 0.801}
+{"question": "Contrastive Captioners가 비디오 검색에 쓰이는 방식은?", "out": {"intent": "explanation", "confidence": "high"}, "seconds": 0.825}
+{"question": "Masked Contrastive Pre-Training 논문의 기여가 뭔지 알려줘.", "out": {"intent": "explanation", "confidence": "high"}, "seconds": 0.812}
+{"question": "COTS의 학습 목표를 설명해 줘.", "out": {"intent": "explanation", "confidence": "high"}, "seconds": 0.804}
+{"question": "S3MA에서 텍스트 표현을 어떻게 다루는지 궁금해.", "out": {"intent": "explanation", "confidence": "high"}, "seconds": 0.828}
+{"question": "VLAB이 CLIP과 다른 점은?", "out": {"intent": "explanation", "confidence": "high"}, "seconds": 0.822}
+{"question": "LAFF는 왜 이런 융합 방식을 택했어?", "out": {"intent": "explanation", "confidence": "high"}, "seconds": 0.668}
+{"question": "UCoFiA 논문의 핵심 기여를 요약해 줘.", "out": {"intent": "explanation", "confidence": "high"}, "seconds": 0.819}
+{"question": "내일 비 와?", "out": {"intent": "out_of_scope", "confidence": "high"}, "seconds": 0.833}
+{"question": "자바스크립트 배열 합치는 법 알려줘.", "out": {"intent": "out_of_scope", "confidence": "high"}, "seconds": 0.827}
+{"question": "저녁에 뭐 먹을까?", "out": {"intent": "out_of_scope", "confidence": "high"}, "seconds": 0.822}
+{"question": "상품 리뷰를 감성 분류하는 모델 중 최고는?", "out": {"intent": "out_of_scope", "confidence": "high"}, "seconds": 0.814}
+{"question": "너 이름이 뭐야?", "out": {"intent": "out_of_scope", "confidence": "high"}, "seconds": 0.842}
+{"question": "환율이 지금 얼마지?", "out": {"intent": "out_of_scope", "confidence": "high"}, "seconds": 0.837}
+{"question": "이 영상 속 사람이 누군지 알려 줘.", "out": {"intent": "out_of_scope", "confidence": "high"}, "seconds": 0.831}
+{"question": "챗봇 프롬프트 잘 쓰는 법 알려줘.", "out": {"intent": "out_of_scope", "confidence": "high"}, "seconds": 0.85}
+{"question": "음악 생성 모델 중 가장 유명한 건?", "out": {"intent": "out_of_scope", "confidence": "high"}, "seconds": 0.843}
+{"question": "대학원 진학이랑 취업 중에 뭐가 나아?", "out": {"intent": "out_of_scope", "confidence": "high"}, "seconds": 0.856}
+{"question": "Docker 컨테이너가 안 켜져, 왜 그럴까?", "out": {"intent": "out_of_scope", "confidence": "high"}, "seconds": 0.863}
+{"question": "구글에서 최신 비디오 검색 논문을 찾아 줘.", "out": {"intent": "out_of_scope", "confidence": "high"}, "seconds": 0.842}
+{"question": "의료 영상 분할 분야의 SOTA는 뭐야?", "out": {"intent": "out_of_scope", "confidence": "high"}, "seconds": 0.859}
+{"question": "한국어 맞춤법 검사해 줘.", "out": {"intent": "out_of_scope", "confidence": "high"}, "seconds": 0.831}
+{"question": "로봇 팔 제어에는 어떤 알고리즘이 쓰여?", "out": {"intent": "out_of_scope", "confidence": "high"}, "seconds": 0.845}
+{"question": "파이토치에서 GPU 메모리 부족 오류 해결법은?", "out": {"intent": "out_of_scope", "confidence": "high"}, "seconds": 0.833}
+{"question": "오늘 뉴스 요약해 줘.", "out": {"intent": "out_of_scope", "confidence": "high"}, "seconds": 0.839}
+{"question": "이 서비스 만든 사람 이메일이 뭐야?", "out": {"intent": "out_of_scope", "confidence": "high"}, "seconds": 0.83}
+{"question": "소설 한 편 써 줘.", "out": {"intent": "out_of_scope", "confidence": "high"}, "seconds": 0.84}
+{"question": "음성 합성 모델의 원리를 설명해 줘.", "out": {"intent": "out_of_scope", "confidence": "high"}, "seconds": 0.854}
+{"question": "제일 높은 점수가 뭐야?", "out": {"intent": "ambiguous", "confidence": "high"}, "seconds": 0.778}
+{"question": "이 두 개 비교", "out": {"intent": "ambiguous", "confidence": "high"}, "seconds": 0.807}
+{"question": "그건 뭘 바탕으로 만든 거야?", "out": {"intent": "ambiguous", "confidence": "high"}, "seconds": 0.647}
+{"question": "STAN 어때?", "out": {"intent": "explanation", "confidence": "high"}, "seconds": 0.822}
+{"question": "좋은 방법 추천해 줘.", "out": {"intent": "ambiguous", "confidence": "high"}, "seconds": 0.784}
+{"question": "점수가 얼마나 나왔어?", "out": {"intent": "ambiguous", "confidence": "high"}, "seconds": 0.771}
+{"question": "LAFF에 대해 알려줘.", "out": {"intent": "explanation", "confidence": "high"}, "seconds": 0.671}
+{"question": "어떤 게 더 정확해?", "out": {"intent": "ambiguous", "confidence": "high"}, "seconds": 0.789}
+{"question": "위에서 말한 논문은 누가 썼어?", "out": {"intent": "ambiguous", "confidence": "high"}, "seconds": 0.812}
+{"question": "비교 결과를 보고 싶어.", "out": {"intent": "ambiguous", "confidence": "high"}, "seconds": 0.773}
+{"question": "순위가 어떻게 돼?", "out": {"intent": "ambiguous", "confidence": "high"}, "seconds": 0.816}
+{"question": "VLAB이랑 비교하면 어때?", "out": {"intent": "comparison", "confidence": "high"}, "seconds": 0.647}
+{"question": "그 방법의 한계가 뭐야?", "out": {"intent": "ambiguous", "confidence": "high"}, "seconds": 0.628}
+{"question": "이 중에 어떤 게 좋아?", "out": {"intent": "ambiguous", "confidence": "high"}, "seconds": 0.777}
+{"question": "Flickr30K 어때?", "out": {"intent": "ambiguous", "confidence": "high"}, "seconds": 0.794}
+{"question": "성능이 가장 낮은 건?", "out": {"intent": "comparison", "confidence": "high"}, "seconds": 0.801}
+{"question": "RoME 관련 논문 찾아줘.", "out": {"intent": "relation", "confidence": "high"}, "seconds": 0.814}
+{"question": "이 방법 결과가 좋아?", "out": {"intent": "ambiguous", "confidence": "high"}, "seconds": 0.779}
+{"question": "가장 빠른 방법은?", "out": {"intent": "ambiguous", "confidence": "high"}, "seconds": 0.821}
+{"question": "추천하는 접근법이 있어?", "out": {"intent": "ambiguous", "confidence": "high"}, "seconds": 0.784}

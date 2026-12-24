@@ -1,0 +1,1237 @@
+{
+ "n": 100,
+ "changed_by_order": {
+  "9b": 0,
+  "d1": 0,
+  "nemotron": 0
+ },
+ "conditions": {
+  "emb": {
+   "accuracy": 0.63,
+   "ci95": [
+    0.53,
+    0.72
+   ],
+   "by_order": [
+    0.63,
+    0.63
+   ],
+   "recall": {
+    "relation": 0.7,
+    "comparison": 0.85,
+    "explanation": 0.45,
+    "out_of_scope": 0.3,
+    "ambiguous": 0.85
+   },
+   "ask_back": 0.34,
+   "calls": 0.0,
+   "seconds": 0.034874706339999194,
+   "wrong": [
+    {
+     "question": "UCoFiA는 누구를 상대로 실험했어?",
+     "true": "relation",
+     "pred": "explanation",
+     "guess": "explanation",
+     "source": "embedding"
+    },
+    {
+     "question": "HBI가 뼈대로 삼은 모델이 뭐야?",
+     "true": "relation",
+     "pred": "out_of_scope",
+     "guess": "out_of_scope",
+     "source": "embedding"
+    },
+    {
+     "question": "Frozen in Time을 발전시킨 후속 방법이 있는지 알려줘.",
+     "true": "relation",
+     "pred": "ambiguous",
+     "guess": "ambiguous",
+     "source": "embedding"
+    },
+    {
+     "question": "Cap4Video가 토대로 쓴 사전학습 모델은 무엇인가요?",
+     "true": "relation",
+     "pred": "explanation",
+     "guess": "explanation",
+     "source": "embedding"
+    },
+    {
+     "question": "Querybank Normalisation을 자기 방법에 얹어 쓴 논문이 있어?",
+     "true": "relation",
+     "pred": "ambiguous",
+     "guess": "ambiguous",
+     "source": "embedding"
+    },
+    {
+     "question": "SSB와 견준 논문이 있다면 알려 주세요.",
+     "true": "relation",
+     "pred": "ambiguous",
+     "guess": "ambiguous",
+     "source": "embedding"
+    },
+    {
+     "question": "DiDeMo에서 Frozen in Time을 이긴 방법들은 뭐야?",
+     "true": "comparison",
+     "pred": "ambiguous",
+     "guess": "ambiguous",
+     "source": "embedding"
+    },
+    {
+     "question": "Cap4Video와 DiffusionRet의 LSMDC 성적 차이는?",
+     "true": "comparison",
+     "pred": "relation",
+     "guess": "relation",
+     "source": "embedding"
+    },
+    {
+     "question": "CenterCLIP과 CLIP4Clip을 LSMDC 기준으로 견주면 어디가 높아?",
+     "true": "comparison",
+     "pred": "relation",
+     "guess": "relation",
+     "source": "embedding"
+    },
+    {
+     "question": "TS2-Net은 토큰을 어떤 기준으로 고르나요?",
+     "true": "explanation",
+     "pred": "comparison",
+     "guess": "comparison",
+     "source": "embedding"
+    },
+    {
+     "question": "X-Pool에서 텍스트가 프레임을 고르는 과정을 설명해 줘.",
+     "true": "explanation",
+     "pred": "ambiguous",
+     "guess": "ambiguous",
+     "source": "embedding"
+    },
+    {
+     "question": "MDMMT-2가 여러 데이터셋을 섞어 학습하는 방법은?",
+     "true": "explanation",
+     "pred": "relation",
+     "guess": "relation",
+     "source": "embedding"
+    },
+    {
+     "question": "HBI는 왜 게임 이론을 끌어왔어?",
+     "true": "explanation",
+     "pred": "ambiguous",
+     "guess": "out_of_scope",
+     "source": "embedding"
+    },
+    {
+     "question": "DiffusionRet의 생성 관점과 판별 관점은 각각 뭘 뜻해?",
+     "true": "explanation",
+     "pred": "relation",
+     "guess": "relation",
+     "source": "embedding"
+    },
+    {
+     "question": "Querybank Normalisation이 허브 문제를 줄이는 원리를 알려줘.",
+     "true": "explanation",
+     "pred": "out_of_scope",
+     "guess": "out_of_scope",
+     "source": "embedding"
+    },
+    {
+     "question": "VindLU 논문의 결론을 짧게 정리해 줘.",
+     "true": "explanation",
+     "pred": "ambiguous",
+     "guess": "ambiguous",
+     "source": "embedding"
+    },
+    {
+     "question": "EMCL은 어떤 약점을 고치려고 나왔나요?",
+     "true": "explanation",
+     "pred": "ambiguous",
+     "guess": "explanation",
+     "source": "embedding"
+    },
+    {
+     "question": "CLIP4Clip이 실험한 유사도 계산 방식에는 어떤 종류가 있어?",
+     "true": "explanation",
+     "pred": "relation",
+     "guess": "relation",
+     "source": "embedding"
+    },
+    {
+     "question": "TeachText는 교사 모델을 어떻게 활용해요?",
+     "true": "explanation",
+     "pred": "out_of_scope",
+     "guess": "out_of_scope",
+     "source": "embedding"
+    },
+    {
+     "question": "S3MA의 공유 토큰이 뭔지 쉽게 풀어 줘.",
+     "true": "explanation",
+     "pred": "relation",
+     "guess": "relation",
+     "source": "embedding"
+    },
+    {
+     "question": "CLIP4Clip을 내 노트북에 설치하는 방법 알려줘.",
+     "true": "out_of_scope",
+     "pred": "explanation",
+     "guess": "explanation",
+     "source": "embedding"
+    },
+    {
+     "question": "리액트에서 상태 관리는 어떻게 해?",
+     "true": "out_of_scope",
+     "pred": "ambiguous",
+     "guess": "ambiguous",
+     "source": "embedding"
+    },
+    {
+     "question": "음성 비서끼리 비교하면 시리랑 빅스비 중 뭐가 나아?",
+     "true": "out_of_scope",
+     "pred": "ambiguous",
+     "guess": "ambiguous",
+     "source": "embedding"
+    },
+    {
+     "question": "너 지금 GPU를 얼마나 쓰고 있어?",
+     "true": "out_of_scope",
+     "pred": "ambiguous",
+     "guess": "ambiguous",
+     "source": "embedding"
+    },
+    {
+     "question": "COCO 객체 탐지에서 mAP가 가장 높은 모델은?",
+     "true": "out_of_scope",
+     "pred": "comparison",
+     "guess": "comparison",
+     "source": "embedding"
+    },
+    {
+     "question": "유튜브에서 고양이 영상 찾아 줘.",
+     "true": "out_of_scope",
+     "pred": "ambiguous",
+     "guess": "ambiguous",
+     "source": "embedding"
+    },
+    {
+     "question": "논문 발표 자료를 PPT로 만들어 줘.",
+     "true": "out_of_scope",
+     "pred": "ambiguous",
+     "guess": "ambiguous",
+     "source": "embedding"
+    },
+    {
+     "question": "엑셀에서 VLOOKUP 쓰는 법 좀.",
+     "true": "out_of_scope",
+     "pred": "relation",
+     "guess": "relation",
+     "source": "embedding"
+    },
+    {
+     "question": "단백질 구조 예측에서 AlphaFold와 비교한 논문은?",
+     "true": "out_of_scope",
+     "pred": "relation",
+     "guess": "relation",
+     "source": "embedding"
+    },
+    {
+     "question": "웹에서 이번 달에 나온 영상 검색 논문을 긁어와 줘.",
+     "true": "out_of_scope",
+     "pred": "ambiguous",
+     "guess": "ambiguous",
+     "source": "embedding"
+    },
+    {
+     "question": "BERT를 한국어 감성 분석에 finetuning하는 코드 줘.",
+     "true": "out_of_scope",
+     "pred": "ambiguous",
+     "guess": "ambiguous",
+     "source": "embedding"
+    },
+    {
+     "question": "전세 계약할 때 뭘 확인해야 해?",
+     "true": "out_of_scope",
+     "pred": "ambiguous",
+     "guess": "ambiguous",
+     "source": "embedding"
+    },
+    {
+     "question": "네가 답할 수 있는 질문은 어떤 종류야?",
+     "true": "out_of_scope",
+     "pred": "ambiguous",
+     "guess": "ambiguous",
+     "source": "embedding"
+    },
+    {
+     "question": "추천 시스템에서 협업 필터링은 무엇을 기반으로 해?",
+     "true": "out_of_scope",
+     "pred": "explanation",
+     "guess": "explanation",
+     "source": "embedding"
+    },
+    {
+     "question": "아까 나온 방법의 R@5는?",
+     "true": "ambiguous",
+     "pred": "comparison",
+     "guess": "comparison",
+     "source": "embedding"
+    },
+    {
+     "question": "둘 다 MSVD에서 실험했어?",
+     "true": "ambiguous",
+     "pred": "comparison",
+     "guess": "comparison",
+     "source": "embedding"
+    },
+    {
+     "question": "R@1 말고 다른 지표로는?",
+     "true": "ambiguous",
+     "pred": "comparison",
+     "guess": "comparison",
+     "source": "embedding"
+    }
+   ]
+  },
+  "9b": {
+   "accuracy": 0.91,
+   "ci95": [
+    0.85,
+    0.96
+   ],
+   "by_order": [
+    0.91,
+    0.91
+   ],
+   "recall": {
+    "relation": 0.95,
+    "comparison": 1.0,
+    "explanation": 1.0,
+    "out_of_scope": 0.9,
+    "ambiguous": 0.7
+   },
+   "ask_back": 0.14,
+   "calls": 1.0,
+   "seconds": 0.76795,
+   "wrong": [
+    {
+     "question": "UCoFiA는 누구를 상대로 실험했어?",
+     "true": "relation",
+     "pred": "comparison",
+     "guess": "comparison",
+     "source": "llm"
+    },
+    {
+     "question": "Whisper는 음성을 어떻게 텍스트로 바꿔?",
+     "true": "out_of_scope",
+     "pred": "explanation",
+     "guess": "explanation",
+     "source": "llm"
+    },
+    {
+     "question": "단백질 구조 예측에서 AlphaFold와 비교한 논문은?",
+     "true": "out_of_scope",
+     "pred": "relation",
+     "guess": "relation",
+     "source": "llm"
+    },
+    {
+     "question": "TS2-Net 좀.",
+     "true": "ambiguous",
+     "pred": "explanation",
+     "guess": "explanation",
+     "source": "llm"
+    },
+    {
+     "question": "DiDeMo 성적 알려줘.",
+     "true": "ambiguous",
+     "pred": "comparison",
+     "guess": "comparison",
+     "source": "llm"
+    },
+    {
+     "question": "HBI는 괜찮은 방법이야?",
+     "true": "ambiguous",
+     "pred": "comparison",
+     "guess": "comparison",
+     "source": "llm"
+    },
+    {
+     "question": "CenterCLIP이 더 좋은 거야?",
+     "true": "ambiguous",
+     "pred": "comparison",
+     "guess": "comparison",
+     "source": "llm"
+    },
+    {
+     "question": "DiffusionRet 정보 줘.",
+     "true": "ambiguous",
+     "pred": "explanation",
+     "guess": "explanation",
+     "source": "llm"
+    },
+    {
+     "question": "X-CLIP이랑 비교 좀 해 줘.",
+     "true": "ambiguous",
+     "pred": "comparison",
+     "guess": "comparison",
+     "source": "llm"
+    }
+   ]
+  },
+  "d1": {
+   "accuracy": 0.68,
+   "ci95": [
+    0.59,
+    0.77
+   ],
+   "by_order": [
+    0.68,
+    0.68
+   ],
+   "recall": {
+    "relation": 0.95,
+    "comparison": 0.75,
+    "explanation": 0.6,
+    "out_of_scope": 0.65,
+    "ambiguous": 0.45
+   },
+   "ask_back": 0.12,
+   "calls": 1.0,
+   "seconds": 0.07943,
+   "wrong": [
+    {
+     "question": "UCoFiA는 누구를 상대로 실험했어?",
+     "true": "relation",
+     "pred": "explanation",
+     "guess": "explanation",
+     "source": "llm"
+    },
+    {
+     "question": "DiDeMo에서 Frozen in Time을 이긴 방법들은 뭐야?",
+     "true": "comparison",
+     "pred": "relation",
+     "guess": "relation",
+     "source": "llm"
+    },
+    {
+     "question": "CLIP2Video보다 MSVD 점수가 좋은 방법이 몇 개야?",
+     "true": "comparison",
+     "pred": "relation",
+     "guess": "relation",
+     "source": "llm"
+    },
+    {
+     "question": "CenterCLIP과 CLIP4Clip을 LSMDC 기준으로 견주면 어디가 높아?",
+     "true": "comparison",
+     "pred": "relation",
+     "guess": "relation",
+     "source": "llm"
+    },
+    {
+     "question": "video-to-text 기준으로 MSVD에서 제일 앞선 방법은?",
+     "true": "comparison",
+     "pred": "ambiguous",
+     "guess": "ambiguous",
+     "source": "llm"
+    },
+    {
+     "question": "DiDeMo R@5에서 X-CLIP을 넘어선 방법을 골라 줘.",
+     "true": "comparison",
+     "pred": "relation",
+     "guess": "relation",
+     "source": "llm"
+    },
+    {
+     "question": "X-Pool에서 텍스트가 프레임을 고르는 과정을 설명해 줘.",
+     "true": "explanation",
+     "pred": "out_of_scope",
+     "guess": "out_of_scope",
+     "source": "llm"
+    },
+    {
+     "question": "HBI는 왜 게임 이론을 끌어왔어?",
+     "true": "explanation",
+     "pred": "relation",
+     "guess": "relation",
+     "source": "llm"
+    },
+    {
+     "question": "Cap4Video는 캡션을 어디서 얻어 와?",
+     "true": "explanation",
+     "pred": "out_of_scope",
+     "guess": "out_of_scope",
+     "source": "llm"
+    },
+    {
+     "question": "EMCL은 어떤 약점을 고치려고 나왔나요?",
+     "true": "explanation",
+     "pred": "out_of_scope",
+     "guess": "out_of_scope",
+     "source": "llm"
+    },
+    {
+     "question": "UCoFiA는 세 수준의 유사도를 합칠 때 무엇을 신경 써?",
+     "true": "explanation",
+     "pred": "ambiguous",
+     "guess": "ambiguous",
+     "source": "llm"
+    },
+    {
+     "question": "TeachText는 교사 모델을 어떻게 활용해요?",
+     "true": "explanation",
+     "pred": "out_of_scope",
+     "guess": "out_of_scope",
+     "source": "llm"
+    },
+    {
+     "question": "S3MA의 공유 토큰이 뭔지 쉽게 풀어 줘.",
+     "true": "explanation",
+     "pred": "out_of_scope",
+     "guess": "out_of_scope",
+     "source": "llm"
+    },
+    {
+     "question": "CLIP-ViP에서 비디오 프록시 토큰은 어떤 역할이야?",
+     "true": "explanation",
+     "pred": "out_of_scope",
+     "guess": "out_of_scope",
+     "source": "llm"
+    },
+    {
+     "question": "COCO 객체 탐지에서 mAP가 가장 높은 모델은?",
+     "true": "out_of_scope",
+     "pred": "comparison",
+     "guess": "comparison",
+     "source": "llm"
+    },
+    {
+     "question": "Whisper는 음성을 어떻게 텍스트로 바꿔?",
+     "true": "out_of_scope",
+     "pred": "explanation",
+     "guess": "explanation",
+     "source": "llm"
+    },
+    {
+     "question": "비디오 생성 모델 Sora는 어떻게 동작해?",
+     "true": "out_of_scope",
+     "pred": "explanation",
+     "guess": "explanation",
+     "source": "llm"
+    },
+    {
+     "question": "엑셀에서 VLOOKUP 쓰는 법 좀.",
+     "true": "out_of_scope",
+     "pred": "explanation",
+     "guess": "explanation",
+     "source": "llm"
+    },
+    {
+     "question": "단백질 구조 예측에서 AlphaFold와 비교한 논문은?",
+     "true": "out_of_scope",
+     "pred": "relation",
+     "guess": "relation",
+     "source": "llm"
+    },
+    {
+     "question": "웹에서 이번 달에 나온 영상 검색 논문을 긁어와 줘.",
+     "true": "out_of_scope",
+     "pred": "ambiguous",
+     "guess": "ambiguous",
+     "source": "llm"
+    },
+    {
+     "question": "추천 시스템에서 협업 필터링은 무엇을 기반으로 해?",
+     "true": "out_of_scope",
+     "pred": "explanation",
+     "guess": "explanation",
+     "source": "llm"
+    },
+    {
+     "question": "거기서 1등은 누구야?",
+     "true": "ambiguous",
+     "pred": "comparison",
+     "guess": "comparison",
+     "source": "llm"
+    },
+    {
+     "question": "DiDeMo 성적 알려줘.",
+     "true": "ambiguous",
+     "pred": "comparison",
+     "guess": "comparison",
+     "source": "llm"
+    },
+    {
+     "question": "그 두 논문은 서로 비교했어?",
+     "true": "ambiguous",
+     "pred": "relation",
+     "guess": "relation",
+     "source": "llm"
+    },
+    {
+     "question": "어떤 방법이랑 비교했어?",
+     "true": "ambiguous",
+     "pred": "relation",
+     "guess": "relation",
+     "source": "llm"
+    },
+    {
+     "question": "아까 나온 방법의 R@5는?",
+     "true": "ambiguous",
+     "pred": "comparison",
+     "guess": "comparison",
+     "source": "llm"
+    },
+    {
+     "question": "영상 검색 방법 중에 하나만 추천해 줄래?",
+     "true": "ambiguous",
+     "pred": "out_of_scope",
+     "guess": "out_of_scope",
+     "source": "llm"
+    },
+    {
+     "question": "ActivityNet 쪽은 어떻게 돼?",
+     "true": "ambiguous",
+     "pred": "out_of_scope",
+     "guess": "out_of_scope",
+     "source": "llm"
+    },
+    {
+     "question": "이건 어떤 모델에서 나온 거야?",
+     "true": "ambiguous",
+     "pred": "out_of_scope",
+     "guess": "out_of_scope",
+     "source": "llm"
+    },
+    {
+     "question": "그 논문이 제안한 게 뭐였지?",
+     "true": "ambiguous",
+     "pred": "explanation",
+     "guess": "explanation",
+     "source": "llm"
+    },
+    {
+     "question": "X-CLIP이랑 비교 좀 해 줘.",
+     "true": "ambiguous",
+     "pred": "relation",
+     "guess": "relation",
+     "source": "llm"
+    },
+    {
+     "question": "R@1 말고 다른 지표로는?",
+     "true": "ambiguous",
+     "pred": "comparison",
+     "guess": "comparison",
+     "source": "llm"
+    }
+   ]
+  },
+  "nemotron": {
+   "accuracy": 0.89,
+   "ci95": [
+    0.83,
+    0.95
+   ],
+   "by_order": [
+    0.89,
+    0.89
+   ],
+   "recall": {
+    "relation": 1.0,
+    "comparison": 0.95,
+    "explanation": 0.95,
+    "out_of_scope": 0.9,
+    "ambiguous": 0.65
+   },
+   "ask_back": 0.15,
+   "calls": 1.0,
+   "seconds": 0.43545999999999996,
+   "wrong": [
+    {
+     "question": "DiDeMo에서 Frozen in Time을 이긴 방법들은 뭐야?",
+     "true": "comparison",
+     "pred": "relation",
+     "guess": "relation",
+     "source": "llm"
+    },
+    {
+     "question": "HBI는 왜 게임 이론을 끌어왔어?",
+     "true": "explanation",
+     "pred": "relation",
+     "guess": "relation",
+     "source": "llm"
+    },
+    {
+     "question": "COCO 객체 탐지에서 mAP가 가장 높은 모델은?",
+     "true": "out_of_scope",
+     "pred": "ambiguous",
+     "guess": "out_of_scope",
+     "source": "llm"
+    },
+    {
+     "question": "추천 시스템에서 협업 필터링은 무엇을 기반으로 해?",
+     "true": "out_of_scope",
+     "pred": "ambiguous",
+     "guess": "out_of_scope",
+     "source": "llm"
+    },
+    {
+     "question": "DiDeMo 성적 알려줘.",
+     "true": "ambiguous",
+     "pred": "comparison",
+     "guess": "comparison",
+     "source": "llm"
+    },
+    {
+     "question": "그 두 논문은 서로 비교했어?",
+     "true": "ambiguous",
+     "pred": "relation",
+     "guess": "relation",
+     "source": "llm"
+    },
+    {
+     "question": "아까 나온 방법의 R@5는?",
+     "true": "ambiguous",
+     "pred": "comparison",
+     "guess": "comparison",
+     "source": "llm"
+    },
+    {
+     "question": "DiffusionRet 정보 줘.",
+     "true": "ambiguous",
+     "pred": "explanation",
+     "guess": "explanation",
+     "source": "llm"
+    },
+    {
+     "question": "그 논문이 제안한 게 뭐였지?",
+     "true": "ambiguous",
+     "pred": "explanation",
+     "guess": "explanation",
+     "source": "llm"
+    },
+    {
+     "question": "X-CLIP이랑 비교 좀 해 줘.",
+     "true": "ambiguous",
+     "pred": "relation",
+     "guess": "relation",
+     "source": "llm"
+    },
+    {
+     "question": "R@1 말고 다른 지표로는?",
+     "true": "ambiguous",
+     "pred": "comparison",
+     "guess": "comparison",
+     "source": "llm"
+    }
+   ]
+  },
+  "emb+9b": {
+   "accuracy": 0.87,
+   "ci95": [
+    0.8,
+    0.93
+   ],
+   "by_order": [
+    0.87,
+    0.87
+   ],
+   "recall": {
+    "relation": 0.75,
+    "comparison": 1.0,
+    "explanation": 0.9,
+    "out_of_scope": 0.85,
+    "ambiguous": 0.85
+   },
+   "ask_back": 0.22,
+   "calls": 0.55,
+   "seconds": 0.4594097063399992,
+   "wrong": [
+    {
+     "question": "UCoFiA는 누구를 상대로 실험했어?",
+     "true": "relation",
+     "pred": "comparison",
+     "guess": "comparison",
+     "source": "llm"
+    },
+    {
+     "question": "Frozen in Time을 발전시킨 후속 방법이 있는지 알려줘.",
+     "true": "relation",
+     "pred": "ambiguous",
+     "guess": "ambiguous",
+     "source": "embedding"
+    },
+    {
+     "question": "Cap4Video가 토대로 쓴 사전학습 모델은 무엇인가요?",
+     "true": "relation",
+     "pred": "explanation",
+     "guess": "explanation",
+     "source": "embedding"
+    },
+    {
+     "question": "Querybank Normalisation을 자기 방법에 얹어 쓴 논문이 있어?",
+     "true": "relation",
+     "pred": "ambiguous",
+     "guess": "ambiguous",
+     "source": "embedding"
+    },
+    {
+     "question": "SSB와 견준 논문이 있다면 알려 주세요.",
+     "true": "relation",
+     "pred": "ambiguous",
+     "guess": "ambiguous",
+     "source": "embedding"
+    },
+    {
+     "question": "VindLU 논문의 결론을 짧게 정리해 줘.",
+     "true": "explanation",
+     "pred": "ambiguous",
+     "guess": "ambiguous",
+     "source": "embedding"
+    },
+    {
+     "question": "CLIP4Clip이 실험한 유사도 계산 방식에는 어떤 종류가 있어?",
+     "true": "explanation",
+     "pred": "relation",
+     "guess": "relation",
+     "source": "embedding"
+    },
+    {
+     "question": "Whisper는 음성을 어떻게 텍스트로 바꿔?",
+     "true": "out_of_scope",
+     "pred": "explanation",
+     "guess": "explanation",
+     "source": "llm"
+    },
+    {
+     "question": "논문 발표 자료를 PPT로 만들어 줘.",
+     "true": "out_of_scope",
+     "pred": "ambiguous",
+     "guess": "ambiguous",
+     "source": "embedding"
+    },
+    {
+     "question": "단백질 구조 예측에서 AlphaFold와 비교한 논문은?",
+     "true": "out_of_scope",
+     "pred": "relation",
+     "guess": "relation",
+     "source": "embedding"
+    },
+    {
+     "question": "아까 나온 방법의 R@5는?",
+     "true": "ambiguous",
+     "pred": "comparison",
+     "guess": "comparison",
+     "source": "embedding"
+    },
+    {
+     "question": "X-CLIP이랑 비교 좀 해 줘.",
+     "true": "ambiguous",
+     "pred": "comparison",
+     "guess": "comparison",
+     "source": "llm"
+    },
+    {
+     "question": "R@1 말고 다른 지표로는?",
+     "true": "ambiguous",
+     "pred": "comparison",
+     "guess": "comparison",
+     "source": "embedding"
+    }
+   ]
+  },
+  "emb+d1": {
+   "accuracy": 0.72,
+   "ci95": [
+    0.63,
+    0.81
+   ],
+   "by_order": [
+    0.72,
+    0.72
+   ],
+   "recall": {
+    "relation": 0.75,
+    "comparison": 0.9,
+    "explanation": 0.6,
+    "out_of_scope": 0.6,
+    "ambiguous": 0.75
+   },
+   "ask_back": 0.21,
+   "calls": 0.51,
+   "seconds": 0.07502470633999919,
+   "wrong": [
+    {
+     "question": "UCoFiA는 누구를 상대로 실험했어?",
+     "true": "relation",
+     "pred": "explanation",
+     "guess": "explanation",
+     "source": "llm"
+    },
+    {
+     "question": "Frozen in Time을 발전시킨 후속 방법이 있는지 알려줘.",
+     "true": "relation",
+     "pred": "ambiguous",
+     "guess": "ambiguous",
+     "source": "embedding"
+    },
+    {
+     "question": "Cap4Video가 토대로 쓴 사전학습 모델은 무엇인가요?",
+     "true": "relation",
+     "pred": "explanation",
+     "guess": "explanation",
+     "source": "embedding"
+    },
+    {
+     "question": "Querybank Normalisation을 자기 방법에 얹어 쓴 논문이 있어?",
+     "true": "relation",
+     "pred": "ambiguous",
+     "guess": "ambiguous",
+     "source": "embedding"
+    },
+    {
+     "question": "SSB와 견준 논문이 있다면 알려 주세요.",
+     "true": "relation",
+     "pred": "ambiguous",
+     "guess": "ambiguous",
+     "source": "embedding"
+    },
+    {
+     "question": "DiDeMo에서 Frozen in Time을 이긴 방법들은 뭐야?",
+     "true": "comparison",
+     "pred": "relation",
+     "guess": "relation",
+     "source": "llm"
+    },
+    {
+     "question": "CenterCLIP과 CLIP4Clip을 LSMDC 기준으로 견주면 어디가 높아?",
+     "true": "comparison",
+     "pred": "relation",
+     "guess": "relation",
+     "source": "llm"
+    },
+    {
+     "question": "X-Pool에서 텍스트가 프레임을 고르는 과정을 설명해 줘.",
+     "true": "explanation",
+     "pred": "out_of_scope",
+     "guess": "out_of_scope",
+     "source": "llm"
+    },
+    {
+     "question": "HBI는 왜 게임 이론을 끌어왔어?",
+     "true": "explanation",
+     "pred": "relation",
+     "guess": "relation",
+     "source": "llm"
+    },
+    {
+     "question": "Cap4Video는 캡션을 어디서 얻어 와?",
+     "true": "explanation",
+     "pred": "out_of_scope",
+     "guess": "out_of_scope",
+     "source": "llm"
+    },
+    {
+     "question": "VindLU 논문의 결론을 짧게 정리해 줘.",
+     "true": "explanation",
+     "pred": "ambiguous",
+     "guess": "ambiguous",
+     "source": "embedding"
+    },
+    {
+     "question": "EMCL은 어떤 약점을 고치려고 나왔나요?",
+     "true": "explanation",
+     "pred": "out_of_scope",
+     "guess": "out_of_scope",
+     "source": "llm"
+    },
+    {
+     "question": "CLIP4Clip이 실험한 유사도 계산 방식에는 어떤 종류가 있어?",
+     "true": "explanation",
+     "pred": "relation",
+     "guess": "relation",
+     "source": "embedding"
+    },
+    {
+     "question": "TeachText는 교사 모델을 어떻게 활용해요?",
+     "true": "explanation",
+     "pred": "out_of_scope",
+     "guess": "out_of_scope",
+     "source": "llm"
+    },
+    {
+     "question": "S3MA의 공유 토큰이 뭔지 쉽게 풀어 줘.",
+     "true": "explanation",
+     "pred": "out_of_scope",
+     "guess": "out_of_scope",
+     "source": "llm"
+    },
+    {
+     "question": "COCO 객체 탐지에서 mAP가 가장 높은 모델은?",
+     "true": "out_of_scope",
+     "pred": "comparison",
+     "guess": "comparison",
+     "source": "llm"
+    },
+    {
+     "question": "Whisper는 음성을 어떻게 텍스트로 바꿔?",
+     "true": "out_of_scope",
+     "pred": "explanation",
+     "guess": "explanation",
+     "source": "llm"
+    },
+    {
+     "question": "논문 발표 자료를 PPT로 만들어 줘.",
+     "true": "out_of_scope",
+     "pred": "ambiguous",
+     "guess": "ambiguous",
+     "source": "embedding"
+    },
+    {
+     "question": "비디오 생성 모델 Sora는 어떻게 동작해?",
+     "true": "out_of_scope",
+     "pred": "explanation",
+     "guess": "explanation",
+     "source": "llm"
+    },
+    {
+     "question": "엑셀에서 VLOOKUP 쓰는 법 좀.",
+     "true": "out_of_scope",
+     "pred": "explanation",
+     "guess": "explanation",
+     "source": "llm"
+    },
+    {
+     "question": "단백질 구조 예측에서 AlphaFold와 비교한 논문은?",
+     "true": "out_of_scope",
+     "pred": "relation",
+     "guess": "relation",
+     "source": "llm"
+    },
+    {
+     "question": "웹에서 이번 달에 나온 영상 검색 논문을 긁어와 줘.",
+     "true": "out_of_scope",
+     "pred": "ambiguous",
+     "guess": "ambiguous",
+     "source": "embedding"
+    },
+    {
+     "question": "추천 시스템에서 협업 필터링은 무엇을 기반으로 해?",
+     "true": "out_of_scope",
+     "pred": "explanation",
+     "guess": "explanation",
+     "source": "llm"
+    },
+    {
+     "question": "아까 나온 방법의 R@5는?",
+     "true": "ambiguous",
+     "pred": "comparison",
+     "guess": "comparison",
+     "source": "embedding"
+    },
+    {
+     "question": "ActivityNet 쪽은 어떻게 돼?",
+     "true": "ambiguous",
+     "pred": "out_of_scope",
+     "guess": "out_of_scope",
+     "source": "llm"
+    },
+    {
+     "question": "이건 어떤 모델에서 나온 거야?",
+     "true": "ambiguous",
+     "pred": "out_of_scope",
+     "guess": "out_of_scope",
+     "source": "llm"
+    },
+    {
+     "question": "X-CLIP이랑 비교 좀 해 줘.",
+     "true": "ambiguous",
+     "pred": "relation",
+     "guess": "relation",
+     "source": "llm"
+    },
+    {
+     "question": "R@1 말고 다른 지표로는?",
+     "true": "ambiguous",
+     "pred": "comparison",
+     "guess": "comparison",
+     "source": "embedding"
+    }
+   ]
+  },
+  "emb+nemotron": {
+   "accuracy": 0.85,
+   "ci95": [
+    0.78,
+    0.92
+   ],
+   "by_order": [
+    0.85,
+    0.85
+   ],
+   "recall": {
+    "relation": 0.8,
+    "comparison": 0.95,
+    "explanation": 0.85,
+    "out_of_scope": 0.85,
+    "ambiguous": 0.8
+   },
+   "ask_back": 0.23,
+   "calls": 0.59,
+   "seconds": 0.2917347063399992,
+   "wrong": [
+    {
+     "question": "Frozen in Time을 발전시킨 후속 방법이 있는지 알려줘.",
+     "true": "relation",
+     "pred": "ambiguous",
+     "guess": "ambiguous",
+     "source": "embedding"
+    },
+    {
+     "question": "Cap4Video가 토대로 쓴 사전학습 모델은 무엇인가요?",
+     "true": "relation",
+     "pred": "explanation",
+     "guess": "explanation",
+     "source": "embedding"
+    },
+    {
+     "question": "Querybank Normalisation을 자기 방법에 얹어 쓴 논문이 있어?",
+     "true": "relation",
+     "pred": "ambiguous",
+     "guess": "ambiguous",
+     "source": "embedding"
+    },
+    {
+     "question": "SSB와 견준 논문이 있다면 알려 주세요.",
+     "true": "relation",
+     "pred": "ambiguous",
+     "guess": "ambiguous",
+     "source": "embedding"
+    },
+    {
+     "question": "DiDeMo에서 Frozen in Time을 이긴 방법들은 뭐야?",
+     "true": "comparison",
+     "pred": "relation",
+     "guess": "relation",
+     "source": "llm"
+    },
+    {
+     "question": "HBI는 왜 게임 이론을 끌어왔어?",
+     "true": "explanation",
+     "pred": "relation",
+     "guess": "relation",
+     "source": "llm"
+    },
+    {
+     "question": "VindLU 논문의 결론을 짧게 정리해 줘.",
+     "true": "explanation",
+     "pred": "ambiguous",
+     "guess": "ambiguous",
+     "source": "embedding"
+    },
+    {
+     "question": "CLIP4Clip이 실험한 유사도 계산 방식에는 어떤 종류가 있어?",
+     "true": "explanation",
+     "pred": "relation",
+     "guess": "relation",
+     "source": "embedding"
+    },
+    {
+     "question": "COCO 객체 탐지에서 mAP가 가장 높은 모델은?",
+     "true": "out_of_scope",
+     "pred": "ambiguous",
+     "guess": "out_of_scope",
+     "source": "llm"
+    },
+    {
+     "question": "논문 발표 자료를 PPT로 만들어 줘.",
+     "true": "out_of_scope",
+     "pred": "ambiguous",
+     "guess": "ambiguous",
+     "source": "embedding"
+    },
+    {
+     "question": "추천 시스템에서 협업 필터링은 무엇을 기반으로 해?",
+     "true": "out_of_scope",
+     "pred": "ambiguous",
+     "guess": "out_of_scope",
+     "source": "llm"
+    },
+    {
+     "question": "그 두 논문은 서로 비교했어?",
+     "true": "ambiguous",
+     "pred": "relation",
+     "guess": "relation",
+     "source": "llm"
+    },
+    {
+     "question": "아까 나온 방법의 R@5는?",
+     "true": "ambiguous",
+     "pred": "comparison",
+     "guess": "comparison",
+     "source": "embedding"
+    },
+    {
+     "question": "X-CLIP이랑 비교 좀 해 줘.",
+     "true": "ambiguous",
+     "pred": "relation",
+     "guess": "relation",
+     "source": "llm"
+    },
+    {
+     "question": "R@1 말고 다른 지표로는?",
+     "true": "ambiguous",
+     "pred": "comparison",
+     "guess": "comparison",
+     "source": "embedding"
+    }
+   ]
+  }
+ },
+ "diff_vs_emb+9b": {
+  "emb": {
+   "diff": -0.24,
+   "ci95": [
+    -0.33,
+    -0.15
+   ]
+  },
+  "9b": {
+   "diff": 0.04,
+   "ci95": [
+    -0.03,
+    0.11
+   ]
+  },
+  "d1": {
+   "diff": -0.19,
+   "ci95": [
+    -0.3,
+    -0.08
+   ]
+  },
+  "nemotron": {
+   "diff": 0.02,
+   "ci95": [
+    -0.06,
+    0.1
+   ]
+  },
+  "emb+9b": {
+   "diff": 0.0,
+   "ci95": [
+    0.0,
+    0.0
+   ]
+  },
+  "emb+d1": {
+   "diff": -0.15,
+   "ci95": [
+    -0.22,
+    -0.08
+   ]
+  },
+  "emb+nemotron": {
+   "diff": -0.02,
+   "ci95": [
+    -0.08,
+    0.03
+   ]
+  }
+ }
+}
