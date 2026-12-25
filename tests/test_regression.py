@@ -26,6 +26,27 @@ def kb():
     return kb_ask.KnowledgeBase()
 
 
+@pytest.fixture(autouse=True)
+def original_lookup(monkeypatch):
+    """이식이 원본과 같은지 보는 테스트라, 2026-12-25에 고친 조회 상한은 끄고 돌립니다."""
+    monkeypatch.setattr(kb_ask, "FULL_LISTS", False)
+
+
+def test_full_lists_change_only_two_questions(kb, monkeypatch):
+    """조회 상한을 고친 뒤 행이 달라지는 질문: m14는 잘리던 방법 2개가 더 나오고, m22는 겹치는 기준 행만 줄어든다."""
+    methods = lambda rows: {r["method"] for r in rows}
+    changed, olds = {}, repro.baseline()
+    for q in repro.questions():
+        old = kb_ask.run(kb, olds[q["id"]]["plan"])[0]
+        with monkeypatch.context() as m:
+            m.setattr(kb_ask, "FULL_LISTS", True)
+            new = kb_ask.run(kb, olds[q["id"]]["plan"])[0]
+        if new != old:
+            changed[q["id"]] = (len(old), len(new), len(methods(new) - methods(old)))
+            assert methods(old) <= methods(new)
+    assert changed == {"m14": (15, 17, 2), "m22": (10, 6, 0)}
+
+
 def test_there_are_19_questions():
     qs = repro.questions()
     assert len(qs) == 19

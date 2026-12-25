@@ -87,3 +87,44 @@ async def test_rules_off_keeps_the_old_behaviour(monkeypatch):
     model = FakeModel([chain_plan("best", None, "MSVD")], ["모릅니다."])
     out = await ask(monkeypatch, model, Q_LIST, steps=["comparison"], chain_rules=False)
     assert out["chain"] is None and "the methods built on" not in model.of("answer")[0]
+
+
+# ---------- 조회 상한: 기준 행은 분할마다 하나, 맞는 방법은 모두 ----------
+
+def test_reference_rows_no_longer_push_out_the_higher_methods(monkeypatch):
+    kb = kb_ask.KnowledgeBase()
+    p = chain_plan("higher_than", "Querybank Normalisation", "MSRVTT")
+    rows, _, notes = kb_ask.run(kb, p)
+    refs = [r for r in rows if r.get("role") == kb_ask.REFERENCE_ROLE]
+    assert len(refs) == len({r.get("split_group") for r in refs}) and max(r["R@1"] for r in refs) == 47.2
+    assert len(rows) > len(refs) and any("more reference rows" in n for n in notes)
+    monkeypatch.setattr(kb_ask, "FULL_LISTS", False)
+    old, _, _ = kb_ask.run(kb, p)
+    assert len(old) == 15 and all(r.get("role") == kb_ask.REFERENCE_ROLE for r in old)
+
+
+def test_long_lists_are_not_cut_but_plain_rankings_stay_the_same(monkeypatch):
+    kb = kb_ask.KnowledgeBase()
+    rows, _, notes = kb_ask.run(kb, chain_plan("higher_than", "Frozen in Time", "MSRVTT"))
+    assert len({r["method"] for r in rows if r.get("role") != kb_ask.REFERENCE_ROLE}) == 28
+    assert not any("only the first" in n for n in notes)
+    found = [r["method"] for r in kb_ask.run(kb, chain_plan("papers_using_method_as_baseline", "Frozen in Time"))[0]]
+    listed = kb_ask.run(kb, {**chain_plan("best", None, "MSRVTT"), "among": found})[0]
+    assert len({r["method"] for r in listed}) == 20
+    ranking = kb_ask.run(kb, chain_plan("best", None, "MSRVTT"))
+    monkeypatch.setattr(kb_ask, "FULL_LISTS", False)
+    assert kb_ask.run(kb, chain_plan("best", None, "MSRVTT")) == ranking and len(ranking[0]) <= 15
+
+
+def test_single_step_lists_are_checked_but_first_place_questions_are_not():
+    single = {"tool": "higher_than", "metric": "R@1"}
+    assert [n for n, _ in verifier.missing_rows("C보다 R@1이 높은 방법은?", single, ROWS, "A [1]")] == [3]
+    assert verifier.missing_rows("C보다 R@1이 높은 방법 중 가장 높은 건?", single, ROWS, "A [1]") == []
+    assert verifier.missing_rows("R@1 순위는?", {"tool": "best", "metric": "R@1"}, ROWS, "A [1]") == []
+
+
+@pytest.mark.parametrize("on", [True, False])
+async def test_list_check_can_be_switched_off(monkeypatch, on):
+    model = FakeModel([chain_plan("higher_than", "X-CLIP", "LSMDC")], ["Hierarchical Cross-Modal Interaction [2]"])
+    out = await ask(monkeypatch, model, "LSMDC에서 X-CLIP보다 R@1이 높은 방법은?", steps=["comparison"], list_check=on)
+    assert (verifier.LISTED_NOTICE in out["answer"]) is on

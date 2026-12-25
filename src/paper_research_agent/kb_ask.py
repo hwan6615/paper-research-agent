@@ -293,6 +293,26 @@ def one_per_paper(rows: list) -> tuple:
     return kept, len(rows) - len(kept)
 
 
+FULL_LISTS = True  # False면 고치기 전의 조회: 기준 행을 모두 주고 15행에서 자름(비교 실험용)
+
+
+def best_references(rows: list, metric: str, notes: list) -> list:
+    """기준 행(물은 방법 자신의 결과)은 분할 묶음마다 가장 좋은 행 하나만 둡니다.
+    Querybank Normalisation의 설정 15개가 상한을 다 채워, 더 높은 방법이 한 행도 남지 않던 것을 막습니다."""
+    best = {}
+    for r in rows:
+        if r.get("role") == REFERENCE_ROLE:
+            g = r.get("split_group")
+            if g not in best or score(r, metric) > score(best[g], metric):
+                best[g] = r
+    keep = {id(r) for r in best.values()}
+    kept = [r for r in rows if r.get("role") != REFERENCE_ROLE or id(r) in keep]
+    if len(kept) < len(rows):
+        notes.append(f"{len(rows) - len(kept)} more reference rows are other settings of the asked method; only its best "
+                     "row on each split is shown")
+    return kept
+
+
 def higher_than(rows: list, own: list, metric: str, notes: list) -> list:
     """질문의 방법(own 논문의 행)보다 높은 행. 같은 분할 묶음끼리만 비교합니다.
     - 기준 행에 표시를 하고 메모에 기준값을 적습니다(답에 기준값을 붙이는 데 씀).
@@ -408,21 +428,26 @@ def run(kb: KnowledgeBase, p: dict) -> tuple:
         if ranked and every:
             notes.append(coverage_note(metric, direction, len({r["paper"] for r in rows}), len({r["paper"] for r in every})))
         among = candidate_keys(p, notes)  # 3-4: 앞 조회가 찾은 방법으로 후보를 좁힘(없으면 None이고 동작은 그대로)
+        limit = 15
         if tool == "best":
             if among is not None:
                 rows, dropped = one_per_paper([r for r in rows if is_candidate(r, among)])
                 if dropped:
                     notes.append(f"{dropped} more rows are other settings of papers already listed; only the "
                                  f"{'best' if ranked else 'highest'} row of each paper is shown")
-            rows, more = rank_by_split(rows, metric)
+                if FULL_LISTS:  # 앞 조회가 고른 후보는 모두 답이 될 수 있어 분할마다 자르지 않습니다
+                    limit = MAX_ROWS
+            rows, more = rank_by_split(rows, metric, per_group=None if limit == 15 else limit)
             notes += more
         elif tool == "higher_than" and mid:
             rows = higher_than(rows, own, metric, notes)
             if among is not None:  # 기준 행은 남기고, 나머지는 후보인 방법만
                 rows = [r for r in rows if r.get("role") == REFERENCE_ROLE or is_candidate(r, among)]
-            if len(rows) > 15:
-                notes.append(f"only the first 15 of {len(rows)} rows (reference rows and the {'best' if ranked else 'highest'} results) are shown")
-        rows = rows[:15]
+            if FULL_LISTS:
+                rows, limit = best_references(rows, metric, notes), MAX_ROWS
+            if len(rows) > limit:
+                notes.append(f"only the first {limit} of {len(rows)} rows (reference rows and the {'best' if ranked else 'highest'} results) are shown")
+        rows = rows[:limit]
     elif tool in RELATIONS and mid:
         relation, incoming_side = RELATIONS[tool]
         incoming, outgoing = kb.edges(mid, relation)

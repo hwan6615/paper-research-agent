@@ -366,12 +366,14 @@ class Agent:
     def __init__(self, client: KBClient, datasets: dict, router: Optional[router_mod.Router], mode: str = "hybrid",
                  verify: bool = True, max_retries: int = MAX_RETRIES, judge: bool = False, judge_chat=None,
                  hints: bool = True, chain: bool = False, lessons=None, catalog=None, metric_guard: bool = True,
-                 chain_rules: bool = True):
+                 chain_rules: bool = True, list_check: bool = True):
         """metric_guard: 결과 표에 없는 지표(R@2, MdR 등)를 물은 비교 질문을 코드가 안내합니다. catalog가 있을 때만 씁니다.
-        chain_rules: 두 단계 질문의 관계와 단계를 코드가 읽고, 답에서 빠진 방법을 검사합니다. chain과 catalog가 있을 때만 씁니다."""
+        chain_rules: 두 단계 질문의 관계와 단계를 코드가 읽고, 답에서 빠진 방법을 검사합니다. chain과 catalog가 있을 때만 씁니다.
+        list_check: 한 단계 'X보다 높은 방법' 질문에서도 답에서 빠진 방법을 검사합니다. catalog가 있을 때만 씁니다."""
         self.catalog = catalog
         self.metric_guard = bool(catalog) and metric_guard
         self.chain_rules = bool(catalog) and chain and chain_rules
+        self.list_check = bool(catalog) and list_check
         self.client, self.datasets, self.router, self.mode = client, datasets, router, mode
         self.lessons = lessons
         self.verify, self.max_retries = verify, max_retries
@@ -467,6 +469,11 @@ class Agent:
             return update
         return run
 
+    def missing(self, s: State, answer: str) -> list:
+        """답에서 빠진 방법. 두 단계 질문은 chain_rules, 한 단계 질문은 list_check가 켜져 있을 때만 봅니다."""
+        on = self.list_check if s["plan"].get("among") is None else self.chain_rules
+        return verifier.missing_rows(s["question"], s["plan"], s["given"], answer) if on else []
+
     async def verify_node(self, s: State) -> dict:
         t0, u0 = time.perf_counter(), dict(llm.USAGE)
         if s.get("error"):  # 답을 쓰지 못함. Verifier 없는 조건에서도 답이 없는 것으로 남습니다
@@ -477,9 +484,8 @@ class Agent:
             verdict = (verifier.check(s["intent"], s["question"], s["plan"], s["given"], s["notes"], s["answer"],
                                       s["citations"], s["material"], self.datasets, self.catalog)
                        if self.verify else verifier.Verdict())
-            if self.verify and self.chain_rules:
-                verdict.failures += verifier.missing_rows_failure(
-                    verifier.missing_rows(s["question"], s["plan"], s["given"], s["answer"]))
+            if self.verify:
+                verdict.failures += verifier.missing_rows_failure(self.missing(s, s["answer"]))
         if self.verify and self.use_judge and verdict.passed and not s.get("error"):
             # 코드 검사를 통과한 답에만 판단 모델을 부릅니다. 판단 호출이 실패하면 코드 검사 결과를 따릅니다.
             try:
@@ -521,9 +527,9 @@ class Agent:
         text, (kept, dropped) = verifier.salvage(s["answer"], s["question"], s["rows"], s["notes"], s["plan"]["metric"],
                                                  s["given"], s["pages"], s["material"])
         status, listed = "partial" if kept else "unknown", 0
-        if self.chain_rules and verifier.missing_rows(s["question"], s["plan"], s["given"], text):
+        if self.missing(s, text):
             text, status = verifier.list_rows(s["question"], s["plan"], s["given"], s["pages"]), "answered"
-            listed = len(verifier.missing_rows(s["question"], s["plan"], s["given"], ""))
+            listed = len(self.missing(s, ""))
         return {"final": {"status": status, "answer": self.with_metric_note(s, text), "intent": s["intent"], "attempts": s.get("attempts", 0),
                           "reclassified": s.get("reclassified", False), "kept_items": kept, "dropped_items": dropped},
                 "trace": [span("give_up", t0, u0, kept=kept, dropped=dropped, **({"listed": listed} if listed else {}))]}

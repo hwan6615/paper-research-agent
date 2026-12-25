@@ -160,8 +160,9 @@ async def test_read_wiki():
 
 
 @pytest.mark.ollama
-async def test_live_answers_via_mcp_equal_step0_golden():
+async def test_live_answers_via_mcp_equal_step0_golden(monkeypatch):
     """1단계 완료 기준: MCP를 거쳐도 질문 19개의 근거 번호, 수치, 근거 내용이 0단계와 같다."""
+    monkeypatch.setattr(kb_ask, "FULL_LISTS", False)  # 0단계의 조회 상한
     golden = json.loads((kbdefs.ROOT / "tests/golden/signatures_step0.json").read_text(encoding="utf-8"))["answers"]
     bad = {}
     async with mcp_client.KBClient(mcp) as client:

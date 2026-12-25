@@ -251,9 +251,12 @@ def answer_failures(intent: str, question: str, plan: dict, rows: list, notes: l
 
 
 def missing_rows(question: str, plan: dict, rows: list, answer: str) -> list:
-    """두 단계 질문에서 맞는 방법을 모두 물었는데 답이 인용하지 않은 방법의 가장 좋은 행 [(번호, 행)]. 1위를 물었으면 빈 목록."""
+    """맞는 방법을 모두 물었는데 답이 인용하지 않은 방법의 가장 좋은 행 [(번호, 행)]. 1위를 물었으면 빈 목록.
+    두 단계 질문과 한 단계 'X보다 높은 방법' 질문에만 씁니다."""
     metric = plan["metric"]
-    if plan.get("among") is None or not reading.asks_every(question, plan):
+    if plan.get("among") is None and (plan["tool"] != "higher_than" or reading.ASKS_FIRST.search(question)):
+        return []
+    if not reading.asks_every(question, plan):
         return []
     best = {}
     for n, r in enumerate(rows, 1):

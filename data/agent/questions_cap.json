@@ -1,0 +1,898 @@
+[
+ {
+  "id": "c01",
+  "question": "MSR-VTT에서 MDMMT보다 R@1이 높은 방법을 전부 알려줘.",
+  "intent": "comparison",
+  "kind": "higher_long",
+  "gold_kind": "set",
+  "gold_plan": {
+   "tool": "higher_than",
+   "method": "MDMMT",
+   "other_method": null,
+   "dataset": "msrvtt",
+   "metric": "R@1",
+   "direction": "text-to-video"
+  },
+  "judged": false
+ },
+ {
+  "id": "c02",
+  "question": "MDMMT의 LSMDC R@5를 넘은 방법은 뭐가 있어?",
+  "intent": "comparison",
+  "kind": "higher_long",
+  "gold_kind": "set",
+  "gold_plan": {
+   "tool": "higher_than",
+   "method": "MDMMT",
+   "other_method": null,
+   "dataset": "lsmdc",
+   "metric": "R@5",
+   "direction": "text-to-video"
+  },
+  "judged": false
+ },
+ {
+  "id": "c03",
+  "question": "ActivityNet R@1에서 MDMMT보다 나은 방법들을 정리해 줘.",
+  "intent": "comparison",
+  "kind": "higher_long",
+  "gold_kind": "set",
+  "gold_plan": {
+   "tool": "higher_than",
+   "method": "MDMMT",
+   "other_method": null,
+   "dataset": "activitynet",
+   "metric": "R@1",
+   "direction": "text-to-video"
+  },
+  "judged": false
+ },
+ {
+  "id": "c04",
+  "question": "Frozen in Time보다 MSVD R@1이 높은 방법은?",
+  "intent": "comparison",
+  "kind": "higher_long",
+  "gold_kind": "set",
+  "gold_plan": {
+   "tool": "higher_than",
+   "method": "Frozen in Time",
+   "other_method": null,
+   "dataset": "msvd",
+   "metric": "R@1",
+   "direction": "text-to-video"
+  },
+  "judged": false
+ },
+ {
+  "id": "c05",
+  "question": "DiDeMo R@5 기준으로 Frozen in Time을 앞서는 방법을 알려줘.",
+  "intent": "comparison",
+  "kind": "higher_long",
+  "gold_kind": "set",
+  "gold_plan": {
+   "tool": "higher_than",
+   "method": "Frozen in Time",
+   "other_method": null,
+   "dataset": "didemo",
+   "metric": "R@5",
+   "direction": "text-to-video"
+  },
+  "judged": false
+ },
+ {
+  "id": "c06",
+  "question": "LSMDC에서 R@1이 Frozen in Time보다 좋은 방법은 어떤 것들이야?",
+  "intent": "comparison",
+  "kind": "higher_long",
+  "gold_kind": "set",
+  "gold_plan": {
+   "tool": "higher_than",
+   "method": "Frozen in Time",
+   "other_method": null,
+   "dataset": "lsmdc",
+   "metric": "R@1",
+   "direction": "text-to-video"
+  },
+  "judged": false
+ },
+ {
+  "id": "c07",
+  "question": "MSR-VTT R@10이 Frozen in Time보다 높은 방법을 나열해 줘.",
+  "intent": "comparison",
+  "kind": "higher_long",
+  "gold_kind": "set",
+  "gold_plan": {
+   "tool": "higher_than",
+   "method": "Frozen in Time",
+   "other_method": null,
+   "dataset": "msrvtt",
+   "metric": "R@10",
+   "direction": "text-to-video"
+  },
+  "judged": false
+ },
+ {
+  "id": "c08",
+  "question": "CLIP4Clip보다 MSR-VTT R@1이 높은 방법은 뭐가 있지?",
+  "intent": "comparison",
+  "kind": "higher_long",
+  "gold_kind": "set",
+  "gold_plan": {
+   "tool": "higher_than",
+   "method": "CLIP4Clip",
+   "other_method": null,
+   "dataset": "msrvtt",
+   "metric": "R@1",
+   "direction": "text-to-video"
+  },
+  "judged": false
+ },
+ {
+  "id": "c09",
+  "question": "MSVD에서 CLIP4Clip을 R@5로 앞선 방법들은?",
+  "intent": "comparison",
+  "kind": "higher_long",
+  "gold_kind": "set",
+  "gold_plan": {
+   "tool": "higher_than",
+   "method": "CLIP4Clip",
+   "other_method": null,
+   "dataset": "msvd",
+   "metric": "R@5",
+   "direction": "text-to-video"
+  },
+  "judged": false
+ },
+ {
+  "id": "c10",
+  "question": "MSR-VTT 비디오-텍스트 R@1이 CLIP4Clip보다 높은 방법을 알려줘.",
+  "intent": "comparison",
+  "kind": "higher_long",
+  "gold_kind": "set",
+  "gold_plan": {
+   "tool": "higher_than",
+   "method": "CLIP4Clip",
+   "other_method": null,
+   "dataset": "msrvtt",
+   "metric": "R@1",
+   "direction": "video-to-text"
+  },
+  "judged": false
+ },
+ {
+  "id": "c11",
+  "question": "CLIP2Video보다 MSR-VTT에서 R@1 성적이 좋은 방법은?",
+  "intent": "comparison",
+  "kind": "higher_long",
+  "gold_kind": "set",
+  "gold_plan": {
+   "tool": "higher_than",
+   "method": "CLIP2Video",
+   "other_method": null,
+   "dataset": "msrvtt",
+   "metric": "R@1",
+   "direction": "text-to-video"
+  },
+  "judged": false
+ },
+ {
+  "id": "c12",
+  "question": "MSR-VTT 비디오-텍스트 R@5에서 CLIP2Video보다 높은 방법은 어떤 게 있어?",
+  "intent": "comparison",
+  "kind": "higher_long",
+  "gold_kind": "set",
+  "gold_plan": {
+   "tool": "higher_than",
+   "method": "CLIP2Video",
+   "other_method": null,
+   "dataset": "msrvtt",
+   "metric": "R@5",
+   "direction": "video-to-text"
+  },
+  "judged": false
+ },
+ {
+  "id": "c13",
+  "question": "CAMoE의 MSR-VTT R@1을 뛰어넘은 방법을 모두 찾아줘.",
+  "intent": "comparison",
+  "kind": "higher_long",
+  "gold_kind": "set",
+  "gold_plan": {
+   "tool": "higher_than",
+   "method": "CAMoE",
+   "other_method": null,
+   "dataset": "msrvtt",
+   "metric": "R@1",
+   "direction": "text-to-video"
+  },
+  "judged": false
+ },
+ {
+  "id": "c14",
+  "question": "Querybank Normalisation보다 MSR-VTT R@1이 높은 방법은?",
+  "intent": "comparison",
+  "kind": "higher_long",
+  "gold_kind": "set",
+  "gold_plan": {
+   "tool": "higher_than",
+   "method": "Querybank Normalisation",
+   "other_method": null,
+   "dataset": "msrvtt",
+   "metric": "R@1",
+   "direction": "text-to-video"
+  },
+  "judged": false
+ },
+ {
+  "id": "c15",
+  "question": "LSMDC R@1에서 Querybank Normalisation을 앞서는 방법을 알려줘.",
+  "intent": "comparison",
+  "kind": "higher_long",
+  "gold_kind": "set",
+  "gold_plan": {
+   "tool": "higher_than",
+   "method": "Querybank Normalisation",
+   "other_method": null,
+   "dataset": "lsmdc",
+   "metric": "R@1",
+   "direction": "text-to-video"
+  },
+  "judged": false
+ },
+ {
+  "id": "c16",
+  "question": "DiDeMo에서 R@5가 Querybank Normalisation보다 높은 건 어떤 방법이야?",
+  "intent": "comparison",
+  "kind": "higher_long",
+  "gold_kind": "set",
+  "gold_plan": {
+   "tool": "higher_than",
+   "method": "Querybank Normalisation",
+   "other_method": null,
+   "dataset": "didemo",
+   "metric": "R@5",
+   "direction": "text-to-video"
+  },
+  "judged": false
+ },
+ {
+  "id": "c17",
+  "question": "Multiple Choice Questions보다 DiDeMo R@1이 좋은 방법은 뭐야?",
+  "intent": "comparison",
+  "kind": "higher_long",
+  "gold_kind": "set",
+  "gold_plan": {
+   "tool": "higher_than",
+   "method": "Multiple Choice Questions",
+   "other_method": null,
+   "dataset": "didemo",
+   "metric": "R@1",
+   "direction": "text-to-video"
+  },
+  "judged": false
+ },
+ {
+  "id": "c18",
+  "question": "DiDeMo R@5가 Multiple Choice Questions보다 높은 방법을 보여줘.",
+  "intent": "comparison",
+  "kind": "higher_long",
+  "gold_kind": "set",
+  "gold_plan": {
+   "tool": "higher_than",
+   "method": "Multiple Choice Questions",
+   "other_method": null,
+   "dataset": "didemo",
+   "metric": "R@5",
+   "direction": "text-to-video"
+  },
+  "judged": false
+ },
+ {
+  "id": "c19",
+  "question": "MDMMT-2보다 MSR-VTT R@1이 높다고 보고한 방법은?",
+  "intent": "comparison",
+  "kind": "higher_long",
+  "gold_kind": "set",
+  "gold_plan": {
+   "tool": "higher_than",
+   "method": "MDMMT-2",
+   "other_method": null,
+   "dataset": "msrvtt",
+   "metric": "R@1",
+   "direction": "text-to-video"
+  },
+  "judged": false
+ },
+ {
+  "id": "c20",
+  "question": "X-Pool보다 MSR-VTT에서 R@1이 높은 방법들을 알고 싶어.",
+  "intent": "comparison",
+  "kind": "higher_long",
+  "gold_kind": "set",
+  "gold_plan": {
+   "tool": "higher_than",
+   "method": "X-Pool",
+   "other_method": null,
+   "dataset": "msrvtt",
+   "metric": "R@1",
+   "direction": "text-to-video"
+  },
+  "judged": false
+ },
+ {
+  "id": "c21",
+  "question": "MSR-VTT R@10 점수가 X-Pool을 넘는 방법은 뭐가 있어?",
+  "intent": "comparison",
+  "kind": "higher_long",
+  "gold_kind": "set",
+  "gold_plan": {
+   "tool": "higher_than",
+   "method": "X-Pool",
+   "other_method": null,
+   "dataset": "msrvtt",
+   "metric": "R@10",
+   "direction": "text-to-video"
+  },
+  "judged": false
+ },
+ {
+  "id": "c22",
+  "question": "COTS보다 MSR-VTT R@1이 높은 방법을 알려줘.",
+  "intent": "comparison",
+  "kind": "higher_long",
+  "gold_kind": "set",
+  "gold_plan": {
+   "tool": "higher_than",
+   "method": "COTS",
+   "other_method": null,
+   "dataset": "msrvtt",
+   "metric": "R@1",
+   "direction": "text-to-video"
+  },
+  "judged": false
+ },
+ {
+  "id": "c23",
+  "question": "MSR-VTT에서 CenterCLIP보다 R@5가 높은 방법은?",
+  "intent": "comparison",
+  "kind": "higher_long",
+  "gold_kind": "set",
+  "gold_plan": {
+   "tool": "higher_than",
+   "method": "CenterCLIP",
+   "other_method": null,
+   "dataset": "msrvtt",
+   "metric": "R@5",
+   "direction": "text-to-video"
+  },
+  "judged": false
+ },
+ {
+  "id": "c24",
+  "question": "RoME를 MSR-VTT R@1에서 이기는 방법은 어떤 것들이 있어?",
+  "intent": "comparison",
+  "kind": "higher_long",
+  "gold_kind": "set",
+  "gold_plan": {
+   "tool": "higher_than",
+   "method": "RoME",
+   "other_method": null,
+   "dataset": "msrvtt",
+   "metric": "R@1",
+   "direction": "text-to-video"
+  },
+  "judged": false
+ },
+ {
+  "id": "c25",
+  "question": "Masked Contrastive Pre-Training보다 MSVD R@1이 높은 방법은 뭐야?",
+  "intent": "comparison",
+  "kind": "higher_long",
+  "gold_kind": "set",
+  "gold_plan": {
+   "tool": "higher_than",
+   "method": "Masked Contrastive Pre-Training",
+   "other_method": null,
+   "dataset": "msvd",
+   "metric": "R@1",
+   "direction": "text-to-video"
+  },
+  "judged": false
+ },
+ {
+  "id": "c26",
+  "question": "DiDeMo에서 Masked Contrastive Pre-Training보다 R@1이 좋은 방법을 정리해 줘.",
+  "intent": "comparison",
+  "kind": "higher_long",
+  "gold_kind": "set",
+  "gold_plan": {
+   "tool": "higher_than",
+   "method": "Masked Contrastive Pre-Training",
+   "other_method": null,
+   "dataset": "didemo",
+   "metric": "R@1",
+   "direction": "text-to-video"
+  },
+  "judged": false
+ },
+ {
+  "id": "c27",
+  "question": "VindLU보다 MSR-VTT R@5가 높은 방법은?",
+  "intent": "comparison",
+  "kind": "higher_long",
+  "gold_kind": "set",
+  "gold_plan": {
+   "tool": "higher_than",
+   "method": "VindLU",
+   "other_method": null,
+   "dataset": "msrvtt",
+   "metric": "R@5",
+   "direction": "text-to-video"
+  },
+  "judged": false
+ },
+ {
+  "id": "c28",
+  "question": "MSVD R@1이 DiffusionRet보다 높은 방법을 모두 알려줘.",
+  "intent": "comparison",
+  "kind": "higher_long",
+  "gold_kind": "set",
+  "gold_plan": {
+   "tool": "higher_than",
+   "method": "DiffusionRet",
+   "other_method": null,
+   "dataset": "msvd",
+   "metric": "R@1",
+   "direction": "text-to-video"
+  },
+  "judged": false
+ },
+ {
+  "id": "c29",
+  "question": "DiffusionRet의 MSR-VTT R@10보다 높은 값을 낸 방법은?",
+  "intent": "comparison",
+  "kind": "higher_long",
+  "gold_kind": "set",
+  "gold_plan": {
+   "tool": "higher_than",
+   "method": "DiffusionRet",
+   "other_method": null,
+   "dataset": "msrvtt",
+   "metric": "R@10",
+   "direction": "text-to-video"
+  },
+  "judged": false
+ },
+ {
+  "id": "c30",
+  "question": "Prototype-based Aleatoric Uncertainty Quantification보다 MSR-VTT R@5가 좋은 방법은 뭐가 있어?",
+  "intent": "comparison",
+  "kind": "higher_long",
+  "gold_kind": "set",
+  "gold_plan": {
+   "tool": "higher_than",
+   "method": "Prototype-based Aleatoric Uncertainty Quantification",
+   "other_method": null,
+   "dataset": "msrvtt",
+   "metric": "R@5",
+   "direction": "text-to-video"
+  },
+  "judged": false
+ },
+ {
+  "id": "s01",
+  "question": "MSVD에서 CenterCLIP보다 R@1이 높은 방법은 뭐가 있어?",
+  "intent": "comparison",
+  "kind": "higher_short",
+  "gold_kind": "set",
+  "gold_plan": {
+   "tool": "higher_than",
+   "method": "CenterCLIP",
+   "other_method": null,
+   "dataset": "msvd",
+   "metric": "R@1",
+   "direction": "text-to-video"
+  },
+  "judged": false
+ },
+ {
+  "id": "s02",
+  "question": "LSMDC R@5가 CenterCLIP보다 좋은 방법을 알려줘.",
+  "intent": "comparison",
+  "kind": "higher_short",
+  "gold_kind": "set",
+  "gold_plan": {
+   "tool": "higher_than",
+   "method": "CenterCLIP",
+   "other_method": null,
+   "dataset": "lsmdc",
+   "metric": "R@5",
+   "direction": "text-to-video"
+  },
+  "judged": false
+ },
+ {
+  "id": "s03",
+  "question": "X-CLIP보다 MSVD R@5가 높은 방법은?",
+  "intent": "comparison",
+  "kind": "higher_short",
+  "gold_kind": "set",
+  "gold_plan": {
+   "tool": "higher_than",
+   "method": "X-CLIP",
+   "other_method": null,
+   "dataset": "msvd",
+   "metric": "R@5",
+   "direction": "text-to-video"
+  },
+  "judged": false
+ },
+ {
+  "id": "s04",
+  "question": "Expectation-Maximization Contrastive Learning을 ActivityNet R@1에서 넘은 방법은 뭐야?",
+  "intent": "comparison",
+  "kind": "higher_short",
+  "gold_kind": "set",
+  "gold_plan": {
+   "tool": "higher_than",
+   "method": "Expectation-Maximization Contrastive Learning",
+   "other_method": null,
+   "dataset": "activitynet",
+   "metric": "R@1",
+   "direction": "text-to-video"
+  },
+  "judged": false
+ },
+ {
+  "id": "s05",
+  "question": "DiDeMo R@1이 Hierarchical Cross-Modal Interaction보다 높은 방법을 알려줘.",
+  "intent": "comparison",
+  "kind": "higher_short",
+  "gold_kind": "set",
+  "gold_plan": {
+   "tool": "higher_than",
+   "method": "Hierarchical Cross-Modal Interaction",
+   "other_method": null,
+   "dataset": "didemo",
+   "metric": "R@1",
+   "direction": "text-to-video"
+  },
+  "judged": false
+ },
+ {
+  "id": "s06",
+  "question": "Cap4Video보다 MSVD R@10이 높은 방법들은?",
+  "intent": "comparison",
+  "kind": "higher_short",
+  "gold_kind": "set",
+  "gold_plan": {
+   "tool": "higher_than",
+   "method": "Cap4Video",
+   "other_method": null,
+   "dataset": "msvd",
+   "metric": "R@10",
+   "direction": "text-to-video"
+  },
+  "judged": false
+ },
+ {
+  "id": "s07",
+  "question": "MSR-VTT에서 S3MA보다 R@1이 좋은 방법은 어떤 게 있어?",
+  "intent": "comparison",
+  "kind": "higher_short",
+  "gold_kind": "set",
+  "gold_plan": {
+   "tool": "higher_than",
+   "method": "S3MA",
+   "other_method": null,
+   "dataset": "msrvtt",
+   "metric": "R@1",
+   "direction": "text-to-video"
+  },
+  "judged": false
+ },
+ {
+  "id": "s08",
+  "question": "MSVD R@1에서 MDMMT-2를 앞선 방법이 있어?",
+  "intent": "comparison",
+  "kind": "higher_short",
+  "gold_kind": "set",
+  "gold_plan": {
+   "tool": "higher_than",
+   "method": "MDMMT-2",
+   "other_method": null,
+   "dataset": "msvd",
+   "metric": "R@1",
+   "direction": "text-to-video"
+  },
+  "judged": false
+ },
+ {
+  "id": "s09",
+  "question": "disentangled representation보다 DiDeMo R@1이 높은 방법을 나열해 줘.",
+  "intent": "comparison",
+  "kind": "higher_short",
+  "gold_kind": "set",
+  "gold_plan": {
+   "tool": "higher_than",
+   "method": "disentangled representation",
+   "other_method": null,
+   "dataset": "didemo",
+   "metric": "R@1",
+   "direction": "text-to-video"
+  },
+  "judged": false
+ },
+ {
+  "id": "s10",
+  "question": "DiffusionRet보다 ActivityNet R@5가 높은 방법은?",
+  "intent": "comparison",
+  "kind": "higher_short",
+  "gold_kind": "set",
+  "gold_plan": {
+   "tool": "higher_than",
+   "method": "DiffusionRet",
+   "other_method": null,
+   "dataset": "activitynet",
+   "metric": "R@5",
+   "direction": "text-to-video"
+  },
+  "judged": false
+ },
+ {
+  "id": "r01",
+  "question": "CLIP4Clip보다 MSVD R@1이 높은 방법 중 가장 높은 건 뭐야?",
+  "intent": "comparison",
+  "kind": "control",
+  "gold_kind": "top",
+  "gold_plan": {
+   "tool": "best",
+   "method": null,
+   "other_method": null,
+   "dataset": "msvd",
+   "metric": "R@1",
+   "direction": "text-to-video"
+  },
+  "judged": false
+ },
+ {
+  "id": "r02",
+  "question": "ActivityNet에서 X-CLIP보다 R@1이 높은 방법 가운데 1위는?",
+  "intent": "comparison",
+  "kind": "control",
+  "gold_kind": "top",
+  "gold_plan": {
+   "tool": "best",
+   "method": null,
+   "other_method": null,
+   "dataset": "activitynet",
+   "metric": "R@1",
+   "direction": "text-to-video"
+  },
+  "judged": false
+ },
+ {
+  "id": "r03",
+  "question": "LSMDC R@5가 가장 높은 방법을 말해 줘.",
+  "intent": "comparison",
+  "kind": "control",
+  "gold_kind": "top",
+  "gold_plan": {
+   "tool": "best",
+   "method": null,
+   "other_method": null,
+   "dataset": "lsmdc",
+   "metric": "R@5",
+   "direction": "text-to-video"
+  },
+  "judged": false
+ },
+ {
+  "id": "r04",
+  "question": "MSR-VTT R@10이 제일 높은 방법은 뭘까?",
+  "intent": "comparison",
+  "kind": "control",
+  "gold_kind": "top",
+  "gold_plan": {
+   "tool": "best",
+   "method": null,
+   "other_method": null,
+   "dataset": "msrvtt",
+   "metric": "R@10",
+   "direction": "text-to-video"
+  },
+  "judged": false
+ },
+ {
+  "id": "r05",
+  "question": "DiDeMo R@1은 S3MA와 X-CLIP 중 뭐가 더 높아?",
+  "intent": "comparison",
+  "kind": "control",
+  "gold_kind": "top",
+  "gold_plan": {
+   "tool": "results",
+   "method": "S3MA",
+   "other_method": "X-CLIP",
+   "dataset": "didemo",
+   "metric": "R@1",
+   "direction": "text-to-video"
+  },
+  "judged": false
+ },
+ {
+  "id": "r06",
+  "question": "MSVD에서 CLIP4Clip과 CLIP2Video 중 R@1이 높은 쪽은?",
+  "intent": "comparison",
+  "kind": "control",
+  "gold_kind": "top",
+  "gold_plan": {
+   "tool": "results",
+   "method": "CLIP4Clip",
+   "other_method": "CLIP2Video",
+   "dataset": "msvd",
+   "metric": "R@1",
+   "direction": "text-to-video"
+  },
+  "judged": false
+ },
+ {
+  "id": "r07",
+  "question": "LSMDC R@1로 보면 Cap4Video와 CAMoE 중 누가 앞서?",
+  "intent": "comparison",
+  "kind": "control",
+  "gold_kind": "top",
+  "gold_plan": {
+   "tool": "results",
+   "method": "Cap4Video",
+   "other_method": "CAMoE",
+   "dataset": "lsmdc",
+   "metric": "R@1",
+   "direction": "text-to-video"
+  },
+  "judged": false
+ },
+ {
+  "id": "r08",
+  "question": "ActivityNet에서 DiffusionRet과 CenterCLIP의 R@1을 견줘 줘.",
+  "intent": "comparison",
+  "kind": "control",
+  "gold_kind": "top",
+  "gold_plan": {
+   "tool": "results",
+   "method": "DiffusionRet",
+   "other_method": "CenterCLIP",
+   "dataset": "activitynet",
+   "metric": "R@1",
+   "direction": "text-to-video"
+  },
+  "judged": false
+ },
+ {
+  "id": "r09",
+  "question": "X-CLIP의 LSMDC R@1 수치를 알려줘.",
+  "intent": "comparison",
+  "kind": "control",
+  "gold_kind": "set",
+  "gold_plan": {
+   "tool": "results",
+   "method": "X-CLIP",
+   "other_method": null,
+   "dataset": "lsmdc",
+   "metric": "R@1",
+   "direction": "text-to-video"
+  },
+  "judged": false
+ },
+ {
+  "id": "r10",
+  "question": "CAMoE는 MSVD에서 R@1이 몇이야?",
+  "intent": "comparison",
+  "kind": "control",
+  "gold_kind": "set",
+  "gold_plan": {
+   "tool": "results",
+   "method": "CAMoE",
+   "other_method": null,
+   "dataset": "msvd",
+   "metric": "R@1",
+   "direction": "text-to-video"
+  },
+  "judged": false
+ },
+ {
+  "id": "r11",
+  "question": "UCoFiA가 ActivityNet에서 낸 R@1은 얼마지?",
+  "intent": "comparison",
+  "kind": "control",
+  "gold_kind": "set",
+  "gold_plan": {
+   "tool": "results",
+   "method": "UCoFiA",
+   "other_method": null,
+   "dataset": "activitynet",
+   "metric": "R@1",
+   "direction": "text-to-video"
+  },
+  "judged": false
+ },
+ {
+  "id": "r12",
+  "question": "Frozen in Time의 DiDeMo R@1이 궁금해.",
+  "intent": "comparison",
+  "kind": "control",
+  "gold_kind": "set",
+  "gold_plan": {
+   "tool": "results",
+   "method": "Frozen in Time",
+   "other_method": null,
+   "dataset": "didemo",
+   "metric": "R@1",
+   "direction": "text-to-video"
+  },
+  "judged": false
+ },
+ {
+  "id": "r13",
+  "question": "X-Pool을 비교 대상으로 쓴 논문은 뭐가 있어?",
+  "intent": "relation",
+  "kind": "control",
+  "gold_kind": "set",
+  "gold_plan": {
+   "tool": "papers_using_method_as_baseline",
+   "method": "X-Pool",
+   "other_method": null,
+   "dataset": null,
+   "metric": "R@1",
+   "direction": "text-to-video"
+  },
+  "judged": false
+ },
+ {
+  "id": "r14",
+  "question": "CLIP2TV는 어떤 방법들과 성능을 비교했어?",
+  "intent": "relation",
+  "kind": "control",
+  "gold_kind": "set",
+  "gold_plan": {
+   "tool": "baselines_of_method",
+   "method": "CLIP2TV",
+   "other_method": null,
+   "dataset": null,
+   "metric": "R@1",
+   "direction": "text-to-video"
+  },
+  "judged": false
+ },
+ {
+  "id": "r15",
+  "question": "CenterCLIP은 어떤 방법 위에 만들어졌어?",
+  "intent": "relation",
+  "kind": "control",
+  "gold_kind": "set",
+  "gold_plan": {
+   "tool": "bases_of_method",
+   "method": "CenterCLIP",
+   "other_method": null,
+   "dataset": null,
+   "metric": "R@1",
+   "direction": "text-to-video"
+  },
+  "judged": false
+ },
+ {
+  "id": "r16",
+  "question": "MDMMT를 기준선으로 삼은 논문을 알려줘.",
+  "intent": "relation",
+  "kind": "control",
+  "gold_kind": "set",
+  "gold_plan": {
+   "tool": "papers_using_method_as_baseline",
+   "method": "MDMMT",
+   "other_method": null,
+   "dataset": null,
+   "metric": "R@1",
+   "direction": "text-to-video"
+  },
+  "judged": false
+ }
+]
