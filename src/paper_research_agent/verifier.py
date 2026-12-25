@@ -24,6 +24,7 @@ UNKNOWN = re.compile(r"do not know|don't know|no information|모릅니다|알 �
 NAME_TOKEN = re.compile(r"(?<![A-Za-z0-9])[A-Za-z][a-z]*[A-Z0-9][A-Za-z0-9\-]{2,}(?![A-Za-z0-9])")  # 한글 조사가 붙어도 잡도록 \b를 쓰지 않음
 BODY_END = ("\n\nReference values", "\n\nCheck (added by code)", "\n\nSources\n")
 SALVAGE_NOTICE = "확인된 항목만 남겼습니다. 근거를 확인하지 못한 항목은 제외했고, 나머지는 모릅니다."
+LISTED_NOTICE = "모델이 쓴 답에 빠진 방법이 있어, 조회한 결과를 코드가 그대로 적었습니다."
 SALVAGE_NOTHING = "근거로 확인된 내용이 없어 답하지 못합니다. 모릅니다."
 
 
@@ -247,6 +248,37 @@ def answer_failures(intent: str, question: str, plan: dict, rows: list, notes: l
         if plan["tool"] == "higher_than" and rows and refs and "Reference values" not in answer:
             out.append(Failure("reference_missing", "The reference value of the asked method is missing."))
     return out
+
+
+def missing_rows(question: str, plan: dict, rows: list, answer: str) -> list:
+    """두 단계 질문에서 맞는 방법을 모두 물었는데 답이 인용하지 않은 방법의 가장 좋은 행 [(번호, 행)]. 1위를 물었으면 빈 목록."""
+    metric = plan["metric"]
+    if plan.get("among") is None or not reading.asks_every(question, plan):
+        return []
+    best = {}
+    for n, r in enumerate(rows, 1):
+        if r.get("role") == kb_ask.REFERENCE_ROLE or r.get(metric) is None:
+            continue
+        k = names.key(r["method"])
+        if k not in best or kb_ask.score(r, metric) > kb_ask.score(best[k][1], metric):
+            best[k] = (n, r)
+    cited = {names.key(rows[int(i) - 1]["method"]) for i in kb_ask.cited_ids(model_body(answer))
+             if i.isdigit() and 1 <= int(i) <= len(rows)}
+    return [x for k, x in sorted(best.items(), key=lambda kv: -kb_ask.score(kv[1][1], metric)) if k not in cited]
+
+
+def missing_rows_failure(missing: list) -> list:
+    listed = ", ".join(f'{r["method"]} [{n}]' for n, r in missing)
+    return [Failure("rows_missing", "The question asks for every method that fits, and every row given fits (code already "
+                    f"checked). The answer leaves out: {listed}. List them too, each with its value and id.")] if missing else []
+
+
+def list_rows(question: str, plan: dict, rows: list, pages: dict) -> str:
+    """모델이 끝내 빠뜨린 목록을 코드가 조회한 행으로 씁니다."""
+    metric = plan["metric"]
+    lines = [f'- {r["method"]}: {metric} {r[metric]:g} [{n}]' for n, r in missing_rows(question, plan, rows, "")]
+    text, _ = kb_ask.attach_sources(f"{LISTED_NOTICE}\n\n" + "\n".join(lines), rows, pages)
+    return kb_ask.with_reference(text, rows, metric)
 
 
 def check(intent: str, question: str, plan: dict, rows: list, notes: list, answer: str, citations: dict,

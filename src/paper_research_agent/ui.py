@@ -41,7 +41,8 @@ FAILURES = {
     "direction_mismatch": "검색 방향이 질문과 다름", "metric_mismatch": "지표가 질문과 다름", "empty": "답이 비어 있음",
     "garbled": "글자가 깨짐", "hanja": "한자가 섞임", "method_missing": "방법 이름이 빠짐",
     "method_not_in_question": "질문에 없는 방법으로 조회함", "name_not_in_rows": "조회 결과에 없는 이름",
-    "name_not_in_wiki": "위키에 없는 이름", "no_citation": "근거 번호가 없음", "number_not_in_material": "근거에 없는 수치",
+    "name_not_in_wiki": "위키에 없는 이름", "no_citation": "근거 번호가 없음", "rows_missing": "맞는 방법을 빠뜨림",
+    "number_not_in_material": "근거에 없는 수치",
     "reference_missing": "비교 기준값이 빠짐", "uncited_items": "근거 번호 없는 항목", "unknown_id": "없는 근거 번호",
     "unsupported": "인용한 근거와 맞지 않는 항목", "wiki_not_cited": "위키를 인용하지 않음", "generation_error": "답 생성 실패",
     "judge_no_answer": "질문에 답하지 않음(판단 모델)", "judge_wrong_intent": "의도가 다름(판단 모델)"}

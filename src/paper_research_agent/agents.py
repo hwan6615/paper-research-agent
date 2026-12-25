@@ -61,6 +61,7 @@ class AgentState(TypedDict, total=False):
     trace: list
     among: Optional[list]      # 3-4: 앞 조회가 찾은 방법 이름(둘째 질의의 후보). 없으면 좁히지 않음
     entities: Optional[list]   # 3-4: 앞 조회가 고른 방법 이름(관계를 조회할 대상)
+    found_by: Optional[tuple]  # 두 단계 질문: 후보를 찾은 관계(답 쓰기에 알려 줌)
 
 
 class State(TypedDict, total=False):
@@ -87,13 +88,14 @@ class State(TypedDict, total=False):
     reclassified: bool
     among: Optional[list]
     entities: Optional[list]
+    found_by: Optional[tuple]
     chain: dict                # 3-4: 첫 조회가 한 일(질의, 찾은 수)
     final: dict
     trace: Annotated[list, operator.add]
 
 
 AGENT_FIELDS = ("plan", "plan_feedback", "write_feedback", "rows", "papers", "notes", "wiki", "given", "pages",
-                "material", "answer", "error", "citations", "among", "entities")
+                "material", "answer", "error", "citations", "among", "entities", "found_by")
 
 
 # LangGraph의 stream으로 받으면, 모델 호출이 이벤트 루프를 막는 동안 앞 단계의 알림이 밀립니다. 그래서 span에서 바로 부릅니다.
@@ -163,7 +165,27 @@ WRITE_NOTES = {
 RANK_CANDIDATES = ("The rows are only the candidate methods found by an earlier lookup, ranked by {metric}, best (lowest) first. If "
                    "the question asks only for the best (first place), answer with that method (and ties) alone. If it asks for "
                    "the numbers or a list, give every row.")
+# 두 단계 질문의 답 쓰기: 행에는 관계가 적혀 있지 않아, 모델이 "X가 자료에 없다"고 답하던 것을 막습니다.
+FOUND_BY = {"papers_using_method_as_baseline": "the methods whose papers compared against {x}",
+            "baselines_of_method": "the methods that {x} compared against",
+            "methods_built_on_method": "the methods built on {x}", "bases_of_method": "the methods that {x} is based on"}
+FOUND_NOTE = ("Every row below was selected by code as one of {found}. The relation to {x} is already confirmed, so do not check it "
+              "and do not say that {x} or the relation is missing from the material.")
+EVERY_NOTE = " The question asks for all of them: list every one of these methods with its value and id: {names}."
 REFERENCE_ROLE = kb_ask.REFERENCE_ROLE
+
+
+def apply_relation(catalog, question: str, plan: dict) -> dict:
+    """질문이 말한 관계를 코드가 읽었으면 모델이 고른 질의 이름과 방법을 덮어씁니다."""
+    read = reading.relation_read(catalog, question)
+    return {**plan, "tool": read[0], "method": catalog.method_label(read[1]), "other_method": None} if read else plan
+
+
+def found_note(s: dict) -> str:
+    plan, x = s["plan"], s["found_by"]
+    note = FOUND_NOTE.format(found=FOUND_BY[x[0]].format(x=x[1]), x=x[1])
+    every = verifier.missing_rows(s["question"], plan, s["rows"][:kb_ask.MAX_ROWS], "")
+    return note + (EVERY_NOTE.format(names=", ".join(f'{r["method"]} [{n}]' for n, r in every)) if every else "")
 
 
 def tool_set(intent: str, hints: bool = True, chain: bool = False, narrowed: bool = False) -> dict:
@@ -247,7 +269,7 @@ def plan_extra(catalog) -> dict:
 
 
 def build_agent(intent: str, client: KBClient, datasets: dict, hints: bool = True, chain: bool = False, lessons=None,
-                catalog=None):
+                catalog=None, chain_rules: bool = False):
     """의도 하나의 하위 그래프: plan -> query -> write. 다시 불렸을 때 plan_feedback이 있으면 plan부터, 없으면 write부터.
     hints가 False면 3-3b까지의 질의 선택(설명과 규칙 없음)입니다. chain이 True면 3-4의 섞인 질문 처리(후보 좁히기,
     관계 대상 넘기기, 두 방법의 관계 교집합)를 씁니다. lessons가 있으면(4단계 피드백 메모리) 질의 선택과 답 쓰기
@@ -272,6 +294,8 @@ def build_agent(intent: str, client: KBClient, datasets: dict, hints: bool = Tru
             before = p
             p = reading.correct(catalog, intent, s["question"], p, compare=not (narrowed or s.get("entities")),
                                 narrowed=narrowed)
+            if chain_rules and intent == "relation" and not s.get("entities"):
+                p = apply_relation(catalog, s["question"], p)
             corrected = sorted(k for k in p if p[k] != before.get(k))
             model_tool = before["tool"] if before["tool"] != p["tool"] else None
         if narrowed:  # 후보는 앞 조회가 찾은 것입니다(모델이 정하지 않음). 질문의 다른 방법 이름은 후보와 상관없음
@@ -298,7 +322,7 @@ def build_agent(intent: str, client: KBClient, datasets: dict, hints: bool = Tru
             if s.get("among") is not None:
                 candidates = (RANK_CANDIDATES.format(metric=plan_["metric"]) if plan_["metric"] in kb_ask.RANK_METRICS
                               else WRITE_NOTES["candidates"])
-                request += f"\n\n# Lookup note\n{candidates}"
+                request += f"\n\n# Lookup note\n{candidates}" + (f"\n{found_note(s)}" if s.get("found_by") else "")
             elif s.get("entities"):
                 request += f"\n\n# Lookup note\n{WRITE_NOTES['found'].format(names=', '.join(s['entities']))}"
             elif plan_["tool"] in RELATION_TOOLS and plan_.get("other_method"):
@@ -341,16 +365,20 @@ class Agent:
 
     def __init__(self, client: KBClient, datasets: dict, router: Optional[router_mod.Router], mode: str = "hybrid",
                  verify: bool = True, max_retries: int = MAX_RETRIES, judge: bool = False, judge_chat=None,
-                 hints: bool = True, chain: bool = False, lessons=None, catalog=None, metric_guard: bool = True):
-        """metric_guard: 결과 표에 없는 지표(R@2, MdR 등)를 물은 비교 질문을 코드가 안내합니다. catalog가 있을 때만 씁니다."""
+                 hints: bool = True, chain: bool = False, lessons=None, catalog=None, metric_guard: bool = True,
+                 chain_rules: bool = True):
+        """metric_guard: 결과 표에 없는 지표(R@2, MdR 등)를 물은 비교 질문을 코드가 안내합니다. catalog가 있을 때만 씁니다.
+        chain_rules: 두 단계 질문의 관계와 단계를 코드가 읽고, 답에서 빠진 방법을 검사합니다. chain과 catalog가 있을 때만 씁니다."""
         self.catalog = catalog
         self.metric_guard = bool(catalog) and metric_guard
+        self.chain_rules = bool(catalog) and chain and chain_rules
         self.client, self.datasets, self.router, self.mode = client, datasets, router, mode
         self.lessons = lessons
         self.verify, self.max_retries = verify, max_retries
         self.use_judge, self.judge_chat = judge, judge_chat or llm.chat
         self.hints, self.chain = hints, chain
-        self.agents = {i: build_agent(i, client, datasets, hints, chain, lessons, catalog) for i in INTENT_TOOLS}
+        self.agents = {i: build_agent(i, client, datasets, hints, chain, lessons, catalog, self.chain_rules)
+                       for i in INTENT_TOOLS}
         self.graph = self._build()
 
     # ---------- 노드 ----------
@@ -361,6 +389,8 @@ class Agent:
             # '평균 순위'로 물으면 예시와 멀어 범위 밖이나 모호한 질문으로 갔습니다. 지표와 이름이 확인되면 코드가 비교로 보냅니다.
             if self.metric_guard and reading.asks_rank_value(self.catalog, s["question"]):
                 d = replace(d, intent="comparison", action="route", source="metric", message=None, steps=["comparison"])
+        if self.chain_rules and d.action == "route" and reading.two_steps(self.catalog, s["question"]):
+            d = replace(d, intent="relation", steps=["relation", "comparison"])
         return {"decision": d.as_dict(), "intent": d.intent,
                 "trace": [span("route", t0, u0, intent=d.intent, action=d.action, source=d.source, steps=d.steps)]}
 
@@ -375,11 +405,14 @@ class Agent:
                         **plan_extra(self.catalog))
         if self.catalog:
             p = reading.correct(self.catalog, first, s["question"], p, compare=False, narrowed=first == "comparison")
+        if self.chain_rules and first == "relation":
+            p = apply_relation(self.catalog, s["question"], p)
         p, repaired = repair_relation_plan(p, self.datasets) if first == "relation" else (p, False)
         rows, papers, notes = await self.client.run_plan(p)
         if first == "relation":
             found = list(dict.fromkeys(r["method"] for r in rows if r.get("role") != REFERENCE_ROLE))
-            hand = {"among": found, "entities": None}
+            hand = {"among": found, "entities": None,
+                    **({"found_by": (p["tool"], p["method"])} if self.chain_rules and p.get("method") else {})}
         else:
             found = pick_entities(p, rows)
             hand = {"among": None, "entities": found}
@@ -444,6 +477,9 @@ class Agent:
             verdict = (verifier.check(s["intent"], s["question"], s["plan"], s["given"], s["notes"], s["answer"],
                                       s["citations"], s["material"], self.datasets, self.catalog)
                        if self.verify else verifier.Verdict())
+            if self.verify and self.chain_rules:
+                verdict.failures += verifier.missing_rows_failure(
+                    verifier.missing_rows(s["question"], s["plan"], s["given"], s["answer"]))
         if self.verify and self.use_judge and verdict.passed and not s.get("error"):
             # 코드 검사를 통과한 답에만 판단 모델을 부릅니다. 판단 호출이 실패하면 코드 검사 결과를 따릅니다.
             try:
@@ -474,7 +510,7 @@ class Agent:
         new = verifier.Verdict([verifier.Failure(**f) for f in s["verdicts"][-1]["failures"]]).new_intent
         return {"intent": new, "reclassified": True, "plan": None, "plan_feedback": "", "write_feedback": "", "rows": [],
                 "papers": [], "notes": [], "wiki": {}, "given": [], "pages": {}, "material": {}, "answer": "", "error": "",
-                "citations": {}, "among": None, "entities": None, "trace": [span("reclassify", t0, u0, from_intent=s["intent"], to_intent=new)]}
+                "citations": {}, "among": None, "entities": None, "found_by": None, "trace": [span("reclassify", t0, u0, from_intent=s["intent"], to_intent=new)]}
 
     async def finish(self, s: State) -> dict:
         return {"final": {"status": "answered", "answer": self.with_metric_note(s, s["answer"]), "intent": s["intent"],
@@ -484,10 +520,13 @@ class Agent:
         t0, u0 = time.perf_counter(), dict(llm.USAGE)
         text, (kept, dropped) = verifier.salvage(s["answer"], s["question"], s["rows"], s["notes"], s["plan"]["metric"],
                                                  s["given"], s["pages"], s["material"])
-        status = "partial" if kept else "unknown"
+        status, listed = "partial" if kept else "unknown", 0
+        if self.chain_rules and verifier.missing_rows(s["question"], s["plan"], s["given"], text):
+            text, status = verifier.list_rows(s["question"], s["plan"], s["given"], s["pages"]), "answered"
+            listed = len(verifier.missing_rows(s["question"], s["plan"], s["given"], ""))
         return {"final": {"status": status, "answer": self.with_metric_note(s, text), "intent": s["intent"], "attempts": s.get("attempts", 0),
                           "reclassified": s.get("reclassified", False), "kept_items": kept, "dropped_items": dropped},
-                "trace": [span("give_up", t0, u0, kept=kept, dropped=dropped)]}
+                "trace": [span("give_up", t0, u0, kept=kept, dropped=dropped, **({"listed": listed} if listed else {}))]}
 
     # ---------- 그래프 ----------
     def _build(self):

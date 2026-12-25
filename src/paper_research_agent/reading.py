@@ -310,6 +310,48 @@ NOT_BETTER_RANK = r"높|크[다고]|큰|나쁜|못|뒤지|뒤처|뒤진|떨어�
 THAN_THAT = r"그\s*보다"  # 앞에서 말한 방법을 가리킴: 'X와 비교한 논문 중 그보다 높은 방법'
 
 
+# ---------- 관계의 방향과 단계 (두 단계 질문) ----------
+
+# 이름 바로 뒤의 '비교한 논문', '기준선으로 쓴 방법'처럼 뒤의 낱말을 꾸미는 꼴만 읽습니다. '비교했을 때 더 높은 방법'은 한 단계 질문입니다.
+_COMPARED = r"(?:비교|대조|견주|견준|기준선|기준으로|베이스라인|baseline)"
+_BASED = r"(?:기반|바탕|토대)"
+_MODIFIES = (r"[^,.?]{0,16}?(?:(?<!만)한|했던|하는|된|만든|만들어진|발전시킨|삼은|삼는|둔|쓴|쓰는|넣은|잡은|놓은|사용한|포함한|견준|견주는)\s*(?:다른\s*|여러\s*)?"
+             r"(?:논문|연구|방법|모델|기법|것)")
+_OBJECT, _WITH, _SUBJECT = r"\s*(?:을|를)", r"\s*(?:과|와|이랑|랑|하고)", r"\s*(?:이|가)"
+RELATION_FORMS = (
+    ("papers_using_method_as_baseline", re.compile(rf"(?:{_OBJECT}|{_WITH}){{1}}\s*(?:직접\s*|함께\s*|성능을\s*)?{_COMPARED}{_MODIFIES}", re.I)),
+    ("methods_built_on_method", re.compile(rf"{_OBJECT}\s*{_BASED}{_MODIFIES}")),
+    ("baselines_of_method", re.compile(rf"{_SUBJECT}\s*(?:직접\s*)?{_COMPARED}{_MODIFIES}", re.I)),
+    ("bases_of_method", re.compile(rf"{_SUBJECT}\s*{_BASED}{_MODIFIES}")))
+JOINED = re.compile(r"\s*(?:과|와|이랑|랑|하고|,|및)\s*$")
+ASKS_RESULT = re.compile(r"성능|성적|점수|수치|기록|순위|선두|높|앞서|앞선|\d\s*위|최고")
+ASKS_FIRST = re.compile(r"가장|제일|최고|최상|1\s*위|일등|선두|으뜸|상위|베스트|맨\s*위", re.I)
+
+
+def relation_read(catalog: Catalog, question: str):
+    """질문이 이름을 대고 말한 관계 (질의 이름, 방법 id). 읽지 못하거나 두 방법을 함께 말했으면 None(모델이 정함)."""
+    spots, found = catalog.method_mentions(question), []
+    for n, (start, end, ident) in enumerate(spots):
+        tool = next((t for t, rx in RELATION_FORMS if rx.match(question, end)), None)
+        if not tool:
+            continue
+        if n and JOINED.fullmatch(question[spots[n - 1][1]:start]):  # 'A와 B를 (모두) 비교한 논문'
+            return None
+        found.append((tool, ident))
+    return found[0] if len(found) == 1 else None
+
+
+def two_steps(catalog: Catalog, question: str) -> bool:
+    """관계로 찾은 방법들의 결과를 묻는 질문인가: 관계를 읽었고, 데이터셋과 지표(또는 순위나 성능을 묻는 말)가 있음."""
+    return bool(relation_read(catalog, question) and catalog.datasets_in(question)
+                and (stated_metric(question) or asked_rank(question)[0] or ASKS_RESULT.search(question)))
+
+
+def asks_every(question: str, plan: dict) -> bool:
+    """후보 가운데 1위가 아니라 맞는 방법을 모두 묻는 질문인가."""
+    return plan["tool"] == "higher_than" or not ASKS_FIRST.search(question)
+
+
 def asks_worse(question: str) -> bool:
     """기준보다 나쁜 것을 묻는 말이 있는가."""
     return bool(re.search(NOT_BETTER_RANK if asked_rank(question)[1] else NOT_ABOVE, question))
