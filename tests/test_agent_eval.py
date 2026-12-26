@@ -211,7 +211,7 @@ def test_33b_questions_are_new_and_gold_is_computed(kb):
     seen |= {q["question"] for q in router_mod.load_questions()} | {q["question"] for q in router_mod.load_questions(router_mod.TEST)}
     assert not [e["question"] for e in qs if e["question"] in seen]
     golds = {e["id"]: ev.gold(kb, e) for e in qs}
-    assert [e["id"] for e in qs if e["gold_kind"] and not golds[e["id"]]["keys"]] == ["v08", "v10"]  # 모른다고 답해야 하는 두 질문
+    assert [e["id"] for e in qs if e["gold_kind"] and not golds[e["id"]]["keys"]] == ["v10"]  # 모른다고 답해야 하는 질문. v08(LAFF)은 2026-12-26에 정답이 생김
     assert all(golds[e["id"]] is None for e in qs if not e["gold_kind"])
     assert all(len(golds[e["id"]]["keys"]) == 1 for e in qs if e["gold_kind"] == "top")
 
@@ -401,7 +401,7 @@ def test_4_sealed_questions_are_new_and_include_video_to_text():
     assert sum(cfg["groups"]["video_to_text"](q) for q in qs) == 16
     assert len({_norm_signature(q) for q in qs}) == 71 and len({q["question"] for q in qs}) == 71
     # 4단계 뒤에 만든 질문(5단계, 두 단계 질문)은 비교하지 않습니다. 겹치면 안 되는 것은 4단계 당시에 본 질문입니다.
-    others = [q for f in ev.ROOT.glob("data/agent/questions*.json") if f != Q4 and not f.name.startswith(("questions_5", "questions_chain", "questions_cap", "questions_fair"))
+    others = [q for f in ev.ROOT.glob("data/agent/questions*.json") if f != Q4 and not f.name.startswith(("questions_5", "questions_chain", "questions_cap", "questions_fair", "questions_names"))
               for q in ev.load_questions(f)]
     assert not {q["question"] for q in others} & {q["question"] for q in qs}
     assert not {_norm_signature(q) for q in others} & {_norm_signature(q) for q in qs}

@@ -8,6 +8,9 @@ from paper_research_agent import graph
 class FakeKB:
     kb = {"methods": {"ssb": {"aliases": ["Support-set Bottleneck", "SSB"], "paper": None}}}
 
+    def reported_by(self, mid):
+        return mid
+
     def method(self, name):
         return "ssb" if name else None
 

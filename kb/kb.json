@@ -1450,15 +1450,6 @@
    "paper": null,
    "reference": null
   },
-  "ref:lightweightattentionalfeaturefusionforvideoretrievalbytext": {
-   "id": "ref:lightweightattentionalfeaturefusionforvideoretrievalbytext",
-   "label": "LAFF",
-   "aliases": [
-    "LAFF"
-   ],
-   "paper": null,
-   "reference": "Lightweight Attentional Feature Fusion for Video Retrieval by Text"
-  },
   "name:mmtfullclean": {
    "id": "name:mmtfullclean",
    "label": "MMT (full clean)",
@@ -1467,15 +1458,6 @@
    ],
    "paper": null,
    "reference": null
-  },
-  "ref:multimodaltransformerforvideoretrieval#mdmmt": {
-   "id": "ref:multimodaltransformerforvideoretrieval#mdmmt",
-   "label": "MDMMT",
-   "aliases": [
-    "MDMMT"
-   ],
-   "paper": null,
-   "reference": "Multi-modal transformer for video retrieval"
   },
   "ref:attentionisallyouneed": {
    "id": "ref:attentionisallyouneed",
@@ -5270,7 +5252,7 @@
   {
    "from": "paper:2203.07086",
    "relation": "compared_with",
-   "to": "ref:lightweightattentionalfeaturefusionforvideoretrievalbytext",
+   "to": "paper:2112.01832",
    "name_in_paper": "LAFF",
    "paper": "2203.07086",
    "evidence": "Table 11",
@@ -5500,10 +5482,10 @@
   {
    "from": "paper:2203.07111",
    "relation": "compared_with",
-   "to": "ref:multimodaltransformerforvideoretrieval#mdmmt",
+   "to": "paper:2103.10699",
    "name_in_paper": "MDMMT",
    "paper": "2203.07111",
-   "evidence": "Table 4",
+   "evidence": "Table 5",
    "cites": [
     "12"
    ]

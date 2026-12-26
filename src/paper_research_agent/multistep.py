@@ -49,7 +49,7 @@ def gold(kb: kb_ask.KnowledgeBase, steps: list) -> dict:
     op, metric = last["op"], last.get("metric", "R@1")
     rows = result_rows(kb, last)
     if op == "higher_than":
-        own = [kb.kb["methods"][kb.method(last["method"])]["paper"]]
+        own = [kb.kb["methods"][kb.reported_by(kb.method(last["method"]))]["paper"]]
         rows = [r for r in kb_ask.higher_than(rows, own, metric, []) if r.get("role") != REFERENCE]
     rows = [r for r in rows if key_of(r) in pool]
     if op == "top" and rows:

@@ -361,6 +361,7 @@ async def test_reclassify_happens_once(monkeypatch):
 
 
 async def test_judge_query_mismatch_makes_the_agent_choose_the_query_again(monkeypatch):
+    monkeypatch.setattr(kb_ask, "SAME_NAME", False)  # 거꾸로 고른 질의가 빈 결과를 내는 상황
     q = "CLIP을 기반으로 한 방법들은 뭐가 있어?"
     reversed_plan = {**REL_PLAN, "tool": "bases_of_method", "method": "CLIP"}
     right = {**REL_PLAN, "tool": "methods_built_on_method", "method": "CLIP"}

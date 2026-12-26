@@ -47,7 +47,7 @@ class Scorer:
         self.catalog = reading.Catalog(reading.method_table(kb), kb.kb["datasets"])
 
     def values(self, mid: str, q: dict) -> set:
-        rows = self.kb.results(mid, self.kb.dataset(q["dataset"]), q.get("direction", "text-to-video"),
+        rows = self.kb.results(self.kb.reported_by(mid), self.kb.dataset(q["dataset"]), q.get("direction", "text-to-video"),
                                ranks=q["metric"] in kb_ask.RANK_METRICS)
         return {float(r[q["metric"]]) for r in rows if r.get(q["metric"]) is not None}
 

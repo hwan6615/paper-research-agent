@@ -75,6 +75,8 @@ class FakeKB:
     """두 방법, 한 데이터셋. A의 결과만 있습니다."""
     kb = {"methods": {"a": {"paper": "1111.11111"}, "b": {"paper": "2222.22222"}, "c": {"paper": "3333.33333"}}}
 
+    reported_by = kb_ask.KnowledgeBase.reported_by
+
     def method(self, name):
         return {"A": "a", "B": "b", "C": "c"}.get(name)
 
@@ -154,6 +156,8 @@ class OnePerPaperTest(unittest.TestCase):
 class PairKB:
     """A, B 둘 다 결과가 있고 E는 결과가 없는 방법."""
     kb = {"methods": {"a": {"paper": "1111.11111"}, "b": {"paper": "2222.22222"}, "e": {"paper": "5555.55555"}}}
+
+    reported_by = kb_ask.KnowledgeBase.reported_by
 
     def method(self, name):
         return {"A": "a", "B": "b", "E": "e"}.get(name)

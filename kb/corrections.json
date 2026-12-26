@@ -103,5 +103,9 @@
   {"paper": "2309.11082", "dataset": "ActivityNet", "split": "", "setting": "Ours∗ with DSL, ViT-B/32", "direction": "text-to-video", "R@1": "53.4", "R@5": "80.7", "R@10": "89.2", "table": "Table 9"},
   {"paper": "2204.07441", "dataset": "Flickr30K (1K)", "split": "", "setting": "COTS† (ours) with 15.3M PT Pairs (Ensemble)", "direction": "video-to-text", "R@1": "91.7", "R@5": "99", "R@10": "99.9", "table": "Table 1"},
   {"paper": "2204.07441", "dataset": "MSCOCO (5K)", "split": "", "setting": "COTS† (ours) with 15.3M PT Pairs (Ensemble)", "direction": "text-to-video", "R@1": "53.7", "R@5": "80.2", "R@10": "87.8", "table": "Table 1"}
+ ],
+ "edges": [
+  {"match": {"paper": "2203.07086", "relation": "compared_with", "name_in_paper": "LAFF", "to": "ref:lightweightattentionalfeaturefusionforvideoretrievalbytext"}, "set": {"to": "paper:2112.01832"}, "why": "Reference [20] is the same paper as 2112.01832 under another title: the LAFF rows of 2203.07086 (29.1/54.9/65.8, 45.8/71.5/82.0, 45.4/76.0/84.6, 24.5/45.0/54.5) are the values of 2112.01832."},
+  {"match": {"paper": "2203.07111", "relation": "compared_with", "name_in_paper": "MDMMT", "to": "ref:multimodaltransformerforvideoretrieval#mdmmt"}, "set": {"to": "paper:2103.10699", "evidence": "Table 5"}, "why": "The MDMMT row of Table 5 (LSMDC 18.8/38.5/47.9) has the values of MDMMT (2103.10699) although it cites MMT [12]. The MDMMT row of Table 4 has the values of MMT, so it is not used as evidence."}
  ]
 }

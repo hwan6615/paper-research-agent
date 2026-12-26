@@ -375,20 +375,20 @@
     "paper": "2106.11097"
    },
    {
-    "relation": "MDMMT (2103.10699) compared with JSFusion",
-    "method": "MDMMT (2103.10699)",
-    "evidence": [
-     "2103.10699 Table 8 (written as JSFusion)"
-    ],
-    "paper": "2103.10699"
-   },
-   {
     "relation": "X-CLIP (2207.07285) compared with JSFusion",
     "method": "X-CLIP (2207.07285)",
     "evidence": [
      "2207.07285 Table 3 (written as JSFusion)"
     ],
     "paper": "2207.07285"
+   },
+   {
+    "relation": "MDMMT (2103.10699) compared with JSFusion",
+    "method": "MDMMT (2103.10699)",
+    "evidence": [
+     "2103.10699 Table 8 (written as JSFusion)"
+    ],
+    "paper": "2103.10699"
    },
    {
     "relation": "CenterCLIP (2205.00823) compared with JSFusion",

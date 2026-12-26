@@ -5844,11 +5844,6 @@ kb:m_ref_lightspeedcomputationofoptimaltransport a kb:Method ;
     kb:alias "Sinkhorn-Knopp algorithm" ;
     kb:reference "Sinkhorn distances: Lightspeed computation of optimal transport" .
 
-kb:m_ref_lightweightattentionalfeaturefusionforvideoretrievalbytext a kb:Method ;
-    rdfs:label "LAFF" ;
-    kb:alias "LAFF" ;
-    kb:reference "Lightweight Attentional Feature Fusion for Video Retrieval by Text" .
-
 kb:m_ref_marryingconvolutionandattentionforalldatasizes a kb:Method ;
     rdfs:label "CoAtNet" ;
     kb:alias "CoAtNet" ;
@@ -5903,11 +5898,6 @@ kb:m_ref_multimodalneuralscriptknowledgemodels a kb:Method ;
     rdfs:label "MERLOT" ;
     kb:alias "MERLOT" ;
     kb:reference "Merlot: Multimodal neural script knowledge models" .
-
-kb:m_ref_multimodaltransformerforvideoretrieval_mdmmt a kb:Method ;
-    rdfs:label "MDMMT" ;
-    kb:alias "MDMMT" ;
-    kb:reference "Multi-modal transformer for video retrieval" .
 
 kb:m_ref_multimodaltransformerforvideoretrieval_mmthowto100m a kb:Method ;
     rdfs:label "MMT (HowTo100M)" ;
@@ -6537,6 +6527,7 @@ kb:m_paper_2203_07086 a kb:Method ;
         kb:m_paper_2106_11097,
         kb:m_paper_2109_04290,
         kb:m_paper_2111_05610,
+        kb:m_paper_2112_01832,
         kb:m_paper_2112_12777,
         kb:m_ref_ajointsequencefusionmodelforvideoquestionansweringandretrieval,
         kb:m_ref_dualencodingforzeroexamplevideoretrieval,
@@ -6550,7 +6541,6 @@ kb:m_paper_2203_07086 a kb:Method ;
         kb:m_ref_learningjointembeddingwithmultimodalcuesforcrossmodalvideotextretrieval_vse,
         kb:m_ref_learningjointembeddingwithmultimodalcuesforcrossmodalvideotextretrieval_vse__,
         kb:m_ref_learningtransferablevisualmodelsfromnaturallanguagesupervision,
-        kb:m_ref_lightweightattentionalfeaturefusionforvideoretrievalbytext,
         kb:m_ref_multimodaltransformerforvideoretrieval,
         kb:m_ref_predictingvisualfeaturesfromtextforimageandvideocaptionretrieval,
         kb:m_ref_supportsetbottlenecksforvideotextrepresentationlearning,
@@ -7001,23 +6991,6 @@ kb:m_paper_2106_11097 a kb:Method ;
         kb:m_ref_unifyingvisualsemanticembeddingswithmultimodalneurallanguagemodels,
         kb:m_ref_usewhatyouhavevideoretrievalusingrepresentationsfromcollaborativeexperts .
 
-kb:m_paper_2112_01832 a kb:Method ;
-    rdfs:label "LAFF" ;
-    kb:alias "LAFF",
-        "Lightweight Attentional Feature Fusion" ;
-    kb:buildsOn kb:m_name_mixtureofexpertsmoe,
-        kb:m_name_multiheadselfattentionmhsa,
-        kb:m_ref_attentionbaseddeepmultipleinstancelearning ;
-    kb:comparedWith kb:m_name_clipft,
-        kb:m_paper_2106_11097,
-        kb:m_ref_dualencodingforvideoretrievalbytext,
-        kb:m_ref_fullydeeplearningforadhocvideosearch,
-        kb:m_ref_jointembeddingswithmultimodalcuesforvideotextretrieval,
-        kb:m_ref_multimodaltransformerforvideoretrieval,
-        kb:m_ref_noiseestimationusingdensityestimationforselfsupervisedmultimodallearning,
-        kb:m_ref_sentenceencoderassemblyforvideoretrievalbytextualqueries,
-        kb:m_ref_supportsetbottlenecksforvideotextrepresentationlearning .
-
 kb:m_paper_2203_15086 a kb:Method ;
     rdfs:label "X-Pool" ;
     kb:alias "X-Pool",
@@ -7035,6 +7008,23 @@ kb:m_paper_2203_15086 a kb:Method ;
         kb:m_ref_noiseestimationusingdensityestimationforselfsupervisedmultimodallearning,
         kb:m_ref_supportsetbottlenecksforvideotextrepresentationlearning,
         kb:m_ref_usewhatyouhavevideoretrievalusingrepresentationsfromcollaborativeexperts .
+
+kb:m_paper_2112_01832 a kb:Method ;
+    rdfs:label "LAFF" ;
+    kb:alias "LAFF",
+        "Lightweight Attentional Feature Fusion" ;
+    kb:buildsOn kb:m_name_mixtureofexpertsmoe,
+        kb:m_name_multiheadselfattentionmhsa,
+        kb:m_ref_attentionbaseddeepmultipleinstancelearning ;
+    kb:comparedWith kb:m_name_clipft,
+        kb:m_paper_2106_11097,
+        kb:m_ref_dualencodingforvideoretrievalbytext,
+        kb:m_ref_fullydeeplearningforadhocvideosearch,
+        kb:m_ref_jointembeddingswithmultimodalcuesforvideotextretrieval,
+        kb:m_ref_multimodaltransformerforvideoretrieval,
+        kb:m_ref_noiseestimationusingdensityestimationforselfsupervisedmultimodallearning,
+        kb:m_ref_sentenceencoderassemblyforvideoretrievalbytextualqueries,
+        kb:m_ref_supportsetbottlenecksforvideotextrepresentationlearning .
 
 kb:m_paper_2301_11116 a kb:Method ;
     rdfs:label "Spatial-Temporal Auxiliary Network" ;
@@ -7135,6 +7125,26 @@ kb:m_ref_multimodaltransformerforvideoretrieval a kb:Method ;
         "Multi Modal Transformer (MMT)" ;
     kb:reference "Multi-modal transformer for video retrieval" .
 
+kb:m_paper_2207_07285 a kb:Method ;
+    rdfs:label "X-CLIP" ;
+    kb:alias "X-CLIP" ;
+    kb:buildsOn kb:m_paper_2104_08860,
+        kb:m_ref_learningtransferablevisualmodelsfromnaturallanguagesupervision ;
+    kb:comparedWith kb:m_paper_2102_12443,
+        kb:m_paper_2103_10699,
+        kb:m_paper_2104_00650,
+        kb:m_paper_2104_08860,
+        kb:m_ref_ajointsequencefusionmodelforvideoquestionansweringandretrieval,
+        kb:m_ref_crossmodalgeneralizeddistillationfortextvideoretrieval,
+        kb:m_ref_endtoendconceptworddetectionforvideocaptioningretrievalandquestionanswering,
+        kb:m_ref_hierarchicaltransformerwithmomentumcontrastforvideotextretrieval,
+        kb:m_ref_learningaudiovisuallanguagerepresentationsfrominstructionalvideos,
+        kb:m_ref_learningjointembeddingwithmultimodalcuesforcrossmodalvideotextretrieval,
+        kb:m_ref_multimodaltransformerforvideoretrieval,
+        kb:m_ref_noiseestimationusingdensityestimationforselfsupervisedmultimodallearning,
+        kb:m_ref_supportsetbottlenecksforvideotextrepresentationlearning,
+        kb:m_ref_usewhatyouhavevideoretrievalusingrepresentationsfromcollaborativeexperts .
+
 kb:m_paper_2103_10699 a kb:Method ;
     rdfs:label "MDMMT" ;
     kb:alias "MDMMT",
@@ -7157,26 +7167,6 @@ kb:m_paper_2103_10699 a kb:Method ;
         kb:m_ref_predictingvisualfeaturesfromtextforimageandvideocaptionretrieval,
         kb:m_ref_usewhatyouhavevideoretrievalusingrepresentationsfromcollaborativeexperts .
 
-kb:m_paper_2207_07285 a kb:Method ;
-    rdfs:label "X-CLIP" ;
-    kb:alias "X-CLIP" ;
-    kb:buildsOn kb:m_paper_2104_08860,
-        kb:m_ref_learningtransferablevisualmodelsfromnaturallanguagesupervision ;
-    kb:comparedWith kb:m_paper_2102_12443,
-        kb:m_paper_2103_10699,
-        kb:m_paper_2104_00650,
-        kb:m_paper_2104_08860,
-        kb:m_ref_ajointsequencefusionmodelforvideoquestionansweringandretrieval,
-        kb:m_ref_crossmodalgeneralizeddistillationfortextvideoretrieval,
-        kb:m_ref_endtoendconceptworddetectionforvideocaptioningretrievalandquestionanswering,
-        kb:m_ref_hierarchicaltransformerwithmomentumcontrastforvideotextretrieval,
-        kb:m_ref_learningaudiovisuallanguagerepresentationsfrominstructionalvideos,
-        kb:m_ref_learningjointembeddingwithmultimodalcuesforcrossmodalvideotextretrieval,
-        kb:m_ref_multimodaltransformerforvideoretrieval,
-        kb:m_ref_noiseestimationusingdensityestimationforselfsupervisedmultimodallearning,
-        kb:m_ref_supportsetbottlenecksforvideotextrepresentationlearning,
-        kb:m_ref_usewhatyouhavevideoretrievalusingrepresentationsfromcollaborativeexperts .
-
 kb:m_ref_learningtransferablevisualmodelsfromnaturallanguagesupervision a kb:Method ;
     rdfs:label "CLIP" ;
     kb:alias "CLIP",
@@ -7192,14 +7182,14 @@ kb:m_paper_2203_07111 a kb:Method ;
     kb:buildsOn kb:m_ref_animageisworth16x16wordstransformersforimagerecognitionatscale,
         kb:m_ref_learningtransferablevisualmodelsfromnaturallanguagesupervision,
         kb:m_ref_pretrainingofdeepbidirectionaltransformersforlanguageunderstanding ;
-    kb:comparedWith kb:m_paper_2104_00650,
+    kb:comparedWith kb:m_paper_2103_10699,
+        kb:m_paper_2104_00650,
         kb:m_paper_2104_08860,
         kb:m_ref_aunifiedvideoandlanguagepretrainingmodelformultimodalunderstandingandgeneration,
         kb:m_ref_clipbertforvideoandlanguagelearningviasparsesampling,
         kb:m_ref_hierarchicalencoderforvideo_languageomnirepresentationpretraining,
         kb:m_ref_learningtransferablevisualmodelsfromnaturallanguagesupervision,
         kb:m_ref_multimodaltransformerforvideoretrieval,
-        kb:m_ref_multimodaltransformerforvideoretrieval_mdmmt,
         kb:m_ref_supportsetbottlenecksforvideotextrepresentationlearning,
         kb:m_ref_usewhatyouhavevideoretrievalusingrepresentationsfromcollaborativeexperts .
 

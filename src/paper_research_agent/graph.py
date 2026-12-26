@@ -12,7 +12,7 @@ import re
 from html import escape
 
 from . import names
-from .kb_ask import METRICS, REFERENCE_ROLE, RELATIONS
+from .kb_ask import METRICS, OWN_TOOLS, REFERENCE_ROLE, RELATIONS
 
 WRITTEN = re.compile(r"written as ([^)]+)\)")
 PAPER = re.compile(r"\((\d{4}\.\d{4,5})\)$")
@@ -26,6 +26,8 @@ def short(label: str) -> tuple:
 
 def relation_graph(kb, plan: dict, rows: list, cited: set):
     mid = kb.method(plan.get("method"))
+    if plan["tool"] in OWN_TOOLS:
+        mid = kb.reported_by(mid)
     if not mid:
         return None
     relation, incoming = RELATIONS[plan["tool"]]

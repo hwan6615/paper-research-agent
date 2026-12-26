@@ -150,6 +150,22 @@ class KnowledgeBase:
         close = difflib.get_close_matches(k, self.alias, n=1, cutoff=0.85)
         return self.alias[close[0]] if close else None
 
+    def reported_by(self, mid, notes: list = None):
+        """이름만 같은 대상이 둘이고 mid가 결과를 낸 논문이 아니면, 같은 이름의 코퍼스 논문의 방법. 없으면 mid 그대로.
+        CLIP이라는 이름은 인용이 많은 OpenAI의 CLIP으로 이어지는데, 결과와 위키는 2102.12443의 CLIP에만 있습니다."""
+        if not SAME_NAME or not mid or self.kb["methods"][mid]["paper"]:
+            return mid
+        k = names.key(self.kb["methods"][mid]["label"])
+        same = [i for i, m in self.kb["methods"].items() if m["paper"] and names.key(m["label"]) == k]
+        if len(same) != 1:
+            return mid
+        paper = self.kb["methods"][same[0]]["paper"]
+        if notes is not None:
+            notes.append(f'"{self.kb["methods"][mid]["label"]}" here is the method of paper {paper} '
+                         f'({self.kb["papers"][paper]["title"]}), not the cited work of the same name; '
+                         f'say in the answer that it is the one of paper {paper}')
+        return same[0]
+
     def dataset(self, name):
         if not name or not names.key(name):
             return None
@@ -293,6 +309,8 @@ def one_per_paper(rows: list) -> tuple:
     return kept, len(rows) - len(kept)
 
 
+SAME_NAME = True  # False면 고치기 전처럼 이름이 이어진 대상만 봅니다(비교 실험용)
+OWN_TOOLS = ("results", "higher_than", "describe", "baselines_of_method", "bases_of_method")  # 그 방법의 논문이 있어야 답하는 질의
 FULL_LISTS = True  # False면 고치기 전의 조회: 기준 행을 모두 주고 15행에서 자름(비교 실험용)
 
 
@@ -388,11 +406,15 @@ def run(kb: KnowledgeBase, p: dict) -> tuple:
         notes.append(f'method "{p["method"]}" is not in the knowledge base')
     if p["dataset"] and not dataset:
         notes.append(f'dataset "{p["dataset"]}" is not in the knowledge base')
+    if p["tool"] in OWN_TOOLS:
+        mid = kb.reported_by(mid, notes)
     tool, metric, direction = p["tool"], p["metric"], p["direction"]
     own = [kb.kb["methods"][mid]["paper"]] if mid and kb.kb["methods"][mid]["paper"] else []
     other = kb.method(p.get("other_method"))
     if p.get("other_method") and not other:
         notes.append(f'method "{p["other_method"]}" is not in the knowledge base')
+    if tool in OWN_TOOLS and tool not in RELATIONS:
+        other = kb.reported_by(other, notes)
     if other and other == mid:
         other = None
     ranked = metric in RANK_METRICS
