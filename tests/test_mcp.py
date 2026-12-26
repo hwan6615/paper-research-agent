@@ -127,7 +127,7 @@ async def test_stdio_transport_end_to_end():
     params = StdioServerParameters(command=sys.executable, args=["-m", "paper_research_agent.mcp_server"])
     async with Client(params) as c:
         r = await c.call_tool("find_relations", {"method": "TeachText", "relation": "compared_with", "direction": "incoming"})
-        assert not r.is_error and len(r.structured_content["rows"]) == 8
+        assert not r.is_error and len(r.structured_content["rows"]) == 9
 
 
 @NEEDS_RAW

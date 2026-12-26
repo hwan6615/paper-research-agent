@@ -27,7 +27,7 @@
   "papers": [
    "2206.12845",
    "2303.14369",
-   "2303.09867"
+   "2309.10091"
   ],
   "rows": [
    {
@@ -45,6 +45,14 @@
      "2303.14369 Table 2 (written as TT-CE)"
     ],
     "paper": "2303.14369"
+   },
+   {
+    "relation": "UCoFiA (2309.10091) compared with TT-CE+v",
+    "method": "UCoFiA (2309.10091)",
+    "evidence": [
+     "2309.10091 Table 2 (written as TT-CE)"
+    ],
+    "paper": "2309.10091"
    },
    {
     "relation": "DiffusionRet (2303.09867) compared with TT-CE+v",
@@ -169,12 +177,12 @@
     "paper": "2204.03382"
    },
    {
-    "relation": "disentangled representation (2203.07111) compared with HERO",
-    "method": "disentangled representation (2203.07111)",
+    "relation": "VindLU (2212.05051) compared with HERO",
+    "method": "VindLU (2212.05051)",
     "evidence": [
-     "2203.07111 Table 4 (written as HERO)"
+     "2212.05051 Table 6 (written as HERO)"
     ],
-    "paper": "2203.07111"
+    "paper": "2212.05051"
    },
    {
     "relation": "Frozen in Time (2104.00650) compared with HERO",
@@ -183,6 +191,14 @@
      "2104.00650 Table 4 (written as HERO)"
     ],
     "paper": "2104.00650"
+   },
+   {
+    "relation": "disentangled representation (2203.07111) compared with HERO",
+    "method": "disentangled representation (2203.07111)",
+    "evidence": [
+     "2203.07111 Table 4 (written as HERO)"
+    ],
+    "paper": "2203.07111"
    },
    {
     "relation": "CLIP4Clip (2104.08860) compared with HERO",
@@ -359,20 +375,28 @@
     "paper": "2204.07441"
    },
    {
-    "relation": "CLIP (2102.12443) compared with JSFusion",
-    "method": "CLIP (2102.12443)",
-    "evidence": [
-     "2102.12443 Table 2 (written as JSFusion)"
-    ],
-    "paper": "2102.12443"
-   },
-   {
     "relation": "CLIP2Video (2106.11097) compared with JSFusion",
     "method": "CLIP2Video (2106.11097)",
     "evidence": [
      "2106.11097 Table 3 (written as JSFusion)"
     ],
     "paper": "2106.11097"
+   },
+   {
+    "relation": "X-Pool (2203.15086) compared with JSFusion",
+    "method": "X-Pool (2203.15086)",
+    "evidence": [
+     "2203.15086 Table A3 (written as JSFusion)"
+    ],
+    "paper": "2203.15086"
+   },
+   {
+    "relation": "CLIP (2102.12443) compared with JSFusion",
+    "method": "CLIP (2102.12443)",
+    "evidence": [
+     "2102.12443 Table 2 (written as JSFusion)"
+    ],
+    "paper": "2102.12443"
    },
    {
     "relation": "X-CLIP (2207.07285) compared with JSFusion",
@@ -632,7 +656,7 @@
     "relation": "MDMMT-2 (2203.07086) builds on CLIP",
     "method": "MDMMT-2 (2203.07086)",
     "evidence": [
-     "2203.07086 sentence: \"Later works [15, 6, 13, 29, 11] use CLIP model as initialization for both text and vision encoders.\" (written as CLIP)"
+     "2203.07086 sentence: \"Our best solution uses three modalities: CLIP ViT-L/14 (RGB modality), irCSN152-IG65M (motion modality), Slow-Fast trained on VGG-Sound (audio modality).\" (written as CLIP)"
     ],
     "paper": "2203.07086"
    },
@@ -640,7 +664,7 @@
     "relation": "Expectation-Maximization Contrastive Learning (2211.11427) builds on CLIP",
     "method": "Expectation-Maximization Contrastive Learning (2211.11427)",
     "evidence": [
-     "2211.11427 sentence: \"In this paper, a positive pair is a matching text-video pair, and a negative pair contains non-matching text and video. However, due to the multi-modal nature and spatial-temporal evolution of video [12, 37], it is essential to capture the most important semantic concept for the video.\" (written as CLIP)"
+     "2211.11427 sentence: \"Inspired by the great success of contrastive learning, we employ CLIP [53] for learning video-and-language representations.\" (written as CLIP)"
     ],
     "paper": "2211.11427"
    },
@@ -669,6 +693,14 @@
     "paper": "2111.05610"
    },
    {
+    "relation": "UCoFiA (2309.10091) builds on CLIP",
+    "method": "UCoFiA (2309.10091)",
+    "evidence": [
+     "2309.10091 sentence: \"Following [40, 36], we utilize the pretrained CLIP visual encoder [16] ( \\mathcal{F}_{v} ) to extract the visual features of each video.\" (written as CLIP)"
+    ],
+    "paper": "2309.10091"
+   },
+   {
     "relation": "Prototype-based Aleatoric Uncertainty Quantification (2309.17093) builds on CLIP",
     "method": "Prototype-based Aleatoric Uncertainty Quantification (2309.17093)",
     "evidence": [
@@ -680,7 +712,7 @@
     "relation": "CAMoE (2109.04290) builds on CLIP",
     "method": "CAMoE (2109.04290)",
     "evidence": [
-     "2109.04290 sentence: \"Employing large-scale pre-trained model CLIP to conduct video-text retrieval task (VTR) has become a new trend, which exceeds previous VTR methods.\" (written as CLIP)"
+     "2109.04290 sentence: \"CAMoE reported in this paper reaches a consensus of adopting CLIP as pre-training parameters with MDMMT and CLIP4Clip.\" (written as CLIP)"
     ],
     "paper": "2109.04290"
    },
@@ -709,12 +741,13 @@
     "paper": "2201.04850"
    },
    {
-    "relation": "CLIP (2102.12443) builds on CLIP",
-    "method": "CLIP (2102.12443)",
+    "relation": "CLIP2Video (2106.11097) builds on CLIP",
+    "method": "CLIP2Video (2106.11097)",
     "evidence": [
-     "2102.12443 sentence: \"In this work, we chose CLIP as the base image-text model.\" (written as CLIP)"
+     "2106.11097 sentence: \"Based on the spatial semantics captured by CLIP [30], we present CLIP2Video network to transfer the image-language pre-training model to video-text retrieval with two parts\" (written as CLIP)",
+     "2106.11097 sentence: \"Based on the spatial semantics captured by Contrastive Language-Image Pretraining (CLIP) model, our model involves a Temporal Difference Block to capture motions at fine temporal video frames, and a Temporal Alignment Block to re-align the tokens of video clips and phrases and enhance the multi-modal correlation.\" (written as Contrastive Language-Image Pretraining)"
     ],
-    "paper": "2102.12443"
+    "paper": "2106.11097"
    },
    {
     "relation": "X-Pool (2203.15086) builds on CLIP",
@@ -733,6 +766,14 @@
     "paper": "2301.11116"
    },
    {
+    "relation": "CLIP (2102.12443) builds on CLIP",
+    "method": "CLIP (2102.12443)",
+    "evidence": [
+     "2102.12443 sentence: \"In this work, we chose CLIP as the base image-text model.\" (written as CLIP)"
+    ],
+    "paper": "2102.12443"
+   },
+   {
     "relation": "Hierarchical Cross-Modal Interaction (2204.03382) builds on CLIP",
     "method": "Hierarchical Cross-Modal Interaction (2204.03382)",
     "evidence": [
@@ -749,6 +790,22 @@
     "paper": "2207.07285"
    },
    {
+    "relation": "MDMMT (2103.10699) builds on CLIP",
+    "method": "MDMMT (2103.10699)",
+    "evidence": [
+     "2103.10699 sentence: \"For the video encoding we use CLIP ViT-B/32 (RGB modality) and irCSN152 (motion modality) pretrained on IG65M dataset.\" (written as CLIP)"
+    ],
+    "paper": "2103.10699"
+   },
+   {
+    "relation": "CenterCLIP (2205.00823) builds on CLIP",
+    "method": "CenterCLIP (2205.00823)",
+    "evidence": [
+     "2205.00823 sentence: \"Following CLIP4clip (Luo et al., 2021), we transfer the knowledge of CLIP to the text-video retrieval task in this work.\" (written as CLIP)"
+    ],
+    "paper": "2205.00823"
+   },
+   {
     "relation": "disentangled representation (2203.07111) builds on CLIP",
     "method": "disentangled representation (2203.07111)",
     "evidence": [
@@ -757,12 +814,12 @@
     "paper": "2203.07111"
    },
    {
-    "relation": "CenterCLIP (2205.00823) builds on CLIP",
-    "method": "CenterCLIP (2205.00823)",
+    "relation": "CLIP4Clip (2104.08860) builds on CLIP",
+    "method": "CLIP4Clip (2104.08860)",
     "evidence": [
-     "2205.00823 sentence: \"Our method, coined as CenterCLIP, surpasses existing state-of-the-art by a large margin on typical text-video benchmarks, while reducing the training memory cost by 35% and accelerating the inference speed by 14% at the best case.\" (written as CLIP)"
+     "2104.08860 sentence: \"We exploit the pre-trained CLIP and propose a model named CLIP4Clip (CLIP For video Clip retrieval) to solve video-text retrieval.\" (written as CLIP (Contrastive Language-Image Pre-training))"
     ],
-    "paper": "2205.00823"
+    "paper": "2104.08860"
    }
   ],
   "set": "round2"

@@ -496,7 +496,9 @@
    "label": "CLIP",
    "aliases": [
     "CLIP",
-    "CLIP (ViT-B/32)"
+    "CLIP (ViT-B/32)",
+    "CLIP (Contrastive Language-Image Pre-training)",
+    "Contrastive Language-Image Pretraining"
    ],
    "paper": null,
    "reference": null
@@ -542,7 +544,8 @@
     "CEo",
     "CEb",
     "CEc",
-    "CE, 2019"
+    "CE, 2019",
+    "Collaborative Experts"
    ],
    "paper": null,
    "reference": "Use what you have: Video retrieval using representations from collaborative experts"
@@ -582,24 +585,6 @@
    ],
    "paper": null,
    "reference": "Support-set bottlenecks for video-text representation learning"
-  },
-  "ref:learningjointembeddingwithmultimodalcuesforcrossmodalvideotextretrieval#vse": {
-   "id": "ref:learningjointembeddingwithmultimodalcuesforcrossmodalvideotextretrieval#vse",
-   "label": "VSE",
-   "aliases": [
-    "VSE"
-   ],
-   "paper": null,
-   "reference": "Learning joint embedding with multimodal cues for cross-modal video-text retrieval"
-  },
-  "ref:learningjointembeddingwithmultimodalcuesforcrossmodalvideotextretrieval#vse++": {
-   "id": "ref:learningjointembeddingwithmultimodalcuesforcrossmodalvideotextretrieval#vse++",
-   "label": "VSE++",
-   "aliases": [
-    "VSE++"
-   ],
-   "paper": null,
-   "reference": "Learning joint embedding with multimodal cues for cross-modal video-text retrieval"
   },
   "ref:learningjointembeddingwithmultimodalcuesforcrossmodalvideotextretrieval": {
    "id": "ref:learningjointembeddingwithmultimodalcuesforcrossmodalvideotextretrieval",
@@ -641,15 +626,6 @@
    "paper": null,
    "reference": "End-to-end learning of visual representations from uncurated instructional videos"
   },
-  "name:tripletrankinglosses": {
-   "id": "name:tripletrankinglosses",
-   "label": "triplet ranking losses",
-   "aliases": [
-    "triplet ranking losses"
-   ],
-   "paper": null,
-   "reference": null
-  },
   "ref:groundedcompositionalsemanticsforfindinganddescribingimageswithsentences": {
    "id": "ref:groundedcompositionalsemanticsforfindinganddescribingimageswithsentences",
    "label": "bidirectional max-margin ranking loss",
@@ -664,15 +640,6 @@
    "label": "Optimal Transport based loss function",
    "aliases": [
     "Optimal Transport based loss function"
-   ],
-   "paper": null,
-   "reference": null
-  },
-  "name:collaborativeexpertsframework": {
-   "id": "name:collaborativeexpertsframework",
-   "label": "collaborative experts framework",
-   "aliases": [
-    "collaborative experts framework"
    ],
    "paper": null,
    "reference": null
@@ -700,15 +667,6 @@
    "label": "OT",
    "aliases": [
     "OT"
-   ],
-   "paper": null,
-   "reference": null
-  },
-  "name:pom": {
-   "id": "name:pom",
-   "label": "PO(M)",
-   "aliases": [
-    "PO(M)"
    ],
    "paper": null,
    "reference": null
@@ -749,24 +707,6 @@
    ],
    "paper": null,
    "reference": "BERT: Pre-training of Deep Bidirectional Transformers for Language Understanding"
-  },
-  "ref:multimodaltransformerforvideoretrieval#mmtm7mod": {
-   "id": "ref:multimodaltransformerforvideoretrieval#mmtm7mod",
-   "label": "MMT (M) 7mod",
-   "aliases": [
-    "MMT (M) 7mod"
-   ],
-   "paper": null,
-   "reference": "Multi-modal Transformer for Video Retrieval"
-  },
-  "ref:multimodaltransformerforvideoretrieval#mmtmc7mod": {
-   "id": "ref:multimodaltransformerforvideoretrieval#mmtmc7mod",
-   "label": "MMT (Mc) 7mod",
-   "aliases": [
-    "MMT (Mc) 7mod"
-   ],
-   "paper": null,
-   "reference": "Multi-modal Transformer for Video Retrieval"
   },
   "ref:learningatextvideoembeddingfromincompleteandheterogeneousdata": {
    "id": "ref:learningatextvideoembeddingfromincompleteandheterogeneousdata",
@@ -856,7 +796,8 @@
     "NoiseEi",
     "NoiseEd",
     "SSML",
-    "NoiseE"
+    "NoiseE",
+    "NoiseEstimation"
    ],
    "paper": null,
    "reference": "Noise estimation using density estimation for self-supervised multimodal learning"
@@ -909,15 +850,6 @@
    "paper": null,
    "reference": "Vse++: Improving visual-semantic embeddings with hard negatives"
   },
-  "ref:multimodaltransformerforvideoretrieval#mmthowto100m": {
-   "id": "ref:multimodaltransformerforvideoretrieval#mmthowto100m",
-   "label": "MMT (HowTo100M)",
-   "aliases": [
-    "MMT (HowTo100M)"
-   ],
-   "paper": null,
-   "reference": "Multi-modal transformer for video retrieval"
-  },
   "ref:stackedcrossattentionforimagetextmatching": {
    "id": "ref:stackedcrossattentionforimagetextmatching",
    "label": "SCANM",
@@ -945,24 +877,6 @@
    "paper": null,
    "reference": "Similarity reasoning and filtration for image-text matching"
   },
-  "name:clipcontrastivelanguageimagepretraining": {
-   "id": "name:clipcontrastivelanguageimagepretraining",
-   "label": "CLIP (Contrastive Language-Image Pre-training)",
-   "aliases": [
-    "CLIP (Contrastive Language-Image Pre-training)"
-   ],
-   "paper": null,
-   "reference": null
-  },
-  "name:vitb32": {
-   "id": "name:vitb32",
-   "label": "ViT-B/32",
-   "aliases": [
-    "ViT-B/32"
-   ],
-   "paper": null,
-   "reference": null
-  },
   "name:c+lstm+saa": {
    "id": "name:c+lstm+saa",
    "label": "C+LSTM+SAa",
@@ -986,15 +900,6 @@
    "label": "Kaufman et al.d",
    "aliases": [
     "Kaufman et al.d"
-   ],
-   "paper": null,
-   "reference": null
-  },
-  "name:milncem": {
-   "id": "name:milncem",
-   "label": "MIL-NCEm",
-   "aliases": [
-    "MIL-NCEm"
    ],
    "paper": null,
    "reference": null
@@ -1024,96 +929,6 @@
    "paper": null,
    "reference": null
   },
-  "name:contrastivelanguageimagepretraining": {
-   "id": "name:contrastivelanguageimagepretraining",
-   "label": "Contrastive Language-Image Pretraining",
-   "aliases": [
-    "Contrastive Language-Image Pretraining"
-   ],
-   "paper": null,
-   "reference": null
-  },
-  "name:tdbsub": {
-   "id": "name:tdbsub",
-   "label": "TDB-Sub",
-   "aliases": [
-    "TDB-Sub"
-   ],
-   "paper": null,
-   "reference": null
-  },
-  "name:tdbmlp": {
-   "id": "name:tdbmlp",
-   "label": "TDB-MLP",
-   "aliases": [
-    "TDB-MLP"
-   ],
-   "paper": null,
-   "reference": null
-  },
-  "name:tdball": {
-   "id": "name:tdball",
-   "label": "TDB-All",
-   "aliases": [
-    "TDB-All"
-   ],
-   "paper": null,
-   "reference": null
-  },
-  "name:tdb": {
-   "id": "name:tdb",
-   "label": "TDB",
-   "aliases": [
-    "TDB"
-   ],
-   "paper": null,
-   "reference": null
-  },
-  "name:tdb+tabbase": {
-   "id": "name:tdb+tabbase",
-   "label": "TDB+TAB-Base",
-   "aliases": [
-    "TDB+TAB-Base"
-   ],
-   "paper": null,
-   "reference": null
-  },
-  "name:tdb+tabtemporal": {
-   "id": "name:tdb+tabtemporal",
-   "label": "TDB+TAB-Temporal",
-   "aliases": [
-    "TDB+TAB-Temporal"
-   ],
-   "paper": null,
-   "reference": null
-  },
-  "name:tdb+tabtransformer": {
-   "id": "name:tdb+tabtransformer",
-   "label": "TDB+TAB-Transformer",
-   "aliases": [
-    "TDB+TAB-Transformer"
-   ],
-   "paper": null,
-   "reference": null
-  },
-  "name:tdb+tabtdb": {
-   "id": "name:tdb+tabtdb",
-   "label": "TDB+TAB-TDB",
-   "aliases": [
-    "TDB+TAB-TDB"
-   ],
-   "paper": null,
-   "reference": null
-  },
-  "name:se++": {
-   "id": "name:se++",
-   "label": "SE++",
-   "aliases": [
-    "SE++"
-   ],
-   "paper": null,
-   "reference": null
-  },
   "ref:finegrainedvideotextretrievalwithhierarchicalgraphreasoning": {
    "id": "ref:finegrainedvideotextretrievalwithhierarchicalgraphreasoning",
    "label": "HGR",
@@ -1134,15 +949,6 @@
    "paper": null,
    "reference": "An image is worth 16x16 words: Transformers for image recognition at scale"
   },
-  "name:collaborativeexperts": {
-   "id": "name:collaborativeexperts",
-   "label": "Collaborative Experts",
-   "aliases": [
-    "Collaborative Experts"
-   ],
-   "paper": null,
-   "reference": null
-  },
   "ref:tokenawarecascadecontrastivelearningforvideotextalignment": {
    "id": "ref:tokenawarecascadecontrastivelearningforvideotextalignment",
    "label": "TACo",
@@ -1152,24 +958,6 @@
    ],
    "paper": null,
    "reference": "Taco: Token-aware cascade contrastive learning for video-text alignment"
-  },
-  "name:multiheadselfattentionmhsa": {
-   "id": "name:multiheadselfattentionmhsa",
-   "label": "Multi-head Self-Attention (MHSA)",
-   "aliases": [
-    "Multi-head Self-Attention (MHSA)"
-   ],
-   "paper": null,
-   "reference": null
-  },
-  "name:mixtureofexpertsmoe": {
-   "id": "name:mixtureofexpertsmoe",
-   "label": "Mixture of Experts (MoE)",
-   "aliases": [
-    "Mixture of Experts (MoE)"
-   ],
-   "paper": null,
-   "reference": null
   },
   "ref:attentionbaseddeepmultipleinstancelearning": {
    "id": "ref:attentionbaseddeepmultipleinstancelearning",
@@ -1207,15 +995,6 @@
    "paper": null,
    "reference": "SEA: Sentence encoder assembly for video retrieval by textual queries"
   },
-  "name:clipft": {
-   "id": "name:clipft",
-   "label": "CLIP-FT",
-   "aliases": [
-    "CLIP-FT"
-   ],
-   "paper": null,
-   "reference": null
-  },
   "ref:dualencodingforvideoretrievalbytext": {
    "id": "ref:dualencodingforvideoretrievalbytext",
    "label": "DE",
@@ -1224,15 +1003,6 @@
    ],
    "paper": null,
    "reference": "Dual encoding for video retrieval by text"
-  },
-  "name:nlpliteraturemethodsforhubnessmitigation": {
-   "id": "name:nlpliteraturemethodsforhubnessmitigation",
-   "label": "NLP literature methods for hubness mitigation",
-   "aliases": [
-    "NLP literature methods for hubness mitigation"
-   ],
-   "paper": null,
-   "reference": null
   },
   "name:globallycorrectedretrieval": {
    "id": "name:globallycorrectedretrieval",
@@ -1261,24 +1031,6 @@
    "paper": null,
    "reference": null
   },
-  "name:ttce++qbnorm": {
-   "id": "name:ttce++qbnorm",
-   "label": "TT-CE+ (+QB-Norm)",
-   "aliases": [
-    "TT-CE+ (+QB-Norm)"
-   ],
-   "paper": null,
-   "reference": null
-  },
-  "name:clip2video+qbnorm": {
-   "id": "name:clip2video+qbnorm",
-   "label": "CLIP2Video (+QB-Norm)",
-   "aliases": [
-    "CLIP2Video (+QB-Norm)"
-   ],
-   "paper": null,
-   "reference": null
-  },
   "ref:crossmodalgeneralizeddistillationfortextvideoretrieval#ce+": {
    "id": "ref:crossmodalgeneralizeddistillationfortextvideoretrieval#ce+",
    "label": "CE+",
@@ -1287,15 +1039,6 @@
    ],
    "paper": null,
    "reference": "Teachtext: Crossmodal generalized distillation for text-video retrieval"
-  },
-  "name:ce++qbnorm": {
-   "id": "name:ce++qbnorm",
-   "label": "CE+ (+QB-Norm)",
-   "aliases": [
-    "CE+ (+QB-Norm)"
-   ],
-   "paper": null,
-   "reference": null
   },
   "name:dualencoderframework": {
    "id": "name:dualencoderframework",
@@ -1405,24 +1148,6 @@
    "paper": null,
    "reference": null
   },
-  "name:xdcr": {
-   "id": "name:xdcr",
-   "label": "XDC_R",
-   "aliases": [
-    "XDC_R"
-   ],
-   "paper": null,
-   "reference": null
-  },
-  "name:xdck": {
-   "id": "name:xdck",
-   "label": "XDC_K",
-   "aliases": [
-    "XDC_K"
-   ],
-   "paper": null,
-   "reference": null
-  },
   "ref:evolvinglossesforunsupervisedvideorepresentationlearning": {
    "id": "ref:evolvinglossesforunsupervisedvideorepresentationlearning",
    "label": "ELO",
@@ -1446,15 +1171,6 @@
    "label": "Noise Contrastive Estimation",
    "aliases": [
     "Noise Contrastive Estimation"
-   ],
-   "paper": null,
-   "reference": null
-  },
-  "name:mmtfullclean": {
-   "id": "name:mmtfullclean",
-   "label": "MMT (full clean)",
-   "aliases": [
-    "MMT (full clean)"
    ],
    "paper": null,
    "reference": null
@@ -1616,42 +1332,6 @@
    "paper": null,
    "reference": "Scaling up visual and vision-language representation learning with noisy text supervision"
   },
-  "name:noiseestimation": {
-   "id": "name:noiseestimation",
-   "label": "NoiseEstimation",
-   "aliases": [
-    "NoiseEstimation"
-   ],
-   "paper": null,
-   "reference": null
-  },
-  "name:clipzeroshot": {
-   "id": "name:clipzeroshot",
-   "label": "CLIP zero-shot",
-   "aliases": [
-    "CLIP zero-shot"
-   ],
-   "paper": null,
-   "reference": null
-  },
-  "name:baselineclip4clipmeanpvitb32": {
-   "id": "name:baselineclip4clipmeanpvitb32",
-   "label": "baseline (CLIP4clip (meanP), ViT-B/32)",
-   "aliases": [
-    "baseline (CLIP4clip (meanP), ViT-B/32)"
-   ],
-   "paper": null,
-   "reference": null
-  },
-  "name:baselineclip4clipmeanpvitb16": {
-   "id": "name:baselineclip4clipmeanpvitb16",
-   "label": "baseline (CLIP4clip (meanP), ViT-B/16)",
-   "aliases": [
-    "baseline (CLIP4clip (meanP), ViT-B/16)"
-   ],
-   "paper": null,
-   "reference": null
-  },
   "ref:improvingvideoretrievalbyadaptivemargin": {
    "id": "ref:improvingvideoretrievalbyadaptivemargin",
    "label": "CMGSD",
@@ -1660,33 +1340,6 @@
    ],
    "paper": null,
    "reference": "Improving Video Retrieval by Adaptive Margin"
-  },
-  "name:singleencoderclassificationpretraining": {
-   "id": "name:singleencoderclassificationpretraining",
-   "label": "single-encoder classification pretraining",
-   "aliases": [
-    "single-encoder classification pretraining"
-   ],
-   "paper": null,
-   "reference": null
-  },
-  "name:dualencodercontrastivelearning": {
-   "id": "name:dualencodercontrastivelearning",
-   "label": "dual-encoder contrastive learning",
-   "aliases": [
-    "dual-encoder contrastive learning"
-   ],
-   "paper": null,
-   "reference": null
-  },
-  "name:encoderdecoderimagecaptioning": {
-   "id": "name:encoderdecoderimagecaptioning",
-   "label": "encoder-decoder image captioning",
-   "aliases": [
-    "encoder-decoder image captioning"
-   ],
-   "paper": null,
-   "reference": null
   },
   "ref:anewfoundationmodelforcomputervision": {
    "id": "ref:anewfoundationmodelforcomputervision",
@@ -1815,15 +1468,6 @@
    "paper": null,
    "reference": "Socratic models: Composing zero-shot multimodal reasoning with language"
   },
-  "name:socraticmodelssubset": {
-   "id": "name:socraticmodelssubset",
-   "label": "Socratic Models (subset)",
-   "aliases": [
-    "Socratic Models (subset)"
-   ],
-   "paper": null,
-   "reference": null
-  },
   "ref:howmuchcanclipbenefitvisionandlanguagetasks": {
    "id": "ref:howmuchcanclipbenefitvisionandlanguagetasks",
    "label": "CLIP-ViL",
@@ -1905,15 +1549,6 @@
    "paper": null,
    "reference": "Howto100m: Learning a text-video embedding by watching hundred million narrated video clips"
   },
-  "ref:aunifiedvideoandlanguagepretrainingmodelformultimodalunderstandingandgeneration#univlv2ftjoint2020": {
-   "id": "ref:aunifiedvideoandlanguagepretrainingmodelformultimodalunderstandingandgeneration#univlv2ftjoint2020",
-   "label": "UniVL (v2-FT-Joint), 2020",
-   "aliases": [
-    "UniVL (v2-FT-Joint), 2020"
-   ],
-   "paper": null,
-   "reference": "Univl: A unified video and language pre-training model for multimodal understanding and generation"
-  },
   "ref:semanticroleawarecorrelationtransformerfortexttovideoretrieval": {
    "id": "ref:semanticroleawarecorrelationtransformerfortexttovideoretrieval",
    "label": "Satar et al., 2021",
@@ -1922,24 +1557,6 @@
    ],
    "paper": null,
    "reference": "Semantic role aware correlation transformer for text to video retrieval"
-  },
-  "ref:learningatextvideoembeddingbywatchinghundredmillionnarratedvideoclips#miechetal2019": {
-   "id": "ref:learningatextvideoembeddingbywatchinghundredmillionnarratedvideoclips#miechetal2019",
-   "label": "Miech et al., 2019",
-   "aliases": [
-    "Miech et al., 2019"
-   ],
-   "paper": null,
-   "reference": "Howto100m: Learning a text-video embedding by watching hundred million narrated video clips"
-  },
-  "ref:finegrainedvideotextretrievalwithhierarchicalgraphreasoning#hgr2020": {
-   "id": "ref:finegrainedvideotextretrievalwithhierarchicalgraphreasoning#hgr2020",
-   "label": "HGR*, 2020",
-   "aliases": [
-    "HGR*, 2020"
-   ],
-   "paper": null,
-   "reference": "Fine-grained video-text retrieval with hierarchical graph reasoning"
   },
   "ref:associatingneuralwordembeddingswithdeepimagerepresentationsusingfishervectors": {
    "id": "ref:associatingneuralwordembeddingswithdeepimagerepresentationsusingfishervectors",
@@ -1968,15 +1585,6 @@
    "paper": null,
    "reference": "Coot: Cooperative hierarchical transformer for video-text representation learning"
   },
-  "ref:aunifiedvideoandlanguagepretrainingmodelformultimodalunderstandingandgeneration#univlftjoint2020": {
-   "id": "ref:aunifiedvideoandlanguagepretrainingmodelformultimodalunderstandingandgeneration#univlftjoint2020",
-   "label": "UniVL (FT-Joint), 2020",
-   "aliases": [
-    "UniVL (FT-Joint), 2020"
-   ],
-   "paper": null,
-   "reference": "Univl: A unified video and language pre-training model for multimodal understanding and generation"
-  },
   "ref:maskingmodalitiesforcrossmodalvideoretrieval": {
    "id": "ref:maskingmodalitiesforcrossmodalvideoretrieval",
    "label": "MMCV, 2022",
@@ -1994,15 +1602,6 @@
    ],
    "paper": null,
    "reference": "Fine-grained action retrieval through multiple parts-of-speech embeddings"
-  },
-  "ref:aunifiedvideoandlanguagepretrainingmodelformultimodalunderstandingandgeneration#univlv12020": {
-   "id": "ref:aunifiedvideoandlanguagepretrainingmodelformultimodalunderstandingandgeneration#univlv12020",
-   "label": "UniVL (v1*), 2020",
-   "aliases": [
-    "UniVL (v1*), 2020"
-   ],
-   "paper": null,
-   "reference": "Univl: A unified video and language pre-training model for multimodal understanding and generation"
   },
   "ref:advancinghighresolutionvideolanguagerepresentationwithlargescalevideotranscripti": {
    "id": "ref:advancinghighresolutionvideolanguagerepresentationwithlargescalevideotranscripti",
@@ -2048,24 +1647,6 @@
    ],
    "paper": null,
    "reference": "Probabilistic principal component analysis"
-  },
-  "name:fullyconnectedlayers": {
-   "id": "name:fullyconnectedlayers",
-   "label": "Fully Connected Layers",
-   "aliases": [
-    "Fully Connected Layers"
-   ],
-   "paper": null,
-   "reference": null
-  },
-  "name:sparseautoencoders": {
-   "id": "name:sparseautoencoders",
-   "label": "Sparse Autoencoders",
-   "aliases": [
-    "Sparse Autoencoders"
-   ],
-   "paper": null,
-   "reference": null
   },
   "ref:spatiotemporalgraphforvideocaptioningwithknowledgedistillation": {
    "id": "ref:spatiotemporalgraphforvideocaptioningwithknowledgedistillation",
@@ -2134,7 +1715,8 @@
    "id": "ref:learningtoanswerquestionsfrommillionsofnarratedvideos",
    "label": "VQA-T",
    "aliases": [
-    "VQA-T"
+    "VQA-T",
+    "JustAsk"
    ],
    "paper": null,
    "reference": "Just ask: Learning to answer questions from millions of narrated videos"
@@ -2192,24 +1774,6 @@
    ],
    "paper": null,
    "reference": "Miles: Visual bert pre-training with injected language semantics for video-text retrieval"
-  },
-  "name:v2tmf": {
-   "id": "name:v2tmf",
-   "label": "V2T-MF",
-   "aliases": [
-    "V2T-MF"
-   ],
-   "paper": null,
-   "reference": null
-  },
-  "name:vitl16": {
-   "id": "name:vitl16",
-   "label": "ViT-L/16",
-   "aliases": [
-    "ViT-L/16"
-   ],
-   "paper": null,
-   "reference": null
   },
   "ref:unifyingvideolanguageunderstandingasmaskedlanguagemodeling": {
    "id": "ref:unifyingvideolanguageunderstandingasmaskedlanguagemodeling",
@@ -2301,96 +1865,6 @@
    ],
    "paper": null,
    "reference": "Hunyuan_tvr for text-video retrivial"
-  },
-  "name:videotitlefromsourceurl": {
-   "id": "name:videotitlefromsourceurl",
-   "label": "Video Title from Source URL",
-   "aliases": [
-    "Video Title from Source URL"
-   ],
-   "paper": null,
-   "reference": null
-  },
-  "ref:zeroshotvideocaptioningwithevolvingpseudotokens": {
-   "id": "ref:zeroshotvideocaptioningwithevolvingpseudotokens",
-   "label": "Zero-shot Video Captioning",
-   "aliases": [
-    "Zero-shot Video Captioning"
-   ],
-   "paper": null,
-   "reference": "Zero-shot video captioning with evolving pseudo-tokens"
-  },
-  "name:top1": {
-   "id": "name:top1",
-   "label": "Top-1",
-   "aliases": [
-    "Top-1"
-   ],
-   "paper": null,
-   "reference": null
-  },
-  "name:top3": {
-   "id": "name:top3",
-   "label": "Top-3",
-   "aliases": [
-    "Top-3"
-   ],
-   "paper": null,
-   "reference": null
-  },
-  "name:top5": {
-   "id": "name:top5",
-   "label": "Top-5",
-   "aliases": [
-    "Top-5"
-   ],
-   "paper": null,
-   "reference": null
-  },
-  "name:videoonly": {
-   "id": "name:videoonly",
-   "label": "Video Only",
-   "aliases": [
-    "Video Only"
-   ],
-   "paper": null,
-   "reference": null
-  },
-  "name:sum": {
-   "id": "name:sum",
-   "label": "Sum",
-   "aliases": [
-    "Sum"
-   ],
-   "paper": null,
-   "reference": null
-  },
-  "name:concatmlp": {
-   "id": "name:concatmlp",
-   "label": "Concat-MLP",
-   "aliases": [
-    "Concat-MLP"
-   ],
-   "paper": null,
-   "reference": null
-  },
-  "name:crosstransformer": {
-   "id": "name:crosstransformer",
-   "label": "Cross Transformer",
-   "aliases": [
-    "Cross Transformer"
-   ],
-   "paper": null,
-   "reference": null
-  },
-  "name:coattentiontransformer": {
-   "id": "name:coattentiontransformer",
-   "label": "Co-attention Transformer",
-   "aliases": [
-    "Co-attention Transformer"
-   ],
-   "paper": null,
-   "reference": null
   },
   "ref:towardsaunifiedvideolanguagealignmentandfusionmodel": {
    "id": "ref:towardsaunifiedvideolanguagealignmentandfusionmodel",
@@ -2509,15 +1983,6 @@
    "paper": null,
    "reference": null
   },
-  "name:table": {
-   "id": "name:table",
-   "label": "TABLE",
-   "aliases": [
-    "TABLE"
-   ],
-   "paper": null,
-   "reference": null
-  },
   "name:vop": {
    "id": "name:vop",
    "label": "VOP",
@@ -2589,15 +2054,6 @@
    ],
    "paper": null,
    "reference": "Cross-modal and hierarchical modeling of video and text"
-  },
-  "name:bertbase": {
-   "id": "name:bertbase",
-   "label": "BERT-base",
-   "aliases": [
-    "BERT-base"
-   ],
-   "paper": null,
-   "reference": null
   },
   "ref:hierarchicaltemporalawarevideolanguagepretraining": {
    "id": "ref:hierarchicaltemporalawarevideolanguagepretraining",
@@ -2698,15 +2154,6 @@
    "paper": null,
    "reference": "End-to-end generative pretraining for multimodal video captioning"
   },
-  "name:tokenshiftmodule": {
-   "id": "name:tokenshiftmodule",
-   "label": "Token shift module",
-   "aliases": [
-    "Token shift module"
-   ],
-   "paper": null,
-   "reference": null
-  },
   "ref:lightspeedcomputationofoptimaltransport": {
    "id": "ref:lightspeedcomputationofoptimaltransport",
    "label": "Sinkhorn-Knopp algorithm",
@@ -2724,24 +2171,6 @@
    ],
    "paper": null,
    "reference": "Representation Learning with Contrastive Predictive Coding"
-  },
-  "name:clipvitb32": {
-   "id": "name:clipvitb32",
-   "label": "CLIP-ViT-B/32",
-   "aliases": [
-    "CLIP-ViT-B/32"
-   ],
-   "paper": null,
-   "reference": null
-  },
-  "name:clipvitb16": {
-   "id": "name:clipvitb16",
-   "label": "CLIP-ViT-B/16",
-   "aliases": [
-    "CLIP-ViT-B/16"
-   ],
-   "paper": null,
-   "reference": null
   },
   "name:dempstershafertheory": {
    "id": "name:dempstershafertheory",
@@ -2805,6 +2234,141 @@
    ],
    "paper": null,
    "reference": "Improved probabilistic image-text representations"
+  },
+  "ref:selfsupervisedlearningbycrossmodalaudiovideoclustering": {
+   "id": "ref:selfsupervisedlearningbycrossmodalaudiovideoclustering",
+   "label": "XDC",
+   "aliases": [
+    "XDC"
+   ],
+   "paper": null,
+   "reference": "Self-supervised learning by cross-modal audio-video clustering"
+  },
+  "ref:thinkingfastandslowefficienttexttovisualretrievalwithtransformers": {
+   "id": "ref:thinkingfastandslowefficienttexttovisualretrievalwithtransformers",
+   "label": "Fast and Slow",
+   "aliases": [
+    "Fast and Slow"
+   ],
+   "paper": null,
+   "reference": "Thinking fast and slow: Efficient text-to-visual retrieval with transformers"
+  },
+  "ref:retrievefastreranksmartcooperativeandjointapproachesforimprovedcrossmodalretriev": {
+   "id": "ref:retrievefastreranksmartcooperativeandjointapproachesforimprovedcrossmodalretriev",
+   "label": "MMT-OSCAR",
+   "aliases": [
+    "MMT-OSCAR"
+   ],
+   "paper": null,
+   "reference": "Retrieve fast, rerank smart: Cooperative and joint approaches for improved cross-modal retrieval"
+  },
+  "ref:multisimilaritylosswithgeneralpairweightingfordeepmetriclearning": {
+   "id": "ref:multisimilaritylosswithgeneralpairweightingfordeepmetriclearning",
+   "label": "Multi-similarity loss (MS)",
+   "aliases": [
+    "Multi-similarity loss (MS)"
+   ],
+   "paper": null,
+   "reference": "Multi-similarity loss with general pair weighting for deep metric learning"
+  },
+  "ref:rethinkingpreventingclasscollapsinginmetriclearningwithmarginbasedlosses": {
+   "id": "ref:rethinkingpreventingclasscollapsinginmetriclearningwithmarginbasedlosses",
+   "label": "Easy positive sampling (EPS)",
+   "aliases": [
+    "Easy positive sampling (EPS)"
+   ],
+   "paper": null,
+   "reference": "Rethinking preventing class-collapsing in metric learning with margin-based losses"
+  },
+  "ref:revisitingtrainingstrategiesandgeneralizationperformanceindeepmetriclearning": {
+   "id": "ref:revisitingtrainingstrategiesandgeneralizationperformanceindeepmetriclearning",
+   "label": "RDML",
+   "aliases": [
+    "RDML"
+   ],
+   "paper": null,
+   "reference": "Revisiting training strategies and generalization performance in deep metric learning"
+  },
+  "ref:crossbatchmemoryforembeddinglearning": {
+   "id": "ref:crossbatchmemoryforembeddinglearning",
+   "label": "XBM",
+   "aliases": [
+    "XBM"
+   ],
+   "paper": null,
+   "reference": "Cross-batch memory for embedding learning"
+  },
+  "ref:smoothingthepathtowardslargescaleimageretrieval": {
+   "id": "ref:smoothingthepathtowardslargescaleimageretrieval",
+   "label": "Smooth-AP",
+   "aliases": [
+    "Smooth-AP"
+   ],
+   "paper": null,
+   "reference": "Smooth-ap: Smoothing the path towards large-scale image retrieval"
+  },
+  "ref:audioretrievalwithnaturallanguagequeries": {
+   "id": "ref:audioretrievalwithnaturallanguagequeries",
+   "label": "AR (audio retrieval)",
+   "aliases": [
+    "AR (audio retrieval)"
+   ],
+   "paper": null,
+   "reference": "Audio retrieval with natural language queries"
+  },
+  "ref:centeringsimilaritymeasurestoreducehubs": {
+   "id": "ref:centeringsimilaritymeasurestoreducehubs",
+   "label": "CENT",
+   "aliases": [
+    "CENT"
+   ],
+   "paper": null,
+   "reference": "Centering similarity measures to reduce hubs"
+  },
+  "ref:tokenshifttransformerforvideoclassification": {
+   "id": "ref:tokenshifttransformerforvideoclassification",
+   "label": "Token shift",
+   "aliases": [
+    "Token shift"
+   ],
+   "paper": null,
+   "reference": "Token shift transformer for video classification"
+  },
+  "ref:towardsgoodpracticesfordeepactionrecognition": {
+   "id": "ref:towardsgoodpracticesfordeepactionrecognition",
+   "label": "Temporal shift",
+   "aliases": [
+    "Temporal shift"
+   ],
+   "paper": null,
+   "reference": "Temporal segment networks: Towards good practices for deep action recognition"
+  },
+  "ref:expandinglanguageimagepretrainedmodelsforgeneralvideorecognition": {
+   "id": "ref:expandinglanguageimagepretrainedmodelsforgeneralvideorecognition",
+   "label": "Msg Token",
+   "aliases": [
+    "Msg Token"
+   ],
+   "paper": null,
+   "reference": "Expanding language-image pretrained models for general video recognition"
+  },
+  "ref:parameterefficientimagetovideotransferlearningforactionrecognition": {
+   "id": "ref:parameterefficientimagetovideotransferlearningforactionrecognition",
+   "label": "ST-adapter",
+   "aliases": [
+    "ST-adapter"
+   ],
+   "paper": null,
+   "reference": "St-adapter: Parameter-efficient image-to-video transfer learning for action recognition"
+  },
+  "ref:scalingupvisionlanguagepretrainingforimagecaptioning": {
+   "id": "ref:scalingupvisionlanguagepretrainingforimagecaptioning",
+   "label": "LEMON",
+   "aliases": [
+    "LEMON"
+   ],
+   "paper": null,
+   "reference": "Scaling up vision-language pre-training for image captioning"
   }
  },
  "edges": [
@@ -2897,7 +2461,7 @@
   {
    "from": "paper:2102.12443",
    "relation": "compared_with",
-   "to": "ref:learningjointembeddingwithmultimodalcuesforcrossmodalvideotextretrieval#vse",
+   "to": "ref:unifyingvisualsemanticembeddingswithmultimodalneurallanguagemodels",
    "name_in_paper": "VSE",
    "paper": "2102.12443",
    "evidence": "Table 2",
@@ -2908,7 +2472,7 @@
   {
    "from": "paper:2102.12443",
    "relation": "compared_with",
-   "to": "ref:learningjointembeddingwithmultimodalcuesforcrossmodalvideotextretrieval#vse++",
+   "to": "ref:improvingvisualsemanticembeddingswithhardnegatives",
    "name_in_paper": "VSE++",
    "paper": "2102.12443",
    "evidence": "Table 2",
@@ -2974,15 +2538,6 @@
   {
    "from": "paper:2103.05457",
    "relation": "builds_on",
-   "to": "name:tripletrankinglosses",
-   "name_in_paper": "triplet ranking losses",
-   "paper": "2103.05457",
-   "evidence": "sentence: \"A typical approach to learning joint video-text embeddings involves projecting the video and text inputs onto a common latent space such that semantically similar video-text pairs are in the same neighbourhood whereas dissimilar video-text pairs are pushed far apart. This projection is achieved by training video and text encoders using triplet ranking losses which operate on triplets of < anchor, positive, negative > samples (Chechik et al., 2010).\"",
-   "cites": []
-  },
-  {
-   "from": "paper:2103.05457",
-   "relation": "builds_on",
    "to": "ref:groundedcompositionalsemanticsforfindinganddescribingimageswithsentences",
    "name_in_paper": "bidirectional max-margin ranking loss",
    "paper": "2103.05457",
@@ -3003,7 +2558,7 @@
   {
    "from": "paper:2103.05457",
    "relation": "builds_on",
-   "to": "name:collaborativeexpertsframework",
+   "to": "ref:usewhatyouhavevideoretrievalusingrepresentationsfromcollaborativeexperts",
    "name_in_paper": "collaborative experts framework",
    "paper": "2103.05457",
    "evidence": "sentence: \"We adopt the state-of-the art collaborative experts (CE) framework from (Liu et al., 2019) as our base model.\"",
@@ -3045,16 +2600,6 @@
    "relation": "compared_with",
    "to": "name:ot",
    "name_in_paper": "OT",
-   "paper": "2103.05457",
-   "evidence": "Table 2",
-   "cites": [],
-   "warning": "no citation found for this name; it may be the paper's own variant (ablation row)"
-  },
-  {
-   "from": "paper:2103.05457",
-   "relation": "compared_with",
-   "to": "name:pom",
-   "name_in_paper": "PO(M)",
    "paper": "2103.05457",
    "evidence": "Table 2",
    "cites": [],
@@ -3107,7 +2652,7 @@
    "to": "ref:pretrainingofdeepbidirectionaltransformersforlanguageunderstanding",
    "name_in_paper": "BERT",
    "paper": "2103.10699",
-   "evidence": "sentence: \"One of the most universal solution for video retrieval task is Multi Modal Transformer [8] architecture which uses BERT [4] backbone for a video network.\"",
+   "evidence": "sentence: \"we use the more aggressive dropout equals to 0.2 for the text BERT and the video BERT (against the original value of 0.1)\"",
    "cites": [
     "4"
    ]
@@ -3115,7 +2660,7 @@
   {
    "from": "paper:2103.10699",
    "relation": "compared_with",
-   "to": "ref:learningjointembeddingwithmultimodalcuesforcrossmodalvideotextretrieval#vse",
+   "to": "ref:unifyingvisualsemanticembeddingswithmultimodalneurallanguagemodels",
    "name_in_paper": "VSE",
    "paper": "2103.10699",
    "evidence": "Table 7",
@@ -3126,7 +2671,7 @@
   {
    "from": "paper:2103.10699",
    "relation": "compared_with",
-   "to": "ref:learningjointembeddingwithmultimodalcuesforcrossmodalvideotextretrieval#vse++",
+   "to": "ref:improvingvisualsemanticembeddingswithhardnegatives",
    "name_in_paper": "VSE++",
    "paper": "2103.10699",
    "evidence": "Table 7",
@@ -3181,7 +2726,7 @@
   {
    "from": "paper:2103.10699",
    "relation": "compared_with",
-   "to": "ref:multimodaltransformerforvideoretrieval#mmtm7mod",
+   "to": "ref:multimodaltransformerforvideoretrieval",
    "name_in_paper": "MMT (M) 7mod",
    "paper": "2103.10699",
    "evidence": "Table 7",
@@ -3214,7 +2759,7 @@
   {
    "from": "paper:2103.10699",
    "relation": "compared_with",
-   "to": "ref:multimodaltransformerforvideoretrieval#mmtmc7mod",
+   "to": "ref:multimodaltransformerforvideoretrieval",
    "name_in_paper": "MMT (Mc) 7mod",
    "paper": "2103.10699",
    "evidence": "Table 7",
@@ -3498,7 +3043,7 @@
   {
    "from": "paper:2104.00650",
    "relation": "compared_with",
-   "to": "ref:multimodaltransformerforvideoretrieval#mmthowto100m",
+   "to": "ref:multimodaltransformerforvideoretrieval",
    "name_in_paper": "MMT (HowTo100M)",
    "paper": "2104.00650",
    "evidence": "Table 7",
@@ -3542,7 +3087,7 @@
   {
    "from": "paper:2104.08860",
    "relation": "builds_on",
-   "to": "name:clipcontrastivelanguageimagepretraining",
+   "to": "ref:learningtransferablevisualmodelsfromnaturallanguagesupervision",
    "name_in_paper": "CLIP (Contrastive Language-Image Pre-training)",
    "paper": "2104.08860",
    "evidence": "sentence: \"We exploit the pre-trained CLIP and propose a model named CLIP4Clip (CLIP For video Clip retrieval) to solve video-text retrieval.\"",
@@ -3551,7 +3096,7 @@
   {
    "from": "paper:2104.08860",
    "relation": "builds_on",
-   "to": "name:vitb32",
+   "to": "ref:animageisworth16x16wordstransformersforimagerecognitionatscale",
    "name_in_paper": "ViT-B/32",
    "paper": "2104.08860",
    "evidence": "sentence: \"We initial the two single-modal encoders with CLIP (ViT-B/32) Radford et al. (2021).\"",
@@ -3662,12 +3207,11 @@
   {
    "from": "paper:2104.08860",
    "relation": "compared_with",
-   "to": "name:milncem",
+   "to": "ref:endtoendlearningofvisualrepresentationsfromuncuratedinstructionalvideos",
    "name_in_paper": "MIL-NCEm",
    "paper": "2104.08860",
    "evidence": "Table 1",
-   "cites": [],
-   "warning": "no citation found for this name; it may be the paper's own variant (ablation row)"
+   "cites": []
   },
   {
    "from": "paper:2104.08860",
@@ -3843,10 +3387,10 @@
   {
    "from": "paper:2106.11097",
    "relation": "builds_on",
-   "to": "paper:2102.12443",
+   "to": "ref:learningtransferablevisualmodelsfromnaturallanguagesupervision",
    "name_in_paper": "CLIP",
    "paper": "2106.11097",
-   "evidence": "sentence: \"We present CLIP2Video network to transfer the image-language pre-training model to video-text retrieval in an end-to-end manner.\"",
+   "evidence": "sentence: \"Based on the spatial semantics captured by CLIP [30], we present CLIP2Video network to transfer the image-language pre-training model to video-text retrieval with two parts\"",
    "cites": [
     "29"
    ]
@@ -3854,7 +3398,7 @@
   {
    "from": "paper:2106.11097",
    "relation": "builds_on",
-   "to": "name:contrastivelanguageimagepretraining",
+   "to": "ref:learningtransferablevisualmodelsfromnaturallanguagesupervision",
    "name_in_paper": "Contrastive Language-Image Pretraining",
    "paper": "2106.11097",
    "evidence": "sentence: \"Based on the spatial semantics captured by Contrastive Language-Image Pretraining (CLIP) model, our model involves a Temporal Difference Block to capture motions at fine temporal video frames, and a Temporal Alignment Block to re-align the tokens of video clips and phrases and enhance the multi-modal correlation.\"",
@@ -3881,86 +3425,6 @@
    "cites": [
     "23"
    ]
-  },
-  {
-   "from": "paper:2106.11097",
-   "relation": "compared_with",
-   "to": "name:tdbsub",
-   "name_in_paper": "TDB-Sub",
-   "paper": "2106.11097",
-   "evidence": "Table 1",
-   "cites": [],
-   "warning": "no citation found for this name; it may be the paper's own variant (ablation row)"
-  },
-  {
-   "from": "paper:2106.11097",
-   "relation": "compared_with",
-   "to": "name:tdbmlp",
-   "name_in_paper": "TDB-MLP",
-   "paper": "2106.11097",
-   "evidence": "Table 1",
-   "cites": [],
-   "warning": "no citation found for this name; it may be the paper's own variant (ablation row)"
-  },
-  {
-   "from": "paper:2106.11097",
-   "relation": "compared_with",
-   "to": "name:tdball",
-   "name_in_paper": "TDB-All",
-   "paper": "2106.11097",
-   "evidence": "Table 1",
-   "cites": [],
-   "warning": "no citation found for this name; it may be the paper's own variant (ablation row)"
-  },
-  {
-   "from": "paper:2106.11097",
-   "relation": "compared_with",
-   "to": "name:tdb",
-   "name_in_paper": "TDB",
-   "paper": "2106.11097",
-   "evidence": "Table 1",
-   "cites": [],
-   "warning": "no citation found for this name; it may be the paper's own variant (ablation row)"
-  },
-  {
-   "from": "paper:2106.11097",
-   "relation": "compared_with",
-   "to": "name:tdb+tabbase",
-   "name_in_paper": "TDB+TAB-Base",
-   "paper": "2106.11097",
-   "evidence": "Table 1",
-   "cites": [],
-   "warning": "no citation found for this name; it may be the paper's own variant (ablation row)"
-  },
-  {
-   "from": "paper:2106.11097",
-   "relation": "compared_with",
-   "to": "name:tdb+tabtemporal",
-   "name_in_paper": "TDB+TAB-Temporal",
-   "paper": "2106.11097",
-   "evidence": "Table 1",
-   "cites": [],
-   "warning": "no citation found for this name; it may be the paper's own variant (ablation row)"
-  },
-  {
-   "from": "paper:2106.11097",
-   "relation": "compared_with",
-   "to": "name:tdb+tabtransformer",
-   "name_in_paper": "TDB+TAB-Transformer",
-   "paper": "2106.11097",
-   "evidence": "Table 1",
-   "cites": [],
-   "warning": "no citation found for this name; it may be the paper's own variant (ablation row)"
-  },
-  {
-   "from": "paper:2106.11097",
-   "relation": "compared_with",
-   "to": "name:tdb+tabtdb",
-   "name_in_paper": "TDB+TAB-TDB",
-   "paper": "2106.11097",
-   "evidence": "Table 1",
-   "cites": [],
-   "warning": "no citation found for this name; it may be the paper's own variant (ablation row)"
   },
   {
    "from": "paper:2106.11097",
@@ -4141,12 +3605,11 @@
   {
    "from": "paper:2106.11097",
    "relation": "compared_with",
-   "to": "name:se++",
+   "to": "ref:improvingvisualsemanticembeddingswithhardnegatives",
    "name_in_paper": "SE++",
    "paper": "2106.11097",
    "evidence": "Table 5",
-   "cites": [],
-   "warning": "no citation found for this name; it may be the paper's own variant (ablation row)"
+   "cites": []
   },
   {
    "from": "paper:2106.11097",
@@ -4165,7 +3628,7 @@
    "to": "ref:learningtransferablevisualmodelsfromnaturallanguagesupervision",
    "name_in_paper": "CLIP",
    "paper": "2109.04290",
-   "evidence": "sentence: \"Employing large-scale pre-trained model CLIP to conduct video-text retrieval task (VTR) has become a new trend, which exceeds previous VTR methods.\"",
+   "evidence": "sentence: \"CAMoE reported in this paper reaches a consensus of adopting CLIP as pre-training parameters with MDMMT and CLIP4Clip.\"",
    "cites": [
     "radford2021"
    ]
@@ -4195,12 +3658,11 @@
   {
    "from": "paper:2109.04290",
    "relation": "compared_with",
-   "to": "name:collaborativeexperts",
+   "to": "ref:usewhatyouhavevideoretrievalusingrepresentationsfromcollaborativeexperts",
    "name_in_paper": "Collaborative Experts",
    "paper": "2109.04290",
    "evidence": "Table 1",
-   "cites": [],
-   "warning": "no citation found for this name; it may be the paper's own variant (ablation row)"
+   "cites": []
   },
   {
    "from": "paper:2109.04290",
@@ -4370,7 +3832,7 @@
   {
    "from": "paper:2111.05610",
    "relation": "compared_with",
-   "to": "ref:learningtransferablevisualmodelsfromnaturallanguagesupervision",
+   "to": "paper:2102.12443",
    "name_in_paper": "CLIP",
    "paper": "2111.05610",
    "evidence": "Table 1",
@@ -4454,24 +3916,6 @@
   {
    "from": "paper:2112.01832",
    "relation": "builds_on",
-   "to": "name:multiheadselfattentionmhsa",
-   "name_in_paper": "Multi-head Self-Attention (MHSA)",
-   "paper": "2112.01832",
-   "evidence": "sentence: \"Compared with MHSA, LAFF has much fewer trainable parameters and is thus more data-efficient.\"",
-   "cites": []
-  },
-  {
-   "from": "paper:2112.01832",
-   "relation": "builds_on",
-   "to": "name:mixtureofexpertsmoe",
-   "name_in_paper": "Mixture of Experts (MoE)",
-   "paper": "2112.01832",
-   "evidence": "sentence: \"CE [35] also uses late fusion, but resorts to a learning based method, i.e. Mixture of Experts (MoE), to determine the fusion weights on the fly.\"",
-   "cites": []
-  },
-  {
-   "from": "paper:2112.01832",
-   "relation": "builds_on",
    "to": "ref:attentionbaseddeepmultipleinstancelearning",
    "name_in_paper": "Attention-based multiple instance learning (MIL)",
    "paper": "2112.01832",
@@ -4527,16 +3971,6 @@
   {
    "from": "paper:2112.01832",
    "relation": "compared_with",
-   "to": "name:clipft",
-   "name_in_paper": "CLIP-FT",
-   "paper": "2112.01832",
-   "evidence": "Table 7",
-   "cites": [],
-   "warning": "no citation found for this name; it may be the paper's own variant (ablation row)"
-  },
-  {
-   "from": "paper:2112.01832",
-   "relation": "compared_with",
    "to": "paper:2106.11097",
    "name_in_paper": "CLIP2Video",
    "paper": "2112.01832",
@@ -4551,7 +3985,7 @@
    "to": "ref:dualencodingforvideoretrievalbytext",
    "name_in_paper": "DE",
    "paper": "2112.01832",
-   "evidence": "Table 7",
+   "evidence": "sentence: \"In particular, the following published models are included: JE [41], W2VV++ [28], CE [35], TCE [65], HGR [10], SEA [31], MMT [19], DE [15], SSB [46], SSML [1], CLIP [47], CILP-FRL [8], and CLIP2Video\"",
    "cites": [
     "15"
    ]
@@ -4562,7 +3996,7 @@
    "to": "ref:supportsetbottlenecksforvideotextrepresentationlearning",
    "name_in_paper": "SSB",
    "paper": "2112.01832",
-   "evidence": "Table 7",
+   "evidence": "sentence: \"In particular, the following published models are included: JE [41], W2VV++ [28], CE [35], TCE [65], HGR [10], SEA [31], MMT [19], DE [15], SSB [46], SSML [1], CLIP [47], CILP-FRL [8], and CLIP2Video\"",
    "cites": [
     "46"
    ]
@@ -4573,19 +4007,10 @@
    "to": "ref:noiseestimationusingdensityestimationforselfsupervisedmultimodallearning",
    "name_in_paper": "SSML",
    "paper": "2112.01832",
-   "evidence": "Table 7",
+   "evidence": "sentence: \"In particular, the following published models are included: JE [41], W2VV++ [28], CE [35], TCE [65], HGR [10], SEA [31], MMT [19], DE [15], SSB [46], SSML [1], CLIP [47], CILP-FRL [8], and CLIP2Video\"",
    "cites": [
     "1"
    ]
-  },
-  {
-   "from": "paper:2112.12777",
-   "relation": "builds_on",
-   "to": "name:nlpliteraturemethodsforhubnessmitigation",
-   "name_in_paper": "NLP literature methods for hubness mitigation",
-   "paper": "2112.12777",
-   "evidence": "sentence: \"Drawing inspiration from the NLP literature, we formulate a simple but effective framework called Querybank Normalisation (QB-Norm) that re-normalises query similarities to account for hubs in the embedding space.\"",
-   "cites": []
   },
   {
    "from": "paper:2112.12777",
@@ -4683,16 +4108,6 @@
   {
    "from": "paper:2112.12777",
    "relation": "compared_with",
-   "to": "name:ttce++qbnorm",
-   "name_in_paper": "TT-CE+ (+QB-Norm)",
-   "paper": "2112.12777",
-   "evidence": "Table 4",
-   "cites": [],
-   "warning": "no citation found for this name; it may be the paper's own variant (ablation row)"
-  },
-  {
-   "from": "paper:2112.12777",
-   "relation": "compared_with",
    "to": "paper:2106.11097",
    "name_in_paper": "CLIP2Video[35]",
    "paper": "2112.12777",
@@ -4700,16 +4115,6 @@
    "cites": [
     "35"
    ]
-  },
-  {
-   "from": "paper:2112.12777",
-   "relation": "compared_with",
-   "to": "name:clip2video+qbnorm",
-   "name_in_paper": "CLIP2Video (+QB-Norm)",
-   "paper": "2112.12777",
-   "evidence": "Table 4",
-   "cites": [],
-   "warning": "no citation found for this name; it may be the paper's own variant (ablation row)"
   },
   {
    "from": "paper:2112.12777",
@@ -4752,16 +4157,6 @@
    "cites": [
     "27"
    ]
-  },
-  {
-   "from": "paper:2112.12777",
-   "relation": "compared_with",
-   "to": "name:ce++qbnorm",
-   "name_in_paper": "CE+ (+QB-Norm)",
-   "paper": "2112.12777",
-   "evidence": "Table 6",
-   "cites": [],
-   "warning": "no citation found for this name; it may be the paper's own variant (ablation row)"
   },
   {
    "from": "paper:2201.04850",
@@ -5038,22 +4433,20 @@
   {
    "from": "paper:2201.04850",
    "relation": "compared_with",
-   "to": "name:xdcr",
+   "to": "ref:selfsupervisedlearningbycrossmodalaudiovideoclustering",
    "name_in_paper": "XDC_R",
    "paper": "2201.04850",
    "evidence": "Table 5",
-   "cites": [],
-   "warning": "no citation found for this name; it may be the paper's own variant (ablation row)"
+   "cites": []
   },
   {
    "from": "paper:2201.04850",
    "relation": "compared_with",
-   "to": "name:xdck",
+   "to": "ref:selfsupervisedlearningbycrossmodalaudiovideoclustering",
    "name_in_paper": "XDC_K",
    "paper": "2201.04850",
    "evidence": "Table 5",
-   "cites": [],
-   "warning": "no citation found for this name; it may be the paper's own variant (ablation row)"
+   "cites": []
   },
   {
    "from": "paper:2201.04850",
@@ -5083,20 +4476,9 @@
    "to": "ref:learningtransferablevisualmodelsfromnaturallanguagesupervision",
    "name_in_paper": "CLIP",
    "paper": "2203.07086",
-   "evidence": "sentence: \"Later works [15, 6, 13, 29, 11] use CLIP model as initialization for both text and vision encoders.\"",
+   "evidence": "sentence: \"Our best solution uses three modalities: CLIP ViT-L/14 (RGB modality), irCSN152-IG65M (motion modality), Slow-Fast trained on VGG-Sound (audio modality).\"",
    "cites": [
     "39"
-   ]
-  },
-  {
-   "from": "paper:2203.07086",
-   "relation": "builds_on",
-   "to": "ref:pretrainingofdeepbidirectionaltransformersforlanguageunderstanding",
-   "name_in_paper": "BERT",
-   "paper": "2203.07086",
-   "evidence": "sentence: \"In [14] the authors additionally adopted BERT model [8] as initialization for text encoder.\"",
-   "cites": [
-    "8"
    ]
   },
   {
@@ -5105,7 +4487,7 @@
    "to": "name:ircsn152ig65m",
    "name_in_paper": "irCSN152-IG65M",
    "paper": "2203.07086",
-   "evidence": "sentence: \"The most popular are CLIP, BERT and irCSN152, which are trained with the IG65M dataset (irCSN152-IG65M) [16].\"",
+   "evidence": "sentence: \"Our best solution uses three modalities: CLIP ViT-L/14 (RGB modality), irCSN152-IG65M (motion modality), Slow-Fast trained on VGG-Sound (audio modality).\"",
    "cites": []
   },
   {
@@ -5296,7 +4678,7 @@
   {
    "from": "paper:2203.07086",
    "relation": "compared_with",
-   "to": "ref:learningjointembeddingwithmultimodalcuesforcrossmodalvideotextretrieval#vse",
+   "to": "ref:unifyingvisualsemanticembeddingswithmultimodalneurallanguagemodels",
    "name_in_paper": "VSE",
    "paper": "2203.07086",
    "evidence": "Table 12",
@@ -5307,7 +4689,7 @@
   {
    "from": "paper:2203.07086",
    "relation": "compared_with",
-   "to": "ref:learningjointembeddingwithmultimodalcuesforcrossmodalvideotextretrieval#vse++",
+   "to": "ref:improvingvisualsemanticembeddingswithhardnegatives",
    "name_in_paper": "VSE++",
    "paper": "2203.07086",
    "evidence": "Table 12",
@@ -5362,12 +4744,11 @@
   {
    "from": "paper:2203.07086",
    "relation": "compared_with",
-   "to": "name:mmtfullclean",
+   "to": "ref:multimodaltransformerforvideoretrieval",
    "name_in_paper": "MMT (full clean)",
    "paper": "2203.07086",
    "evidence": "Table 12",
-   "cites": [],
-   "warning": "no citation found for this name; it may be the paper's own variant (ablation row)"
+   "cites": []
   },
   {
    "from": "paper:2203.07086",
@@ -5727,7 +5108,7 @@
    "to": "paper:2104.08860",
    "name_in_paper": "CLIP4Clip",
    "paper": "2204.03382",
-   "evidence": "sentence: \"Also based on the pre-trained CLIP model, CAMoE [6] proposes a multi-stream Corpus Alignment network with single gate Mixture-of-Experts (CAMoE) and a novel Dual Softmax Loss (DSL) to further improve the retrieval performance.\"",
+   "evidence": "sentence: \"’Base’ indicates the baseline CLIP4Clip model with a temporal transformer and ViT-B/16.\"",
    "cites": [
     "25"
    ]
@@ -6162,12 +5543,11 @@
   {
    "from": "paper:2204.07441",
    "relation": "compared_with",
-   "to": "name:noiseestimation",
+   "to": "ref:noiseestimationusingdensityestimationforselfsupervisedmultimodallearning",
    "name_in_paper": "NoiseEstimation",
    "paper": "2204.07441",
    "evidence": "Table 4",
-   "cites": [],
-   "warning": "no citation found for this name; it may be the paper's own variant (ablation row)"
+   "cites": []
   },
   {
    "from": "paper:2204.07441",
@@ -6231,7 +5611,7 @@
    "to": "ref:learningtransferablevisualmodelsfromnaturallanguagesupervision",
    "name_in_paper": "CLIP",
    "paper": "2205.00823",
-   "evidence": "sentence: \"Our method, coined as CenterCLIP, surpasses existing state-of-the-art by a large margin on typical text-video benchmarks, while reducing the training memory cost by 35% and accelerating the inference speed by 14% at the best case.\"",
+   "evidence": "sentence: \"Following CLIP4clip (Luo et al., 2021), we transfer the knowledge of CLIP to the text-video retrieval task in this work.\"",
    "cites": [
     "radford2021"
    ]
@@ -6283,12 +5663,11 @@
   {
    "from": "paper:2205.00823",
    "relation": "compared_with",
-   "to": "name:clipzeroshot",
+   "to": "ref:learningtransferablevisualmodelsfromnaturallanguagesupervision",
    "name_in_paper": "CLIP zero-shot",
    "paper": "2205.00823",
    "evidence": "Table 1",
-   "cites": [],
-   "warning": "no citation found for this name; it may be the paper's own variant (ablation row)"
+   "cites": []
   },
   {
    "from": "paper:2205.00823",
@@ -6313,22 +5692,20 @@
   {
    "from": "paper:2205.00823",
    "relation": "compared_with",
-   "to": "name:baselineclip4clipmeanpvitb32",
+   "to": "paper:2104.08860",
    "name_in_paper": "baseline (CLIP4clip (meanP), ViT-B/32)",
    "paper": "2205.00823",
    "evidence": "Table 1",
-   "cites": [],
-   "warning": "no citation found for this name; it may be the paper's own variant (ablation row)"
+   "cites": []
   },
   {
    "from": "paper:2205.00823",
    "relation": "compared_with",
-   "to": "name:baselineclip4clipmeanpvitb16",
+   "to": "paper:2104.08860",
    "name_in_paper": "baseline (CLIP4clip (meanP), ViT-B/16)",
    "paper": "2205.00823",
    "evidence": "Table 1",
-   "cites": [],
-   "warning": "no citation found for this name; it may be the paper's own variant (ablation row)"
+   "cites": []
   },
   {
    "from": "paper:2205.00823",
@@ -6406,33 +5783,6 @@
    "cites": [
     "yu2018"
    ]
-  },
-  {
-   "from": "paper:2205.01917",
-   "relation": "builds_on",
-   "to": "name:singleencoderclassificationpretraining",
-   "name_in_paper": "single-encoder classification pretraining",
-   "paper": "2205.01917",
-   "evidence": "sentence: \"We begin with a review of three foundation model families that utilize natural language supervision differently: single-encoder classification pretraining, dual-encoder contrastive learning, and encoder-decoder image captioning.\"",
-   "cites": []
-  },
-  {
-   "from": "paper:2205.01917",
-   "relation": "builds_on",
-   "to": "name:dualencodercontrastivelearning",
-   "name_in_paper": "dual-encoder contrastive learning",
-   "paper": "2205.01917",
-   "evidence": "sentence: \"We begin with a review of three foundation model families that utilize natural language supervision differently: single-encoder classification pretraining, dual-encoder contrastive learning, and encoder-decoder image captioning.\"",
-   "cites": []
-  },
-  {
-   "from": "paper:2205.01917",
-   "relation": "builds_on",
-   "to": "name:encoderdecoderimagecaptioning",
-   "name_in_paper": "encoder-decoder image captioning",
-   "paper": "2205.01917",
-   "evidence": "sentence: \"We begin with a review of three foundation model families that utilize natural language supervision differently: single-encoder classification pretraining, dual-encoder contrastive learning, and encoder-decoder image captioning.\"",
-   "cites": []
   },
   {
    "from": "paper:2205.01917",
@@ -6624,12 +5974,11 @@
   {
    "from": "paper:2205.01917",
    "relation": "compared_with",
-   "to": "name:socraticmodelssubset",
+   "to": "ref:composingzeroshotmultimodalreasoningwithlanguage",
    "name_in_paper": "Socratic Models (subset)",
    "paper": "2205.01917",
    "evidence": "Table 5",
-   "cites": [],
-   "warning": "no citation found for this name; it may be the paper's own variant (ablation row)"
+   "cites": []
   },
   {
    "from": "paper:2205.01917",
@@ -6766,7 +6115,7 @@
   {
    "from": "paper:2206.12845",
    "relation": "compared_with",
-   "to": "ref:aunifiedvideoandlanguagepretrainingmodelformultimodalunderstandingandgeneration#univlv2ftjoint2020",
+   "to": "ref:aunifiedvideoandlanguagepretrainingmodelformultimodalunderstandingandgeneration",
    "name_in_paper": "UniVL (v2-FT-Joint), 2020",
    "paper": "2206.12845",
    "evidence": "Table I",
@@ -6788,7 +6137,7 @@
   {
    "from": "paper:2206.12845",
    "relation": "compared_with",
-   "to": "ref:learningatextvideoembeddingbywatchinghundredmillionnarratedvideoclips#miechetal2019",
+   "to": "ref:learningatextvideoembeddingbywatchinghundredmillionnarratedvideoclips",
    "name_in_paper": "Miech et al., 2019",
    "paper": "2206.12845",
    "evidence": "Table I",
@@ -6799,7 +6148,7 @@
   {
    "from": "paper:2206.12845",
    "relation": "compared_with",
-   "to": "ref:finegrainedvideotextretrievalwithhierarchicalgraphreasoning#hgr2020",
+   "to": "ref:finegrainedvideotextretrievalwithhierarchicalgraphreasoning",
    "name_in_paper": "HGR*, 2020",
    "paper": "2206.12845",
    "evidence": "Table I",
@@ -6854,7 +6203,7 @@
   {
    "from": "paper:2206.12845",
    "relation": "compared_with",
-   "to": "ref:aunifiedvideoandlanguagepretrainingmodelformultimodalunderstandingandgeneration#univlftjoint2020",
+   "to": "ref:aunifiedvideoandlanguagepretrainingmodelformultimodalunderstandingandgeneration",
    "name_in_paper": "UniVL (FT-Joint), 2020",
    "paper": "2206.12845",
    "evidence": "Table I",
@@ -6898,7 +6247,7 @@
   {
    "from": "paper:2206.12845",
    "relation": "compared_with",
-   "to": "ref:aunifiedvideoandlanguagepretrainingmodelformultimodalunderstandingandgeneration#univlv12020",
+   "to": "ref:aunifiedvideoandlanguagepretrainingmodelformultimodalunderstandingandgeneration",
    "name_in_paper": "UniVL (v1*), 2020",
    "paper": "2206.12845",
    "evidence": "Table II",
@@ -7427,7 +6776,7 @@
    "to": "ref:learningtransferablevisualmodelsfromnaturallanguagesupervision",
    "name_in_paper": "CLIP",
    "paper": "2211.11427",
-   "evidence": "sentence: \"In this paper, a positive pair is a matching text-video pair, and a negative pair contains non-matching text and video. However, due to the multi-modal nature and spatial-temporal evolution of video [12, 37], it is essential to capture the most important semantic concept for the video.\"",
+   "evidence": "sentence: \"Inspired by the great success of contrastive learning, we employ CLIP [53] for learning video-and-language representations.\"",
    "cites": [
     "53"
    ]
@@ -7530,37 +6879,6 @@
    "cites": [
     "58"
    ]
-  },
-  {
-   "from": "paper:2211.11427",
-   "relation": "compared_with",
-   "to": "paper:2104.08860",
-   "name_in_paper": "Transformer",
-   "paper": "2211.11427",
-   "evidence": "Table 3",
-   "cites": [
-    "42"
-   ]
-  },
-  {
-   "from": "paper:2211.11427",
-   "relation": "compared_with",
-   "to": "name:fullyconnectedlayers",
-   "name_in_paper": "Fully Connected Layers",
-   "paper": "2211.11427",
-   "evidence": "Table 3",
-   "cites": [],
-   "warning": "no citation found for this name; it may be the paper's own variant (ablation row)"
-  },
-  {
-   "from": "paper:2211.11427",
-   "relation": "compared_with",
-   "to": "name:sparseautoencoders",
-   "name_in_paper": "Sparse Autoencoders",
-   "paper": "2211.11427",
-   "evidence": "Table 3",
-   "cites": [],
-   "warning": "no citation found for this name; it may be the paper's own variant (ablation row)"
   },
   {
    "from": "paper:2211.11427",
@@ -7960,16 +7278,7 @@
   {
    "from": "paper:2212.05051",
    "relation": "builds_on",
-   "to": "name:v2tmf",
-   "name_in_paper": "V2T-MF",
-   "paper": "2212.05051",
-   "evidence": "sentence: \"For our remaining experiments, we use V2T-MF as our multimodal fusion encoder.\"",
-   "cites": []
-  },
-  {
-   "from": "paper:2212.05051",
-   "relation": "builds_on",
-   "to": "name:vitl16",
+   "to": "ref:animageisworth16x16wordstransformersforimagerecognitionatscale",
    "name_in_paper": "ViT-L/16",
    "paper": "2212.05051",
    "evidence": "sentence: \"VindLU-L uses ViT-L/16 as video encoders.\"",
@@ -8146,7 +7455,7 @@
    "to": "ref:languagemodelsareunsupervisedmultitasklearners",
    "name_in_paper": "GPT-2",
    "paper": "2301.00184",
-   "evidence": "sentence: \"We utilize the video extension [33] of ZeroCap [34] for zero-shot video captioning.\"",
+   "evidence": "sentence: \"We find that the recent study ZeroCap [34] provides a good practice to use frozen CLIP [30] and GPT-2 [31] for zero-shot image captioning.\"",
    "cites": [
     "31"
    ]
@@ -8157,7 +7466,7 @@
    "to": "ref:zeroshotimagetotextgenerationforvisualsemanticarithmetic",
    "name_in_paper": "ZeroCap",
    "paper": "2301.00184",
-   "evidence": "sentence: \"In Cap4Video, the captioner can be replaced with other methods if desired.\"",
+   "evidence": "sentence: \"We utilize the video extension [33] of ZeroCap [34] for zero-shot video captioning.\"",
    "cites": [
     "34"
    ]
@@ -8394,107 +7703,6 @@
    ]
   },
   {
-   "from": "paper:2301.00184",
-   "relation": "compared_with",
-   "to": "name:videotitlefromsourceurl",
-   "name_in_paper": "Video Title from Source URL",
-   "paper": "2301.00184",
-   "evidence": "Table 5",
-   "cites": [],
-   "warning": "no citation found for this name; it may be the paper's own variant (ablation row)"
-  },
-  {
-   "from": "paper:2301.00184",
-   "relation": "compared_with",
-   "to": "ref:zeroshotvideocaptioningwithevolvingpseudotokens",
-   "name_in_paper": "Zero-shot Video Captioning",
-   "paper": "2301.00184",
-   "evidence": "Table 5",
-   "cites": [
-    "33"
-   ]
-  },
-  {
-   "from": "paper:2301.00184",
-   "relation": "compared_with",
-   "to": "name:top1",
-   "name_in_paper": "Top-1",
-   "paper": "2301.00184",
-   "evidence": "Table 5",
-   "cites": [],
-   "warning": "no citation found for this name; it may be the paper's own variant (ablation row)"
-  },
-  {
-   "from": "paper:2301.00184",
-   "relation": "compared_with",
-   "to": "name:top3",
-   "name_in_paper": "Top-3",
-   "paper": "2301.00184",
-   "evidence": "Table 5",
-   "cites": [],
-   "warning": "no citation found for this name; it may be the paper's own variant (ablation row)"
-  },
-  {
-   "from": "paper:2301.00184",
-   "relation": "compared_with",
-   "to": "name:top5",
-   "name_in_paper": "Top-5",
-   "paper": "2301.00184",
-   "evidence": "Table 5",
-   "cites": [],
-   "warning": "no citation found for this name; it may be the paper's own variant (ablation row)"
-  },
-  {
-   "from": "paper:2301.00184",
-   "relation": "compared_with",
-   "to": "name:videoonly",
-   "name_in_paper": "Video Only",
-   "paper": "2301.00184",
-   "evidence": "Table 5",
-   "cites": [],
-   "warning": "no citation found for this name; it may be the paper's own variant (ablation row)"
-  },
-  {
-   "from": "paper:2301.00184",
-   "relation": "compared_with",
-   "to": "name:sum",
-   "name_in_paper": "Sum",
-   "paper": "2301.00184",
-   "evidence": "Table 5",
-   "cites": [],
-   "warning": "no citation found for this name; it may be the paper's own variant (ablation row)"
-  },
-  {
-   "from": "paper:2301.00184",
-   "relation": "compared_with",
-   "to": "name:concatmlp",
-   "name_in_paper": "Concat-MLP",
-   "paper": "2301.00184",
-   "evidence": "Table 5",
-   "cites": [],
-   "warning": "no citation found for this name; it may be the paper's own variant (ablation row)"
-  },
-  {
-   "from": "paper:2301.00184",
-   "relation": "compared_with",
-   "to": "name:crosstransformer",
-   "name_in_paper": "Cross Transformer",
-   "paper": "2301.00184",
-   "evidence": "Table 5",
-   "cites": [],
-   "warning": "no citation found for this name; it may be the paper's own variant (ablation row)"
-  },
-  {
-   "from": "paper:2301.00184",
-   "relation": "compared_with",
-   "to": "name:coattentiontransformer",
-   "name_in_paper": "Co-attention Transformer",
-   "paper": "2301.00184",
-   "evidence": "Table 5",
-   "cites": [],
-   "warning": "no citation found for this name; it may be the paper's own variant (ablation row)"
-  },
-  {
    "from": "paper:2301.11116",
    "relation": "builds_on",
    "to": "ref:learningtransferablevisualmodelsfromnaturallanguagesupervision",
@@ -8702,7 +7910,7 @@
   {
    "from": "paper:2301.11116",
    "relation": "compared_with",
-   "to": "ref:animageisworth16x16wordstransformersforimagerecognitionatscale",
+   "to": "ref:learningtransferablevisualmodelsfromnaturallanguagesupervision",
    "name_in_paper": "CLIP-B/16",
    "paper": "2301.11116",
    "evidence": "Table 4",
@@ -8741,17 +7949,6 @@
    "evidence": "sentence: \"Following Luo et al. (2022); Ma et al. (2022a), we use a standard vision transformer (Dosovitskiy et al., 2021) with 12 layers which are initialized with the public CLIP (Radford et al., 2021) checkpoints.\"",
    "cites": [
     "radford2021"
-   ]
-  },
-  {
-   "from": "paper:2302.09473",
-   "relation": "builds_on",
-   "to": "name:discretecodebook",
-   "name_in_paper": "DiscreteCodebook",
-   "paper": "2302.09473",
-   "evidence": "sentence: \"we set ncodes = 1024 following DiscreteCodebook (Liu et al., 2022a).\"",
-   "cites": [
-    "liu2022a"
    ]
   },
   {
@@ -8891,7 +8088,7 @@
   {
    "from": "paper:2302.09473",
    "relation": "compared_with",
-   "to": "name:table",
+   "to": "ref:integratingmultimodaltagsforvideotextretrieval",
    "name_in_paper": "TABLE",
    "paper": "2302.09473",
    "evidence": "Table 1",
@@ -9318,7 +8515,7 @@
   {
    "from": "paper:2305.13167",
    "relation": "builds_on",
-   "to": "name:bertbase",
+   "to": "ref:pretrainingofdeepbidirectionaltransformersforlanguageunderstanding",
    "name_in_paper": "BERT-base",
    "paper": "2305.13167",
    "evidence": "sentence: \"The multi-modal encoder of both models is partly initialized from the BERT-base model [55], which comprises 12 transformer blocks, whereas the rest of the cross-attention modules are randomly initialized.\"",
@@ -9580,7 +8777,7 @@
   {
    "from": "paper:2309.10091",
    "relation": "builds_on",
-   "to": "ref:languagemodelsareunsupervisedmultitasklearners",
+   "to": "ref:learningtransferablevisualmodelsfromnaturallanguagesupervision",
    "name_in_paper": "CLIP",
    "paper": "2309.10091",
    "evidence": "sentence: \"Following [40, 36], we utilize the pretrained CLIP visual encoder [16] ( \\mathcal{F}_{v} ) to extract the visual features of each video.\"",
@@ -9591,7 +8788,7 @@
   {
    "from": "paper:2309.10091",
    "relation": "builds_on",
-   "to": "name:tokenshiftmodule",
+   "to": "ref:tokenshiftandselectiontransformerfortextvideoretrieval",
    "name_in_paper": "Token shift module",
    "paper": "2309.10091",
    "evidence": "sentence: \"To enable the model to learn temporal information with minimal cost, inspired by [36], we adopt a token shift module, which shifts the whole spatial token features back and forth across adjacent frames, in the last two transformer blocks of the ViT model.\"",
@@ -9765,16 +8962,6 @@
   {
    "from": "paper:2309.11082",
    "relation": "compared_with",
-   "to": "name:clipvitb32",
-   "name_in_paper": "CLIP-ViT-B/32",
-   "paper": "2309.11082",
-   "evidence": "Table 1",
-   "cites": [],
-   "warning": "no citation found for this name; it may be the paper's own variant (ablation row)"
-  },
-  {
-   "from": "paper:2309.11082",
-   "relation": "compared_with",
    "to": "paper:2104.08860",
    "name_in_paper": "CLIP4Clip (Luo et al., 2022)",
    "paper": "2309.11082",
@@ -9848,16 +9035,6 @@
    "cites": [
     "liu2022"
    ]
-  },
-  {
-   "from": "paper:2309.11082",
-   "relation": "compared_with",
-   "to": "name:clipvitb16",
-   "name_in_paper": "CLIP-ViT-B/16",
-   "paper": "2309.11082",
-   "evidence": "Table 1",
-   "cites": [],
-   "warning": "no citation found for this name; it may be the paper's own variant (ablation row)"
   },
   {
    "from": "paper:2309.17093",
@@ -10041,6 +9218,817 @@
    "cites": [
     "10"
    ]
+  },
+  {
+   "from": "paper:2103.10699",
+   "cites": [
+    "22"
+   ],
+   "paper": "2103.10699",
+   "relation": "compared_with",
+   "to": "ref:endtoendlearningofvisualrepresentationsfromuncuratedinstructionalvideos",
+   "name_in_paper": "E2E",
+   "evidence": "Table 7"
+  },
+  {
+   "from": "paper:2103.10699",
+   "cites": [
+    "23"
+   ],
+   "paper": "2103.10699",
+   "relation": "compared_with",
+   "to": "ref:learningatextvideoembeddingbywatchinghundredmillionnarratedvideoclips",
+   "name_in_paper": "HT",
+   "evidence": "Table 7"
+  },
+  {
+   "from": "paper:2103.10699",
+   "cites": [
+    "30"
+   ],
+   "paper": "2103.10699",
+   "relation": "compared_with",
+   "to": "ref:learningaudiovisuallanguagerepresentationsfrominstructionalvideos",
+   "name_in_paper": "AVLnet",
+   "evidence": "Table 7"
+  },
+  {
+   "from": "paper:2103.10699",
+   "cites": [
+    "25"
+   ],
+   "paper": "2103.10699",
+   "relation": "compared_with",
+   "to": "ref:supportsetbottlenecksforvideotextrepresentationlearning",
+   "name_in_paper": "SSB",
+   "evidence": "Table 7"
+  },
+  {
+   "from": "paper:2103.10699",
+   "cites": [
+    "37"
+   ],
+   "paper": "2103.10699",
+   "relation": "compared_with",
+   "to": "ref:finegrainedactionretrievalthroughmultiplepartsofspeechembeddings",
+   "name_in_paper": "JPose",
+   "evidence": "Table 7"
+  },
+  {
+   "from": "paper:2112.12777",
+   "cites": [
+    "19"
+   ],
+   "paper": "2112.12777",
+   "relation": "compared_with",
+   "to": "ref:finegrainedvideotextretrievalwithhierarchicalgraphreasoning",
+   "name_in_paper": "HGR",
+   "evidence": "Table 8"
+  },
+  {
+   "from": "paper:2112.12777",
+   "cites": [
+    "78"
+   ],
+   "paper": "2112.12777",
+   "relation": "compared_with",
+   "to": "ref:thinkingfastandslowefficienttexttovisualretrievalwithtransformers",
+   "name_in_paper": "Fast and Slow",
+   "evidence": "Table 8"
+  },
+  {
+   "from": "paper:2112.12777",
+   "cites": [
+    "91"
+   ],
+   "paper": "2112.12777",
+   "relation": "compared_with",
+   "to": "ref:learningtransferablevisualmodelsfromnaturallanguagesupervision",
+   "name_in_paper": "CLIP",
+   "evidence": "Table 10"
+  },
+  {
+   "from": "paper:2112.12777",
+   "cites": [
+    "69"
+   ],
+   "paper": "2112.12777",
+   "relation": "compared_with",
+   "to": "ref:objectsemanticsalignedpretrainingforvisionlanguagetasks",
+   "name_in_paper": "OSCAR",
+   "evidence": "Table 10"
+  },
+  {
+   "from": "paper:2112.12777",
+   "cites": [
+    "130"
+   ],
+   "paper": "2112.12777",
+   "relation": "compared_with",
+   "to": "ref:revisitingvisualrepresentationsinvisionlanguagemodels",
+   "name_in_paper": "VinVL",
+   "evidence": "Table 10"
+  },
+  {
+   "from": "paper:2112.12777",
+   "cites": [
+    "42"
+   ],
+   "paper": "2112.12777",
+   "relation": "compared_with",
+   "to": "ref:retrievefastreranksmartcooperativeandjointapproachesforimprovedcrossmodalretriev",
+   "name_in_paper": "MMT-OSCAR",
+   "evidence": "Table 10"
+  },
+  {
+   "from": "paper:2112.12777",
+   "cites": [
+    "113"
+   ],
+   "paper": "2112.12777",
+   "relation": "compared_with",
+   "to": "ref:multisimilaritylosswithgeneralpairweightingfordeepmetriclearning",
+   "name_in_paper": "MS",
+   "evidence": "Table 11"
+  },
+  {
+   "from": "paper:2112.12777",
+   "cites": [
+    "68"
+   ],
+   "paper": "2112.12777",
+   "relation": "compared_with",
+   "to": "ref:rethinkingpreventingclasscollapsinginmetriclearningwithmarginbasedlosses",
+   "name_in_paper": "EPS",
+   "evidence": "Table 11"
+  },
+  {
+   "from": "paper:2112.12777",
+   "cites": [
+    "97"
+   ],
+   "paper": "2112.12777",
+   "relation": "compared_with",
+   "to": "ref:revisitingtrainingstrategiesandgeneralizationperformanceindeepmetriclearning",
+   "name_in_paper": "RDML",
+   "evidence": "Table 11"
+  },
+  {
+   "from": "paper:2112.12777",
+   "cites": [
+    "115"
+   ],
+   "paper": "2112.12777",
+   "relation": "compared_with",
+   "to": "ref:crossbatchmemoryforembeddinglearning",
+   "name_in_paper": "XBM",
+   "evidence": "Table 12"
+  },
+  {
+   "from": "paper:2112.12777",
+   "cites": [
+    "11"
+   ],
+   "paper": "2112.12777",
+   "relation": "compared_with",
+   "to": "ref:smoothingthepathtowardslargescaleimageretrieval",
+   "name_in_paper": "Smooth-AP",
+   "evidence": "Table 12"
+  },
+  {
+   "from": "paper:2112.12777",
+   "cites": [
+    "86"
+   ],
+   "paper": "2112.12777",
+   "relation": "compared_with",
+   "to": "ref:audioretrievalwithnaturallanguagequeries",
+   "name_in_paper": "AR",
+   "evidence": "Table 13"
+  },
+  {
+   "from": "paper:2112.12777",
+   "cites": [
+    "30"
+   ],
+   "paper": "2112.12777",
+   "relation": "compared_with",
+   "to": "ref:dualencodingforzeroexamplevideoretrieval",
+   "name_in_paper": "Dual",
+   "evidence": "Table 16"
+  },
+  {
+   "from": "paper:2112.12777",
+   "cites": [
+    "128"
+   ],
+   "paper": "2112.12777",
+   "relation": "compared_with",
+   "to": "ref:crossmodalandhierarchicalmodelingofvideoandtext#hse",
+   "name_in_paper": "HSE",
+   "evidence": "Table 19"
+  },
+  {
+   "from": "paper:2112.12777",
+   "cites": [
+    "107"
+   ],
+   "paper": "2112.12777",
+   "relation": "compared_with",
+   "to": "ref:centeringsimilaritymeasurestoreducehubs",
+   "name_in_paper": "CENT",
+   "evidence": "Table 20"
+  },
+  {
+   "from": "paper:2201.04850",
+   "cites": [
+    "24"
+   ],
+   "paper": "2201.04850",
+   "relation": "compared_with",
+   "to": "ref:usewhatyouhavevideoretrievalusingrepresentationsfromcollaborativeexperts",
+   "name_in_paper": "CE",
+   "evidence": "Table 2"
+  },
+  {
+   "from": "paper:2201.04850",
+   "cites": [
+    "33"
+   ],
+   "paper": "2201.04850",
+   "relation": "compared_with",
+   "to": "paper:2102.12443",
+   "name_in_paper": "CLIP-straight",
+   "evidence": "Table 6"
+  },
+  {
+   "from": "paper:2201.04850",
+   "cites": [
+    "26"
+   ],
+   "paper": "2201.04850",
+   "relation": "compared_with",
+   "to": "paper:2104.08860",
+   "name_in_paper": "CLIP4Clip",
+   "evidence": "Table 6"
+  },
+  {
+   "from": "paper:2203.07086",
+   "cites": [
+    "17"
+   ],
+   "paper": "2203.07086",
+   "relation": "compared_with",
+   "to": "ref:cooperativehierarchicaltransformerforvideotextrepresentationlearning",
+   "name_in_paper": "COOT",
+   "evidence": "Table 15"
+  },
+  {
+   "from": "paper:2203.07086",
+   "cites": [
+    "30"
+   ],
+   "paper": "2203.07086",
+   "relation": "compared_with",
+   "to": "ref:aunifiedvideoandlanguagepretrainingmodelformultimodalunderstandingandgeneration",
+   "name_in_paper": "UniVL",
+   "evidence": "Table 15"
+  },
+  {
+   "from": "paper:2203.07086",
+   "cites": [
+    "26"
+   ],
+   "paper": "2203.07086",
+   "relation": "compared_with",
+   "to": "ref:fullydeeplearningforadhocvideosearch",
+   "name_in_paper": "W2VV++",
+   "evidence": "Table 16"
+  },
+  {
+   "from": "paper:2203.07086",
+   "cites": [
+    "25"
+   ],
+   "paper": "2203.07086",
+   "relation": "compared_with",
+   "to": "ref:sentenceencoderassemblyforvideoretrievalbytextualqueries",
+   "name_in_paper": "SEA",
+   "evidence": "Table 16"
+  },
+  {
+   "from": "paper:2203.15086",
+   "cites": [
+    "34"
+   ],
+   "paper": "2203.15086",
+   "relation": "compared_with",
+   "to": "ref:learningatextvideoembeddingbywatchinghundredmillionnarratedvideoclips",
+   "name_in_paper": "HowTo100M",
+   "evidence": "Table 2"
+  },
+  {
+   "from": "paper:2203.15086",
+   "cites": [
+    "47"
+   ],
+   "paper": "2203.15086",
+   "relation": "compared_with",
+   "to": "ref:ajointsequencefusionmodelforvideoquestionansweringandretrieval",
+   "name_in_paper": "JSFusion",
+   "evidence": "Table A3"
+  },
+  {
+   "from": "paper:2205.00823",
+   "cites": [
+    "miech2019"
+   ],
+   "paper": "2205.00823",
+   "relation": "compared_with",
+   "to": "ref:learningatextvideoembeddingbywatchinghundredmillionnarratedvideoclips",
+   "name_in_paper": "HowTo100M",
+   "evidence": "Table 3"
+  },
+  {
+   "from": "paper:2205.00823",
+   "cites": [
+    "rouditchenko2020"
+   ],
+   "paper": "2205.00823",
+   "relation": "compared_with",
+   "to": "ref:learningaudiovisuallanguagerepresentationsfrominstructionalvideos",
+   "name_in_paper": "AVLnet",
+   "evidence": "Table 3"
+  },
+  {
+   "from": "paper:2205.00823",
+   "cites": [
+    "zhang2021"
+   ],
+   "paper": "2205.00823",
+   "relation": "compared_with",
+   "to": "ref:tokenshifttransformerforvideoclassification",
+   "name_in_paper": "token shift",
+   "evidence": "Table 5"
+  },
+  {
+   "from": "paper:2205.00823",
+   "cites": [
+    "wang2016"
+   ],
+   "paper": "2205.00823",
+   "relation": "compared_with",
+   "to": "ref:towardsgoodpracticesfordeepactionrecognition",
+   "name_in_paper": "temporal shift",
+   "evidence": "Table 5"
+  },
+  {
+   "from": "paper:2205.01917",
+   "cites": [
+    "69"
+   ],
+   "paper": "2205.01917",
+   "relation": "compared_with",
+   "to": "paper:2102.12443",
+   "name_in_paper": "CLIP",
+   "evidence": "Table 5"
+  },
+  {
+   "from": "paper:2207.07285",
+   "cites": [
+    "venugopalan2014"
+   ],
+   "paper": "2207.07285",
+   "relation": "compared_with",
+   "to": "ref:translatingvideostonaturallanguageusingdeeprecurrentneuralnetworks",
+   "name_in_paper": "S2VT",
+   "evidence": "Table 4"
+  },
+  {
+   "from": "paper:2207.07285",
+   "cites": [
+    "zhang2018"
+   ],
+   "paper": "2207.07285",
+   "relation": "compared_with",
+   "to": "ref:crossmodalandhierarchicalmodelingofvideoandtext",
+   "name_in_paper": "FSE",
+   "evidence": "Table 4"
+  },
+  {
+   "from": "paper:2207.07285",
+   "cites": [
+    "lei2021"
+   ],
+   "paper": "2207.07285",
+   "relation": "compared_with",
+   "to": "ref:clipbertforvideoandlanguagelearningviasparsesampling",
+   "name_in_paper": "ClipBERT",
+   "evidence": "Table 4"
+  },
+  {
+   "from": "paper:2212.00986",
+   "cites": [
+    "49"
+   ],
+   "paper": "2212.00986",
+   "relation": "compared_with",
+   "to": "name:oatrans",
+   "name_in_paper": "OA-Trans",
+   "evidence": "Table 2"
+  },
+  {
+   "from": "paper:2303.14369",
+   "cites": [
+    "34"
+   ],
+   "paper": "2303.14369",
+   "relation": "compared_with",
+   "to": "ref:hierarchicaltransformerwithmomentumcontrastforvideotextretrieval",
+   "name_in_paper": "HiT",
+   "evidence": "Table 2"
+  },
+  {
+   "from": "paper:2303.14369",
+   "cites": [
+    "58"
+   ],
+   "paper": "2303.14369",
+   "relation": "compared_with",
+   "to": "ref:learningtoanswerquestionsfrommillionsofnarratedvideos",
+   "name_in_paper": "VQA-T",
+   "evidence": "Table 3"
+  },
+  {
+   "from": "paper:2303.14369",
+   "cites": [
+    "62"
+   ],
+   "paper": "2303.14369",
+   "relation": "compared_with",
+   "to": "ref:selfdrivensiamesesamplingandreasoningforvideoquestionanswering",
+   "name_in_paper": "SiaSamRea",
+   "evidence": "Table 3"
+  },
+  {
+   "from": "paper:2303.14369",
+   "cites": [
+    "64"
+   ],
+   "paper": "2303.14369",
+   "relation": "compared_with",
+   "to": "ref:multimodalneuralscriptknowledgemodels",
+   "name_in_paper": "MERLOT",
+   "evidence": "Table 3"
+  },
+  {
+   "from": "paper:2303.14369",
+   "cites": [
+    "43"
+   ],
+   "paper": "2303.14369",
+   "relation": "compared_with",
+   "to": "ref:videoquestionansweringwithiterativevideotextcotokenization",
+   "name_in_paper": "Co-Tokenization",
+   "evidence": "Table 3"
+  },
+  {
+   "from": "paper:2305.13167",
+   "cites": [
+    "14"
+   ],
+   "paper": "2305.13167",
+   "relation": "compared_with",
+   "to": "paper:2104.08860",
+   "name_in_paper": "CLIP4clip",
+   "evidence": "Table 3"
+  },
+  {
+   "from": "paper:2305.13167",
+   "cites": [
+    "77"
+   ],
+   "paper": "2305.13167",
+   "relation": "compared_with",
+   "to": "paper:2203.07111",
+   "name_in_paper": "DCR",
+   "evidence": "Table 3"
+  },
+  {
+   "from": "paper:2309.10091",
+   "cites": [
+    "34"
+   ],
+   "paper": "2309.10091",
+   "relation": "compared_with",
+   "to": "ref:hierarchicaltransformerwithmomentumcontrastforvideotextretrieval",
+   "name_in_paper": "HiT",
+   "evidence": "Table 2"
+  },
+  {
+   "from": "paper:2309.10091",
+   "cites": [
+    "14"
+   ],
+   "paper": "2309.10091",
+   "relation": "compared_with",
+   "to": "ref:crossmodalgeneralizeddistillationfortextvideoretrieval",
+   "name_in_paper": "TT-CE",
+   "evidence": "Table 2"
+  },
+  {
+   "from": "paper:2309.10091",
+   "cites": [
+    "45"
+   ],
+   "paper": "2309.10091",
+   "relation": "compared_with",
+   "to": "paper:2102.12443",
+   "name_in_paper": "CLIP-straight",
+   "evidence": "Table 8"
+  },
+  {
+   "from": "paper:2309.10091",
+   "cites": [
+    "29"
+   ],
+   "paper": "2309.10091",
+   "relation": "compared_with",
+   "to": "ref:clipbertforvideoandlanguagelearningviasparsesampling",
+   "name_in_paper": "ClipBERT",
+   "evidence": "Table 10"
+  },
+  {
+   "from": "paper:2309.11082",
+   "cites": [
+    "bogolin2021"
+   ],
+   "paper": "2309.11082",
+   "relation": "compared_with",
+   "to": "paper:2112.12777",
+   "name_in_paper": "QB-Norm",
+   "evidence": "Table 9"
+  },
+  {
+   "from": "paper:2309.11082",
+   "cites": [
+    "cheng2021"
+   ],
+   "paper": "2309.11082",
+   "relation": "compared_with",
+   "to": "paper:2109.04290",
+   "name_in_paper": "CAMoE",
+   "evidence": "Table 9"
+  },
+  {
+   "from": "paper:2309.11082",
+   "cites": [
+    "liu2023"
+   ],
+   "paper": "2309.11082",
+   "relation": "compared_with",
+   "to": "paper:2301.11116",
+   "name_in_paper": "STAN",
+   "evidence": "Table 9"
+  },
+  {
+   "from": "paper:2104.08860",
+   "cites": [],
+   "paper": "2104.08860",
+   "relation": "compared_with",
+   "to": "ref:learningatextvideoembeddingbywatchinghundredmillionnarratedvideoclips",
+   "name_in_paper": "HowTo100M",
+   "evidence": "Table 1"
+  },
+  {
+   "from": "paper:2104.08860",
+   "cites": [],
+   "paper": "2104.08860",
+   "relation": "compared_with",
+   "to": "ref:crossmodalandhierarchicalmodelingofvideoandtext",
+   "name_in_paper": "FSE",
+   "evidence": "Table 4"
+  },
+  {
+   "from": "paper:2104.08860",
+   "cites": [],
+   "paper": "2104.08860",
+   "relation": "compared_with",
+   "to": "ref:translatingvideostonaturallanguageusingdeeprecurrentneuralnetworks",
+   "name_in_paper": "S2VT",
+   "evidence": "Table 5"
+  },
+  {
+   "from": "paper:2103.10699",
+   "cites": [],
+   "paper": "2103.10699",
+   "relation": "builds_on",
+   "to": "ref:learningtransferablevisualmodelsfromnaturallanguagesupervision",
+   "name_in_paper": "CLIP",
+   "evidence": "sentence: \"For the video encoding we use CLIP ViT-B/32 (RGB modality) and irCSN152 (motion modality) pretrained on IG65M dataset.\""
+  },
+  {
+   "from": "paper:2103.10699",
+   "cites": [],
+   "paper": "2103.10699",
+   "relation": "builds_on",
+   "to": "name:ircsn152ig65m",
+   "name_in_paper": "irCSN152",
+   "evidence": "sentence: \"For the video encoding we use CLIP ViT-B/32 (RGB modality) and irCSN152 (motion modality) pretrained on IG65M dataset.\""
+  },
+  {
+   "from": "paper:2104.00650",
+   "cites": [
+    "19"
+   ],
+   "paper": "2104.00650",
+   "relation": "builds_on",
+   "to": "ref:animageisworth16x16wordstransformersforimagerecognitionatscale",
+   "name_in_paper": "ViT",
+   "evidence": "sentence: \"we initialise the spatial attention weights in the space-time transformer model with ViT [19] weights trained on ImageNet-21k\""
+  },
+  {
+   "from": "paper:2104.00650",
+   "cites": [
+    "56"
+   ],
+   "paper": "2104.00650",
+   "relation": "builds_on",
+   "to": "ref:distilbertadistilledversionofbertsmallerfastercheaperandlighter",
+   "name_in_paper": "DistilBERT",
+   "evidence": "sentence: \"Our text encoder is instantiated as distilbert-base-uncased [56].\""
+  },
+  {
+   "from": "paper:2212.00986",
+   "cites": [
+    "12"
+   ],
+   "paper": "2212.00986",
+   "relation": "builds_on",
+   "to": "ref:pretrainingofdeepbidirectionaltransformersforlanguageunderstanding",
+   "name_in_paper": "BERT",
+   "evidence": "sentence: \"We adopt BERT [12] as the text encoder\""
+  },
+  {
+   "from": "paper:2303.14369",
+   "cites": [
+    "16"
+   ],
+   "paper": "2303.14369",
+   "relation": "builds_on",
+   "to": "ref:animageisworth16x16wordstransformersforimagerecognitionatscale",
+   "name_in_paper": "ViT",
+   "evidence": "sentence: \"Then we use ViT [16] to encode the frame sequence\""
+  },
+  {
+   "from": "paper:2205.00823",
+   "cites": [],
+   "paper": "2205.00823",
+   "relation": "builds_on",
+   "to": "ref:animageisworth16x16wordstransformersforimagerecognitionatscale",
+   "name_in_paper": "ViT",
+   "evidence": "sentence: \"Generally, we use a ViT-B/32 model (Dosovitskiy et al., 2021) with 12 layers and 512 width with 8 attention heads.\""
+  },
+  {
+   "from": "paper:2104.08860",
+   "cites": [],
+   "paper": "2104.08860",
+   "relation": "compared_with",
+   "to": "ref:crossmodalandhierarchicalmodelingofvideoandtext#hse",
+   "name_in_paper": "HSE",
+   "evidence": "Table 4"
+  },
+  {
+   "from": "paper:2207.07285",
+   "cites": [
+    "zhang2018"
+   ],
+   "paper": "2207.07285",
+   "relation": "compared_with",
+   "to": "ref:crossmodalandhierarchicalmodelingofvideoandtext#hse",
+   "name_in_paper": "HSE",
+   "evidence": "Table 5"
+  },
+  {
+   "from": "paper:2212.05051",
+   "cites": [
+    "79"
+   ],
+   "paper": "2212.05051",
+   "relation": "compared_with",
+   "to": "ref:learningtoanswerquestionsfrommillionsofnarratedvideos",
+   "name_in_paper": "JustAsk",
+   "evidence": "Table 6"
+  },
+  {
+   "from": "paper:2212.05051",
+   "cites": [
+    "87"
+   ],
+   "paper": "2212.05051",
+   "relation": "compared_with",
+   "to": "ref:multimodalneuralscriptknowledgemodels",
+   "name_in_paper": "MERLOT",
+   "evidence": "Table 6"
+  },
+  {
+   "from": "paper:2212.05051",
+   "cites": [
+    "37"
+   ],
+   "paper": "2212.05051",
+   "relation": "compared_with",
+   "to": "ref:hierarchicalencoderforvideo+languageomnirepresentationpretraining",
+   "name_in_paper": "HERO",
+   "evidence": "Table 6"
+  },
+  {
+   "from": "paper:2212.05051",
+   "cites": [
+    "80"
+   ],
+   "paper": "2212.05051",
+   "relation": "compared_with",
+   "to": "ref:zeroshotvideoquestionansweringviafrozenbidirectionallanguagemodels",
+   "name_in_paper": "FrozenBiLM",
+   "evidence": "Table 6"
+  },
+  {
+   "from": "paper:2301.11116",
+   "cites": [
+    "29"
+   ],
+   "paper": "2301.11116",
+   "relation": "compared_with",
+   "to": "ref:expandinglanguageimagepretrainedmodelsforgeneralvideorecognition",
+   "name_in_paper": "Msg Token",
+   "evidence": "Table 7"
+  },
+  {
+   "from": "paper:2301.11116",
+   "cites": [
+    "30"
+   ],
+   "paper": "2301.11116",
+   "relation": "compared_with",
+   "to": "ref:parameterefficientimagetovideotransferlearningforactionrecognition",
+   "name_in_paper": "ST-adapter",
+   "evidence": "Table 7"
+  },
+  {
+   "from": "paper:2309.17093",
+   "cites": [
+    "1"
+   ],
+   "paper": "2309.17093",
+   "relation": "compared_with",
+   "to": "ref:transformersformultimodalselfsupervisedlearningfromrawvideoaudioandtext",
+   "name_in_paper": "VATT",
+   "evidence": "Table 10"
+  },
+  {
+   "from": "paper:2309.17093",
+   "cites": [
+    "4"
+   ],
+   "paper": "2309.17093",
+   "relation": "compared_with",
+   "to": "paper:2104.00650",
+   "name_in_paper": "Frozen",
+   "evidence": "Table 10"
+  },
+  {
+   "from": "paper:2303.14369",
+   "cites": [
+    "51"
+   ],
+   "paper": "2303.14369",
+   "relation": "compared_with",
+   "to": "paper:2203.07111",
+   "name_in_paper": "DRL",
+   "evidence": "Table 7"
+  },
+  {
+   "from": "paper:2205.01917",
+   "cites": [
+    "80"
+   ],
+   "paper": "2205.01917",
+   "relation": "compared_with",
+   "to": "ref:scalingupvisionlanguagepretrainingforimagecaptioning",
+   "name_in_paper": "LEMON",
+   "evidence": "Table 7"
+  },
+  {
+   "from": "paper:2309.10091",
+   "cites": [
+    "60"
+   ],
+   "paper": "2309.10091",
+   "relation": "compared_with",
+   "to": "paper:2209.06430",
+   "name_in_paper": "CLIP-ViP",
+   "evidence": "Table 11"
   }
  ],
  "results": [

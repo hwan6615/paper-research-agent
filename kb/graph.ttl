@@ -5217,69 +5217,9 @@ kb:m_name_aligntell a kb:Method ;
     rdfs:label "Align&Tell" ;
     kb:alias "Align&Tell" .
 
-kb:m_name_baselineclip4clipmeanpvitb16 a kb:Method ;
-    rdfs:label "baseline (CLIP4clip (meanP), ViT-B/16)" ;
-    kb:alias "baseline (CLIP4clip (meanP), ViT-B/16)" .
-
-kb:m_name_baselineclip4clipmeanpvitb32 a kb:Method ;
-    rdfs:label "baseline (CLIP4clip (meanP), ViT-B/32)" ;
-    kb:alias "baseline (CLIP4clip (meanP), ViT-B/32)" .
-
-kb:m_name_bertbase a kb:Method ;
-    rdfs:label "BERT-base" ;
-    kb:alias "BERT-base" .
-
 kb:m_name_c_lstm_saa a kb:Method ;
     rdfs:label "C+LSTM+SAa" ;
     kb:alias "C+LSTM+SAa" .
-
-kb:m_name_ce__qbnorm a kb:Method ;
-    rdfs:label "CE+ (+QB-Norm)" ;
-    kb:alias "CE+ (+QB-Norm)" .
-
-kb:m_name_clip2video_qbnorm a kb:Method ;
-    rdfs:label "CLIP2Video (+QB-Norm)" ;
-    kb:alias "CLIP2Video (+QB-Norm)" .
-
-kb:m_name_clipcontrastivelanguageimagepretraining a kb:Method ;
-    rdfs:label "CLIP (Contrastive Language-Image Pre-training)" ;
-    kb:alias "CLIP (Contrastive Language-Image Pre-training)" .
-
-kb:m_name_clipft a kb:Method ;
-    rdfs:label "CLIP-FT" ;
-    kb:alias "CLIP-FT" .
-
-kb:m_name_clipvitb16 a kb:Method ;
-    rdfs:label "CLIP-ViT-B/16" ;
-    kb:alias "CLIP-ViT-B/16" .
-
-kb:m_name_clipvitb32 a kb:Method ;
-    rdfs:label "CLIP-ViT-B/32" ;
-    kb:alias "CLIP-ViT-B/32" .
-
-kb:m_name_clipzeroshot a kb:Method ;
-    rdfs:label "CLIP zero-shot" ;
-    kb:alias "CLIP zero-shot" .
-
-kb:m_name_coattentiontransformer a kb:Method ;
-    rdfs:label "Co-attention Transformer" ;
-    kb:alias "Co-attention Transformer" .
-
-kb:m_name_collaborativeexperts a kb:Method ;
-    rdfs:label "Collaborative Experts" ;
-    kb:alias "Collaborative Experts" .
-
-kb:m_name_collaborativeexpertsframework a kb:Method ;
-    rdfs:label "collaborative experts framework" ;
-    kb:alias "collaborative experts framework" .
-
-kb:m_name_concatmlp a kb:Method ;
-    rdfs:label "Concat-MLP" ;
-    kb:alias "Concat-MLP" .
-
-kb:m_name_contrastivelanguageimagepretraining a kb:Method ;
-    rdfs:label "Contrastive Language-Image Pretraining" ;
-    kb:alias "Contrastive Language-Image Pretraining" .
 
 kb:m_name_cooperativegametheory a kb:Method ;
     rdfs:label "Cooperative Game Theory" ;
@@ -5289,10 +5229,6 @@ kb:m_name_crossdomainsimilaritylocalscaling a kb:Method ;
     rdfs:label "Cross-Domain Similarity Local Scaling" ;
     kb:alias "Cross-Domain Similarity Local Scaling" .
 
-kb:m_name_crosstransformer a kb:Method ;
-    rdfs:label "Cross Transformer" ;
-    kb:alias "Cross Transformer" .
-
 kb:m_name_dempstershafertheory a kb:Method ;
     rdfs:label "Dempster-Shafer Theory" ;
     kb:alias "Dempster-Shafer Theory" .
@@ -5301,9 +5237,9 @@ kb:m_name_diffusionmodel a kb:Method ;
     rdfs:label "diffusion model" ;
     kb:alias "diffusion model" .
 
-kb:m_name_dualencodercontrastivelearning a kb:Method ;
-    rdfs:label "dual-encoder contrastive learning" ;
-    kb:alias "dual-encoder contrastive learning" .
+kb:m_name_discretecodebook a kb:Method ;
+    rdfs:label "DiscreteCodebook" ;
+    kb:alias "DiscreteCodebook" .
 
 kb:m_name_dualencoderframework a kb:Method ;
     rdfs:label "dual-encoder framework" ;
@@ -5313,17 +5249,9 @@ kb:m_name_dw a kb:Method ;
     rdfs:label "DW" ;
     kb:alias "DW" .
 
-kb:m_name_encoderdecoderimagecaptioning a kb:Method ;
-    rdfs:label "encoder-decoder image captioning" ;
-    kb:alias "encoder-decoder image captioning" .
-
 kb:m_name_evo a kb:Method ;
     rdfs:label "EvO" ;
     kb:alias "EvO" .
-
-kb:m_name_fullyconnectedlayers a kb:Method ;
-    rdfs:label "Fully Connected Layers" ;
-    kb:alias "Fully Connected Layers" .
 
 kb:m_name_gaussianmixturemodel a kb:Method ;
     rdfs:label "Gaussian Mixture Model" ;
@@ -5345,10 +5273,6 @@ kb:m_name_invertedsoftmax a kb:Method ;
     rdfs:label "Inverted Softmax" ;
     kb:alias "Inverted Softmax" .
 
-kb:m_name_ircsn152ig65m a kb:Method ;
-    rdfs:label "irCSN152-IG65M" ;
-    kb:alias "irCSN152-IG65M" .
-
 kb:m_name_kaufmanetald a kb:Method ;
     rdfs:label "Kaufman et al.d" ;
     kb:alias "Kaufman et al.d" .
@@ -5356,22 +5280,6 @@ kb:m_name_kaufmanetald a kb:Method ;
 kb:m_name_litevls a kb:Method ;
     rdfs:label "LiteVL-S" ;
     kb:alias "LiteVL-S" .
-
-kb:m_name_milncem a kb:Method ;
-    rdfs:label "MIL-NCEm" ;
-    kb:alias "MIL-NCEm" .
-
-kb:m_name_mixtureofexpertsmoe a kb:Method ;
-    rdfs:label "Mixture of Experts (MoE)" ;
-    kb:alias "Mixture of Experts (MoE)" .
-
-kb:m_name_mmtfullclean a kb:Method ;
-    rdfs:label "MMT (full clean)" ;
-    kb:alias "MMT (full clean)" .
-
-kb:m_name_multiheadselfattentionmhsa a kb:Method ;
-    rdfs:label "Multi-head Self-Attention (MHSA)" ;
-    kb:alias "Multi-head Self-Attention (MHSA)" .
 
 kb:m_name_mvcgc a kb:Method ;
     rdfs:label "MVCGC" ;
@@ -5385,21 +5293,9 @@ kb:m_name_ncl a kb:Method ;
     rdfs:label "NCL" ;
     kb:alias "NCL" .
 
-kb:m_name_nlpliteraturemethodsforhubnessmitigation a kb:Method ;
-    rdfs:label "NLP literature methods for hubness mitigation" ;
-    kb:alias "NLP literature methods for hubness mitigation" .
-
 kb:m_name_noisecontrastiveestimation a kb:Method ;
     rdfs:label "Noise Contrastive Estimation" ;
     kb:alias "Noise Contrastive Estimation" .
-
-kb:m_name_noiseestimation a kb:Method ;
-    rdfs:label "NoiseEstimation" ;
-    kb:alias "NoiseEstimation" .
-
-kb:m_name_oatrans a kb:Method ;
-    rdfs:label "OA-Trans" ;
-    kb:alias "OA-Trans" .
 
 kb:m_name_optimaltransportbasedlossfunction a kb:Method ;
     rdfs:label "Optimal Transport based loss function" ;
@@ -5409,145 +5305,33 @@ kb:m_name_ot a kb:Method ;
     rdfs:label "OT" ;
     kb:alias "OT" .
 
-kb:m_name_pom a kb:Method ;
-    rdfs:label "PO(M)" ;
-    kb:alias "PO(M)" .
-
 kb:m_name_rap a kb:Method ;
     rdfs:label "RaP" ;
     kb:alias "RaP" .
-
-kb:m_name_se__ a kb:Method ;
-    rdfs:label "SE++" ;
-    kb:alias "SE++" .
-
-kb:m_name_singleencoderclassificationpretraining a kb:Method ;
-    rdfs:label "single-encoder classification pretraining" ;
-    kb:alias "single-encoder classification pretraining" .
 
 kb:m_name_snuvlc a kb:Method ;
     rdfs:label "SNUVLc" ;
     kb:alias "SNUVLc" .
 
-kb:m_name_socraticmodelssubset a kb:Method ;
-    rdfs:label "Socratic Models (subset)" ;
-    kb:alias "Socratic Models (subset)" .
-
-kb:m_name_sparseautoencoders a kb:Method ;
-    rdfs:label "Sparse Autoencoders" ;
-    kb:alias "Sparse Autoencoders" .
-
 kb:m_name_subjectivelogictheory a kb:Method ;
     rdfs:label "Subjective Logic Theory" ;
     kb:alias "Subjective Logic Theory" .
-
-kb:m_name_sum a kb:Method ;
-    rdfs:label "Sum" ;
-    kb:alias "Sum" .
-
-kb:m_name_table a kb:Method ;
-    rdfs:label "TABLE" ;
-    kb:alias "TABLE" .
-
-kb:m_name_tdb a kb:Method ;
-    rdfs:label "TDB" ;
-    kb:alias "TDB" .
-
-kb:m_name_tdb_tabbase a kb:Method ;
-    rdfs:label "TDB+TAB-Base" ;
-    kb:alias "TDB+TAB-Base" .
-
-kb:m_name_tdb_tabtdb a kb:Method ;
-    rdfs:label "TDB+TAB-TDB" ;
-    kb:alias "TDB+TAB-TDB" .
-
-kb:m_name_tdb_tabtemporal a kb:Method ;
-    rdfs:label "TDB+TAB-Temporal" ;
-    kb:alias "TDB+TAB-Temporal" .
-
-kb:m_name_tdb_tabtransformer a kb:Method ;
-    rdfs:label "TDB+TAB-Transformer" ;
-    kb:alias "TDB+TAB-Transformer" .
-
-kb:m_name_tdball a kb:Method ;
-    rdfs:label "TDB-All" ;
-    kb:alias "TDB-All" .
-
-kb:m_name_tdbmlp a kb:Method ;
-    rdfs:label "TDB-MLP" ;
-    kb:alias "TDB-MLP" .
-
-kb:m_name_tdbsub a kb:Method ;
-    rdfs:label "TDB-Sub" ;
-    kb:alias "TDB-Sub" .
-
-kb:m_name_tokenshiftmodule a kb:Method ;
-    rdfs:label "Token shift module" ;
-    kb:alias "Token shift module" .
-
-kb:m_name_top1 a kb:Method ;
-    rdfs:label "Top-1" ;
-    kb:alias "Top-1" .
-
-kb:m_name_top3 a kb:Method ;
-    rdfs:label "Top-3" ;
-    kb:alias "Top-3" .
-
-kb:m_name_top5 a kb:Method ;
-    rdfs:label "Top-5" ;
-    kb:alias "Top-5" .
 
 kb:m_name_triplet a kb:Method ;
     rdfs:label "Triplet" ;
     kb:alias "Triplet" .
 
-kb:m_name_tripletrankinglosses a kb:Method ;
-    rdfs:label "triplet ranking losses" ;
-    kb:alias "triplet ranking losses" .
-
-kb:m_name_ttce__qbnorm a kb:Method ;
-    rdfs:label "TT-CE+ (+QB-Norm)" ;
-    kb:alias "TT-CE+ (+QB-Norm)" .
-
-kb:m_name_v2tmf a kb:Method ;
-    rdfs:label "V2T-MF" ;
-    kb:alias "V2T-MF" .
-
 kb:m_name_vcm a kb:Method ;
     rdfs:label "VCM" ;
     kb:alias "VCM" .
-
-kb:m_name_videoonly a kb:Method ;
-    rdfs:label "Video Only" ;
-    kb:alias "Video Only" .
 
 kb:m_name_videoswinl384 a kb:Method ;
     rdfs:label "Video-Swin-L (384 ↑)" ;
     kb:alias "Video-Swin-L (384 ↑)" .
 
-kb:m_name_videotitlefromsourceurl a kb:Method ;
-    rdfs:label "Video Title from Source URL" ;
-    kb:alias "Video Title from Source URL" .
-
-kb:m_name_vitb32 a kb:Method ;
-    rdfs:label "ViT-B/32" ;
-    kb:alias "ViT-B/32" .
-
-kb:m_name_vitl16 a kb:Method ;
-    rdfs:label "ViT-L/16" ;
-    kb:alias "ViT-L/16" .
-
 kb:m_name_vop a kb:Method ;
     rdfs:label "VOP" ;
     kb:alias "VOP" .
-
-kb:m_name_xdck a kb:Method ;
-    rdfs:label "XDC_K" ;
-    kb:alias "XDC_K" .
-
-kb:m_name_xdcr a kb:Method ;
-    rdfs:label "XDC_R" ;
-    kb:alias "XDC_R" .
 
 kb:m_ref_acliphitchhikersguidetolongvideoretrieval a kb:Method ;
     rdfs:label "CLIP-Hitchhiker" ;
@@ -5619,20 +5403,10 @@ kb:m_ref_attentionbaseddeepmultipleinstancelearning a kb:Method ;
     kb:alias "Attention-based multiple instance learning (MIL)" ;
     kb:reference "Attention-based deep multiple instance learning" .
 
-kb:m_ref_aunifiedvideoandlanguagepretrainingmodelformultimodalunderstandingandgeneration_univlftjoint2020 a kb:Method ;
-    rdfs:label "UniVL (FT-Joint), 2020" ;
-    kb:alias "UniVL (FT-Joint), 2020" ;
-    kb:reference "Univl: A unified video and language pre-training model for multimodal understanding and generation" .
-
-kb:m_ref_aunifiedvideoandlanguagepretrainingmodelformultimodalunderstandingandgeneration_univlv12020 a kb:Method ;
-    rdfs:label "UniVL (v1*), 2020" ;
-    kb:alias "UniVL (v1*), 2020" ;
-    kb:reference "Univl: A unified video and language pre-training model for multimodal understanding and generation" .
-
-kb:m_ref_aunifiedvideoandlanguagepretrainingmodelformultimodalunderstandingandgeneration_univlv2ftjoint2020 a kb:Method ;
-    rdfs:label "UniVL (v2-FT-Joint), 2020" ;
-    kb:alias "UniVL (v2-FT-Joint), 2020" ;
-    kb:reference "Univl: A unified video and language pre-training model for multimodal understanding and generation" .
+kb:m_ref_audioretrievalwithnaturallanguagequeries a kb:Method ;
+    rdfs:label "AR (audio retrieval)" ;
+    kb:alias "AR (audio retrieval)" ;
+    kb:reference "Audio retrieval with natural language queries" .
 
 kb:m_ref_auniversalencoderforvisionandlanguagebycrossmodalpretraining a kb:Method ;
     rdfs:label "Unicoder-VL" ;
@@ -5653,6 +5427,11 @@ kb:m_ref_bootstrappinglanguageimagepretrainingforunifiedvisionlanguageunderstand
     rdfs:label "BLIP" ;
     kb:alias "BLIP" ;
     kb:reference "Blip: Bootstrapping language-image pre-training for unified vision-language understanding and generation" .
+
+kb:m_ref_centeringsimilaritymeasurestoreducehubs a kb:Method ;
+    rdfs:label "CENT" ;
+    kb:alias "CENT" ;
+    kb:reference "Centering similarity measures to reduce hubs" .
 
 kb:m_ref_clip4captionclipforvideocaption a kb:Method ;
     rdfs:label "CLIP4Caption" ;
@@ -5679,20 +5458,15 @@ kb:m_ref_contrastivecrossmodalknowledgesharingpretrainingforvisionlanguagerepres
     kb:alias "COOKIE" ;
     kb:reference "COOKIE: Contrastive cross-modal knowledge sharing pre-training for vision-language representation" .
 
-kb:m_ref_cooperativehierarchicaltransformerforvideotextrepresentationlearning a kb:Method ;
-    rdfs:label "COOT, 2020" ;
-    kb:alias "COOT, 2020" ;
-    kb:reference "Coot: Cooperative hierarchical transformer for video-text representation learning" .
-
 kb:m_ref_cotrainingtransformerwithvideosandimagesimprovesactionrecognition a kb:Method ;
     rdfs:label "CoVeR" ;
     kb:alias "CoVeR" ;
     kb:reference "Co-training transformer with videos and images improves action recognition" .
 
-kb:m_ref_crossmodalandhierarchicalmodelingofvideoandtext_hse a kb:Method ;
-    rdfs:label "HSE" ;
-    kb:alias "HSE" ;
-    kb:reference "Cross-modal and hierarchical modeling of video and text" .
+kb:m_ref_crossbatchmemoryforembeddinglearning a kb:Method ;
+    rdfs:label "XBM" ;
+    kb:alias "XBM" ;
+    kb:reference "Cross-batch memory for embedding learning" .
 
 kb:m_ref_crossmodalgeneralizeddistillationfortextvideoretrieval_ce_ a kb:Method ;
     rdfs:label "CE+" ;
@@ -5729,10 +5503,10 @@ kb:m_ref_evolvinglossesforunsupervisedvideorepresentationlearning a kb:Method ;
     kb:alias "ELO" ;
     kb:reference "Evolving losses for unsupervised video representation learning" .
 
-kb:m_ref_finegrainedactionretrievalthroughmultiplepartsofspeechembeddings a kb:Method ;
-    rdfs:label "JPoSE, 2019" ;
-    kb:alias "JPoSE, 2019" ;
-    kb:reference "Fine-grained action retrieval through multiple parts-of-speech embeddings" .
+kb:m_ref_expandinglanguageimagepretrainedmodelsforgeneralvideorecognition a kb:Method ;
+    rdfs:label "Msg Token" ;
+    kb:alias "Msg Token" ;
+    kb:reference "Expanding language-image pretrained models for general video recognition" .
 
 kb:m_ref_finegrainedinteractivelanguageimagepretraining a kb:Method ;
     rdfs:label "FILIP" ;
@@ -5743,16 +5517,6 @@ kb:m_ref_finegrainedvideotextretrievalwithhierarchicalgraphreasoning_chenetal a 
     rdfs:label "Chen et al." ;
     kb:alias "Chen et al." ;
     kb:reference "Fine-grained video-text retrieval with hierarchical graph reasoning" .
-
-kb:m_ref_finegrainedvideotextretrievalwithhierarchicalgraphreasoning_hgr2020 a kb:Method ;
-    rdfs:label "HGR*, 2020" ;
-    kb:alias "HGR*, 2020" ;
-    kb:reference "Fine-grained video-text retrieval with hierarchical graph reasoning" .
-
-kb:m_ref_fullydeeplearningforadhocvideosearch a kb:Method ;
-    rdfs:label "W2VV++" ;
-    kb:alias "W2VV++" ;
-    kb:reference "W2VV++: Fully deep learning for ad-hoc video search" .
 
 kb:m_ref_generalvideofoundationmodelsviagenerativeanddiscriminativelearning a kb:Method ;
     rdfs:label "InternVideo" ;
@@ -5789,11 +5553,6 @@ kb:m_ref_improvingvideoretrievalbyadaptivemargin a kb:Method ;
     kb:alias "CMGSD" ;
     kb:reference "Improving Video Retrieval by Adaptive Margin" .
 
-kb:m_ref_integratingmultimodaltagsforvideotextretrieval a kb:Method ;
-    rdfs:label "TABLE" ;
-    kb:alias "TABLE" ;
-    kb:reference "Tagging before alignment: Integrating multi-modal tags for video-text retrieval" .
-
 kb:m_ref_iterativematchingwithrecurrentattentionmemoryforcrossmodalimagetextretrieval a kb:Method ;
     rdfs:label "IMRAM" ;
     kb:alias "IMRAM" ;
@@ -5809,6 +5568,12 @@ kb:m_ref_knowledgeenhancedvisionlanguagerepresentationsthroughscenegraphs a kb:M
     kb:alias "ERNIE-ViL-base" ;
     kb:reference "Ernie-vil: Knowledge enhanced vision-language representations through scene graphs" .
 
+kb:m_ref_languagemodelsareunsupervisedmultitasklearners a kb:Method ;
+    rdfs:label "GPT-2" ;
+    kb:alias "CLIP",
+        "GPT-2" ;
+    kb:reference "Language models are unsupervised multitask learners" .
+
 kb:m_ref_largescaleadversarialtrainingforvisionandlanguagerepresentationlearning a kb:Method ;
     rdfs:label "VILLA-Base" ;
     kb:alias "VILLA-Base" ;
@@ -5819,20 +5584,10 @@ kb:m_ref_learningatextvideoembeddingbywatchinghundredmillionnarratedvideoclips_m
     kb:alias "Miech et al." ;
     kb:reference "Howto100m: Learning a text-video embedding by watching hundred million narrated video clips" .
 
-kb:m_ref_learningatextvideoembeddingbywatchinghundredmillionnarratedvideoclips_miechetal2019 a kb:Method ;
-    rdfs:label "Miech et al., 2019" ;
-    kb:alias "Miech et al., 2019" ;
-    kb:reference "Howto100m: Learning a text-video embedding by watching hundred million narrated video clips" .
-
 kb:m_ref_learningjointembeddingwithmultimodalcuesforcrossmodalvideotextretrieval_mithunetal a kb:Method ;
     rdfs:label "Mithun et al." ;
     kb:alias "Mithun et al." ;
     kb:reference "Learning joint embedding with multimodal cues for cross-modal video-text retrieval" .
-
-kb:m_ref_learningtoanswerquestionsfrommillionsofnarratedvideos a kb:Method ;
-    rdfs:label "VQA-T" ;
-    kb:alias "VQA-T" ;
-    kb:reference "Just ask: Learning to answer questions from millions of narrated videos" .
 
 kb:m_ref_learningvideorepresentationsusingcontrastivebidirectionaltransformer a kb:Method ;
     rdfs:label "CBT" ;
@@ -5894,25 +5649,10 @@ kb:m_ref_multimodalclusteringnetworksforselfsupervisedlearningfromunlabeledvideo
     kb:alias "MCN" ;
     kb:reference "Multimodal clustering networks for self-supervised learning from unlabeled videos" .
 
-kb:m_ref_multimodalneuralscriptknowledgemodels a kb:Method ;
-    rdfs:label "MERLOT" ;
-    kb:alias "MERLOT" ;
-    kb:reference "Merlot: Multimodal neural script knowledge models" .
-
-kb:m_ref_multimodaltransformerforvideoretrieval_mmthowto100m a kb:Method ;
-    rdfs:label "MMT (HowTo100M)" ;
-    kb:alias "MMT (HowTo100M)" ;
-    kb:reference "Multi-modal transformer for video retrieval" .
-
-kb:m_ref_multimodaltransformerforvideoretrieval_mmtm7mod a kb:Method ;
-    rdfs:label "MMT (M) 7mod" ;
-    kb:alias "MMT (M) 7mod" ;
-    kb:reference "Multi-modal Transformer for Video Retrieval" .
-
-kb:m_ref_multimodaltransformerforvideoretrieval_mmtmc7mod a kb:Method ;
-    rdfs:label "MMT (Mc) 7mod" ;
-    kb:alias "MMT (Mc) 7mod" ;
-    kb:reference "Multi-modal Transformer for Video Retrieval" .
+kb:m_ref_multisimilaritylosswithgeneralpairweightingfordeepmetriclearning a kb:Method ;
+    rdfs:label "Multi-similarity loss (MS)" ;
+    kb:alias "Multi-similarity loss (MS)" ;
+    kb:reference "Multi-similarity loss with general pair weighting for deep metric learning" .
 
 kb:m_ref_negativeawareattentionframeworkforimagetextmatching a kb:Method ;
     rdfs:label "NAAF" ;
@@ -5924,15 +5664,15 @@ kb:m_ref_objectrelationalgraphwithteacherrecommendedlearningforvideocaptioning a
     kb:alias "ORG-TRL" ;
     kb:reference "Object relational graph with teacher-recommended learning for video captioning" .
 
-kb:m_ref_objectsemanticsalignedpretrainingforvisionlanguagetasks a kb:Method ;
-    rdfs:label "OSCAR-Base" ;
-    kb:alias "OSCAR-Base" ;
-    kb:reference "Oscar: Object-semantics aligned pre-training for vision-language tasks" .
-
 kb:m_ref_openbookvideocaptioningwithretrievecopygeneratenetwork a kb:Method ;
     rdfs:label "OpenBook" ;
     kb:alias "OpenBook" ;
     kb:reference "Open-book video captioning with retrieve-copy-generate network" .
+
+kb:m_ref_parameterefficientimagetovideotransferlearningforactionrecognition a kb:Method ;
+    rdfs:label "ST-adapter" ;
+    kb:alias "ST-adapter" ;
+    kb:reference "St-adapter: Parameter-efficient image-to-video transfer learning for action recognition" .
 
 kb:m_ref_polysemousvisualsemanticembeddingforcrossmodalretrieval a kb:Method ;
     rdfs:label "PVSE" ;
@@ -5969,20 +5709,40 @@ kb:m_ref_representationlearningwithcontrastivepredictivecoding a kb:Method ;
     kb:alias "InfoNCE" ;
     kb:reference "Representation Learning with Contrastive Predictive Coding" .
 
+kb:m_ref_rethinkingpreventingclasscollapsinginmetriclearningwithmarginbasedlosses a kb:Method ;
+    rdfs:label "Easy positive sampling (EPS)" ;
+    kb:alias "Easy positive sampling (EPS)" ;
+    kb:reference "Rethinking preventing class-collapsing in metric learning with margin-based losses" .
+
+kb:m_ref_retrievefastreranksmartcooperativeandjointapproachesforimprovedcrossmodalretriev a kb:Method ;
+    rdfs:label "MMT-OSCAR" ;
+    kb:alias "MMT-OSCAR" ;
+    kb:reference "Retrieve fast, rerank smart: Cooperative and joint approaches for improved cross-modal retrieval" .
+
+kb:m_ref_revisitingtrainingstrategiesandgeneralizationperformanceindeepmetriclearning a kb:Method ;
+    rdfs:label "RDML" ;
+    kb:alias "RDML" ;
+    kb:reference "Revisiting training strategies and generalization performance in deep metric learning" .
+
+kb:m_ref_scalingupvisionlanguagepretrainingforimagecaptioning a kb:Method ;
+    rdfs:label "LEMON" ;
+    kb:alias "LEMON" ;
+    kb:reference "Scaling up vision-language pre-training for image captioning" .
+
 kb:m_ref_scalingvisiontransformers a kb:Method ;
     rdfs:label "ViT-G" ;
     kb:alias "ViT-G" ;
     kb:reference "Scaling vision transformers" .
 
-kb:m_ref_selfdrivensiamesesamplingandreasoningforvideoquestionanswering a kb:Method ;
-    rdfs:label "SiaSamRea" ;
-    kb:alias "SiaSamRea" ;
-    kb:reference "Learning from inside: Self-driven siamese sampling and reasoning for video question answering" .
-
 kb:m_ref_selfsupervisedcotrainingforvideorepresentationlearning a kb:Method ;
     rdfs:label "CoCLR" ;
     kb:alias "CoCLR" ;
     kb:reference "Self-supervised co-training for video representation learning" .
+
+kb:m_ref_selfsupervisedlearningbycrossmodalaudiovideoclustering a kb:Method ;
+    rdfs:label "XDC" ;
+    kb:alias "XDC" ;
+    kb:reference "Self-supervised learning by cross-modal audio-video clustering" .
 
 kb:m_ref_selfsupervisedmultimodalversatilenetworks a kb:Method ;
     rdfs:label "MMV" ;
@@ -5994,15 +5754,15 @@ kb:m_ref_semanticroleawarecorrelationtransformerfortexttovideoretrieval a kb:Met
     kb:alias "Satar et al., 2021" ;
     kb:reference "Semantic role aware correlation transformer for text to video retrieval" .
 
-kb:m_ref_sentenceencoderassemblyforvideoretrievalbytextualqueries a kb:Method ;
-    rdfs:label "SEA" ;
-    kb:alias "SEA" ;
-    kb:reference "SEA: Sentence encoder assembly for video retrieval by textual queries" .
-
 kb:m_ref_simplevisuallanguagemodelpretrainingwithweaksupervision a kb:Method ;
     rdfs:label "SimVLM" ;
     kb:alias "SimVLM" ;
     kb:reference "Simvlm: Simple visual language model pretraining with weak supervision" .
+
+kb:m_ref_smoothingthepathtowardslargescaleimageretrieval a kb:Method ;
+    rdfs:label "Smooth-AP" ;
+    kb:alias "Smooth-AP" ;
+    kb:reference "Smooth-ap: Smoothing the path towards large-scale image retrieval" .
 
 kb:m_ref_spatiotemporalgraphforvideocaptioningwithknowledgedistillation a kb:Method ;
     rdfs:label "STG-KD" ;
@@ -6029,6 +5789,21 @@ kb:m_ref_textvideoretrievalwithdisentangledconceptualizationandsettosetalignment
     kb:alias "DiCoSA" ;
     kb:reference "Text-video retrieval with disentangled conceptualization and set-to-set alignment" .
 
+kb:m_ref_thinkingfastandslowefficienttexttovisualretrievalwithtransformers a kb:Method ;
+    rdfs:label "Fast and Slow" ;
+    kb:alias "Fast and Slow" ;
+    kb:reference "Thinking fast and slow: Efficient text-to-visual retrieval with transformers" .
+
+kb:m_ref_tokenshifttransformerforvideoclassification a kb:Method ;
+    rdfs:label "Token shift" ;
+    kb:alias "Token shift" ;
+    kb:reference "Token shift transformer for video classification" .
+
+kb:m_ref_towardsgoodpracticesfordeepactionrecognition a kb:Method ;
+    rdfs:label "Temporal shift" ;
+    kb:alias "Temporal shift" ;
+    kb:reference "Temporal segment networks: Towards good practices for deep action recognition" .
+
 kb:m_ref_unifiedvisionlanguagepretrainingwithmixtureofmodalityexperts a kb:Method ;
     rdfs:label "VLMo" ;
     kb:alias "VLMo" ;
@@ -6043,11 +5818,6 @@ kb:m_ref_videographtransformerforvideoquestionanswering a kb:Method ;
     rdfs:label "VGT" ;
     kb:alias "VGT" ;
     kb:reference "Video graph transformer for video question answering" .
-
-kb:m_ref_videoquestionansweringwithiterativevideotextcotokenization a kb:Method ;
-    rdfs:label "Co-Tokenization" ;
-    kb:alias "Co-Tokenization" ;
-    kb:reference "Video question answering with iterative video-text co-tokenization" .
 
 kb:m_ref_videotextmodelingwithzeroshottransferfromcontrastivecaptioners a kb:Method ;
     rdfs:label "VideoCoCa" ;
@@ -6069,29 +5839,23 @@ kb:m_ref_zeroshottransferwithlockedimagetexttuning a kb:Method ;
     kb:alias "LiT" ;
     kb:reference "Lit: Zero-shot transfer with locked-image text tuning" .
 
-kb:m_ref_zeroshotvideocaptioningwithevolvingpseudotokens a kb:Method ;
-    rdfs:label "Zero-shot Video Captioning" ;
-    kb:alias "Zero-shot Video Captioning" ;
-    kb:reference "Zero-shot video captioning with evolving pseudo-tokens" .
-
-kb:m_ref_zeroshotvideoquestionansweringviafrozenbidirectionallanguagemodels a kb:Method ;
-    rdfs:label "FrozenBiLM" ;
-    kb:alias "FrozenBiLM" ;
-    kb:reference "Zero-shot video question answering via frozen bidirectional language models" .
-
 kb:d_audiocaps a kb:Dataset ;
     rdfs:label "AudioCaps" .
 
 kb:d_mvtest3k a kb:Dataset ;
     rdfs:label "MV-test3k" .
 
-kb:m_name_discretecodebook a kb:Method ;
-    rdfs:label "DiscreteCodebook" ;
-    kb:alias "DiscreteCodebook" .
-
 kb:m_name_dividedspacetimeattention a kb:Method ;
     rdfs:label "Divided Space-Time attention" ;
     kb:alias "Divided Space-Time attention" .
+
+kb:m_name_ircsn152ig65m a kb:Method ;
+    rdfs:label "irCSN152-IG65M" ;
+    kb:alias "irCSN152-IG65M" .
+
+kb:m_name_oatrans a kb:Method ;
+    rdfs:label "OA-Trans" ;
+    kb:alias "OA-Trans" .
 
 kb:m_ref_advancinghighresolutionvideolanguagerepresentationwithlargescalevideotranscripti a kb:Method ;
     rdfs:label "HD-VILA" ;
@@ -6120,26 +5884,25 @@ kb:m_ref_bertpretrainingofimagetransformers a kb:Method ;
     kb:alias "BEIT" ;
     kb:reference "BEiT: BERT pre-training of image transformers" .
 
-kb:m_ref_distilbertadistilledversionofbertsmallerfastercheaperandlighter a kb:Method ;
-    rdfs:label "DistilBERT" ;
-    kb:alias "DistilBERT" ;
-    kb:reference "Distilbert, a distilled version of bert: smaller, faster, cheaper and lighter" .
+kb:m_ref_cooperativehierarchicaltransformerforvideotextrepresentationlearning a kb:Method ;
+    rdfs:label "COOT, 2020" ;
+    kb:alias "COOT, 2020" ;
+    kb:reference "Coot: Cooperative hierarchical transformer for video-text representation learning" .
 
-kb:m_ref_finegrainedvideotextretrievalwithhierarchicalgraphreasoning a kb:Method ;
-    rdfs:label "HGR" ;
-    kb:alias "HGR" ;
-    kb:reference "Fine-grained video-text retrieval with hierarchical graph reasoning" .
+kb:m_ref_finegrainedactionretrievalthroughmultiplepartsofspeechembeddings a kb:Method ;
+    rdfs:label "JPoSE, 2019" ;
+    kb:alias "JPoSE, 2019" ;
+    kb:reference "Fine-grained action retrieval through multiple parts-of-speech embeddings" .
 
-kb:m_ref_improvingvisualsemanticembeddingswithhardnegatives a kb:Method ;
-    rdfs:label "VSE++" ;
-    kb:alias "VSE++" ;
-    kb:reference "Vse++: Improving visual-semantic embeddings with hard negatives" .
+kb:m_ref_fullydeeplearningforadhocvideosearch a kb:Method ;
+    rdfs:label "W2VV++" ;
+    kb:alias "W2VV++" ;
+    kb:reference "W2VV++: Fully deep learning for ad-hoc video search" .
 
-kb:m_ref_languagemodelsareunsupervisedmultitasklearners a kb:Method ;
-    rdfs:label "GPT-2" ;
-    kb:alias "CLIP",
-        "GPT-2" ;
-    kb:reference "Language models are unsupervised multitask learners" .
+kb:m_ref_integratingmultimodaltagsforvideotextretrieval a kb:Method ;
+    rdfs:label "TABLE" ;
+    kb:alias "TABLE" ;
+    kb:reference "Tagging before alignment: Integrating multi-modal tags for video-text retrieval" .
 
 kb:m_ref_learningatextvideoembeddingfromincompleteandheterogeneousdata_meecoco a kb:Method ;
     rdfs:label "MEE-COCO" ;
@@ -6152,36 +5915,45 @@ kb:m_ref_learningthebestpoolingstrategyforvisualsemanticembedding a kb:Method ;
         "VSE \\infty" ;
     kb:reference "Learning the best pooling strategy for visual semantic embedding" .
 
+kb:m_ref_objectsemanticsalignedpretrainingforvisionlanguagetasks a kb:Method ;
+    rdfs:label "OSCAR-Base" ;
+    kb:alias "OSCAR-Base" ;
+    kb:reference "Oscar: Object-semantics aligned pre-training for vision-language tasks" .
+
 kb:m_ref_onefoundationmodelforimagelanguageandvideolanguagetasks a kb:Method ;
     rdfs:label "OmniVL" ;
     kb:alias "OmniVL" ;
     kb:reference "Omnivl: One foundation model for image-language and video-language tasks" .
-
-kb:m_ref_revisitingvisualrepresentationsinvisionlanguagemodels a kb:Method ;
-    rdfs:label "VinVL-Base" ;
-    kb:alias "VinVL",
-        "VinVL-Base" ;
-    kb:reference "VinVL: Revisiting visual representations in vision-language models" .
 
 kb:m_ref_scalingupvisualandvisionlanguagerepresentationlearningwithnoisytextsupervision a kb:Method ;
     rdfs:label "ALIGN" ;
     kb:alias "ALIGN" ;
     kb:reference "Scaling up visual and vision-language representation learning with noisy text supervision" .
 
+kb:m_ref_selfdrivensiamesesamplingandreasoningforvideoquestionanswering a kb:Method ;
+    rdfs:label "SiaSamRea" ;
+    kb:alias "SiaSamRea" ;
+    kb:reference "Learning from inside: Self-driven siamese sampling and reasoning for video question answering" .
+
+kb:m_ref_sentenceencoderassemblyforvideoretrievalbytextualqueries a kb:Method ;
+    rdfs:label "SEA" ;
+    kb:alias "SEA" ;
+    kb:reference "SEA: Sentence encoder assembly for video retrieval by textual queries" .
+
 kb:m_ref_towardsaunifiedvideolanguagealignmentandfusionmodel a kb:Method ;
     rdfs:label "Clover" ;
     kb:alias "Clover" ;
     kb:reference "Clover: Towards a unified video-language alignment and fusion model" .
 
-kb:m_ref_transformersformultimodalselfsupervisedlearningfromrawvideoaudioandtext a kb:Method ;
-    rdfs:label "VATT" ;
-    kb:alias "VATT" ;
-    kb:reference "Vatt: Transformers for multimodal self-supervised learning from raw video, audio and text" .
-
 kb:m_ref_unifyingvideolanguageunderstandingasmaskedlanguagemodeling a kb:Method ;
     rdfs:label "LAVENDER" ;
     kb:alias "LAVENDER" ;
     kb:reference "Lavender: Unifying video-language understanding as masked language modeling" .
+
+kb:m_ref_videoquestionansweringwithiterativevideotextcotokenization a kb:Method ;
+    rdfs:label "Co-Tokenization" ;
+    kb:alias "Co-Tokenization" ;
+    kb:reference "Video question answering with iterative video-text co-tokenization" .
 
 kb:m_ref_videounderstandingasmachinetranslation a kb:Method ;
     rdfs:label "VidTranslate" ;
@@ -6197,6 +5969,11 @@ kb:m_ref_visualbertpretrainingwithinjectedlanguagesemanticsforvideotextretrieval
     rdfs:label "MILES" ;
     kb:alias "MILES" ;
     kb:reference "Miles: Visual bert pre-training with injected language semantics for video-text retrieval" .
+
+kb:m_ref_zeroshotvideoquestionansweringviafrozenbidirectionallanguagemodels a kb:Method ;
+    rdfs:label "FrozenBiLM" ;
+    kb:alias "FrozenBiLM" ;
+    kb:reference "Zero-shot video question answering via frozen bidirectional language models" .
 
 kb:d_mvtest1k a kb:Dataset ;
     rdfs:label "MV-test1k" .
@@ -6216,6 +5993,11 @@ kb:d_tgif a kb:Dataset ;
 kb:d_youcook2 a kb:Dataset ;
     rdfs:label "YouCook2" .
 
+kb:m_ref_distilbertadistilledversionofbertsmallerfastercheaperandlighter a kb:Method ;
+    rdfs:label "DistilBERT" ;
+    kb:alias "DistilBERT" ;
+    kb:reference "Distilbert, a distilled version of bert: smaller, faster, cheaper and lighter" .
+
 kb:m_ref_endtoendvideolanguagetransformerswithmaskedvisualtokenmodeling a kb:Method ;
     rdfs:label "VIOLET" ;
     kb:alias "VIOLET" ;
@@ -6228,15 +6010,16 @@ kb:m_ref_isspacetimeattentionallyouneedforvideounderstanding a kb:Method ;
         "ViT and Timesformer" ;
     kb:reference "Is space-time attention all you need for video understanding?" .
 
-kb:m_ref_learningjointembeddingwithmultimodalcuesforcrossmodalvideotextretrieval_vse a kb:Method ;
-    rdfs:label "VSE" ;
-    kb:alias "VSE" ;
-    kb:reference "Learning joint embedding with multimodal cues for cross-modal video-text retrieval" .
+kb:m_ref_learningtoanswerquestionsfrommillionsofnarratedvideos a kb:Method ;
+    rdfs:label "VQA-T" ;
+    kb:alias "JustAsk",
+        "VQA-T" ;
+    kb:reference "Just ask: Learning to answer questions from millions of narrated videos" .
 
-kb:m_ref_learningjointembeddingwithmultimodalcuesforcrossmodalvideotextretrieval_vse__ a kb:Method ;
-    rdfs:label "VSE++" ;
-    kb:alias "VSE++" ;
-    kb:reference "Learning joint embedding with multimodal cues for cross-modal video-text retrieval" .
+kb:m_ref_multimodalneuralscriptknowledgemodels a kb:Method ;
+    rdfs:label "MERLOT" ;
+    kb:alias "MERLOT" ;
+    kb:reference "Merlot: Multimodal neural script knowledge models" .
 
 kb:m_ref_predictingvisualfeaturesfromtextforimageandvideocaptionretrieval a kb:Method ;
     rdfs:label "W2VV" ;
@@ -6248,6 +6031,12 @@ kb:m_ref_revealingsingleframebiasforvideoandlanguagelearning a kb:Method ;
     kb:alias "Singularity" ;
     kb:reference "Revealing single frame bias for video-and-language learning" .
 
+kb:m_ref_revisitingvisualrepresentationsinvisionlanguagemodels a kb:Method ;
+    rdfs:label "VinVL-Base" ;
+    kb:alias "VinVL",
+        "VinVL-Base" ;
+    kb:reference "VinVL: Revisiting visual representations in vision-language models" .
+
 kb:m_ref_similarityreasoningandfiltrationforimagetextmatching a kb:Method ;
     rdfs:label "SGRAF" ;
     kb:alias "SGRAF" ;
@@ -6258,15 +6047,10 @@ kb:m_ref_taskagnosticvideolanguagemodelpretrainingforvideounderstanding a kb:Met
     kb:alias "VLM" ;
     kb:reference "Vlm: Task-agnostic video-language model pre-training for video understanding" .
 
-kb:m_ref_translatingvideostonaturallanguageusingdeeprecurrentneuralnetworks a kb:Method ;
-    rdfs:label "S2VT" ;
-    kb:alias "S2VT" .
-
-kb:m_ref_unifyingvisualsemanticembeddingswithmultimodalneurallanguagemodels a kb:Method ;
-    rdfs:label "VSE" ;
-    kb:alias "VSE",
-        "VSEb" ;
-    kb:reference "Unifying visual-semantic embeddings with multimodal neural language models" .
+kb:m_ref_transformersformultimodalselfsupervisedlearningfromrawvideoaudioandtext a kb:Method ;
+    rdfs:label "VATT" ;
+    kb:alias "VATT" ;
+    kb:reference "Vatt: Transformers for multimodal self-supervised learning from raw video, audio and text" .
 
 kb:m_ref_universalimagetextrepresentationlearning a kb:Method ;
     rdfs:label "UNITER-Base" ;
@@ -6282,9 +6066,11 @@ kb:m_ref_videoandlanguagepretrainingwithentityprompts a kb:Method ;
 kb:m_paper_2305_13167 a kb:Method ;
     rdfs:label "VLAB" ;
     kb:alias "VLAB" ;
-    kb:buildsOn kb:m_name_bertbase,
-        kb:m_ref_learningtransferablevisualmodelsfromnaturallanguagesupervision ;
-    kb:comparedWith kb:m_paper_2207_07285,
+    kb:buildsOn kb:m_ref_learningtransferablevisualmodelsfromnaturallanguagesupervision,
+        kb:m_ref_pretrainingofdeepbidirectionaltransformersforlanguageunderstanding ;
+    kb:comparedWith kb:m_paper_2104_08860,
+        kb:m_paper_2203_07111,
+        kb:m_paper_2207_07285,
         kb:m_paper_2212_05051,
         kb:m_ref_agenerativeimagetotexttransformerforvisionandlanguage_git,
         kb:m_ref_agenerativeimagetotexttransformerforvisionandlanguage_git2,
@@ -6313,10 +6099,10 @@ kb:m_ref_contrastivepretrainingforzeroshotvideotextunderstanding a kb:Method ;
     kb:alias "VideoCLIP" ;
     kb:reference "Videoclip: Contrastive pre-training for zero-shot video-text understanding" .
 
-kb:m_ref_crossmodalandhierarchicalmodelingofvideoandtext a kb:Method ;
-    rdfs:label "FSE" ;
-    kb:alias "FSE" ;
-    kb:reference "Cross-Modal and Hierarchical Modeling of Video and Text" .
+kb:m_ref_crossmodalandhierarchicalmodelingofvideoandtext_hse a kb:Method ;
+    rdfs:label "HSE" ;
+    kb:alias "HSE" ;
+    kb:reference "Cross-modal and hierarchical modeling of video and text" .
 
 kb:m_ref_endtoendconceptworddetectionforvideocaptioningretrievalandquestionanswering a kb:Method ;
     rdfs:label "CT-SAN" ;
@@ -6325,24 +6111,10 @@ kb:m_ref_endtoendconceptworddetectionforvideocaptioningretrievalandquestionanswe
         "CT-SANe" ;
     kb:reference "End-to-end Concept Word Detection for Video Captioning, Retrieval, and Question Answering" .
 
-kb:m_ref_dualencodingforzeroexamplevideoretrieval a kb:Method ;
-    rdfs:label "Dual Enc." ;
-    kb:alias "Dual Enc.",
-        "Dual Encoding, 2019" ;
-    kb:reference "Dual encoding for zero-example video retrieval" .
-
-kb:m_ref_endtoendlearningofvisualrepresentationsfromuncuratedinstructionalvideos a kb:Method ;
-    rdfs:label "E2E" ;
-    kb:alias "Alayrac et al., 2020",
-        "E2E",
-        "MIL-NCE" ;
-    kb:reference "End-to-end learning of visual representations from uncurated instructional videos" .
-
-kb:m_ref_hierarchicaltransformerwithmomentumcontrastforvideotextretrieval a kb:Method ;
-    rdfs:label "HiTu" ;
-    kb:alias "HIT-pretrained",
-        "HiT",
-        "HiTu" .
+kb:m_ref_finegrainedvideotextretrievalwithhierarchicalgraphreasoning a kb:Method ;
+    rdfs:label "HGR" ;
+    kb:alias "HGR" ;
+    kb:reference "Fine-grained video-text retrieval with hierarchical graph reasoning" .
 
 kb:m_ref_learningatextvideoembeddingfromincompleteandheterogeneousdata a kb:Method ;
     rdfs:label "MEE" ;
@@ -6350,6 +6122,10 @@ kb:m_ref_learningatextvideoembeddingfromincompleteandheterogeneousdata a kb:Meth
         "MoEE",
         "MoEE, 2018" ;
     kb:reference "Learning a Text-Video Embedding from Incomplete and Heterogeneous Data" .
+
+kb:m_ref_translatingvideostonaturallanguageusingdeeprecurrentneuralnetworks a kb:Method ;
+    rdfs:label "S2VT" ;
+    kb:alias "S2VT" .
 
 kb:m_paper_2206_12845 a kb:Method ;
     rdfs:label "RoME" ;
@@ -6359,22 +6135,31 @@ kb:m_paper_2206_12845 a kb:Method ;
         kb:m_ref_finegrainedvideotextretrievalwithhierarchicalgraphreasoning_chenetal,
         kb:m_ref_learningatextvideoembeddingbywatchinghundredmillionnarratedvideoclips_miechetal ;
     kb:comparedWith kb:m_ref_associatingneuralwordembeddingswithdeepimagerepresentationsusingfishervectors,
-        kb:m_ref_aunifiedvideoandlanguagepretrainingmodelformultimodalunderstandingandgeneration_univlftjoint2020,
-        kb:m_ref_aunifiedvideoandlanguagepretrainingmodelformultimodalunderstandingandgeneration_univlv12020,
-        kb:m_ref_aunifiedvideoandlanguagepretrainingmodelformultimodalunderstandingandgeneration_univlv2ftjoint2020,
+        kb:m_ref_aunifiedvideoandlanguagepretrainingmodelformultimodalunderstandingandgeneration,
         kb:m_ref_cooperativehierarchicaltransformerforvideotextrepresentationlearning,
         kb:m_ref_crossmodalgeneralizeddistillationfortextvideoretrieval,
         kb:m_ref_dualencodingforzeroexamplevideoretrieval,
         kb:m_ref_endtoendlearningofvisualrepresentationsfromuncuratedinstructionalvideos,
         kb:m_ref_finegrainedactionretrievalthroughmultiplepartsofspeechembeddings,
-        kb:m_ref_finegrainedvideotextretrievalwithhierarchicalgraphreasoning_hgr2020,
-        kb:m_ref_learningatextvideoembeddingbywatchinghundredmillionnarratedvideoclips_miechetal2019,
+        kb:m_ref_finegrainedvideotextretrievalwithhierarchicalgraphreasoning,
+        kb:m_ref_learningatextvideoembeddingbywatchinghundredmillionnarratedvideoclips,
         kb:m_ref_learningatextvideoembeddingfromincompleteandheterogeneousdata,
         kb:m_ref_maskingmodalitiesforcrossmodalvideoretrieval,
         kb:m_ref_semanticroleawarecorrelationtransformerfortexttovideoretrieval,
         kb:m_ref_swappedassignmentofmultimodalpairsforcrossmodalretrieval,
         kb:m_ref_tokenawarecascadecontrastivelearningforvideotextalignment,
         kb:m_ref_usewhatyouhavevideoretrievalusingrepresentationsfromcollaborativeexperts .
+
+kb:m_ref_crossmodalandhierarchicalmodelingofvideoandtext a kb:Method ;
+    rdfs:label "FSE" ;
+    kb:alias "FSE" ;
+    kb:reference "Cross-Modal and Hierarchical Modeling of Video and Text" .
+
+kb:m_ref_dualencodingforzeroexamplevideoretrieval a kb:Method ;
+    rdfs:label "Dual Enc." ;
+    kb:alias "Dual Enc.",
+        "Dual Encoding, 2019" ;
+    kb:reference "Dual encoding for zero-example video retrieval" .
 
 kb:m_ref_exploringunifiedvideolanguagepretraining a kb:Method ;
     rdfs:label "All-in-One" ;
@@ -6386,13 +6171,10 @@ kb:m_ref_globallocalsequencealignmentfortextvideoretrieval a kb:Method ;
     kb:alias "T2VLAD" ;
     kb:reference "T2vlad: Global-local sequence alignment for text-video retrieval" .
 
-kb:m_ref_learningatextvideoembeddingbywatchinghundredmillionnarratedvideoclips a kb:Method ;
-    rdfs:label "HT100M" ;
-    kb:alias "HT",
-        "HT MIL-NCE",
-        "HT-pretrained",
-        "HT100M" ;
-    kb:reference "Howto100m: Learning a text-video embedding by watching hundred million narrated video clips" .
+kb:m_ref_improvingvisualsemanticembeddingswithhardnegatives a kb:Method ;
+    rdfs:label "VSE++" ;
+    kb:alias "VSE++" ;
+    kb:reference "Vse++: Improving visual-semantic embeddings with hard negatives" .
 
 kb:m_ref_learningjointembeddingwithmultimodalcuesforcrossmodalvideotextretrieval a kb:Method ;
     rdfs:label "Multi Cues" ;
@@ -6400,11 +6182,11 @@ kb:m_ref_learningjointembeddingwithmultimodalcuesforcrossmodalvideotextretrieval
         "Multi Cuesa" ;
     kb:reference "Learning joint embedding with multimodal cues for cross-modal video-text retrieval" .
 
-kb:m_ref_pretrainingofdeepbidirectionaltransformersforlanguageunderstanding a kb:Method ;
-    rdfs:label "BERT" ;
-    kb:alias "BERT",
-        "BERT-BASE" ;
-    kb:reference "BERT: Pre-training of Deep Bidirectional Transformers for Language Understanding" .
+kb:m_ref_unifyingvisualsemanticembeddingswithmultimodalneurallanguagemodels a kb:Method ;
+    rdfs:label "VSE" ;
+    kb:alias "VSE",
+        "VSEb" ;
+    kb:reference "Unifying visual-semantic embeddings with multimodal neural language models" .
 
 kb:m_paper_2301_00184 a kb:Method ;
     rdfs:label "Cap4Video" ;
@@ -6412,16 +6194,7 @@ kb:m_paper_2301_00184 a kb:Method ;
     kb:buildsOn kb:m_ref_languagemodelsareunsupervisedmultitasklearners,
         kb:m_ref_learningtransferablevisualmodelsfromnaturallanguagesupervision,
         kb:m_ref_zeroshotimagetotextgenerationforvisualsemanticarithmetic ;
-    kb:comparedWith kb:m_name_coattentiontransformer,
-        kb:m_name_concatmlp,
-        kb:m_name_crosstransformer,
-        kb:m_name_sum,
-        kb:m_name_top1,
-        kb:m_name_top3,
-        kb:m_name_top5,
-        kb:m_name_videoonly,
-        kb:m_name_videotitlefromsourceurl,
-        kb:m_paper_2104_00650,
+    kb:comparedWith kb:m_paper_2104_00650,
         kb:m_paper_2104_08860,
         kb:m_paper_2106_11097,
         kb:m_paper_2109_04290,
@@ -6440,14 +6213,20 @@ kb:m_paper_2301_00184 a kb:Method ;
         kb:m_ref_supportsetbottlenecksforvideotextrepresentationlearning,
         kb:m_ref_textadaptivemultiplevisualprototypematchingforvideotextretrieval,
         kb:m_ref_tokenshiftandselectiontransformerfortextvideoretrieval,
-        kb:m_ref_usewhatyouhavevideoretrievalusingrepresentationsfromcollaborativeexperts,
-        kb:m_ref_zeroshotvideocaptioningwithevolvingpseudotokens .
+        kb:m_ref_usewhatyouhavevideoretrievalusingrepresentationsfromcollaborativeexperts .
 
-kb:m_ref_learningaudiovisuallanguagerepresentationsfrominstructionalvideos a kb:Method ;
-    rdfs:label "AVLnet" ;
-    kb:alias "AVLnet",
-        "AVLnetq" ;
-    kb:reference "Avlnet: Learning audio-visual language representations from instructional videos" .
+kb:m_ref_endtoendlearningofvisualrepresentationsfromuncuratedinstructionalvideos a kb:Method ;
+    rdfs:label "E2E" ;
+    kb:alias "Alayrac et al., 2020",
+        "E2E",
+        "MIL-NCE" ;
+    kb:reference "End-to-end learning of visual representations from uncurated instructional videos" .
+
+kb:m_ref_hierarchicaltransformerwithmomentumcontrastforvideotextretrieval a kb:Method ;
+    rdfs:label "HiTu" ;
+    kb:alias "HIT-pretrained",
+        "HiT",
+        "HiTu" .
 
 kb:m_ref_learninggloballocalvideotextrepresentations a kb:Method ;
     rdfs:label "ActBERT" ;
@@ -6455,14 +6234,11 @@ kb:m_ref_learninggloballocalvideotextrepresentations a kb:Method ;
         "ActBERTh" ;
     kb:reference "Actbert: Learning global-local video-text representations" .
 
-kb:m_ref_noiseestimationusingdensityestimationforselfsupervisedmultimodallearning a kb:Method ;
-    rdfs:label "NoiseEst." ;
-    kb:alias "NoiseE",
-        "NoiseEd",
-        "NoiseEi",
-        "NoiseEst.",
-        "SSML" ;
-    kb:reference "Noise estimation using density estimation for self-supervised multimodal learning" .
+kb:m_ref_pretrainingofdeepbidirectionaltransformersforlanguageunderstanding a kb:Method ;
+    rdfs:label "BERT" ;
+    kb:alias "BERT",
+        "BERT-BASE" ;
+    kb:reference "BERT: Pre-training of Deep Bidirectional Transformers for Language Understanding" .
 
 kb:m_ref_tokenawarecascadecontrastivelearningforvideotextalignment a kb:Method ;
     rdfs:label "TACo" ;
@@ -6470,19 +6246,16 @@ kb:m_ref_tokenawarecascadecontrastivelearningforvideotextalignment a kb:Method ;
         "TACo, 2021" ;
     kb:reference "Taco: Token-aware cascade contrastive learning for video-text alignment" .
 
-kb:m_ref_tokenshiftandselectiontransformerfortextvideoretrieval a kb:Method ;
-    rdfs:label "TS2-Net" ;
-    kb:alias "TS2-Net" ;
-    kb:reference "Ts2-net: Token shift and selection transformer for text-video retrieval" .
-
 kb:m_paper_2303_14369 a kb:Method ;
     rdfs:label "Hierarchical Banzhaf Interaction" ;
     kb:alias "HBI",
         "Hierarchical Banzhaf Interaction" ;
     kb:buildsOn kb:m_name_cooperativegametheory,
+        kb:m_ref_animageisworth16x16wordstransformersforimagerecognitionatscale,
         kb:m_ref_learningtransferablevisualmodelsfromnaturallanguagesupervision ;
     kb:comparedWith kb:m_paper_2104_00650,
         kb:m_paper_2104_08860,
+        kb:m_paper_2203_07111,
         kb:m_paper_2203_15086,
         kb:m_paper_2211_11427,
         kb:m_ref_clipbertforvideoandlanguagelearningviasparsesampling,
@@ -6490,26 +6263,31 @@ kb:m_paper_2303_14369 a kb:Method ;
         kb:m_ref_crossmodalandhierarchicalmodelingofvideoandtext_hse,
         kb:m_ref_crossmodalgeneralizeddistillationfortextvideoretrieval,
         kb:m_ref_globallocalsequencealignmentfortextvideoretrieval,
+        kb:m_ref_hierarchicaltransformerwithmomentumcontrastforvideotextretrieval,
+        kb:m_ref_learningtoanswerquestionsfrommillionsofnarratedvideos,
+        kb:m_ref_multimodalneuralscriptknowledgemodels,
         kb:m_ref_multimodaltransformerforvideoretrieval,
+        kb:m_ref_selfdrivensiamesesamplingandreasoningforvideoquestionanswering,
         kb:m_ref_supportsetbottlenecksforvideotextrepresentationlearning,
         kb:m_ref_tokenshiftandselectiontransformerfortextvideoretrieval,
         kb:m_ref_translatingvideostonaturallanguageusingdeeprecurrentneuralnetworks,
-        kb:m_ref_usewhatyouhavevideoretrievalusingrepresentationsfromcollaborativeexperts .
+        kb:m_ref_usewhatyouhavevideoretrievalusingrepresentationsfromcollaborativeexperts,
+        kb:m_ref_videoquestionansweringwithiterativevideotextcotokenization .
 
-kb:m_ref_crossmodalgeneralizeddistillationfortextvideoretrieval a kb:Method ;
-    rdfs:label "TT-CE+v" ;
-    kb:alias "TT-CE",
-        "TT-CE+",
-        "TT-CE+g",
-        "TT-CE+v",
-        "TeachText-CE+",
-        "TeachText-CE, 2021" .
+kb:m_ref_noiseestimationusingdensityestimationforselfsupervisedmultimodallearning a kb:Method ;
+    rdfs:label "NoiseEst." ;
+    kb:alias "NoiseE",
+        "NoiseEd",
+        "NoiseEi",
+        "NoiseEst.",
+        "NoiseEstimation",
+        "SSML" ;
+    kb:reference "Noise estimation using density estimation for self-supervised multimodal learning" .
 
-kb:m_ref_hierarchicalencoderforvideo_languageomnirepresentationpretraining a kb:Method ;
-    rdfs:label "HERO" ;
-    kb:alias "HERO",
-        "HEROk" ;
-    kb:reference "Hero: Hierarchical encoder for video+ language omni-representation pre-training" .
+kb:m_ref_tokenshiftandselectiontransformerfortextvideoretrieval a kb:Method ;
+    rdfs:label "TS2-Net" ;
+    kb:alias "TS2-Net" ;
+    kb:reference "Ts2-net: Token shift and selection transformer for text-video retrieval" .
 
 kb:m_paper_2203_07086 a kb:Method ;
     rdfs:label "MDMMT-2" ;
@@ -6518,10 +6296,8 @@ kb:m_paper_2203_07086 a kb:Method ;
     kb:buildsOn kb:m_name_ircsn152ig65m,
         kb:m_name_noisecontrastiveestimation,
         kb:m_paper_2103_10699,
-        kb:m_ref_learningtransferablevisualmodelsfromnaturallanguagesupervision,
-        kb:m_ref_pretrainingofdeepbidirectionaltransformersforlanguageunderstanding ;
-    kb:comparedWith kb:m_name_mmtfullclean,
-        kb:m_paper_2102_12443,
+        kb:m_ref_learningtransferablevisualmodelsfromnaturallanguagesupervision ;
+    kb:comparedWith kb:m_paper_2102_12443,
         kb:m_paper_2103_10699,
         kb:m_paper_2104_08860,
         kb:m_paper_2106_11097,
@@ -6530,21 +6306,25 @@ kb:m_paper_2203_07086 a kb:Method ;
         kb:m_paper_2112_01832,
         kb:m_paper_2112_12777,
         kb:m_ref_ajointsequencefusionmodelforvideoquestionansweringandretrieval,
+        kb:m_ref_aunifiedvideoandlanguagepretrainingmodelformultimodalunderstandingandgeneration,
+        kb:m_ref_cooperativehierarchicaltransformerforvideotextrepresentationlearning,
         kb:m_ref_dualencodingforzeroexamplevideoretrieval,
         kb:m_ref_endtoendconceptworddetectionforvideocaptioningretrievalandquestionanswering,
         kb:m_ref_endtoendlearningofvisualrepresentationsfromuncuratedinstructionalvideos,
+        kb:m_ref_fullydeeplearningforadhocvideosearch,
+        kb:m_ref_improvingvisualsemanticembeddingswithhardnegatives,
         kb:m_ref_learningatextvideoembeddingbywatchinghundredmillionnarratedvideoclips,
         kb:m_ref_learningatextvideoembeddingfromincompleteandheterogeneousdata,
         kb:m_ref_learningatextvideoembeddingfromincompleteandheterogeneousdata_meecoco,
         kb:m_ref_learningaudiovisuallanguagerepresentationsfrominstructionalvideos,
         kb:m_ref_learningjointembeddingwithmultimodalcuesforcrossmodalvideotextretrieval,
-        kb:m_ref_learningjointembeddingwithmultimodalcuesforcrossmodalvideotextretrieval_vse,
-        kb:m_ref_learningjointembeddingwithmultimodalcuesforcrossmodalvideotextretrieval_vse__,
         kb:m_ref_learningtransferablevisualmodelsfromnaturallanguagesupervision,
         kb:m_ref_multimodaltransformerforvideoretrieval,
         kb:m_ref_predictingvisualfeaturesfromtextforimageandvideocaptionretrieval,
+        kb:m_ref_sentenceencoderassemblyforvideoretrievalbytextualqueries,
         kb:m_ref_supportsetbottlenecksforvideotextrepresentationlearning,
         kb:m_ref_tokenawarecascadecontrastivelearningforvideotextalignment,
+        kb:m_ref_unifyingvisualsemanticembeddingswithmultimodalneurallanguagemodels,
         kb:m_ref_usewhatyouhavevideoretrievalusingrepresentationsfromcollaborativeexperts .
 
 kb:m_paper_2211_11427 a kb:Method ;
@@ -6556,9 +6336,7 @@ kb:m_paper_2211_11427 a kb:Method ;
         kb:m_ref_animageisworth16x16wordstransformersforimagerecognitionatscale,
         kb:m_ref_learningtransferablevisualmodelsfromnaturallanguagesupervision,
         kb:m_ref_maximumlikelihoodfromincompletedataviatheemalgorithm ;
-    kb:comparedWith kb:m_name_fullyconnectedlayers,
-        kb:m_name_sparseautoencoders,
-        kb:m_paper_2104_08860,
+    kb:comparedWith kb:m_paper_2104_08860,
         kb:m_paper_2203_07111,
         kb:m_ref_adaptivecurriculumlearningforvideocaptioning,
         kb:m_ref_ajointsequencefusionmodelforvideoquestionansweringandretrieval,
@@ -6585,8 +6363,10 @@ kb:m_paper_2212_00986 a kb:Method ;
         "Masked Contrastive Pre-Training" ;
     kb:buildsOn kb:m_name_dividedspacetimeattention,
         kb:m_ref_animageisworth16x16wordstransformersforimagerecognitionatscale,
-        kb:m_ref_distilbertadistilledversionofbertsmallerfastercheaperandlighter ;
-    kb:comparedWith kb:m_paper_2104_00650,
+        kb:m_ref_distilbertadistilledversionofbertsmallerfastercheaperandlighter,
+        kb:m_ref_pretrainingofdeepbidirectionaltransformersforlanguageunderstanding ;
+    kb:comparedWith kb:m_name_oatrans,
+        kb:m_paper_2104_00650,
         kb:m_paper_2201_04850,
         kb:m_ref_aunifiedvideoandlanguagepretrainingmodelformultimodalunderstandingandgeneration,
         kb:m_ref_clipbertforvideoandlanguagelearningviasparsesampling,
@@ -6609,8 +6389,7 @@ kb:m_paper_2302_09473 a kb:Method ;
     rdfs:label "S3MA" ;
     kb:alias "S3MA",
         "Supervised Shared Sparse Multi-grained Alignment framework" ;
-    kb:buildsOn kb:m_name_discretecodebook,
-        kb:m_ref_learningtransferablevisualmodelsfromnaturallanguagesupervision ;
+    kb:buildsOn kb:m_ref_learningtransferablevisualmodelsfromnaturallanguagesupervision ;
     kb:comparedWith kb:m_name_aligntell,
         kb:m_name_discretecodebook,
         kb:m_name_evo,
@@ -6619,7 +6398,6 @@ kb:m_paper_2302_09473 a kb:Method ;
         kb:m_name_ncl,
         kb:m_name_oatrans,
         kb:m_name_rap,
-        kb:m_name_table,
         kb:m_name_vcm,
         kb:m_name_vop,
         kb:m_paper_2104_08860,
@@ -6628,15 +6406,30 @@ kb:m_paper_2302_09473 a kb:Method ;
         kb:m_paper_2207_07285,
         kb:m_ref_contrastivepretrainingforzeroshotvideotextunderstanding,
         kb:m_ref_hierarchicalencoderforvideo_languageomnirepresentationpretraining,
+        kb:m_ref_integratingmultimodaltagsforvideotextretrieval,
         kb:m_ref_taskagnosticvideolanguagemodelpretrainingforvideounderstanding,
         kb:m_ref_tokenshiftandselectiontransformerfortextvideoretrieval .
 
-kb:m_ref_animageisworth16x16wordstransformersforimagerecognitionatscale a kb:Method ;
-    rdfs:label "Vit" ;
-    kb:alias "CLIP-B/16",
-        "ViT-B/16",
-        "Vit" ;
-    kb:reference "An image is worth 16x16 words: Transformers for image recognition at scale" .
+kb:m_ref_crossmodalgeneralizeddistillationfortextvideoretrieval a kb:Method ;
+    rdfs:label "TT-CE+v" ;
+    kb:alias "TT-CE",
+        "TT-CE+",
+        "TT-CE+g",
+        "TT-CE+v",
+        "TeachText-CE+",
+        "TeachText-CE, 2021" .
+
+kb:m_ref_hierarchicalencoderforvideo_languageomnirepresentationpretraining a kb:Method ;
+    rdfs:label "HERO" ;
+    kb:alias "HERO",
+        "HEROk" ;
+    kb:reference "Hero: Hierarchical encoder for video+ language omni-representation pre-training" .
+
+kb:m_ref_learningaudiovisuallanguagerepresentationsfrominstructionalvideos a kb:Method ;
+    rdfs:label "AVLnet" ;
+    kb:alias "AVLnet",
+        "AVLnetq" ;
+    kb:reference "Avlnet: Learning audio-visual language representations from instructional videos" .
 
 kb:m_paper_2309_11082 a kb:Method ;
     rdfs:label "Dual-Modal Attention-Enhanced Text-Video Retrieval with Triplet Partial Margin Contrastive Learning" ;
@@ -6646,21 +6439,16 @@ kb:m_paper_2309_11082 a kb:Method ;
         "TPM-CL" ;
     kb:buildsOn kb:m_ref_learningtransferablevisualmodelsfromnaturallanguagesupervision,
         kb:m_ref_representationlearningwithcontrastivepredictivecoding ;
-    kb:comparedWith kb:m_name_clipvitb16,
-        kb:m_name_clipvitb32,
-        kb:m_paper_2104_08860,
+    kb:comparedWith kb:m_paper_2104_08860,
+        kb:m_paper_2109_04290,
         kb:m_paper_2111_05610,
+        kb:m_paper_2112_12777,
         kb:m_paper_2203_07111,
         kb:m_paper_2203_15086,
         kb:m_paper_2205_00823,
         kb:m_paper_2207_07285,
+        kb:m_paper_2301_11116,
         kb:m_ref_tokenshiftandselectiontransformerfortextvideoretrieval .
-
-kb:m_ref_aunifiedvideoandlanguagepretrainingmodelformultimodalunderstandingandgeneration a kb:Method ;
-    rdfs:label "UniVL" ;
-    kb:alias "UniVL",
-        "UniVLj" ;
-    kb:reference "UniVL: A unified video and language pre-training model for multimodal understanding and generation" .
 
 kb:m_paper_2111_05610 a kb:Method ;
     rdfs:label "CLIP2TV" ;
@@ -6668,7 +6456,8 @@ kb:m_paper_2111_05610 a kb:Method ;
         "CLIP2TV-B/16" ;
     kb:buildsOn kb:m_paper_2104_08860,
         kb:m_ref_learningtransferablevisualmodelsfromnaturallanguagesupervision ;
-    kb:comparedWith kb:m_paper_2103_10699,
+    kb:comparedWith kb:m_paper_2102_12443,
+        kb:m_paper_2103_10699,
         kb:m_paper_2104_00650,
         kb:m_paper_2104_08860,
         kb:m_paper_2106_11097,
@@ -6677,7 +6466,6 @@ kb:m_paper_2111_05610 a kb:Method ;
         kb:m_ref_aunifiedvideoandlanguagepretrainingmodelformultimodalunderstandingandgeneration,
         kb:m_ref_hierarchicaltransformerwithmomentumcontrastforvideotextretrieval,
         kb:m_ref_learningatextvideoembeddingbywatchinghundredmillionnarratedvideoclips,
-        kb:m_ref_learningtransferablevisualmodelsfromnaturallanguagesupervision,
         kb:m_ref_multimodaltransformerforvideoretrieval,
         kb:m_ref_supportsetbottlenecksforvideotextrepresentationlearning,
         kb:m_ref_tokenawarecascadecontrastivelearningforvideotextalignment,
@@ -6687,16 +6475,21 @@ kb:m_paper_2309_10091 a kb:Method ;
     rdfs:label "UCoFiA" ;
     kb:alias "UCoFiA",
         "Unified Coarse-to-fine Alignment model" ;
-    kb:buildsOn kb:m_name_tokenshiftmodule,
-        kb:m_ref_languagemodelsareunsupervisedmultitasklearners,
-        kb:m_ref_lightspeedcomputationofoptimaltransport ;
-    kb:comparedWith kb:m_paper_2104_00650,
+    kb:buildsOn kb:m_ref_learningtransferablevisualmodelsfromnaturallanguagesupervision,
+        kb:m_ref_lightspeedcomputationofoptimaltransport,
+        kb:m_ref_tokenshiftandselectiontransformerfortextvideoretrieval ;
+    kb:comparedWith kb:m_paper_2102_12443,
+        kb:m_paper_2104_00650,
         kb:m_paper_2104_08860,
         kb:m_paper_2109_04290,
         kb:m_paper_2203_15086,
         kb:m_paper_2207_07285,
+        kb:m_paper_2209_06430,
         kb:m_paper_2212_05051,
+        kb:m_ref_clipbertforvideoandlanguagelearningviasparsesampling,
+        kb:m_ref_crossmodalgeneralizeddistillationfortextvideoretrieval,
         kb:m_ref_exploringunifiedvideolanguagepretraining,
+        kb:m_ref_hierarchicaltransformerwithmomentumcontrastforvideotextretrieval,
         kb:m_ref_multimodaltransformerforvideoretrieval,
         kb:m_ref_revealingsingleframebiasforvideoandlanguagelearning,
         kb:m_ref_supportsetbottlenecksforvideotextrepresentationlearning,
@@ -6710,7 +6503,8 @@ kb:m_paper_2309_17093 a kb:Method ;
     kb:buildsOn kb:m_name_dempstershafertheory,
         kb:m_name_subjectivelogictheory,
         kb:m_ref_learningtransferablevisualmodelsfromnaturallanguagesupervision ;
-    kb:comparedWith kb:m_paper_2104_08860,
+    kb:comparedWith kb:m_paper_2104_00650,
+        kb:m_paper_2104_08860,
         kb:m_paper_2106_11097,
         kb:m_paper_2111_05610,
         kb:m_paper_2203_15086,
@@ -6722,7 +6516,19 @@ kb:m_paper_2309_17093 a kb:Method ;
         kb:m_ref_polysemousvisualsemanticembeddingforcrossmodalretrieval,
         kb:m_ref_probabilisticembeddingsforcrossmodalretrieval,
         kb:m_ref_similarityreasoningandfiltrationforimagetextmatching,
+        kb:m_ref_transformersformultimodalselfsupervisedlearningfromrawvideoaudioandtext,
         kb:m_ref_visualbertpretrainingwithinjectedlanguagesemanticsforvideotextretrieval .
+
+kb:m_ref_learningatextvideoembeddingbywatchinghundredmillionnarratedvideoclips a kb:Method ;
+    rdfs:label "HT100M" ;
+    kb:alias "HT",
+        "HT MIL-NCE",
+        "HT-pretrained",
+        "HT100M" ;
+    kb:reference "Howto100m: Learning a text-video embedding by watching hundred million narrated video clips" .
+
+kb:d_rudder a kb:Dataset ;
+    rdfs:label "Rudder" .
 
 kb:m_ref_ajointsequencefusionmodelforvideoquestionansweringandretrieval a kb:Method ;
     rdfs:label "JSFusion" ;
@@ -6731,8 +6537,34 @@ kb:m_ref_ajointsequencefusionmodelforvideoquestionansweringandretrieval a kb:Met
         "JSFusionf" ;
     kb:reference "A joint sequence fusion model for video question answering and retrieval" .
 
-kb:d_rudder a kb:Dataset ;
-    rdfs:label "Rudder" .
+kb:m_ref_animageisworth16x16wordstransformersforimagerecognitionatscale a kb:Method ;
+    rdfs:label "Vit" ;
+    kb:alias "CLIP-B/16",
+        "ViT-B/16",
+        "Vit" ;
+    kb:reference "An image is worth 16x16 words: Transformers for image recognition at scale" .
+
+kb:m_ref_aunifiedvideoandlanguagepretrainingmodelformultimodalunderstandingandgeneration a kb:Method ;
+    rdfs:label "UniVL" ;
+    kb:alias "UniVL",
+        "UniVLj" ;
+    kb:reference "UniVL: A unified video and language pre-training model for multimodal understanding and generation" .
+
+kb:m_paper_2103_05457 a kb:Method ;
+    rdfs:label "Partial Order Contrastive Loss" ;
+    kb:alias "PO",
+        "Partial Order Contrastive Loss",
+        "partial-order loss" ;
+    kb:buildsOn kb:m_name_optimaltransportbasedlossfunction,
+        kb:m_ref_groundedcompositionalsemanticsforfindinganddescribingimageswithsentences,
+        kb:m_ref_usewhatyouhavevideoretrievalusingrepresentationsfromcollaborativeexperts ;
+    kb:comparedWith kb:m_name_dw,
+        kb:m_name_hn,
+        kb:m_name_ot,
+        kb:m_name_triplet,
+        kb:m_ref_crossmodalandhierarchicalmodelingofvideoandtext,
+        kb:m_ref_translatingvideostonaturallanguageusingdeeprecurrentneuralnetworks,
+        kb:m_ref_usewhatyouhavevideoretrievalusingrepresentationsfromcollaborativeexperts .
 
 kb:m_paper_2109_04290 a kb:Method ;
     rdfs:label "CAMoE" ;
@@ -6742,12 +6574,12 @@ kb:m_paper_2109_04290 a kb:Method ;
     kb:buildsOn kb:m_ref_animageisworth16x16wordstransformersforimagerecognitionatscale,
         kb:m_ref_learningtransferablevisualmodelsfromnaturallanguagesupervision,
         kb:m_ref_pretrainingofdeepbidirectionaltransformersforlanguageunderstanding ;
-    kb:comparedWith kb:m_name_collaborativeexperts,
-        kb:m_paper_2103_10699,
+    kb:comparedWith kb:m_paper_2103_10699,
         kb:m_paper_2104_00650,
         kb:m_paper_2104_08860,
         kb:m_ref_learningtransferablevisualmodelsfromnaturallanguagesupervision,
-        kb:m_ref_multimodaltransformerforvideoretrieval .
+        kb:m_ref_multimodaltransformerforvideoretrieval,
+        kb:m_ref_usewhatyouhavevideoretrievalusingrepresentationsfromcollaborativeexperts .
 
 kb:m_paper_2209_06430 a kb:Method ;
     rdfs:label "CLIP-ViP" ;
@@ -6771,24 +6603,6 @@ kb:m_paper_2209_06430 a kb:Method ;
         kb:m_ref_multimodaltransformerforvideoretrieval,
         kb:m_ref_supportsetbottlenecksforvideotextrepresentationlearning,
         kb:m_ref_taskagnosticvideolanguagemodelpretrainingforvideounderstanding .
-
-kb:m_paper_2103_05457 a kb:Method ;
-    rdfs:label "Partial Order Contrastive Loss" ;
-    kb:alias "PO",
-        "Partial Order Contrastive Loss",
-        "partial-order loss" ;
-    kb:buildsOn kb:m_name_collaborativeexpertsframework,
-        kb:m_name_optimaltransportbasedlossfunction,
-        kb:m_name_tripletrankinglosses,
-        kb:m_ref_groundedcompositionalsemanticsforfindinganddescribingimageswithsentences ;
-    kb:comparedWith kb:m_name_dw,
-        kb:m_name_hn,
-        kb:m_name_ot,
-        kb:m_name_pom,
-        kb:m_name_triplet,
-        kb:m_ref_crossmodalandhierarchicalmodelingofvideoandtext,
-        kb:m_ref_translatingvideostonaturallanguageusingdeeprecurrentneuralnetworks,
-        kb:m_ref_usewhatyouhavevideoretrievalusingrepresentationsfromcollaborativeexperts .
 
 kb:d_flickr30k a kb:Dataset ;
     rdfs:label "Flickr30K",
@@ -6829,9 +6643,9 @@ kb:m_paper_2201_04850 a kb:Method ;
         kb:m_ref_distilbertadistilledversionofbertsmallerfastercheaperandlighter,
         kb:m_ref_learningtransferablevisualmodelsfromnaturallanguagesupervision ;
     kb:comparedWith kb:m_name_mvcgc,
-        kb:m_name_xdck,
-        kb:m_name_xdcr,
+        kb:m_paper_2102_12443,
         kb:m_paper_2104_00650,
+        kb:m_paper_2104_08860,
         kb:m_ref_aunifiedvideoandlanguagepretrainingmodelformultimodalunderstandingandgeneration,
         kb:m_ref_clipbertforvideoandlanguagelearningviasparsesampling,
         kb:m_ref_contrastivepretrainingforzeroshotvideotextunderstanding,
@@ -6847,11 +6661,13 @@ kb:m_paper_2201_04850 a kb:Method ;
         kb:m_ref_multimodaltransformerforvideoretrieval,
         kb:m_ref_noiseestimationusingdensityestimationforselfsupervisedmultimodallearning,
         kb:m_ref_selfsupervisedcotrainingforvideorepresentationlearning,
+        kb:m_ref_selfsupervisedlearningbycrossmodalaudiovideoclustering,
         kb:m_ref_selfsupervisedmultimodalversatilenetworks,
         kb:m_ref_supportsetbottlenecksforvideotextrepresentationlearning,
         kb:m_ref_taskagnosticvideolanguagemodelpretrainingforvideounderstanding,
         kb:m_ref_tokenawarecascadecontrastivelearningforvideotextalignment,
-        kb:m_ref_transformersformultimodalselfsupervisedlearningfromrawvideoaudioandtext .
+        kb:m_ref_transformersformultimodalselfsupervisedlearningfromrawvideoaudioandtext,
+        kb:m_ref_usewhatyouhavevideoretrievalusingrepresentationsfromcollaborativeexperts .
 
 kb:m_paper_2204_07441 a kb:Method ;
     rdfs:label "COTS" ;
@@ -6861,8 +6677,7 @@ kb:m_paper_2204_07441 a kb:Method ;
         kb:m_ref_bertpretrainingofimagetransformers,
         kb:m_ref_momentumcontrastforunsupervisedvisualrepresentationlearning,
         kb:m_ref_pretrainingofdeepbidirectionaltransformersforlanguageunderstanding ;
-    kb:comparedWith kb:m_name_noiseestimation,
-        kb:m_paper_2104_00650,
+    kb:comparedWith kb:m_paper_2104_00650,
         kb:m_ref_ajointsequencefusionmodelforvideoquestionansweringandretrieval,
         kb:m_ref_aligningimagepixelswithtextbydeepmultimodaltransformers_pixelbertr50,
         kb:m_ref_aligningimagepixelswithtextbydeepmultimodaltransformers_pixelbertx152,
@@ -6879,6 +6694,7 @@ kb:m_paper_2204_07441 a kb:Method ;
         kb:m_ref_learningthebestpoolingstrategyforvisualsemanticembedding,
         kb:m_ref_learningtransferablevisualmodelsfromnaturallanguagesupervision,
         kb:m_ref_multimodaltransformerforvideoretrieval,
+        kb:m_ref_noiseestimationusingdensityestimationforselfsupervisedmultimodallearning,
         kb:m_ref_objectsemanticsalignedpretrainingforvisionlanguagetasks,
         kb:m_ref_pretrainingtaskagnosticvisiolinguisticrepresentationsforvisionandlanguagetasks,
         kb:m_ref_pretrainingvisualsemanticembeddingsforrealtimeimagetextretrieval,
@@ -6894,10 +6710,7 @@ kb:m_paper_2205_01917 a kb:Method ;
     rdfs:label "Contrastive Captioners" ;
     kb:alias "CoCa",
         "Contrastive Captioners" ;
-    kb:buildsOn kb:m_name_dualencodercontrastivelearning,
-        kb:m_name_encoderdecoderimagecaptioning,
-        kb:m_name_singleencoderclassificationpretraining ;
-    kb:comparedWith kb:m_name_socraticmodelssubset,
+    kb:comparedWith kb:m_paper_2102_12443,
         kb:m_ref_afoundationallanguageandvisionalignmentmodel,
         kb:m_ref_anempiricalstudyoftrainingendtoendvisionandlanguagetransformers,
         kb:m_ref_anewfoundationmodelforcomputervision,
@@ -6915,6 +6728,7 @@ kb:m_paper_2205_01917 a kb:Method ;
         kb:m_ref_metapseudolabels,
         kb:m_ref_mobilevideonetworksforefficientvideorecognition,
         kb:m_ref_revisitingvisualrepresentationsinvisionlanguagemodels,
+        kb:m_ref_scalingupvisionlanguagepretrainingforimagecaptioning,
         kb:m_ref_scalingupvisualandvisionlanguagerepresentationlearningwithnoisytextsupervision,
         kb:m_ref_scalingvisiontransformers,
         kb:m_ref_simplevisuallanguagemodelpretrainingwithweaksupervision,
@@ -6925,56 +6739,17 @@ kb:m_paper_2205_01917 a kb:Method ;
         kb:m_ref_visionandlanguagerepresentationlearningwithmomentumdistillation,
         kb:m_ref_zeroshottransferwithlockedimagetexttuning .
 
-kb:m_ref_clipbertforvideoandlanguagelearningviasparsesampling a kb:Method ;
-    rdfs:label "ClipBERT" ;
-    kb:alias "ClipBERT",
-        "ClipBERTl" ;
-    kb:reference "Less is more: Clipbert for video-and-language learning via sparse sampling" .
-
 kb:d_mscoco a kb:Dataset ;
     rdfs:label "MS-COCO",
         "MSCOCO",
         "MSCOCO (5K)",
         "MSCoCo" .
 
-kb:m_paper_2102_12443 a kb:Method ;
-    rdfs:label "CLIP" ;
-    kb:alias "CLIP",
-        "CLIP agg",
-        "CLIP-straight",
-        "CLIP-straighte",
-        "CLIP-straightn",
-        "Straight-CLIP" ;
-    kb:buildsOn kb:m_ref_learningjointembeddingwithmultimodalcuesforcrossmodalvideotextretrieval_mithunetal,
-        kb:m_ref_learningtransferablevisualmodelsfromnaturallanguagesupervision ;
-    kb:comparedWith kb:m_ref_ajointsequencefusionmodelforvideoquestionansweringandretrieval,
-        kb:m_ref_dualencodingforzeroexamplevideoretrieval,
-        kb:m_ref_endtoendlearningofvisualrepresentationsfromuncuratedinstructionalvideos,
-        kb:m_ref_learningatextvideoembeddingbywatchinghundredmillionnarratedvideoclips,
-        kb:m_ref_learningaudiovisuallanguagerepresentationsfrominstructionalvideos,
-        kb:m_ref_learningjointembeddingwithmultimodalcuesforcrossmodalvideotextretrieval,
-        kb:m_ref_learningjointembeddingwithmultimodalcuesforcrossmodalvideotextretrieval_vse,
-        kb:m_ref_learningjointembeddingwithmultimodalcuesforcrossmodalvideotextretrieval_vse__,
-        kb:m_ref_multimodaltransformerforvideoretrieval,
-        kb:m_ref_predictingvisualfeaturesfromtextforimageandvideocaptionretrieval,
-        kb:m_ref_supportsetbottlenecksforvideotextrepresentationlearning,
-        kb:m_ref_usewhatyouhavevideoretrievalusingrepresentationsfromcollaborativeexperts .
-
 kb:m_paper_2106_11097 a kb:Method ;
     rdfs:label "CLIP2Video" ;
     kb:alias "CLIP2Video" ;
-    kb:buildsOn kb:m_name_contrastivelanguageimagepretraining,
-        kb:m_paper_2102_12443 ;
-    kb:comparedWith kb:m_name_se__,
-        kb:m_name_tdb,
-        kb:m_name_tdb_tabbase,
-        kb:m_name_tdb_tabtdb,
-        kb:m_name_tdb_tabtemporal,
-        kb:m_name_tdb_tabtransformer,
-        kb:m_name_tdball,
-        kb:m_name_tdbmlp,
-        kb:m_name_tdbsub,
-        kb:m_paper_2102_12443,
+    kb:buildsOn kb:m_ref_learningtransferablevisualmodelsfromnaturallanguagesupervision ;
+    kb:comparedWith kb:m_paper_2102_12443,
         kb:m_paper_2103_10699,
         kb:m_paper_2104_00650,
         kb:m_paper_2104_08860,
@@ -6984,6 +6759,7 @@ kb:m_paper_2106_11097 a kb:Method ;
         kb:m_ref_endtoendlearningofvisualrepresentationsfromuncuratedinstructionalvideos,
         kb:m_ref_finegrainedvideotextretrievalwithhierarchicalgraphreasoning,
         kb:m_ref_hierarchicaltransformerwithmomentumcontrastforvideotextretrieval,
+        kb:m_ref_improvingvisualsemanticembeddingswithhardnegatives,
         kb:m_ref_learningatextvideoembeddingbywatchinghundredmillionnarratedvideoclips,
         kb:m_ref_multimodaltransformerforvideoretrieval,
         kb:m_ref_noiseestimationusingdensityestimationforselfsupervisedmultimodallearning,
@@ -7001,8 +6777,10 @@ kb:m_paper_2203_15086 a kb:Method ;
         kb:m_paper_2103_10699,
         kb:m_paper_2104_00650,
         kb:m_paper_2104_08860,
+        kb:m_ref_ajointsequencefusionmodelforvideoquestionansweringandretrieval,
         kb:m_ref_clipbertforvideoandlanguagelearningviasparsesampling,
         kb:m_ref_crossmodalgeneralizeddistillationfortextvideoretrieval,
+        kb:m_ref_learningatextvideoembeddingbywatchinghundredmillionnarratedvideoclips,
         kb:m_ref_learninggloballocalvideotextrepresentations,
         kb:m_ref_multimodaltransformerforvideoretrieval,
         kb:m_ref_noiseestimationusingdensityestimationforselfsupervisedmultimodallearning,
@@ -7013,11 +6791,8 @@ kb:m_paper_2112_01832 a kb:Method ;
     rdfs:label "LAFF" ;
     kb:alias "LAFF",
         "Lightweight Attentional Feature Fusion" ;
-    kb:buildsOn kb:m_name_mixtureofexpertsmoe,
-        kb:m_name_multiheadselfattentionmhsa,
-        kb:m_ref_attentionbaseddeepmultipleinstancelearning ;
-    kb:comparedWith kb:m_name_clipft,
-        kb:m_paper_2106_11097,
+    kb:buildsOn kb:m_ref_attentionbaseddeepmultipleinstancelearning ;
+    kb:comparedWith kb:m_paper_2106_11097,
         kb:m_ref_dualencodingforvideoretrievalbytext,
         kb:m_ref_fullydeeplearningforadhocvideosearch,
         kb:m_ref_jointembeddingswithmultimodalcuesforvideotextretrieval,
@@ -7025,6 +6800,12 @@ kb:m_paper_2112_01832 a kb:Method ;
         kb:m_ref_noiseestimationusingdensityestimationforselfsupervisedmultimodallearning,
         kb:m_ref_sentenceencoderassemblyforvideoretrievalbytextualqueries,
         kb:m_ref_supportsetbottlenecksforvideotextrepresentationlearning .
+
+kb:m_ref_clipbertforvideoandlanguagelearningviasparsesampling a kb:Method ;
+    rdfs:label "ClipBERT" ;
+    kb:alias "ClipBERT",
+        "ClipBERTl" ;
+    kb:reference "Less is more: Clipbert for video-and-language learning via sparse sampling" .
 
 kb:m_paper_2301_11116 a kb:Method ;
     rdfs:label "Spatial-Temporal Auxiliary Network" ;
@@ -7044,13 +6825,38 @@ kb:m_paper_2301_11116 a kb:Method ;
         kb:m_ref_adaptivespacetimetokenizationforvideos,
         kb:m_ref_advancinghighresolutionvideolanguagerepresentationwithlargescalevideotranscripti,
         kb:m_ref_anewparadigmforvideoactionrecognition,
-        kb:m_ref_animageisworth16x16wordstransformersforimagerecognitionatscale,
         kb:m_ref_avideovisiontransformer,
         kb:m_ref_clipbertforvideoandlanguagelearningviasparsesampling,
+        kb:m_ref_expandinglanguageimagepretrainedmodelsforgeneralvideorecognition,
         kb:m_ref_exploringunifiedvideolanguagepretraining,
         kb:m_ref_isspacetimeattentionallyouneedforvideounderstanding,
+        kb:m_ref_learningtransferablevisualmodelsfromnaturallanguagesupervision,
+        kb:m_ref_parameterefficientimagetovideotransferlearningforactionrecognition,
         kb:m_ref_promptingvisuallanguagemodelsforefficientvideounderstanding,
         kb:m_ref_towardsaunifiedvideolanguagealignmentandfusionmodel .
+
+kb:m_paper_2102_12443 a kb:Method ;
+    rdfs:label "CLIP" ;
+    kb:alias "CLIP",
+        "CLIP agg",
+        "CLIP-straight",
+        "CLIP-straighte",
+        "CLIP-straightn",
+        "Straight-CLIP" ;
+    kb:buildsOn kb:m_ref_learningjointembeddingwithmultimodalcuesforcrossmodalvideotextretrieval_mithunetal,
+        kb:m_ref_learningtransferablevisualmodelsfromnaturallanguagesupervision ;
+    kb:comparedWith kb:m_ref_ajointsequencefusionmodelforvideoquestionansweringandretrieval,
+        kb:m_ref_dualencodingforzeroexamplevideoretrieval,
+        kb:m_ref_endtoendlearningofvisualrepresentationsfromuncuratedinstructionalvideos,
+        kb:m_ref_improvingvisualsemanticembeddingswithhardnegatives,
+        kb:m_ref_learningatextvideoembeddingbywatchinghundredmillionnarratedvideoclips,
+        kb:m_ref_learningaudiovisuallanguagerepresentationsfrominstructionalvideos,
+        kb:m_ref_learningjointembeddingwithmultimodalcuesforcrossmodalvideotextretrieval,
+        kb:m_ref_multimodaltransformerforvideoretrieval,
+        kb:m_ref_predictingvisualfeaturesfromtextforimageandvideocaptionretrieval,
+        kb:m_ref_supportsetbottlenecksforvideotextrepresentationlearning,
+        kb:m_ref_unifyingvisualsemanticembeddingswithmultimodalneurallanguagemodels,
+        kb:m_ref_usewhatyouhavevideoretrievalusingrepresentationsfromcollaborativeexperts .
 
 kb:m_paper_2204_03382 a kb:Method ;
     rdfs:label "Hierarchical Cross-Modal Interaction" ;
@@ -7073,23 +6879,11 @@ kb:m_paper_2204_03382 a kb:Method ;
         kb:m_ref_supportsetbottlenecksforvideotextrepresentationlearning,
         kb:m_ref_usewhatyouhavevideoretrievalusingrepresentationsfromcollaborativeexperts .
 
-kb:m_ref_usewhatyouhavevideoretrievalusingrepresentationsfromcollaborativeexperts a kb:Method ;
-    rdfs:label "CE" ;
-    kb:alias "CE",
-        "CE, 2019",
-        "CEb",
-        "CEc",
-        "CEo",
-        "MM" ;
-    kb:reference "Use what you have: Video retrieval using representations from collaborative experts" .
-
 kb:m_paper_2212_05051 a kb:Method ;
     rdfs:label "VindLU" ;
     kb:alias "VIdeo aND Language Understanding",
         "VindLU" ;
-    kb:buildsOn kb:m_name_v2tmf,
-        kb:m_name_vitl16,
-        kb:m_ref_animageisworth16x16wordstransformersforimagerecognitionatscale,
+    kb:buildsOn kb:m_ref_animageisworth16x16wordstransformersforimagerecognitionatscale,
         kb:m_ref_bertpretrainingofimagetransformers,
         kb:m_ref_pretrainingofdeepbidirectionaltransformersforlanguageunderstanding ;
     kb:comparedWith kb:m_paper_2104_00650,
@@ -7101,11 +6895,15 @@ kb:m_paper_2212_05051 a kb:Method ;
         kb:m_ref_efficientlongrangevideoretrievalusingsightandsound,
         kb:m_ref_endtoendvideolanguagetransformerswithmaskedvisualtokenmodeling,
         kb:m_ref_exploringunifiedvideolanguagepretraining,
+        kb:m_ref_hierarchicalencoderforvideo_languageomnirepresentationpretraining,
         kb:m_ref_isspacetimeattentionallyouneedforvideounderstanding,
+        kb:m_ref_learningtoanswerquestionsfrommillionsofnarratedvideos,
+        kb:m_ref_multimodalneuralscriptknowledgemodels,
         kb:m_ref_onefoundationmodelforimagelanguageandvideolanguagetasks,
         kb:m_ref_revealingsingleframebiasforvideoandlanguagelearning,
         kb:m_ref_unifyingvideolanguageunderstandingasmaskedlanguagemodeling,
-        kb:m_ref_videoandlanguagepretrainingwithentityprompts .
+        kb:m_ref_videoandlanguagepretrainingwithentityprompts,
+        kb:m_ref_zeroshotvideoquestionansweringviafrozenbidirectionallanguagemodels .
 
 kb:m_ref_supportsetbottlenecksforvideotextrepresentationlearning a kb:Method ;
     rdfs:label "SSB" ;
@@ -7116,6 +6914,17 @@ kb:m_ref_supportsetbottlenecksforvideotextrepresentationlearning a kb:Method ;
         "Support Set",
         "Support-set Bottleneck" ;
     kb:reference "Support-set bottlenecks for video-text representation learning" .
+
+kb:m_ref_usewhatyouhavevideoretrievalusingrepresentationsfromcollaborativeexperts a kb:Method ;
+    rdfs:label "CE" ;
+    kb:alias "CE",
+        "CE, 2019",
+        "CEb",
+        "CEc",
+        "CEo",
+        "Collaborative Experts",
+        "MM" ;
+    kb:reference "Use what you have: Video retrieval using representations from collaborative experts" .
 
 kb:m_ref_multimodaltransformerforvideoretrieval a kb:Method ;
     rdfs:label "MMT" ;
@@ -7135,6 +6944,9 @@ kb:m_paper_2207_07285 a kb:Method ;
         kb:m_paper_2104_00650,
         kb:m_paper_2104_08860,
         kb:m_ref_ajointsequencefusionmodelforvideoquestionansweringandretrieval,
+        kb:m_ref_clipbertforvideoandlanguagelearningviasparsesampling,
+        kb:m_ref_crossmodalandhierarchicalmodelingofvideoandtext,
+        kb:m_ref_crossmodalandhierarchicalmodelingofvideoandtext_hse,
         kb:m_ref_crossmodalgeneralizeddistillationfortextvideoretrieval,
         kb:m_ref_endtoendconceptworddetectionforvideocaptioningretrievalandquestionanswering,
         kb:m_ref_hierarchicaltransformerwithmomentumcontrastforvideotextretrieval,
@@ -7143,6 +6955,7 @@ kb:m_paper_2207_07285 a kb:Method ;
         kb:m_ref_multimodaltransformerforvideoretrieval,
         kb:m_ref_noiseestimationusingdensityestimationforselfsupervisedmultimodallearning,
         kb:m_ref_supportsetbottlenecksforvideotextrepresentationlearning,
+        kb:m_ref_translatingvideostonaturallanguageusingdeeprecurrentneuralnetworks,
         kb:m_ref_usewhatyouhavevideoretrievalusingrepresentationsfromcollaborativeexperts .
 
 kb:m_paper_2103_10699 a kb:Method ;
@@ -7150,27 +6963,93 @@ kb:m_paper_2103_10699 a kb:Method ;
     kb:alias "MDMMT",
         "MDMMTs",
         "Multidomain Multimodal Transformer" ;
-    kb:buildsOn kb:m_ref_multimodaltransformerforvideoretrieval,
+    kb:buildsOn kb:m_name_ircsn152ig65m,
+        kb:m_ref_learningtransferablevisualmodelsfromnaturallanguagesupervision,
+        kb:m_ref_multimodaltransformerforvideoretrieval,
         kb:m_ref_pretrainingofdeepbidirectionaltransformersforlanguageunderstanding ;
     kb:comparedWith kb:m_paper_2102_12443,
         kb:m_ref_ajointsequencefusionmodelforvideoquestionansweringandretrieval,
         kb:m_ref_dualencodingforzeroexamplevideoretrieval,
         kb:m_ref_endtoendconceptworddetectionforvideocaptioningretrievalandquestionanswering,
+        kb:m_ref_endtoendlearningofvisualrepresentationsfromuncuratedinstructionalvideos,
+        kb:m_ref_finegrainedactionretrievalthroughmultiplepartsofspeechembeddings,
+        kb:m_ref_improvingvisualsemanticembeddingswithhardnegatives,
+        kb:m_ref_learningatextvideoembeddingbywatchinghundredmillionnarratedvideoclips,
         kb:m_ref_learningatextvideoembeddingfromincompleteandheterogeneousdata,
         kb:m_ref_learningatextvideoembeddingfromincompleteandheterogeneousdata_meecoco,
+        kb:m_ref_learningaudiovisuallanguagerepresentationsfrominstructionalvideos,
         kb:m_ref_learningjointembeddingwithmultimodalcuesforcrossmodalvideotextretrieval,
-        kb:m_ref_learningjointembeddingwithmultimodalcuesforcrossmodalvideotextretrieval_vse,
-        kb:m_ref_learningjointembeddingwithmultimodalcuesforcrossmodalvideotextretrieval_vse__,
         kb:m_ref_learningtransferablevisualmodelsfromnaturallanguagesupervision,
-        kb:m_ref_multimodaltransformerforvideoretrieval_mmtm7mod,
-        kb:m_ref_multimodaltransformerforvideoretrieval_mmtmc7mod,
+        kb:m_ref_multimodaltransformerforvideoretrieval,
         kb:m_ref_predictingvisualfeaturesfromtextforimageandvideocaptionretrieval,
+        kb:m_ref_supportsetbottlenecksforvideotextrepresentationlearning,
+        kb:m_ref_unifyingvisualsemanticembeddingswithmultimodalneurallanguagemodels,
+        kb:m_ref_usewhatyouhavevideoretrievalusingrepresentationsfromcollaborativeexperts .
+
+kb:m_paper_2205_00823 a kb:Method ;
+    rdfs:label "CenterCLIP" ;
+    kb:alias "CCLIP-B/16",
+        "CenterCLIP" ;
+    kb:buildsOn kb:m_paper_2104_08860,
+        kb:m_ref_animageisworth16x16wordstransformersforimagerecognitionatscale,
+        kb:m_ref_learningtransferablevisualmodelsfromnaturallanguagesupervision ;
+    kb:comparedWith kb:m_paper_2104_00650,
+        kb:m_paper_2104_08860,
+        kb:m_ref_ajointsequencefusionmodelforvideoquestionansweringandretrieval,
+        kb:m_ref_crossmodalandhierarchicalmodelingofvideoandtext,
+        kb:m_ref_crossmodalgeneralizeddistillationfortextvideoretrieval,
+        kb:m_ref_globallocalsequencealignmentfortextvideoretrieval,
+        kb:m_ref_improvingvideoretrievalbyadaptivemargin,
+        kb:m_ref_learningatextvideoembeddingbywatchinghundredmillionnarratedvideoclips,
+        kb:m_ref_learningaudiovisuallanguagerepresentationsfrominstructionalvideos,
+        kb:m_ref_learninggloballocalvideotextrepresentations,
+        kb:m_ref_learningtransferablevisualmodelsfromnaturallanguagesupervision,
+        kb:m_ref_multimodaltransformerforvideoretrieval,
+        kb:m_ref_supportsetbottlenecksforvideotextrepresentationlearning,
+        kb:m_ref_tokenshifttransformerforvideoclassification,
+        kb:m_ref_towardsgoodpracticesfordeepactionrecognition,
         kb:m_ref_usewhatyouhavevideoretrievalusingrepresentationsfromcollaborativeexperts .
 
 kb:m_ref_learningtransferablevisualmodelsfromnaturallanguagesupervision a kb:Method ;
     rdfs:label "CLIP" ;
     kb:alias "CLIP",
-        "CLIP (ViT-B/32)" .
+        "CLIP (Contrastive Language-Image Pre-training)",
+        "CLIP (ViT-B/32)",
+        "Contrastive Language-Image Pretraining" .
+
+kb:m_paper_2104_00650 a kb:Method ;
+    rdfs:label "Frozen in Time" ;
+    kb:alias "FROZEN",
+        "Frozen in Time",
+        "Frozenf",
+        "Frozent",
+        "dual encoder architecture" ;
+    kb:buildsOn kb:m_name_dividedspacetimeattention,
+        kb:m_ref_animageisworth16x16wordstransformersforimagerecognitionatscale,
+        kb:m_ref_distilbertadistilledversionofbertsmallerfastercheaperandlighter,
+        kb:m_ref_isspacetimeattentionallyouneedforvideounderstanding ;
+    kb:comparedWith kb:m_ref_ajointsequencefusionmodelforvideoquestionansweringandretrieval,
+        kb:m_ref_aunifiedvideoandlanguagepretrainingmodelformultimodalunderstandingandgeneration,
+        kb:m_ref_clipbertforvideoandlanguagelearningviasparsesampling,
+        kb:m_ref_crossmodalandhierarchicalmodelingofvideoandtext,
+        kb:m_ref_globallocalsequencealignmentfortextvideoretrieval,
+        kb:m_ref_hierarchicalencoderforvideo_languageomnirepresentationpretraining,
+        kb:m_ref_improvingvisualsemanticembeddingswithhardnegatives,
+        kb:m_ref_iterativematchingwithrecurrentattentionmemoryforcrossmodalimagetextretrieval,
+        kb:m_ref_learningatextvideoembeddingbywatchinghundredmillionnarratedvideoclips,
+        kb:m_ref_learningatextvideoembeddingfromincompleteandheterogeneousdata,
+        kb:m_ref_learningaudiovisuallanguagerepresentationsfrominstructionalvideos,
+        kb:m_ref_learninggloballocalvideotextrepresentations,
+        kb:m_ref_learningjointembeddingwithmultimodalcuesforcrossmodalvideotextretrieval,
+        kb:m_ref_multimodaltransformerforvideoretrieval,
+        kb:m_ref_noiseestimationusingdensityestimationforselfsupervisedmultimodallearning,
+        kb:m_ref_similarityreasoningandfiltrationforimagetextmatching,
+        kb:m_ref_stackedcrossattentionforimagetextmatching,
+        kb:m_ref_supportsetbottlenecksforvideotextrepresentationlearning,
+        kb:m_ref_translatingvideostonaturallanguageusingdeeprecurrentneuralnetworks,
+        kb:m_ref_unifyingvisualsemanticembeddingswithmultimodalneurallanguagemodels,
+        kb:m_ref_usewhatyouhavevideoretrievalusingrepresentationsfromcollaborativeexperts,
+        kb:m_ref_videounderstandingasmachinetranslation .
 
 kb:m_paper_2203_07111 a kb:Method ;
     rdfs:label "disentangled representation" ;
@@ -7193,60 +7072,6 @@ kb:m_paper_2203_07111 a kb:Method ;
         kb:m_ref_supportsetbottlenecksforvideotextrepresentationlearning,
         kb:m_ref_usewhatyouhavevideoretrievalusingrepresentationsfromcollaborativeexperts .
 
-kb:m_paper_2205_00823 a kb:Method ;
-    rdfs:label "CenterCLIP" ;
-    kb:alias "CCLIP-B/16",
-        "CenterCLIP" ;
-    kb:buildsOn kb:m_paper_2104_08860,
-        kb:m_ref_learningtransferablevisualmodelsfromnaturallanguagesupervision ;
-    kb:comparedWith kb:m_name_baselineclip4clipmeanpvitb16,
-        kb:m_name_baselineclip4clipmeanpvitb32,
-        kb:m_name_clipzeroshot,
-        kb:m_paper_2104_00650,
-        kb:m_paper_2104_08860,
-        kb:m_ref_ajointsequencefusionmodelforvideoquestionansweringandretrieval,
-        kb:m_ref_crossmodalandhierarchicalmodelingofvideoandtext,
-        kb:m_ref_crossmodalgeneralizeddistillationfortextvideoretrieval,
-        kb:m_ref_globallocalsequencealignmentfortextvideoretrieval,
-        kb:m_ref_improvingvideoretrievalbyadaptivemargin,
-        kb:m_ref_learninggloballocalvideotextrepresentations,
-        kb:m_ref_multimodaltransformerforvideoretrieval,
-        kb:m_ref_supportsetbottlenecksforvideotextrepresentationlearning,
-        kb:m_ref_usewhatyouhavevideoretrievalusingrepresentationsfromcollaborativeexperts .
-
-kb:m_paper_2104_00650 a kb:Method ;
-    rdfs:label "Frozen in Time" ;
-    kb:alias "FROZEN",
-        "Frozen in Time",
-        "Frozenf",
-        "Frozent",
-        "dual encoder architecture" ;
-    kb:buildsOn kb:m_name_dividedspacetimeattention,
-        kb:m_ref_isspacetimeattentionallyouneedforvideounderstanding ;
-    kb:comparedWith kb:m_ref_ajointsequencefusionmodelforvideoquestionansweringandretrieval,
-        kb:m_ref_aunifiedvideoandlanguagepretrainingmodelformultimodalunderstandingandgeneration,
-        kb:m_ref_clipbertforvideoandlanguagelearningviasparsesampling,
-        kb:m_ref_crossmodalandhierarchicalmodelingofvideoandtext,
-        kb:m_ref_globallocalsequencealignmentfortextvideoretrieval,
-        kb:m_ref_hierarchicalencoderforvideo_languageomnirepresentationpretraining,
-        kb:m_ref_improvingvisualsemanticembeddingswithhardnegatives,
-        kb:m_ref_iterativematchingwithrecurrentattentionmemoryforcrossmodalimagetextretrieval,
-        kb:m_ref_learningatextvideoembeddingbywatchinghundredmillionnarratedvideoclips,
-        kb:m_ref_learningatextvideoembeddingfromincompleteandheterogeneousdata,
-        kb:m_ref_learningaudiovisuallanguagerepresentationsfrominstructionalvideos,
-        kb:m_ref_learninggloballocalvideotextrepresentations,
-        kb:m_ref_learningjointembeddingwithmultimodalcuesforcrossmodalvideotextretrieval,
-        kb:m_ref_multimodaltransformerforvideoretrieval,
-        kb:m_ref_multimodaltransformerforvideoretrieval_mmthowto100m,
-        kb:m_ref_noiseestimationusingdensityestimationforselfsupervisedmultimodallearning,
-        kb:m_ref_similarityreasoningandfiltrationforimagetextmatching,
-        kb:m_ref_stackedcrossattentionforimagetextmatching,
-        kb:m_ref_supportsetbottlenecksforvideotextrepresentationlearning,
-        kb:m_ref_translatingvideostonaturallanguageusingdeeprecurrentneuralnetworks,
-        kb:m_ref_unifyingvisualsemanticembeddingswithmultimodalneurallanguagemodels,
-        kb:m_ref_usewhatyouhavevideoretrievalusingrepresentationsfromcollaborativeexperts,
-        kb:m_ref_videounderstandingasmachinetranslation .
-
 kb:m_paper_2104_08860 a kb:Method ;
     rdfs:label "CLIP4Clip" ;
     kb:alias "CLIP For video Clip retrieval",
@@ -7264,11 +7089,10 @@ kb:m_paper_2104_08860 a kb:Method ;
         "Mean Pooling",
         "Temporal Transformer",
         "Transformer" ;
-    kb:buildsOn kb:m_name_clipcontrastivelanguageimagepretraining,
-        kb:m_name_vitb32 ;
+    kb:buildsOn kb:m_ref_animageisworth16x16wordstransformersforimagerecognitionatscale,
+        kb:m_ref_learningtransferablevisualmodelsfromnaturallanguagesupervision ;
     kb:comparedWith kb:m_name_c_lstm_saa,
         kb:m_name_kaufmanetald,
-        kb:m_name_milncem,
         kb:m_name_snuvlc,
         kb:m_paper_2102_12443,
         kb:m_paper_2103_10699,
@@ -7276,16 +7100,21 @@ kb:m_paper_2104_08860 a kb:Method ;
         kb:m_ref_ajointsequencefusionmodelforvideoquestionansweringandretrieval,
         kb:m_ref_aunifiedvideoandlanguagepretrainingmodelformultimodalunderstandingandgeneration,
         kb:m_ref_clipbertforvideoandlanguagelearningviasparsesampling,
+        kb:m_ref_crossmodalandhierarchicalmodelingofvideoandtext,
+        kb:m_ref_crossmodalandhierarchicalmodelingofvideoandtext_hse,
         kb:m_ref_crossmodalgeneralizeddistillationfortextvideoretrieval,
         kb:m_ref_endtoendconceptworddetectionforvideocaptioningretrievalandquestionanswering,
+        kb:m_ref_endtoendlearningofvisualrepresentationsfromuncuratedinstructionalvideos,
         kb:m_ref_hierarchicalencoderforvideo_languageomnirepresentationpretraining,
         kb:m_ref_hierarchicaltransformerwithmomentumcontrastforvideotextretrieval,
+        kb:m_ref_learningatextvideoembeddingbywatchinghundredmillionnarratedvideoclips,
         kb:m_ref_learningaudiovisuallanguagerepresentationsfrominstructionalvideos,
         kb:m_ref_learninggloballocalvideotextrepresentations,
         kb:m_ref_learningjointembeddingwithmultimodalcuesforcrossmodalvideotextretrieval,
         kb:m_ref_multimodaltransformerforvideoretrieval,
         kb:m_ref_noiseestimationusingdensityestimationforselfsupervisedmultimodallearning,
         kb:m_ref_supportsetbottlenecksforvideotextrepresentationlearning,
+        kb:m_ref_translatingvideostonaturallanguageusingdeeprecurrentneuralnetworks,
         kb:m_ref_unifyingvisualsemanticembeddingswithmultimodalneurallanguagemodels,
         kb:m_ref_usewhatyouhavevideoretrievalusingrepresentationsfromcollaborativeexperts .
 
@@ -7319,20 +7148,31 @@ kb:m_paper_2112_12777 a kb:Method ;
         "Querybank Normalisation" ;
     kb:buildsOn kb:m_name_crossdomainsimilaritylocalscaling,
         kb:m_name_globallycorrectedretrieval,
-        kb:m_name_invertedsoftmax,
-        kb:m_name_nlpliteraturemethodsforhubnessmitigation ;
-    kb:comparedWith kb:m_name_ce__qbnorm,
-        kb:m_name_clip2video_qbnorm,
-        kb:m_name_ttce__qbnorm,
-        kb:m_paper_2104_00650,
+        kb:m_name_invertedsoftmax ;
+    kb:comparedWith kb:m_paper_2104_00650,
         kb:m_paper_2104_08860,
         kb:m_paper_2106_11097,
+        kb:m_ref_audioretrievalwithnaturallanguagequeries,
+        kb:m_ref_centeringsimilaritymeasurestoreducehubs,
+        kb:m_ref_crossbatchmemoryforembeddinglearning,
+        kb:m_ref_crossmodalandhierarchicalmodelingofvideoandtext_hse,
         kb:m_ref_crossmodalgeneralizeddistillationfortextvideoretrieval,
         kb:m_ref_crossmodalgeneralizeddistillationfortextvideoretrieval_ce_,
+        kb:m_ref_dualencodingforzeroexamplevideoretrieval,
+        kb:m_ref_finegrainedvideotextretrievalwithhierarchicalgraphreasoning,
         kb:m_ref_improvingvisualsemanticembeddingswithhardnegatives,
         kb:m_ref_learningatextvideoembeddingfromincompleteandheterogeneousdata,
+        kb:m_ref_learningtransferablevisualmodelsfromnaturallanguagesupervision,
         kb:m_ref_multimodaltransformerforvideoretrieval,
+        kb:m_ref_multisimilaritylosswithgeneralpairweightingfordeepmetriclearning,
+        kb:m_ref_objectsemanticsalignedpretrainingforvisionlanguagetasks,
+        kb:m_ref_rethinkingpreventingclasscollapsinginmetriclearningwithmarginbasedlosses,
+        kb:m_ref_retrievefastreranksmartcooperativeandjointapproachesforimprovedcrossmodalretriev,
+        kb:m_ref_revisitingtrainingstrategiesandgeneralizationperformanceindeepmetriclearning,
+        kb:m_ref_revisitingvisualrepresentationsinvisionlanguagemodels,
+        kb:m_ref_smoothingthepathtowardslargescaleimageretrieval,
         kb:m_ref_supportsetbottlenecksforvideotextrepresentationlearning,
+        kb:m_ref_thinkingfastandslowefficienttexttovisualretrievalwithtransformers,
         kb:m_ref_usewhatyouhavevideoretrievalusingrepresentationsfromcollaborativeexperts .
 
 kb:d_msrvtt a kb:Dataset ;

@@ -35,7 +35,7 @@ def test_clip_means_the_paper_only_where_its_own_facts_are_asked(kb):
     assert ask(kb, "describe", "CLIP")[1] == ["2102.12443"] and ask(kb, "baselines_of_method", "CLIP")[0]
     pair = ask(kb, "results", "X-Pool", "CLIP", "msvd")[0]
     assert {r["paper"] for r in pair} == {"2203.15086", "2102.12443"}
-    for tool, n in (("methods_built_on_method", 20), ("papers_using_method_as_baseline", 8)):  # OpenAI의 CLIP
+    for tool, n in (("methods_built_on_method", 24), ("papers_using_method_as_baseline", 10)):  # OpenAI의 CLIP
         rows, _, notes = ask(kb, tool, "CLIP")
         assert len(rows) == n and not any("same name" in x for x in notes)
 

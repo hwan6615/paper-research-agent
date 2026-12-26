@@ -110,7 +110,7 @@ def test_long_lists_are_not_cut_but_plain_rankings_stay_the_same(monkeypatch):
     assert not any("only the first" in n for n in notes)
     found = [r["method"] for r in kb_ask.run(kb, chain_plan("papers_using_method_as_baseline", "Frozen in Time"))[0]]
     listed = kb_ask.run(kb, {**chain_plan("best", None, "MSRVTT"), "among": found})[0]
-    assert len({r["method"] for r in listed}) == 20
+    assert len({r["method"] for r in listed}) == 21
     ranking = kb_ask.run(kb, chain_plan("best", None, "MSRVTT"))
     monkeypatch.setattr(kb_ask, "FULL_LISTS", False)
     assert kb_ask.run(kb, chain_plan("best", None, "MSRVTT")) == ranking and len(ranking[0]) <= 15

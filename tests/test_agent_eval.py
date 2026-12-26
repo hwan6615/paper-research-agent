@@ -43,7 +43,7 @@ def test_gold_sets(kb, entries):
     assert all(golds[e["id"]] is None for e in entries if not e["gold_kind"])
     assert golds["m16"]["keys"] == {"clipvip220906430"}
     assert golds["m19"]["keys"] == {"clip2tv211105610"}  # 같은 분할(1k-A)에서 52.9 대 46.9
-    assert len(golds["m20"]["keys"]) == 2 and len(golds["m01"]["keys"]) == 8
+    assert len(golds["m20"]["keys"]) == 2 and len(golds["m01"]["keys"]) == 9
     # 기준 행(질문의 방법)은 정답에 들어가지 않는다
     assert "clip4clip210408860" not in golds["m13"]["keys"]
 
@@ -269,7 +269,8 @@ def test_34_gold_is_computed_and_never_empty(kb):
     for path in (Q34_DEV, Q34):
         qs = ev.load_questions(path)
         golds = {e["id"]: ev.gold(kb, e) for e in qs}
-        assert all(golds[e["id"]]["keys"] for e in qs)
+        # y34(CoCa의 기반): 관계 3개가 모두 방법 이름이 아니어서 그래프에서 제외됨(2026-12-26, kb/corrections.json)
+        assert {e["id"] for e in qs if not golds[e["id"]]["keys"]} == ({"y34"} if path == Q34 else set())
         assert all(len(golds[e["id"]]["keys"]) == 1 for e in qs if e["kind"] == "chain_top")
 
 
@@ -277,14 +278,14 @@ def test_multistep_gold_uses_the_relation_set_not_the_whole_dataset(kb):
     # 같은 데이터셋에서 가장 높은 방법과 달라야 연결이 필요한 질문입니다(DiDeMo: CLIP 기반 방법 중 1위는 VLAB).
     qs = {e["id"]: e for e in ev.load_questions(Q34_DEV)}
     g = multistep.gold(kb, qs["x01"]["gold_steps"])
-    assert g["keys"] == {"vlab230513167"} and g["keys"] <= g["pool"] and len(g["pool"]) == 20
+    assert g["keys"] == {"vlab230513167"} and g["keys"] <= g["pool"] and len(g["pool"]) == 24
     best, _, _ = kb_ask.run(kb, {"tool": "best", "method": None, "other_method": None, "dataset": "didemo",
                                  "metric": "R@1", "direction": "text-to-video"})
     assert ev.method_key(best[0]) not in g["keys"]
     higher = multistep.gold(kb, qs["x06"]["gold_steps"])  # 기준 방법 자신의 행은 정답에서 제외
     assert len(higher["keys"]) == 2 and "clip4clip210408860" not in higher["keys"]
     both = multistep.gold(kb, qs["x11"]["gold_steps"])  # 두 관계 집합의 교집합
-    assert len(both["keys"]) == 3
+    assert len(both["keys"]) == 4
 
 
 # ---------- 3-4: 측정 설정과 여러 단계 질의 채점 ----------
