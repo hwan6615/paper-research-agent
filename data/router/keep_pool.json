@@ -1,0 +1,362 @@
+[
+ {
+  "question": "Expectation-Maximization Contrastive Learning은 무엇을 기반으로 만들어졌나요?",
+  "intent": "relation"
+ },
+ {
+  "question": "Querybank Normalisation이 바탕으로 한 방법은 뭐야?",
+  "intent": "relation"
+ },
+ {
+  "question": "X-CLIP은 무엇을 토대로 만든 방법이야?",
+  "intent": "relation"
+ },
+ {
+  "question": "센터클립이 성능을 견준 방법들을 나열해 줘.",
+  "intent": "relation"
+ },
+ {
+  "question": "CLIP은 어떤 방법들과 성능을 비교했어?",
+  "intent": "relation"
+ },
+ {
+  "question": "CenterCLIP은 어떤 방법 위에 만들어졌어?",
+  "intent": "relation"
+ },
+ {
+  "question": "MDMMT를 기반으로 삼은 방법은?",
+  "intent": "relation"
+ },
+ {
+  "question": "UCoFiA는 무엇을 기반으로 했어?",
+  "intent": "relation"
+ },
+ {
+  "question": "X-Pool을 비교 대상으로 한 논문을 알려줘.",
+  "intent": "relation"
+ },
+ {
+  "question": "클립투비데오를 비교 대상으로 쓴 논문은?",
+  "intent": "relation"
+ },
+ {
+  "question": "Cap4Video는 무엇을 기반으로 했나요?",
+  "intent": "relation"
+ },
+ {
+  "question": "All-in-One과 비교한 논문은 어떤 거야?",
+  "intent": "relation"
+ },
+ {
+  "question": "CenterCLIP과 비교한 논문을 알려줘.",
+  "intent": "relation"
+ },
+ {
+  "question": "ActBERT와 비교한 논문은 뭐가 있어?",
+  "intent": "relation"
+ },
+ {
+  "question": "CLIP2Video와 비교한 논문에는 뭐가 있어?",
+  "intent": "relation"
+ },
+ {
+  "question": "Hierarchical Cross-Modal Interaction이 바탕으로 한 방법은?",
+  "intent": "relation"
+ },
+ {
+  "question": "X-Pool은 어떤 방법을 바탕으로 만들어졌어?",
+  "intent": "relation"
+ },
+ {
+  "question": "LAFF는 무엇을 바탕으로 만들어졌어?",
+  "intent": "relation"
+ },
+ {
+  "question": "CLIP2Video의 기반이 된 방법은?",
+  "intent": "relation"
+ },
+ {
+  "question": "티치텍스트랑 성능을 견준 논문이 뭐야?",
+  "intent": "relation"
+ },
+ {
+  "question": "CLIP2TV를 비교 대상으로 삼은 논문을 알려줘.",
+  "intent": "relation"
+ },
+ {
+  "question": "ViT를 기반으로 한 방법은 뭐가 있어?",
+  "intent": "relation"
+ },
+ {
+  "question": "DiffusionRet은 무엇을 기반으로 만들어졌어?",
+  "intent": "relation"
+ },
+ {
+  "question": "클립을 비교 기준으로 잡은 논문들 알려줘.",
+  "intent": "relation"
+ },
+ {
+  "question": "UCoFiA는 어떤 방법들과 비교했어?",
+  "intent": "relation"
+ },
+ {
+  "question": "LAFF를 기준선으로 쓴 논문을 찾아줘.",
+  "intent": "relation"
+ },
+ {
+  "question": "LAFF 논문은 어떤 방법들과 성능을 비교했어?",
+  "intent": "relation"
+ },
+ {
+  "question": "S3MA는 어떤 방법들을 기준선으로 썼어?",
+  "intent": "relation"
+ },
+ {
+  "question": "CenterCLIP가 비교한 방법을 알려줘.",
+  "intent": "relation"
+ },
+ {
+  "question": "액스풀은 뭘 기초로 했어?",
+  "intent": "relation"
+ },
+ {
+  "question": "VATEX 비디오-텍스트 R@5 1위 방법을 알려줘.",
+  "intent": "comparison"
+ },
+ {
+  "question": "MSR-VTT 비디오-텍스트 R@1이 CLIP4Clip보다 높은 방법을 알려줘.",
+  "intent": "comparison"
+ },
+ {
+  "question": "CLIP4Clip보다 MSR-VTT R@1이 높은 방법은 뭐가 있지?",
+  "intent": "comparison"
+ },
+ {
+  "question": "CLIP2Video보다 MSR-VTT에서 R@1 성적이 좋은 방법은?",
+  "intent": "comparison"
+ },
+ {
+  "question": "MSR-VTT R@10이 Frozen in Time보다 높은 방법을 나열해 줘.",
+  "intent": "comparison"
+ },
+ {
+  "question": "MSVD R@5는 STAN이 CenterCLIP을 앞질러?",
+  "intent": "comparison"
+ },
+ {
+  "question": "R@1이 COTS보다 높은 방법을 Flickr30K에서 찾아줘",
+  "intent": "comparison"
+ },
+ {
+  "question": "MSVD에서 LAFF가 낸 R@1은 얼마야?",
+  "intent": "comparison"
+ },
+ {
+  "question": "LSMDC에서 MDMMT-2와 X-CLIP 중 R@1이 더 높은 건 뭐야?",
+  "intent": "comparison"
+ },
+ {
+  "question": "DiffusionRet보다 ActivityNet R@5가 높은 방법은?",
+  "intent": "comparison"
+ },
+ {
+  "question": "X-Pool과 CenterCLIP의 MSVD 텍스트-비디오 R@1을 비교해 줘.",
+  "intent": "comparison"
+ },
+ {
+  "question": "X-Pool보다 MSVD 비디오-텍스트 R@5이 좋은 방법은 뭐야?",
+  "intent": "comparison"
+ },
+ {
+  "question": "VATEX 텍스트-비디오 R@1이 제일 높은 방법은 뭐야?",
+  "intent": "comparison"
+ },
+ {
+  "question": "DiffusionRet과 CAMoE 중 LSMDC R@10이 높은 쪽은?",
+  "intent": "comparison"
+ },
+ {
+  "question": "R@10이 Hierarchical Cross-Modal Interaction보다 높은 방법을 DiDeMo에서 찾아줘",
+  "intent": "comparison"
+ },
+ {
+  "question": "Flickr30K R@1에서 Frozen in Time vs Masked Contrastive Pre-Training 결과 알려줘",
+  "intent": "comparison"
+ },
+ {
+  "question": "MSVD에서 화면이 주어지고 글을 맞혀야 할 때 R@10이 가장 높은 방법은?",
+  "intent": "comparison"
+ },
+ {
+  "question": "MSVD 비디오-텍스트 R@1 1위 방법을 알려줘.",
+  "intent": "comparison"
+ },
+ {
+  "question": "DiDeMo에서 비디오-텍스트 R@1이 가장 좋은 방법은 무엇인가요?",
+  "intent": "comparison"
+ },
+ {
+  "question": "CLIP2TV와 X-Pool 중에 MSR-VTT 텍스트-비디오 R@1이 더 높은 건 어느 쪽이야?",
+  "intent": "comparison"
+ },
+ {
+  "question": "LSMDC R@1은 QB-Norm이랑 disentangled representation 중 뭐가 앞서?",
+  "intent": "comparison"
+ },
+ {
+  "question": "MSVD에서 CLIP2Video보다 text-to-video R@1이 높은 방법을 알려줘.",
+  "intent": "comparison"
+ },
+ {
+  "question": "LSMDC R@1은 QB-Norm이 높아, UCoFiA가 높아?",
+  "intent": "comparison"
+ },
+ {
+  "question": "CAMoE의 MSR-VTT R@1을 뛰어넘은 방법을 모두 찾아줘.",
+  "intent": "comparison"
+ },
+ {
+  "question": "CenterCLIP는 LSMDC에서 R@10 얼마 나왔어?",
+  "intent": "comparison"
+ },
+ {
+  "question": "CLIP-ViP는 MSR-VTT에서 R@5 얼마 나왔어?",
+  "intent": "comparison"
+ },
+ {
+  "question": "CLIP4Clip과 S3MA 중 MSR-VTT R@5가 좋은 방법은?",
+  "intent": "comparison"
+ },
+ {
+  "question": "DiDeMo R@10은 DiffusionRet이 앞서, Hierarchical Banzhaf Interaction이 앞서?",
+  "intent": "comparison"
+ },
+ {
+  "question": "VATEX에서 비디오-텍스트 R@10이 가장 높은 방법은?",
+  "intent": "comparison"
+ },
+ {
+  "question": "VLAB의 MSVD 텍스트-비디오 R@5는 얼마야?",
+  "intent": "comparison"
+ },
+ {
+  "question": "액스클립은 거친 특징과 세밀한 특징을 어떻게 같이 써?",
+  "intent": "explanation"
+ },
+ {
+  "question": "MDMMT는 여러 전문가 모델을 어떻게 합치나요?",
+  "intent": "explanation"
+ },
+ {
+  "question": "Frozen in Time은 이미지와 비디오를 어떻게 함께 학습해?",
+  "intent": "explanation"
+ },
+ {
+  "question": "Expectation-Maximization Contrastive Learning의 핵심 아이디어가 뭐야?",
+  "intent": "explanation"
+ },
+ {
+  "question": "CLIP-ViP가 어떤 방법인지 설명해줘",
+  "intent": "explanation"
+ },
+ {
+  "question": "S3MA의 희소 공간은 어떻게 만들어져?",
+  "intent": "explanation"
+ },
+ {
+  "question": "카모이의 학습 손실은 어떻게 생겼어?",
+  "intent": "explanation"
+ },
+ {
+  "question": "DiffusionRet이 확산 모델을 쓰는 이유가 뭐야?",
+  "intent": "explanation"
+ },
+ {
+  "question": "PaLI-X랑 VindLU 방식은 어떻게 달라?",
+  "intent": "explanation"
+ },
+ {
+  "question": "Contrastive Captioners의 학습 목표를 설명해 줘.",
+  "intent": "explanation"
+ },
+ {
+  "question": "CLIP2TV는 학습할 때 어떤 식으로 증류를 써?",
+  "intent": "explanation"
+ },
+ {
+  "question": "X-Pool은 텍스트에 따라 프레임을 어떻게 고르나요?",
+  "intent": "explanation"
+ },
+ {
+  "question": "VindLU가 어떤 방법인지 알려줘",
+  "intent": "explanation"
+ },
+ {
+  "question": "CLIP4Clip의 meanP와 seqTransf는 뭐가 달라?",
+  "intent": "explanation"
+ },
+ {
+  "question": "X-CLIP은 coarse-grained와 fine-grained 유사도를 어떻게 합치나요?",
+  "intent": "explanation"
+ },
+ {
+  "question": "VLAB의 구조를 설명해 줘.",
+  "intent": "explanation"
+ },
+ {
+  "question": "CAMoE의 DSL은 어떤 역할을 해?",
+  "intent": "explanation"
+ },
+ {
+  "question": "Cap4Video가 뭐 하는 방법인지 설명해줘",
+  "intent": "explanation"
+ },
+ {
+  "question": "VideoMAE와 X-Pool의 차이를 설명해줘",
+  "intent": "explanation"
+ },
+ {
+  "question": "디퓨전레트가 생성 모델을 쓰는 이유가 뭐야?",
+  "intent": "explanation"
+ },
+ {
+  "question": "엑스풀의 핵심 아이디어를 요약해 줘.",
+  "intent": "explanation"
+ },
+ {
+  "question": "EMCL 논문 요약해줘",
+  "intent": "explanation"
+ },
+ {
+  "question": "DiffusionRet하고 Sora는 어떤 점이 다른 거야?",
+  "intent": "explanation"
+ },
+ {
+  "question": "CAMoE의 dual softmax loss는 어떤 역할을 해?",
+  "intent": "explanation"
+ },
+ {
+  "question": "Prototype-based Aleatoric Uncertainty Quantification은 우연적 불확실성을 어떻게 추정하나요?",
+  "intent": "explanation"
+ },
+ {
+  "question": "캡포비디오가 생성한 캡션을 쓰는 방법은?",
+  "intent": "explanation"
+ },
+ {
+  "question": "Masked Contrastive Pre-Training에서 무엇을 가리나요?",
+  "intent": "explanation"
+ },
+ {
+  "question": "CLIP2TV는 어떤 방법이야?",
+  "intent": "explanation"
+ },
+ {
+  "question": "CenterCLIP은 어떻게 토큰 수를 줄이나요?",
+  "intent": "explanation"
+ },
+ {
+  "question": "클립2비디오의 핵심 모듈 두 가지를 설명해 줘.",
+  "intent": "explanation"
+ }
+]

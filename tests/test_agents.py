@@ -202,6 +202,7 @@ Q_REL = "TeachText와 비교한 논문은 어떤 것들이야?"
 
 
 async def run_agent(monkeypatch, model, intent, question, **kw):
+    kw.setdefault("ask_less", False)  # 되묻기 전에 다시 보는 길은 test_topic.py에서 봅니다
     monkeypatch.setattr(llm, "chat", model)
     async with KBClient(mcp) as client:
         agent = agents.Agent(client, await client.datasets(),

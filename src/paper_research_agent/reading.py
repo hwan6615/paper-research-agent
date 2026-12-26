@@ -484,6 +484,8 @@ def exceeded(catalog: Catalog, question: str) -> list:
                               if any(re.match(rx, question[end:]) for rx in EXCEEDS)))
 
 
+NO_METRIC_NOTE = "참고: 질문에 지표가 없어 R@1 순위로 답했습니다."
+TOPIC_NOTE = "참고: 위키를 주제로 검색해 찾은 페이지로 답했습니다. 맞는 방법이나 논문이 더 있을 수 있습니다."
 BETWEEN_OLD = re.compile(r"(?:랑|과|와)\s|중|비교|견")
 BETWEEN = re.compile(r"(?:랑|과|와|하고)\s|중|비교|견|쪽|어느|누가|누구|,\s")  # '더 나은 쪽은 STAN이야, DiffusionRet이야?'
 TWO_NAMES = True  # False면 예전 표현만 읽음(비교 조건)

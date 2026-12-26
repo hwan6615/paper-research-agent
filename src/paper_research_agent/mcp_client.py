@@ -11,7 +11,7 @@ from typing import Optional
 from mcp import Client
 
 from . import kb_ask
-from .models import RelationRow, RelationSet, ResultRow, ResultSet, WikiPage
+from .models import RelationRow, RelationSet, ResultRow, ResultSet, WikiHits, WikiPage
 from .kbtools import INCOMING, RELATION_TOOL
 
 TOOL_OF_PLAN = {v: k for k, v in RELATION_TOOL.items()}  # 질의 이름 -> (관계, 방향)
@@ -33,6 +33,8 @@ def plan_to_call(p: dict) -> Optional[tuple]:
     if tool == "results":
         return "compare_methods", {"method": p.get("method"), "other_method": p.get("other_method"),
                                    "dataset": p.get("dataset"), **common}
+    if tool == "search":
+        return "search_wiki", {"query": p["query"]}
     return "read_wiki", {"method": p.get("method")}  # describe
 
 
@@ -80,6 +82,12 @@ class KBClient:
             return [], [page.paper] if page.paper else [], page.notes
         out = ResultSet.model_validate(data)
         return [r.to_row() for r in out.rows], out.papers, out.notes
+
+    async def search(self, p: dict) -> tuple:
+        """주제 검색. ({페이지: 맞은 부분의 글}, 메모)."""
+        name, args = plan_to_call(p)
+        out = WikiHits.model_validate(await self.call(name, args))
+        return {h.page: h.text for h in out.pages}, out.notes
 
     async def wiki(self, papers: list) -> dict:
         """논문 id -> 위키 본문. 위키가 없는 논문은 넣지 않습니다."""

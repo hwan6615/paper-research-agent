@@ -1,0 +1,152 @@
+[
+ {
+  "id": "g01",
+  "group": "분야를 처음 살펴봄",
+  "question": "텍스트로 비디오를 검색하는 연구에는 어떤 방법들이 있어?"
+ },
+ {
+  "id": "g02",
+  "group": "분야를 처음 살펴봄",
+  "question": "CLIP4Clip이 뭐야?"
+ },
+ {
+  "id": "g03",
+  "group": "분야를 처음 살펴봄",
+  "question": "R@1이 무슨 뜻이야?"
+ },
+ {
+  "id": "g04",
+  "group": "분야를 처음 살펴봄",
+  "question": "MSR-VTT는 어떤 데이터셋이야?"
+ },
+ {
+  "id": "g05",
+  "group": "분야를 처음 살펴봄",
+  "question": "CLIP4Clip이랑 X-CLIP은 뭐가 달라?"
+ },
+ {
+  "id": "g06",
+  "group": "분야를 처음 살펴봄",
+  "question": "요즘 제일 성능 좋은 비디오 검색 모델이 뭐야?"
+ },
+ {
+  "id": "g07",
+  "group": "분야를 처음 살펴봄",
+  "question": "비디오 검색에서 CLIP을 많이 쓰는 이유가 뭐야?"
+ },
+ {
+  "id": "g08",
+  "group": "쓸 모델을 고름",
+  "question": "MSR-VTT에서 R@1이 제일 높은 방법 알려줘"
+ },
+ {
+  "id": "g09",
+  "group": "쓸 모델을 고름",
+  "question": "CLIP4Clip보다 좋은 방법 추천해줘"
+ },
+ {
+  "id": "g10",
+  "group": "쓸 모델을 고름",
+  "question": "MSVD에서는 어떤 모델이 제일 잘해?"
+ },
+ {
+  "id": "g11",
+  "group": "쓸 모델을 고름",
+  "question": "가볍고 빠른 비디오 검색 모델 있어?"
+ },
+ {
+  "id": "g12",
+  "group": "쓸 모델을 고름",
+  "question": "X-Pool이랑 CLIP4Clip 중에 뭐가 나아?"
+ },
+ {
+  "id": "g13",
+  "group": "쓸 모델을 고름",
+  "question": "DiDeMo 성능 상위 3개 알려줘"
+ },
+ {
+  "id": "g14",
+  "group": "쓸 모델을 고름",
+  "question": "Cap4Video 코드 공개돼 있어?"
+ },
+ {
+  "id": "g15",
+  "group": "쓸 모델을 고름",
+  "question": "긴 영상 검색에는 어떤 방법이 좋아?"
+ },
+ {
+  "id": "g16",
+  "group": "논문의 관련 연구를 정리함",
+  "question": "CLIP4Clip을 기반으로 한 논문들 알려줘"
+ },
+ {
+  "id": "g17",
+  "group": "논문의 관련 연구를 정리함",
+  "question": "X-CLIP은 어떤 방법들이랑 비교했어?"
+ },
+ {
+  "id": "g18",
+  "group": "논문의 관련 연구를 정리함",
+  "question": "X-Pool 논문의 핵심 아이디어를 정리해줘"
+ },
+ {
+  "id": "g19",
+  "group": "논문의 관련 연구를 정리함",
+  "question": "DiffusionRet은 디퓨전을 어떻게 검색에 쓴 거야?"
+ },
+ {
+  "id": "g20",
+  "group": "논문의 관련 연구를 정리함",
+  "question": "캡션을 활용하는 방법들은 뭐가 있어?"
+ },
+ {
+  "id": "g21",
+  "group": "논문의 관련 연구를 정리함",
+  "question": "CLIP-ViP는 몇 년도에 나온 논문이야?"
+ },
+ {
+  "id": "g22",
+  "group": "논문의 관련 연구를 정리함",
+  "question": "TS2-Net 설명해줘"
+ },
+ {
+  "id": "g23",
+  "group": "논문의 관련 연구를 정리함",
+  "question": "Cap4Video의 한계점은 뭐야?"
+ },
+ {
+  "id": "g24",
+  "group": "실험 결과를 확인함",
+  "question": "CLIP4Clip의 MSR-VTT R@1 얼마야?"
+ },
+ {
+  "id": "g25",
+  "group": "실험 결과를 확인함",
+  "question": "X-CLIP의 MSVD 성능 알려줘"
+ },
+ {
+  "id": "g26",
+  "group": "실험 결과를 확인함",
+  "question": "LSMDC에서 R@1 30 넘는 방법 있어?"
+ },
+ {
+  "id": "g27",
+  "group": "실험 결과를 확인함",
+  "question": "CLIP4Clip meanP랑 seqTransf 중에 뭐가 더 잘 나왔어?"
+ },
+ {
+  "id": "g28",
+  "group": "실험 결과를 확인함",
+  "question": "ActivityNet에서 CLIP4Clip이랑 X-CLIP R@1 비교해줘"
+ },
+ {
+  "id": "g29",
+  "group": "실험 결과를 확인함",
+  "question": "UCoFiA는 MSR-VTT에서 몇 점이야?"
+ },
+ {
+  "id": "g30",
+  "group": "실험 결과를 확인함",
+  "question": "VATEX 결과 있는 논문들 알려줘"
+ }
+]

@@ -1,0 +1,13 @@
+{
+ "n": 60,
+ "asked": 5,
+ "changed": [
+  {
+   "question": "ViT를 기반으로 한 방법은 뭐가 있어?",
+   "intent": "relation",
+   "after": "topic",
+   "action": "route",
+   "asked": true
+  }
+ ]
+}

@@ -86,6 +86,16 @@ class WikiPage(BaseModel):
     notes: list[str]
 
 
+class FoundPage(BaseModel):
+    page: str = Field(description="논문 id, 또는 'term 이름'(용어 페이지)")
+    text: str = Field(description="맞은 부분의 위키 본문")
+
+
+class WikiHits(BaseModel):
+    pages: list[FoundPage]
+    notes: list[str]
+
+
 class TableRow(BaseModel):
     table: Optional[str] = Field(description="표 번호(Table 4면 4). 제목을 못 읽으면 비어 있음")
     caption: str

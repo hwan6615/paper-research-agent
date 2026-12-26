@@ -31,7 +31,7 @@ ARXIV = re.compile(r"\d{4}\.\d{4,5}")
 TABLE_REF = re.compile(r"(\d{4}\.\d{4,5}) Table\s*\.?\s*([\dIVX]+)")
 MAX_QUESTION = 500
 
-INTENTS = {"relation": "관계", "comparison": "비교", "explanation": "설명", "out_of_scope": "범위 밖", "ambiguous": "모호"}
+INTENTS = {"relation": "관계", "comparison": "비교", "explanation": "설명", "topic": "주제 검색", "out_of_scope": "범위 밖", "ambiguous": "모호"}
 STATUS = {"answered": "검증 통과", "partial": "일부만 답함", "unknown": "답하지 못함", "ask_back": "되묻기",
           "rejected": "범위 밖", "no_metric": "없는 지표", "no_value": "값 없음", "not_found": "없는 이름", "error": "오류"}
 NODES = {"route": "의도 판정", "lookup": "첫 조회", "plan": "질의 고르기", "query": "조회", "write": "답 쓰기",

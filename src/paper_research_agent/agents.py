@@ -304,7 +304,8 @@ def plan_extra(catalog) -> dict:
 
 
 def build_agent(intent: str, client: KBClient, datasets: dict, hints: bool = True, chain: bool = False, lessons=None,
-                catalog=None, chain_rules: bool = False, name_check: bool = False, pair_write: bool = False):
+                catalog=None, chain_rules: bool = False, name_check: bool = False, pair_write: bool = False,
+                ask_less: bool = False):
     """의도 하나의 하위 그래프: plan -> query -> write. 다시 불렸을 때 plan_feedback이 있으면 plan부터, 없으면 write부터.
     hints가 False면 3-3b까지의 질의 선택(설명과 규칙 없음)입니다. chain이 True면 3-4의 섞인 질문 처리(후보 좁히기,
     관계 대상 넘기기, 두 방법의 관계 교집합)를 씁니다. lessons가 있으면(4단계 피드백 메모리) 질의 선택과 답 쓰기
@@ -335,6 +336,10 @@ def build_agent(intent: str, client: KBClient, datasets: dict, hints: bool = Tru
             model_tool = before["tool"] if before["tool"] != p["tool"] else None
         if name_check:
             p = drop_absent(catalog, s["question"], p)
+        if (ask_less and intent == "comparison" and not narrowed and not s.get("entities") and not catalog.methods_in(s["question"])
+                and p["tool"] != "best" and (not p.get("method") or catalog.dataset(p["method"]))):
+            # 방법이 없고 데이터셋만 있는 질문. 모델이 방법 칸에 데이터셋을 적기도 해서 순위 질의로 바꿉니다
+            model_tool, p = model_tool or p["tool"], {**p, "tool": "best", "method": None, "other_method": None}
         if narrowed:  # 후보는 앞 조회가 찾은 것입니다(모델이 정하지 않음). 질문의 다른 방법 이름은 후보와 상관없음
             p = {**p, "among": s["among"], "other_method": None, **({"method": None} if p["tool"] == "best" else {})}
         return {"plan": p, "plan_feedback": "",
@@ -408,6 +413,47 @@ def build_agent(intent: str, client: KBClient, datasets: dict, hints: bool = Tru
     return g.compile()
 
 
+TOPIC_REQUEST = ("The pages were found by a topic search and some of them may not fit. Use only the pages that really answer the "
+                 "question; for a question about which methods or papers, list each one that fits with one sentence on how, and "
+                 "leave out the rest. Answer in Korean, and keep method names as written.")
+
+
+def build_topic_agent(client: KBClient):
+    """이름이 없는 질문: 위키를 주제로 검색하고(query) 찾은 페이지로 답합니다(write). 질의는 질문 그대로라 고를 것이 없습니다."""
+    async def query(s: AgentState) -> dict:
+        t0, u0 = time.perf_counter(), dict(llm.USAGE)
+        p = {"tool": "search", "query": s["question"], "method": None, "other_method": None, "dataset": None, "metric": "R@1",
+             "direction": "text-to-video"}
+        wiki, notes = await client.search(p)
+        return {"plan": p, "plan_feedback": "", "rows": [], "papers": list(wiki), "notes": notes, "wiki": wiki,
+                "trace": s.get("trace", []) + [span("query", t0, u0, rows=0, papers=len(wiki))]}
+
+    async def write(s: AgentState) -> dict:
+        t0, u0 = time.perf_counter(), dict(llm.USAGE)
+        a = kb_ask.answer_request(s["question"], s["plan"], [], s["papers"], list(s["notes"]), s["wiki"])
+        request = f"{a['request']}\n\n# Lookup note\n{TOPIC_REQUEST}"
+        if s.get("write_feedback"):
+            before = f"# Your previous answer\n{verifier.model_body(s['answer'])}\n\n" if s.get("answer") else ""
+            request += (f"\n\n{before}# Check result\n{s['write_feedback']}\nWrite the answer again so that these "
+                        "problems are fixed. Use only the given pages.")
+        result = {"given": [], "pages": a["pages"], "material": a["material"], "write_feedback": ""}
+        try:
+            answer, check = kb_ask.compose(kb_ask.ANSWER_SYSTEM, request, [], a["pages"], a["material"])
+            result.update(answer=answer, citations=check, error="")
+        except (RuntimeError, ValueError, KeyError) as e:
+            result.update(answer="", citations={}, error=f"{type(e).__name__}: {e}"[:200])
+        result["trace"] = s["trace"] + [span("write", t0, u0, rewrite=bool(s.get("write_feedback")), error=result["error"])]
+        return result
+
+    g = StateGraph(AgentState)
+    g.add_node("query", query)
+    g.add_node("write", write)
+    g.add_conditional_edges(START, lambda s: "write" if s.get("plan") else "query", {"query": "query", "write": "write"})
+    g.add_edge("query", "write")
+    g.add_edge("write", END)
+    return g.compile()
+
+
 class Agent:
     """질문 하나를 그래프로 처리합니다. verify=False이면 Verifier 없이 첫 답을 그대로 냅니다(비교 조건)."""
 
@@ -415,7 +461,7 @@ class Agent:
                  verify: bool = True, max_retries: int = MAX_RETRIES, judge: bool = False, judge_chat=None,
                  hints: bool = True, chain: bool = False, lessons=None, catalog=None, metric_guard: bool = True,
                  chain_rules: bool = True, list_check: bool = True, name_check: bool = True,
-                 pair_check: bool = True):
+                 pair_check: bool = True, ask_less: bool = True):
         """metric_guard: 결과 표에 없는 지표(R@2, MdR 등)를 물은 비교 질문을 코드가 안내합니다. catalog가 있을 때만 씁니다.
         chain_rules: 두 단계 질문의 관계와 단계를 코드가 읽고, 답에서 빠진 방법을 검사합니다. chain과 catalog가 있을 때만 씁니다.
         name_check: 자료에 없는 이름은 코드가 안내하고, 다르게 읽은 이름과 '최고 성능'의 기준 시점을 답에 적습니다. catalog가 있을 때만 씁니다.
@@ -425,6 +471,7 @@ class Agent:
         self.chain_rules = bool(catalog) and chain and chain_rules
         self.list_check = bool(catalog) and list_check
         self.name_check = bool(catalog) and name_check
+        self.ask_less = bool(catalog) and ask_less  # 되묻기 전에 조회할 것을 찾고, 이름이 없으면 위키를 주제로 검색
         self.pair_check = bool(catalog) and pair_check  # 두 방법 비교의 결론을 코드가 계산한 것과 대조
         self.client, self.datasets, self.router, self.mode = client, datasets, router, mode
         self.lessons = lessons
@@ -432,8 +479,9 @@ class Agent:
         self.use_judge, self.judge_chat = judge, judge_chat or llm.chat
         self.hints, self.chain = hints, chain
         self.agents = {i: build_agent(i, client, datasets, hints, chain, lessons, catalog, self.chain_rules,
-                                      self.name_check, self.pair_check and verify)
+                                      self.name_check, self.pair_check and verify, self.ask_less)
                        for i in INTENT_TOOLS}
+        self.agents["topic"] = build_topic_agent(client)
         self.graph = self._build()
 
     # ---------- 노드 ----------
@@ -450,8 +498,24 @@ class Agent:
             d = replace(d, action="route", intent="explanation", steps=["explanation"], message=None, source="name")
         if self.name_check and reading.explains_known(self.catalog, s["question"]):  # 'UCoFiA와 MetaCLIP은 뭐가 달라?'
             d = replace(d, action="route", intent="explanation", steps=["explanation"], message=None, source="name")
+        if self.ask_less:
+            d = self.resolve(s["question"], d)
         return {"decision": d.as_dict(), "intent": d.intent,
                 "trace": [span("route", t0, u0, intent=d.intent, action=d.action, source=d.source, steps=d.steps)]}
+
+    def resolve(self, question: str, d):
+        """되묻기로 끝나거나 조회할 방법 이름이 없는 질문을, 질문에 실제로 있는 이름에 맞는 길로 보냅니다."""
+        methods, datasets = self.catalog.methods_in(question), self.catalog.datasets_in(question)
+        if (d.action == "reject" or d.source in ("metric", "name") or len(d.steps or []) == 2 or (methods and d.action == "route")
+                or any(not w["id"] for w in self.catalog.odd_words(question))):
+            return d
+        choice = router_mod.llm_resolve(question, router_mod.resolve_choices(methods, datasets), self.router.chat)
+        if choice in ("ranking", "earlier"):
+            text = router_mod.NO_DATASET_TEXT if choice == "ranking" else router_mod.EARLIER_TEXT
+            return replace(d, intent="ambiguous", action="ask_back", source="resolve", message=text, steps=[])
+        if choice == "out_of_scope":
+            return replace(d, intent=choice, action="reject", source="resolve", message=router_mod.REJECT_TEXT, steps=[])
+        return replace(d, intent=choice, action="route", source="resolve", message=None, steps=[choice])
 
     async def lookup(self, s: State) -> dict:
         """섞인 질문의 첫 조회(plan -> query, 답은 쓰지 않음). 결과를 둘째 에이전트가 쓸 수 있게 넘기고 의도를 둘째로 바꿉니다."""
@@ -531,6 +595,11 @@ class Agent:
     def with_metric_note(self, s: State, answer: str) -> str:
         """답 앞에 붙이는 코드의 안내: 결과 표에 없는 지표, MdR과 MnR의 읽는 법과 값이 있는 논문 수."""
         missing, lines = self.missing_metrics(s)[1], []
+        if self.ask_less and s.get("intent") == "topic":
+            lines.append(reading.TOPIC_NOTE)
+        elif (self.ask_less and s.get("intent") == "comparison" and s["plan"]["tool"] == "best" and s["plan"]["metric"] == "R@1"
+              and not reading.stated_metric(s["question"]) and not missing):
+            lines.append(reading.NO_METRIC_NOTE)
         if missing:
             lines.append(reading.missing_metric_note(missing))
         chain = s.get("chain") or {}
@@ -640,12 +709,12 @@ class Agent:
                          ("verify", self.verify_node), ("retry", self.retry), ("reclassify", self.reclassify),
                          ("finish", self.finish), ("give_up", self.give_up)):
             g.add_node(name, fn)
-        for intent in INTENT_TOOLS:
+        for intent in (*INTENT_TOOLS, "topic"):
             g.add_node(f"agent_{intent}", self.agent_node(intent))
             g.add_conditional_edges(f"agent_{intent}", lambda s: "no_value" if no_rank_value(s, self.datasets, self.catalog)
                                     else "not_found" if self.name_check and absent_in_plan(s, self.catalog) else "verify",
                                     {"no_value": "no_value", "not_found": "not_found", "verify": "verify"})
-        agent_nodes = {f"agent_{i}": f"agent_{i}" for i in INTENT_TOOLS}
+        agent_nodes = {f"agent_{i}": f"agent_{i}" for i in (*INTENT_TOOLS, "topic")}
 
         def after_route(s: State) -> str:
             action = s["decision"]["action"]

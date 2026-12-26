@@ -31,11 +31,11 @@ def kb():
     return kb_ask.KnowledgeBase()
 
 
-async def test_five_tools_with_schemas():
+async def test_six_tools_with_schemas():
     async with Client(mcp) as c:
         tools = (await c.list_tools()).tools
         assert sorted(t.name for t in tools) == ["check_table_row", "compare_methods", "find_relations",
-                                                 "rank_results", "read_wiki"]
+                                                 "rank_results", "read_wiki", "search_wiki"]
         assert all(t.output_schema for t in tools)
         assert all(t.description for t in tools)
         assert json.loads((await c.read_resource("kb://datasets")).contents[0].text) == kb_ask.KnowledgeBase().kb["datasets"]

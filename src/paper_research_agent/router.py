@@ -141,6 +141,42 @@ def llm_classify(question: str, chat: Callable = llm.chat, prompt: str = "v2") -
     return json.loads(chat(system, user, schema=LLM_SCHEMA, num_predict=64)["text"])
 
 
+# 되묻기 전에 조회할 것이 있는지 다시 봅니다. 고를 수 있는 것은 질문에 실제로 있는 이름(코드가 찾음)이 정합니다.
+RESOLVE_SYSTEM = (
+    "A Korean question goes to a system about 33 video retrieval papers. Choose what the system should do with it.\n"
+    "- relation: which methods or papers compare against or build on the named method, or what it compares against or builds on.\n"
+    "- comparison: experimental numbers or a ranking on the named dataset or of the named method, including requests such as "
+    "'show the results', 'recommend a good one on this dataset' or 'which papers report on it'.\n"
+    "- explanation: what the named method or its paper is, does or proposes. Use it when a method is named without saying "
+    "what is wanted ('Tell me about X').\n"
+    "- topic: a question the text of the papers can answer: which methods use an idea or handle a problem, what a term, metric "
+    "or dataset is, or an overview of the field.\n"
+    "- ranking: asks which method performs best, or which methods are better than the named one, but names no dataset.\n"
+    "- earlier: cannot be understood alone. It points to something said before ('that method', 'the two', 'the one above') or "
+    "says too little to know the subject.\n"
+    "- out_of_scope: not about video retrieval research.")
+RESOLVE_SHOTS = (("RoME 알려줘.", "explanation"), ("VLAB이랑 비교하면 어때?", "earlier"), ("DiDeMo 성능 상위 3개 알려줘", "comparison"),
+                 ("MSR-VTT는 어떤 데이터셋이야?", "topic"), ("캡션을 활용하는 방법들은 뭐가 있어?", "topic"), ("R@1이 무슨 뜻이야?", "topic"),
+                 ("성능이 제일 좋은 방법이 뭐야?", "ranking"), ("CLIP4Clip보다 좋은 방법 추천해줘", "ranking"), ("그 방법은 무엇을 기반으로 했어?", "earlier"), ("비교해 줘.", "earlier"))
+NO_DATASET_TEXT = ('어느 데이터셋의 순위인지 알려 주세요. 데이터셋마다 1위가 다릅니다. 예: "MSR-VTT에서 R@1이 가장 높은 방법은?"\n'
+                   "결과가 있는 데이터셋: MSR-VTT, MSVD, LSMDC, DiDeMo, ActivityNet, VATEX 등")
+EARLIER_TEXT = ("무엇을 가리키는지 알 수 없습니다. 앞의 대화는 기억하지 못하므로, 방법이나 데이터셋 이름, 알고 싶은 주제를 "
+                '질문에 함께 적어 주세요. 예: "X-CLIP은 어떤 방법이야?"')
+
+
+def resolve_choices(methods: list, datasets: list) -> list:
+    if methods:
+        return ["relation", "comparison", "explanation"] + ([] if datasets else ["ranking"]) + ["earlier"]
+    return ["comparison", "topic", "earlier"] if datasets else ["topic", "ranking", "earlier", "out_of_scope"]
+
+
+def llm_resolve(question: str, choices: list, chat: Callable = llm.chat) -> str:
+    schema = {"type": "object", "properties": {"choice": {"type": "string", "enum": choices}}, "required": ["choice"]}
+    shots = "\n".join(f"Question: {q}\nChoice: {c}" for q, c in RESOLVE_SHOTS)
+    user = f"# Examples\n{shots}\n\n# Allowed choices\n{', '.join(choices)}\n\n# Question\n{question}"
+    return json.loads(chat(RESOLVE_SYSTEM, user, schema=schema, num_predict=32)["text"])["choice"]
+
+
 # 3-4: 두 번 조회해야 하는 질문(앞 조회의 결과를 뒤 조회가 씀)인지 보고, 그렇다면 실행 순서의 의도를 냅니다.
 # 의도 분류와 따로 한 번 더 부릅니다(분류 결과와 2단계의 평가는 그대로 둠).
 STEP_INTENTS = ("relation", "comparison", "explanation")

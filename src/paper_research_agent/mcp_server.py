@@ -1,6 +1,6 @@
 """지식 베이스 MCP 도구 서버(stdio). 실행: uv run python -m paper_research_agent.mcp_server
 
-도구 5개와 리소스 둘(kb://datasets, kb://methods)을 노출합니다. 반환은 Pydantic 모델이라 스키마가 자동으로 만들어집니다.
+도구 6개와 리소스 둘(kb://datasets, kb://methods)을 노출합니다. 반환은 Pydantic 모델이라 스키마가 자동으로 만들어집니다.
 설명(docstring)은 모델이 도구를 고를 때 읽으므로 질문 예와 함께 영어로 적습니다(기존 kb_ask.TOOLS와 같은 방식).
 """
 import json
@@ -9,8 +9,8 @@ from typing import Literal, Optional
 
 from mcp.server.mcpserver import MCPServer
 
-from . import kb_ask, kbtools, reading
-from .models import RelationSet, ResultSet, TableRowCheck, WikiPage
+from . import kb_ask, kbtools, reading, topic_search
+from .models import FoundPage, RelationSet, ResultSet, TableRowCheck, WikiHits, WikiPage
 
 mcp = MCPServer("paper-research-agent", instructions=(
     "Tools over a knowledge graph and wiki of 33 video-retrieval papers. Methods and datasets may be given as written "
@@ -79,6 +79,16 @@ def read_wiki(paper_id: Optional[str] = None, method: Optional[str] = None, max_
     """The wiki page of a paper: how a method works or what a paper does. Give paper_id (arXiv id), or give method
     to read the page of the paper that introduced it. No table lookup."""
     return kbtools.read_wiki(kb(), paper_id, method, max_chars)
+
+
+@mcp.tool()
+def search_wiki(query: str) -> WikiHits:
+    """Search the wiki by topic when no method is named: which papers deal with an idea ('Which methods use captions?'), or
+    what a term, metric or dataset means ('What is MdR?'). Returns the best matching parts of paper and term pages. It is a
+    search, so the list of papers may be incomplete."""
+    found = topic_search.index().search(query)
+    return WikiHits(pages=[FoundPage(page=p, text=t) for p, t in found],
+                    notes=["these pages were found by a topic search; other papers may also fit"])
 
 
 @mcp.tool()

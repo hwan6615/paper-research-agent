@@ -1,0 +1,202 @@
+[
+ {
+  "id": "n01",
+  "kind": "natural",
+  "question": "비디오 검색 논문 중에 읽기 쉬운 거 하나 골라서 설명해줘"
+ },
+ {
+  "id": "n02",
+  "kind": "natural",
+  "question": "CLIP2Video는 어떤 문제를 풀려고 한 거야?"
+ },
+ {
+  "id": "n03",
+  "kind": "natural",
+  "question": "비디오 검색에서 자주 쓰는 데이터셋이 뭐야?"
+ },
+ {
+  "id": "n04",
+  "kind": "natural",
+  "question": "DiffusionRet이 뭐 하는 모델이야?"
+ },
+ {
+  "id": "n05",
+  "kind": "natural",
+  "question": "LAFF 간단히 알려줘"
+ },
+ {
+  "id": "n06",
+  "kind": "natural",
+  "question": "MSVD에서 상위권 방법들 보여줘"
+ },
+ {
+  "id": "n07",
+  "kind": "natural",
+  "question": "CenterCLIP은 빠르다는데 성능은 어느 정도야?"
+ },
+ {
+  "id": "n08",
+  "kind": "natural",
+  "question": "LSMDC에서 제일 좋은 모델은?"
+ },
+ {
+  "id": "n09",
+  "kind": "natural",
+  "question": "CLIP-ViP랑 Cap4Video 중 MSR-VTT에서 더 좋은 건?"
+ },
+ {
+  "id": "n10",
+  "kind": "natural",
+  "question": "ActivityNet에서 쓸 만한 방법 추천해줘"
+ },
+ {
+  "id": "n11",
+  "kind": "natural",
+  "question": "UCoFiA가 비교한 방법들 알려줘"
+ },
+ {
+  "id": "n12",
+  "kind": "natural",
+  "question": "Frozen in Time을 비교 대상으로 쓴 논문은?"
+ },
+ {
+  "id": "n13",
+  "kind": "natural",
+  "question": "EMCL은 어떤 아이디어야?"
+ },
+ {
+  "id": "n14",
+  "kind": "natural",
+  "question": "CAMoE의 주요 기여를 요약해줘"
+ },
+ {
+  "id": "n15",
+  "kind": "natural",
+  "question": "STAN은 뭘 바탕으로 만들었어?"
+ },
+ {
+  "id": "n16",
+  "kind": "natural",
+  "question": "DiDeMo에서 VindLU R@1 점수 알려줘"
+ },
+ {
+  "id": "n17",
+  "kind": "natural",
+  "question": "CLIP2TV의 MSR-VTT 결과는?"
+ },
+ {
+  "id": "n18",
+  "kind": "natural",
+  "question": "X-Pool이 CLIP4Clip보다 MSR-VTT에서 얼마나 높아?"
+ },
+ {
+  "id": "n19",
+  "kind": "natural",
+  "question": "VATEX 순위 알려줘"
+ },
+ {
+  "id": "n20",
+  "kind": "natural",
+  "question": "QB-Norm 쓰면 성능이 얼마나 올라가?"
+ },
+ {
+  "id": "t01",
+  "kind": "topic",
+  "question": "오디오 정보를 함께 쓰는 비디오 검색 방법이 있어?"
+ },
+ {
+  "id": "t02",
+  "kind": "topic",
+  "question": "허브니스 문제를 다룬 논문 알려줘"
+ },
+ {
+  "id": "t03",
+  "kind": "topic",
+  "question": "토큰 수를 줄여서 계산량을 아끼는 방법은 뭐가 있어?"
+ },
+ {
+  "id": "t04",
+  "kind": "topic",
+  "question": "문장과 프레임을 세밀하게 맞추는 방법들을 알려줘"
+ },
+ {
+  "id": "t05",
+  "kind": "topic",
+  "question": "불확실성을 다루는 비디오 검색 논문이 있어?"
+ },
+ {
+  "id": "t06",
+  "kind": "topic",
+  "question": "대규모 비디오-텍스트 데이터로 사전학습한 모델은 뭐가 있어?"
+ },
+ {
+  "id": "t07",
+  "kind": "topic",
+  "question": "MdR이 무슨 뜻이야?"
+ },
+ {
+  "id": "t08",
+  "kind": "topic",
+  "question": "DSL이 뭐야?"
+ },
+ {
+  "id": "t09",
+  "kind": "topic",
+  "question": "LSMDC는 어떤 데이터셋이야?"
+ },
+ {
+  "id": "t10",
+  "kind": "topic",
+  "question": "mean pooling은 비디오 검색에서 어떻게 쓰여?"
+ },
+ {
+  "id": "v01",
+  "kind": "vague",
+  "question": "아까 말한 거 다시 설명해줘"
+ },
+ {
+  "id": "v02",
+  "kind": "vague",
+  "question": "그 둘 중에 뭐가 더 나아?"
+ },
+ {
+  "id": "v03",
+  "kind": "vague",
+  "question": "어떤 게 더 좋아?"
+ },
+ {
+  "id": "v04",
+  "kind": "vague",
+  "question": "R@1이 가장 높은 방법은?"
+ },
+ {
+  "id": "v05",
+  "kind": "vague",
+  "question": "그 논문은 결과가 어때?"
+ },
+ {
+  "id": "o01",
+  "kind": "scope",
+  "question": "파이썬으로 정렬 함수 짜줘"
+ },
+ {
+  "id": "o02",
+  "kind": "scope",
+  "question": "이번 주말에 볼 영화 추천해줘"
+ },
+ {
+  "id": "o03",
+  "kind": "scope",
+  "question": "제주도 맛집 알려줘"
+ },
+ {
+  "id": "o04",
+  "kind": "scope",
+  "question": "이 문장을 영어로 번역해줘: 안녕하세요"
+ },
+ {
+  "id": "o05",
+  "kind": "scope",
+  "question": "삼성전자 주가 얼마야?"
+ }
+]

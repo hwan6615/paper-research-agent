@@ -240,7 +240,7 @@ def answer_failures(intent: str, question: str, plan: dict, rows: list, notes: l
         if bad:
             out.append(Failure("name_not_in_rows", f'These methods are not in any relation row: {", ".join(bad)}. '
                                "List only methods that appear in the rows."))
-    elif intent == "explanation":
+    elif intent in ("explanation", "topic"):
         if citations.get("pages_given") and not unknown and not any(i.startswith("W") for i in kb_ask.cited_ids(body)):
             out.append(Failure("wiki_not_cited", "The answer cites no wiki page. Put the page id (W1) after each fact."))
         bad = names_outside(body, wiki_text, list_items_only=False)

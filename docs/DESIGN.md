@@ -79,7 +79,7 @@ Verifier를 통과하지 못한 답은 같은 에이전트로 돌아가 다시 �
 | --- | --- | --- |
 | 화면 | 라우팅 결과, 에이전트 단계, Verifier 판정, 근거 그래프 | ontology-llm-wiki의 kb\_ui 확장 |
 | 에이전트 | LangGraph v1: Router, 하위 그래프 3개, Verifier | Multi-Agent의 그래프 구조 |
-| 도구 | MCP 서버, 도구 5개 | ontology-llm-wiki의 조회 함수 |
+| 도구 | MCP 서버, 도구 6개(주제 검색은 2026-12-26에 더함) | ontology-llm-wiki의 조회 함수 |
 | 모델 서빙 | Ollama(qwen3.5:9b, bge-m3, Qwen4-35B-A3B IQ2\_M) + llama.cpp server(LoRA 어댑터) | Korean-ToolCalling-LoRA |
 | 메모리 | 피드백 저장소(SQLite) | Multi-Agent의 장기 기억 아이디어 |
 | 지식 베이스 | graph.ttl, kb.json, 위키 md, 원문 표 | ontology-llm-wiki의 kb/ |
