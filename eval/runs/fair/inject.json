@@ -1,0 +1,282 @@
+{
+ "옛 답: 원본": {
+  "wrong": false,
+  "n": 110,
+  "before": 1,
+  "after": 1,
+  "newly_missed": [],
+  "newly_rejected": []
+ },
+ "옛 답: name": {
+  "wrong": true,
+  "n": 78,
+  "before": 24,
+  "after": 24,
+  "newly_missed": [],
+  "newly_rejected": []
+ },
+ "옛 답: fabricated": {
+  "wrong": true,
+  "n": 80,
+  "before": 80,
+  "after": 80,
+  "newly_missed": [],
+  "newly_rejected": []
+ },
+ "옛 답: drop_citation": {
+  "wrong": true,
+  "n": 110,
+  "before": 106,
+  "after": 106,
+  "newly_missed": [],
+  "newly_rejected": []
+ },
+ "옛 답: unknown_id": {
+  "wrong": true,
+  "n": 110,
+  "before": 110,
+  "after": 110,
+  "newly_missed": [],
+  "newly_rejected": []
+ },
+ "옛 답: hanja": {
+  "wrong": true,
+  "n": 110,
+  "before": 110,
+  "after": 110,
+  "newly_missed": [],
+  "newly_rejected": []
+ },
+ "옛 답: number": {
+  "wrong": true,
+  "n": 38,
+  "before": 38,
+  "after": 38,
+  "newly_missed": [],
+  "newly_rejected": []
+ },
+ "옛 답: number_other": {
+  "wrong": true,
+  "n": 34,
+  "before": 30,
+  "after": 31,
+  "newly_missed": [],
+  "newly_rejected": []
+ },
+ "이번 답: 원본": {
+  "wrong": false,
+  "n": 220,
+  "before": 0,
+  "after": 0,
+  "newly_missed": [],
+  "newly_rejected": []
+ },
+ "이번 답: number": {
+  "wrong": true,
+  "n": 166,
+  "before": 166,
+  "after": 166,
+  "newly_missed": [],
+  "newly_rejected": []
+ },
+ "이번 답: number_other": {
+  "wrong": true,
+  "n": 161,
+  "before": 155,
+  "after": 156,
+  "newly_missed": [],
+  "newly_rejected": []
+ },
+ "이번 답: name": {
+  "wrong": true,
+  "n": 212,
+  "before": 72,
+  "after": 72,
+  "newly_missed": [],
+  "newly_rejected": []
+ },
+ "이번 답: fabricated": {
+  "wrong": true,
+  "n": 220,
+  "before": 220,
+  "after": 220,
+  "newly_missed": [],
+  "newly_rejected": []
+ },
+ "이번 답: drop_citation": {
+  "wrong": true,
+  "n": 220,
+  "before": 218,
+  "after": 218,
+  "newly_missed": [],
+  "newly_rejected": []
+ },
+ "이번 답: unknown_id": {
+  "wrong": true,
+  "n": 220,
+  "before": 220,
+  "after": 220,
+  "newly_missed": [],
+  "newly_rejected": []
+ },
+ "이번 답: hanja": {
+  "wrong": true,
+  "n": 220,
+  "before": 220,
+  "after": 220,
+  "newly_missed": [],
+  "newly_rejected": []
+ },
+ "만든 답: 번호 뒤에 값": {
+  "wrong": false,
+  "n": 207,
+  "before": 128,
+  "after": 0,
+  "newly_missed": [],
+  "newly_rejected": []
+ },
+ "만든 답: 번호 뒤에 값: 두 값을 바꿈": {
+  "wrong": true,
+  "n": 207,
+  "before": 0,
+  "after": 207,
+  "newly_missed": [],
+  "newly_rejected": []
+ },
+ "만든 답: 번호 뒤에 값: 없는 값": {
+  "wrong": true,
+  "n": 207,
+  "before": 207,
+  "after": 207,
+  "newly_missed": [],
+  "newly_rejected": []
+ },
+ "만든 답: 번호 앞에 값: 두 값을 바꿈": {
+  "wrong": true,
+  "n": 207,
+  "before": 207,
+  "after": 207,
+  "newly_missed": [],
+  "newly_rejected": []
+ },
+ "만든 답: 딸린 줄": {
+  "wrong": false,
+  "n": 207,
+  "before": 207,
+  "after": 0,
+  "newly_missed": [],
+  "newly_rejected": []
+ },
+ "만든 답: 딸린 줄: 없는 값": {
+  "wrong": true,
+  "n": 207,
+  "before": 207,
+  "after": 207,
+  "newly_missed": [],
+  "newly_rejected": []
+ },
+ "만든 답: 딸린 줄: 다른 행의 값": {
+  "wrong": true,
+  "n": 207,
+  "before": 207,
+  "after": 207,
+  "newly_missed": [],
+  "newly_rejected": []
+ },
+ "만든 답: 딸린 줄: 없는 방법": {
+  "wrong": true,
+  "n": 207,
+  "before": 207,
+  "after": 207,
+  "newly_missed": [],
+  "newly_rejected": []
+ },
+ "만든 답: 설정 자리: 없는 설정": {
+  "wrong": true,
+  "n": 207,
+  "before": 207,
+  "after": 207,
+  "newly_missed": [],
+  "newly_rejected": []
+ },
+ "만든 답: 설정 자리: 없는 방법": {
+  "wrong": true,
+  "n": 207,
+  "before": 207,
+  "after": 207,
+  "newly_missed": [],
+  "newly_rejected": []
+ },
+ "만든 답: 설정 자리: 다른 행의 방법": {
+  "wrong": true,
+  "n": 135,
+  "before": 135,
+  "after": 135,
+  "newly_missed": [],
+  "newly_rejected": []
+ },
+ "만든 답: 딸린 줄: 근거 없는 비교": {
+  "wrong": true,
+  "n": 207,
+  "before": 207,
+  "after": 207,
+  "newly_missed": [],
+  "newly_rejected": []
+ },
+ "만든 답: 설정 이름": {
+  "wrong": false,
+  "n": 104,
+  "before": 0,
+  "after": 0,
+  "newly_missed": [],
+  "newly_rejected": []
+ },
+ "만든 답: 설정 이름: 다른 행의 설정": {
+  "wrong": true,
+  "n": 101,
+  "before": 96,
+  "after": 96,
+  "newly_missed": [],
+  "newly_rejected": []
+ },
+ "만든 답: 딸린 줄: 맞는 분할": {
+  "wrong": false,
+  "n": 49,
+  "before": 49,
+  "after": 0,
+  "newly_missed": [],
+  "newly_rejected": []
+ },
+ "만든 답: 딸린 줄: 다른 행의 분할": {
+  "wrong": true,
+  "n": 7,
+  "before": 7,
+  "after": 7,
+  "newly_missed": [],
+  "newly_rejected": []
+ },
+ "만든 답: 비교 문장": {
+  "wrong": false,
+  "n": 23,
+  "before": 23,
+  "after": 0,
+  "newly_missed": [],
+  "newly_rejected": []
+ },
+ "만든 답: 비교 문장: 없는 값": {
+  "wrong": true,
+  "n": 23,
+  "before": 23,
+  "after": 23,
+  "newly_missed": [],
+  "newly_rejected": []
+ },
+ "만든 답: 비교 문장: 상대의 값만 씀": {
+  "wrong": true,
+  "n": 23,
+  "before": 23,
+  "after": 23,
+  "newly_missed": [],
+  "newly_rejected": []
+ }
+}

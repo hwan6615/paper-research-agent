@@ -1,0 +1,1922 @@
+[
+ {
+  "id": "v01",
+  "question": "MSR-VTT R@1은 X-CLIP이랑 Masked Contrastive Pre-Training 중 어디가 더 높아?",
+  "intent": "comparison",
+  "kind": "compare",
+  "gold_kind": "set",
+  "gold_plan": {
+   "tool": "results",
+   "method": "X-CLIP",
+   "other_method": "Masked Contrastive Pre-Training",
+   "dataset": "msrvtt",
+   "metric": "R@1",
+   "direction": "text-to-video"
+  },
+  "judged": false
+ },
+ {
+  "id": "v02",
+  "question": "Querybank Normalisation하고 UCoFiA, VATEX에서 R@1 비교해줘",
+  "intent": "comparison",
+  "kind": "compare",
+  "gold_kind": "set",
+  "gold_plan": {
+   "tool": "results",
+   "method": "Querybank Normalisation",
+   "other_method": "UCoFiA",
+   "dataset": "vatex",
+   "metric": "R@1",
+   "direction": "text-to-video"
+  },
+  "judged": false
+ },
+ {
+  "id": "v03",
+  "question": "LSMDC에서 R@10 기준으로 Hierarchical Cross-Modal Interaction, Spatial-Temporal Auxiliary Network 중 뭐가 나아?",
+  "intent": "comparison",
+  "kind": "compare",
+  "gold_kind": "set",
+  "gold_plan": {
+   "tool": "results",
+   "method": "Hierarchical Cross-Modal Interaction",
+   "other_method": "Spatial-Temporal Auxiliary Network",
+   "dataset": "lsmdc",
+   "metric": "R@10",
+   "direction": "text-to-video"
+  },
+  "judged": false
+ },
+ {
+  "id": "v04",
+  "question": "Multiple Choice Questions, CLIP4Clip의 MSVD R@5 점수 차이가 궁금해",
+  "intent": "comparison",
+  "kind": "compare",
+  "gold_kind": "set",
+  "gold_plan": {
+   "tool": "results",
+   "method": "Multiple Choice Questions",
+   "other_method": "CLIP4Clip",
+   "dataset": "msvd",
+   "metric": "R@5",
+   "direction": "text-to-video"
+  },
+  "judged": false
+ },
+ {
+  "id": "v05",
+  "question": "ActivityNet R@5에서 Frozen in Time vs MDMMT 결과 알려줘",
+  "intent": "comparison",
+  "kind": "compare",
+  "gold_kind": "set",
+  "gold_plan": {
+   "tool": "results",
+   "method": "Frozen in Time",
+   "other_method": "MDMMT",
+   "dataset": "activitynet",
+   "metric": "R@5",
+   "direction": "text-to-video"
+  },
+  "judged": false
+ },
+ {
+  "id": "v06",
+  "question": "VindLU, Cap4Video 둘 중에 DiDeMo R@5 점수가 좋은 쪽은 어디야?",
+  "intent": "comparison",
+  "kind": "compare",
+  "gold_kind": "set",
+  "gold_plan": {
+   "tool": "results",
+   "method": "VindLU",
+   "other_method": "Cap4Video",
+   "dataset": "didemo",
+   "metric": "R@5",
+   "direction": "text-to-video"
+  },
+  "judged": false
+ },
+ {
+  "id": "v07",
+  "question": "MSCOCO R@1은 COTS랑 Contrastive Captioners 중 어디가 더 높아?",
+  "intent": "comparison",
+  "kind": "compare",
+  "gold_kind": "set",
+  "gold_plan": {
+   "tool": "results",
+   "method": "COTS",
+   "other_method": "Contrastive Captioners",
+   "dataset": "mscoco",
+   "metric": "R@1",
+   "direction": "text-to-video"
+  },
+  "judged": false
+ },
+ {
+  "id": "v08",
+  "question": "DiffusionRet하고 CLIP-ViP, DiDeMo에서 R@1 비교해줘",
+  "intent": "comparison",
+  "kind": "compare",
+  "gold_kind": "set",
+  "gold_plan": {
+   "tool": "results",
+   "method": "DiffusionRet",
+   "other_method": "CLIP-ViP",
+   "dataset": "didemo",
+   "metric": "R@1",
+   "direction": "text-to-video"
+  },
+  "judged": false
+ },
+ {
+  "id": "v09",
+  "question": "MSR-VTT에서 R@10 기준으로 Expectation-Maximization Contrastive Learning, CLIP2Video 중 뭐가 나아?",
+  "intent": "comparison",
+  "kind": "compare",
+  "gold_kind": "set",
+  "gold_plan": {
+   "tool": "results",
+   "method": "Expectation-Maximization Contrastive Learning",
+   "other_method": "CLIP2Video",
+   "dataset": "msrvtt",
+   "metric": "R@10",
+   "direction": "text-to-video"
+  },
+  "judged": false
+ },
+ {
+  "id": "v10",
+  "question": "X-Pool, CenterCLIP의 MSVD R@5 점수 차이가 궁금해",
+  "intent": "comparison",
+  "kind": "compare",
+  "gold_kind": "set",
+  "gold_plan": {
+   "tool": "results",
+   "method": "X-Pool",
+   "other_method": "CenterCLIP",
+   "dataset": "msvd",
+   "metric": "R@5",
+   "direction": "text-to-video"
+  },
+  "judged": false
+ },
+ {
+  "id": "v11",
+  "question": "ActivityNet R@5에서 disentangled representation vs Hierarchical Banzhaf Interaction 결과 알려줘",
+  "intent": "comparison",
+  "kind": "compare",
+  "gold_kind": "set",
+  "gold_plan": {
+   "tool": "results",
+   "method": "disentangled representation",
+   "other_method": "Hierarchical Banzhaf Interaction",
+   "dataset": "activitynet",
+   "metric": "R@5",
+   "direction": "text-to-video"
+  },
+  "judged": false
+ },
+ {
+  "id": "v12",
+  "question": "MDMMT-2, CAMoE 둘 중에 LSMDC R@10 점수가 좋은 쪽은 어디야?",
+  "intent": "comparison",
+  "kind": "compare",
+  "gold_kind": "set",
+  "gold_plan": {
+   "tool": "results",
+   "method": "MDMMT-2",
+   "other_method": "CAMoE",
+   "dataset": "lsmdc",
+   "metric": "R@10",
+   "direction": "text-to-video"
+  },
+  "judged": false
+ },
+ {
+  "id": "v13",
+  "question": "MSR-VTT R@5은 RoME랑 CLIP2TV 중 어디가 더 높아?",
+  "intent": "comparison",
+  "kind": "compare",
+  "gold_kind": "set",
+  "gold_plan": {
+   "tool": "results",
+   "method": "RoME",
+   "other_method": "CLIP2TV",
+   "dataset": "msrvtt",
+   "metric": "R@5",
+   "direction": "text-to-video"
+  },
+  "judged": false
+ },
+ {
+  "id": "v14",
+  "question": "S3MA하고 VLAB, MSVD에서 R@5 비교해줘",
+  "intent": "comparison",
+  "kind": "compare",
+  "gold_kind": "set",
+  "gold_plan": {
+   "tool": "results",
+   "method": "S3MA",
+   "other_method": "VLAB",
+   "dataset": "msvd",
+   "metric": "R@5",
+   "direction": "text-to-video"
+  },
+  "judged": false
+ },
+ {
+  "id": "v15",
+  "question": "Flickr30K에서 R@10 기준으로 Contrastive Captioners, COTS 중 뭐가 나아?",
+  "intent": "comparison",
+  "kind": "compare",
+  "gold_kind": "set",
+  "gold_plan": {
+   "tool": "results",
+   "method": "Contrastive Captioners",
+   "other_method": "COTS",
+   "dataset": "flickr30k",
+   "metric": "R@10",
+   "direction": "text-to-video"
+  },
+  "judged": false
+ },
+ {
+  "id": "v16",
+  "question": "Querybank Normalisation, disentangled representation의 VATEX R@10 점수 차이가 궁금해",
+  "intent": "comparison",
+  "kind": "compare",
+  "gold_kind": "set",
+  "gold_plan": {
+   "tool": "results",
+   "method": "Querybank Normalisation",
+   "other_method": "disentangled representation",
+   "dataset": "vatex",
+   "metric": "R@10",
+   "direction": "text-to-video"
+  },
+  "judged": false
+ },
+ {
+  "id": "v17",
+  "question": "Flickr30K R@1에서 Frozen in Time vs Masked Contrastive Pre-Training 결과 알려줘",
+  "intent": "comparison",
+  "kind": "compare",
+  "gold_kind": "set",
+  "gold_plan": {
+   "tool": "results",
+   "method": "Frozen in Time",
+   "other_method": "Masked Contrastive Pre-Training",
+   "dataset": "flickr30k",
+   "metric": "R@1",
+   "direction": "text-to-video"
+  },
+  "judged": false
+ },
+ {
+  "id": "v18",
+  "question": "X-CLIP, Spatial-Temporal Auxiliary Network 둘 중에 LSMDC R@5 점수가 좋은 쪽은 어디야?",
+  "intent": "comparison",
+  "kind": "compare",
+  "gold_kind": "set",
+  "gold_plan": {
+   "tool": "results",
+   "method": "X-CLIP",
+   "other_method": "Spatial-Temporal Auxiliary Network",
+   "dataset": "lsmdc",
+   "metric": "R@5",
+   "direction": "text-to-video"
+  },
+  "judged": false
+ },
+ {
+  "id": "v19",
+  "question": "ActivityNet R@1은 MDMMT랑 Hierarchical Banzhaf Interaction 중 어디가 더 높아?",
+  "intent": "comparison",
+  "kind": "compare",
+  "gold_kind": "set",
+  "gold_plan": {
+   "tool": "results",
+   "method": "MDMMT",
+   "other_method": "Hierarchical Banzhaf Interaction",
+   "dataset": "activitynet",
+   "metric": "R@1",
+   "direction": "text-to-video"
+  },
+  "judged": false
+ },
+ {
+  "id": "v20",
+  "question": "UCoFiA하고 Cap4Video, VATEX에서 R@5 비교해줘",
+  "intent": "comparison",
+  "kind": "compare",
+  "gold_kind": "set",
+  "gold_plan": {
+   "tool": "results",
+   "method": "UCoFiA",
+   "other_method": "Cap4Video",
+   "dataset": "vatex",
+   "metric": "R@5",
+   "direction": "text-to-video"
+  },
+  "judged": false
+ },
+ {
+  "id": "v21",
+  "question": "DiDeMo에서 R@10 기준으로 DiffusionRet, Multiple Choice Questions 중 뭐가 나아?",
+  "intent": "comparison",
+  "kind": "compare",
+  "gold_kind": "set",
+  "gold_plan": {
+   "tool": "results",
+   "method": "DiffusionRet",
+   "other_method": "Multiple Choice Questions",
+   "dataset": "didemo",
+   "metric": "R@10",
+   "direction": "text-to-video"
+  },
+  "judged": false
+ },
+ {
+  "id": "v22",
+  "question": "RoME, CLIP2TV의 MSR-VTT R@10 점수 차이가 궁금해",
+  "intent": "comparison",
+  "kind": "compare",
+  "gold_kind": "set",
+  "gold_plan": {
+   "tool": "results",
+   "method": "RoME",
+   "other_method": "CLIP2TV",
+   "dataset": "msrvtt",
+   "metric": "R@10",
+   "direction": "text-to-video"
+  },
+  "judged": false
+ },
+ {
+  "id": "v23",
+  "question": "MSVD R@10에서 CAMoE vs CLIP4Clip 결과 알려줘",
+  "intent": "comparison",
+  "kind": "compare",
+  "gold_kind": "set",
+  "gold_plan": {
+   "tool": "results",
+   "method": "CAMoE",
+   "other_method": "CLIP4Clip",
+   "dataset": "msvd",
+   "metric": "R@10",
+   "direction": "text-to-video"
+  },
+  "judged": false
+ },
+ {
+  "id": "v24",
+  "question": "X-Pool, CLIP-ViP 둘 중에 LSMDC R@1 점수가 좋은 쪽은 어디야?",
+  "intent": "comparison",
+  "kind": "compare",
+  "gold_kind": "set",
+  "gold_plan": {
+   "tool": "results",
+   "method": "X-Pool",
+   "other_method": "CLIP-ViP",
+   "dataset": "lsmdc",
+   "metric": "R@1",
+   "direction": "text-to-video"
+  },
+  "judged": false
+ },
+ {
+  "id": "v25",
+  "question": "ActivityNet R@5은 Hierarchical Cross-Modal Interaction이랑 Expectation-Maximization Contrastive Learning 중 어디가 더 높아?",
+  "intent": "comparison",
+  "kind": "compare",
+  "gold_kind": "set",
+  "gold_plan": {
+   "tool": "results",
+   "method": "Hierarchical Cross-Modal Interaction",
+   "other_method": "Expectation-Maximization Contrastive Learning",
+   "dataset": "activitynet",
+   "metric": "R@5",
+   "direction": "text-to-video"
+  },
+  "judged": false
+ },
+ {
+  "id": "v26",
+  "question": "VindLU하고 VLAB, DiDeMo에서 R@10 비교해줘",
+  "intent": "comparison",
+  "kind": "compare",
+  "gold_kind": "set",
+  "gold_plan": {
+   "tool": "results",
+   "method": "VindLU",
+   "other_method": "VLAB",
+   "dataset": "didemo",
+   "metric": "R@10",
+   "direction": "text-to-video"
+  },
+  "judged": false
+ },
+ {
+  "id": "v27",
+  "question": "MSVD에서 R@10 기준으로 CLIP2Video, MDMMT-2 중 뭐가 나아?",
+  "intent": "comparison",
+  "kind": "compare",
+  "gold_kind": "set",
+  "gold_plan": {
+   "tool": "results",
+   "method": "CLIP2Video",
+   "other_method": "MDMMT-2",
+   "dataset": "msvd",
+   "metric": "R@10",
+   "direction": "text-to-video"
+  },
+  "judged": false
+ },
+ {
+  "id": "v28",
+  "question": "S3MA, CenterCLIP의 MSR-VTT R@10 점수 차이가 궁금해",
+  "intent": "comparison",
+  "kind": "compare",
+  "gold_kind": "set",
+  "gold_plan": {
+   "tool": "results",
+   "method": "S3MA",
+   "other_method": "CenterCLIP",
+   "dataset": "msrvtt",
+   "metric": "R@10",
+   "direction": "text-to-video"
+  },
+  "judged": false
+ },
+ {
+  "id": "v29",
+  "question": "MSCOCO R@5에서 Contrastive Captioners vs COTS 결과 알려줘",
+  "intent": "comparison",
+  "kind": "compare",
+  "gold_kind": "set",
+  "gold_plan": {
+   "tool": "results",
+   "method": "Contrastive Captioners",
+   "other_method": "COTS",
+   "dataset": "mscoco",
+   "metric": "R@5",
+   "direction": "text-to-video"
+  },
+  "judged": false
+ },
+ {
+  "id": "v30",
+  "question": "Masked Contrastive Pre-Training, Frozen in Time 둘 중에 Flickr30K R@10 점수가 좋은 쪽은 어디야?",
+  "intent": "comparison",
+  "kind": "compare",
+  "gold_kind": "set",
+  "gold_plan": {
+   "tool": "results",
+   "method": "Masked Contrastive Pre-Training",
+   "other_method": "Frozen in Time",
+   "dataset": "flickr30k",
+   "metric": "R@10",
+   "direction": "text-to-video"
+  },
+  "judged": false
+ },
+ {
+  "id": "u01",
+  "question": "VindLU의 DiDeMo R@5 점수를 설정별로 알려줘",
+  "intent": "comparison",
+  "kind": "value",
+  "gold_kind": "set",
+  "gold_plan": {
+   "tool": "results",
+   "method": "VindLU",
+   "other_method": null,
+   "dataset": "didemo",
+   "metric": "R@5",
+   "direction": "text-to-video"
+  },
+  "judged": false
+ },
+ {
+  "id": "u02",
+  "question": "LSMDC에서 Spatial-Temporal Auxiliary Network의 R@5은 몇이야?",
+  "intent": "comparison",
+  "kind": "value",
+  "gold_kind": "set",
+  "gold_plan": {
+   "tool": "results",
+   "method": "Spatial-Temporal Auxiliary Network",
+   "other_method": null,
+   "dataset": "lsmdc",
+   "metric": "R@5",
+   "direction": "text-to-video"
+  },
+  "judged": false
+ },
+ {
+  "id": "u03",
+  "question": "disentangled representation은 VATEX에서 R@5 얼마 나왔어?",
+  "intent": "comparison",
+  "kind": "value",
+  "gold_kind": "set",
+  "gold_plan": {
+   "tool": "results",
+   "method": "disentangled representation",
+   "other_method": null,
+   "dataset": "vatex",
+   "metric": "R@5",
+   "direction": "text-to-video"
+  },
+  "judged": false
+ },
+ {
+  "id": "u04",
+  "question": "MSVD R@5 결과 중에 Masked Contrastive Pre-Training 것만 보여줘",
+  "intent": "comparison",
+  "kind": "value",
+  "gold_kind": "set",
+  "gold_plan": {
+   "tool": "results",
+   "method": "Masked Contrastive Pre-Training",
+   "other_method": null,
+   "dataset": "msvd",
+   "metric": "R@5",
+   "direction": "text-to-video"
+  },
+  "judged": false
+ },
+ {
+  "id": "u05",
+  "question": "MDMMT 논문이 보고한 MSR-VTT R@5 값은?",
+  "intent": "comparison",
+  "kind": "value",
+  "gold_kind": "set",
+  "gold_plan": {
+   "tool": "results",
+   "method": "MDMMT",
+   "other_method": null,
+   "dataset": "msrvtt",
+   "metric": "R@5",
+   "direction": "text-to-video"
+  },
+  "judged": false
+ },
+ {
+  "id": "u06",
+  "question": "CenterCLIP의 R@10, ActivityNet 기준으로 알려줄래?",
+  "intent": "comparison",
+  "kind": "value",
+  "gold_kind": "set",
+  "gold_plan": {
+   "tool": "results",
+   "method": "CenterCLIP",
+   "other_method": null,
+   "dataset": "activitynet",
+   "metric": "R@10",
+   "direction": "text-to-video"
+  },
+  "judged": false
+ },
+ {
+  "id": "u07",
+  "question": "COTS의 Flickr30K R@5 점수를 설정별로 알려줘",
+  "intent": "comparison",
+  "kind": "value",
+  "gold_kind": "set",
+  "gold_plan": {
+   "tool": "results",
+   "method": "COTS",
+   "other_method": null,
+   "dataset": "flickr30k",
+   "metric": "R@5",
+   "direction": "text-to-video"
+  },
+  "judged": false
+ },
+ {
+  "id": "u08",
+  "question": "MSCOCO에서 Contrastive Captioners의 R@1은 몇이야?",
+  "intent": "comparison",
+  "kind": "value",
+  "gold_kind": "set",
+  "gold_plan": {
+   "tool": "results",
+   "method": "Contrastive Captioners",
+   "other_method": null,
+   "dataset": "mscoco",
+   "metric": "R@1",
+   "direction": "text-to-video"
+  },
+  "judged": false
+ },
+ {
+  "id": "u09",
+  "question": "CLIP-ViP는 MSR-VTT에서 R@5 얼마 나왔어?",
+  "intent": "comparison",
+  "kind": "value",
+  "gold_kind": "set",
+  "gold_plan": {
+   "tool": "results",
+   "method": "CLIP-ViP",
+   "other_method": null,
+   "dataset": "msrvtt",
+   "metric": "R@5",
+   "direction": "text-to-video"
+  },
+  "judged": false
+ },
+ {
+  "id": "u10",
+  "question": "MSVD R@1 결과 중에 Multiple Choice Questions 것만 보여줘",
+  "intent": "comparison",
+  "kind": "value",
+  "gold_kind": "set",
+  "gold_plan": {
+   "tool": "results",
+   "method": "Multiple Choice Questions",
+   "other_method": null,
+   "dataset": "msvd",
+   "metric": "R@1",
+   "direction": "text-to-video"
+  },
+  "judged": false
+ },
+ {
+  "id": "u11",
+  "question": "X-CLIP 논문이 보고한 ActivityNet R@1 값은?",
+  "intent": "comparison",
+  "kind": "value",
+  "gold_kind": "set",
+  "gold_plan": {
+   "tool": "results",
+   "method": "X-CLIP",
+   "other_method": null,
+   "dataset": "activitynet",
+   "metric": "R@1",
+   "direction": "text-to-video"
+  },
+  "judged": false
+ },
+ {
+  "id": "u12",
+  "question": "Querybank Normalisation의 R@1, VATEX 기준으로 알려줄래?",
+  "intent": "comparison",
+  "kind": "value",
+  "gold_kind": "set",
+  "gold_plan": {
+   "tool": "results",
+   "method": "Querybank Normalisation",
+   "other_method": null,
+   "dataset": "vatex",
+   "metric": "R@1",
+   "direction": "text-to-video"
+  },
+  "judged": false
+ },
+ {
+  "id": "u13",
+  "question": "Frozen in Time의 DiDeMo R@10 점수를 설정별로 알려줘",
+  "intent": "comparison",
+  "kind": "value",
+  "gold_kind": "set",
+  "gold_plan": {
+   "tool": "results",
+   "method": "Frozen in Time",
+   "other_method": null,
+   "dataset": "didemo",
+   "metric": "R@10",
+   "direction": "text-to-video"
+  },
+  "judged": false
+ },
+ {
+  "id": "u14",
+  "question": "LSMDC에서 Hierarchical Cross-Modal Interaction의 R@5은 몇이야?",
+  "intent": "comparison",
+  "kind": "value",
+  "gold_kind": "set",
+  "gold_plan": {
+   "tool": "results",
+   "method": "Hierarchical Cross-Modal Interaction",
+   "other_method": null,
+   "dataset": "lsmdc",
+   "metric": "R@5",
+   "direction": "text-to-video"
+  },
+  "judged": false
+ },
+ {
+  "id": "u15",
+  "question": "X-Pool는 MSR-VTT에서 R@5 얼마 나왔어?",
+  "intent": "comparison",
+  "kind": "value",
+  "gold_kind": "set",
+  "gold_plan": {
+   "tool": "results",
+   "method": "X-Pool",
+   "other_method": null,
+   "dataset": "msrvtt",
+   "metric": "R@5",
+   "direction": "text-to-video"
+  },
+  "judged": false
+ },
+ {
+  "id": "u16",
+  "question": "LSMDC R@10 결과 중에 CLIP4Clip 것만 보여줘",
+  "intent": "comparison",
+  "kind": "value",
+  "gold_kind": "set",
+  "gold_plan": {
+   "tool": "results",
+   "method": "CLIP4Clip",
+   "other_method": null,
+   "dataset": "lsmdc",
+   "metric": "R@10",
+   "direction": "text-to-video"
+  },
+  "judged": false
+ },
+ {
+  "id": "u17",
+  "question": "COTS 논문이 보고한 Flickr30K R@10 값은?",
+  "intent": "comparison",
+  "kind": "value",
+  "gold_kind": "set",
+  "gold_plan": {
+   "tool": "results",
+   "method": "COTS",
+   "other_method": null,
+   "dataset": "flickr30k",
+   "metric": "R@10",
+   "direction": "text-to-video"
+  },
+  "judged": false
+ },
+ {
+  "id": "u18",
+  "question": "Contrastive Captioners의 R@10, MSCOCO 기준으로 알려줄래?",
+  "intent": "comparison",
+  "kind": "value",
+  "gold_kind": "set",
+  "gold_plan": {
+   "tool": "results",
+   "method": "Contrastive Captioners",
+   "other_method": null,
+   "dataset": "mscoco",
+   "metric": "R@10",
+   "direction": "text-to-video"
+  },
+  "judged": false
+ },
+ {
+  "id": "u19",
+  "question": "UCoFiA의 MSR-VTT R@5 점수를 설정별로 알려줘",
+  "intent": "comparison",
+  "kind": "value",
+  "gold_kind": "set",
+  "gold_plan": {
+   "tool": "results",
+   "method": "UCoFiA",
+   "other_method": null,
+   "dataset": "msrvtt",
+   "metric": "R@5",
+   "direction": "text-to-video"
+  },
+  "judged": false
+ },
+ {
+  "id": "u20",
+  "question": "DiDeMo에서 VLAB의 R@1은 몇이야?",
+  "intent": "comparison",
+  "kind": "value",
+  "gold_kind": "set",
+  "gold_plan": {
+   "tool": "results",
+   "method": "VLAB",
+   "other_method": null,
+   "dataset": "didemo",
+   "metric": "R@1",
+   "direction": "text-to-video"
+  },
+  "judged": false
+ },
+ {
+  "id": "u21",
+  "question": "S3MA는 ActivityNet에서 R@1 얼마 나왔어?",
+  "intent": "comparison",
+  "kind": "value",
+  "gold_kind": "set",
+  "gold_plan": {
+   "tool": "results",
+   "method": "S3MA",
+   "other_method": null,
+   "dataset": "activitynet",
+   "metric": "R@1",
+   "direction": "text-to-video"
+  },
+  "judged": false
+ },
+ {
+  "id": "u22",
+  "question": "MSVD R@5 결과 중에 MDMMT-2 것만 보여줘",
+  "intent": "comparison",
+  "kind": "value",
+  "gold_kind": "set",
+  "gold_plan": {
+   "tool": "results",
+   "method": "MDMMT-2",
+   "other_method": null,
+   "dataset": "msvd",
+   "metric": "R@5",
+   "direction": "text-to-video"
+  },
+  "judged": false
+ },
+ {
+  "id": "u23",
+  "question": "Querybank Normalisation 논문이 보고한 VATEX R@5 값은?",
+  "intent": "comparison",
+  "kind": "value",
+  "gold_kind": "set",
+  "gold_plan": {
+   "tool": "results",
+   "method": "Querybank Normalisation",
+   "other_method": null,
+   "dataset": "vatex",
+   "metric": "R@5",
+   "direction": "text-to-video"
+  },
+  "judged": false
+ },
+ {
+  "id": "u24",
+  "question": "Frozen in Time의 R@1, Flickr30K 기준으로 알려줄래?",
+  "intent": "comparison",
+  "kind": "value",
+  "gold_kind": "set",
+  "gold_plan": {
+   "tool": "results",
+   "method": "Frozen in Time",
+   "other_method": null,
+   "dataset": "flickr30k",
+   "metric": "R@1",
+   "direction": "text-to-video"
+  },
+  "judged": false
+ },
+ {
+  "id": "u25",
+  "question": "RoME의 MSR-VTT R@10 점수를 설정별로 알려줘",
+  "intent": "comparison",
+  "kind": "value",
+  "gold_kind": "set",
+  "gold_plan": {
+   "tool": "results",
+   "method": "RoME",
+   "other_method": null,
+   "dataset": "msrvtt",
+   "metric": "R@10",
+   "direction": "text-to-video"
+  },
+  "judged": false
+ },
+ {
+  "id": "u26",
+  "question": "ActivityNet에서 CLIP-ViP의 R@1은 몇이야?",
+  "intent": "comparison",
+  "kind": "value",
+  "gold_kind": "set",
+  "gold_plan": {
+   "tool": "results",
+   "method": "CLIP-ViP",
+   "other_method": null,
+   "dataset": "activitynet",
+   "metric": "R@1",
+   "direction": "text-to-video"
+  },
+  "judged": false
+ },
+ {
+  "id": "u27",
+  "question": "CenterCLIP는 LSMDC에서 R@10 얼마 나왔어?",
+  "intent": "comparison",
+  "kind": "value",
+  "gold_kind": "set",
+  "gold_plan": {
+   "tool": "results",
+   "method": "CenterCLIP",
+   "other_method": null,
+   "dataset": "lsmdc",
+   "metric": "R@10",
+   "direction": "text-to-video"
+  },
+  "judged": false
+ },
+ {
+  "id": "u28",
+  "question": "MSVD R@10 결과 중에 Multiple Choice Questions 것만 보여줘",
+  "intent": "comparison",
+  "kind": "value",
+  "gold_kind": "set",
+  "gold_plan": {
+   "tool": "results",
+   "method": "Multiple Choice Questions",
+   "other_method": null,
+   "dataset": "msvd",
+   "metric": "R@10",
+   "direction": "text-to-video"
+  },
+  "judged": false
+ },
+ {
+  "id": "u29",
+  "question": "CLIP2Video 논문이 보고한 VATEX R@1 값은?",
+  "intent": "comparison",
+  "kind": "value",
+  "gold_kind": "set",
+  "gold_plan": {
+   "tool": "results",
+   "method": "CLIP2Video",
+   "other_method": null,
+   "dataset": "vatex",
+   "metric": "R@1",
+   "direction": "text-to-video"
+  },
+  "judged": false
+ },
+ {
+  "id": "u30",
+  "question": "Spatial-Temporal Auxiliary Network의 R@10, DiDeMo 기준으로 알려줄래?",
+  "intent": "comparison",
+  "kind": "value",
+  "gold_kind": "set",
+  "gold_plan": {
+   "tool": "results",
+   "method": "Spatial-Temporal Auxiliary Network",
+   "other_method": null,
+   "dataset": "didemo",
+   "metric": "R@10",
+   "direction": "text-to-video"
+  },
+  "judged": false
+ },
+ {
+  "id": "w01",
+  "question": "MSVD에서 X-Pool보다 R@10이 높은 방법 알려줘",
+  "intent": "comparison",
+  "kind": "higher",
+  "gold_kind": "set",
+  "gold_plan": {
+   "tool": "higher_than",
+   "method": "X-Pool",
+   "other_method": null,
+   "dataset": "msvd",
+   "metric": "R@10",
+   "direction": "text-to-video"
+  },
+  "judged": false
+ },
+ {
+  "id": "w02",
+  "question": "CLIP4Clip보다 DiDeMo R@10 점수가 높은 방법들은 뭐야?",
+  "intent": "comparison",
+  "kind": "higher",
+  "gold_kind": "set",
+  "gold_plan": {
+   "tool": "higher_than",
+   "method": "CLIP4Clip",
+   "other_method": null,
+   "dataset": "didemo",
+   "metric": "R@10",
+   "direction": "text-to-video"
+  },
+  "judged": false
+ },
+ {
+  "id": "w03",
+  "question": "ActivityNet R@5 기준으로 VindLU보다 나은 방법을 모두 알려줘",
+  "intent": "comparison",
+  "kind": "higher",
+  "gold_kind": "set",
+  "gold_plan": {
+   "tool": "higher_than",
+   "method": "VindLU",
+   "other_method": null,
+   "dataset": "activitynet",
+   "metric": "R@5",
+   "direction": "text-to-video"
+  },
+  "judged": false
+ },
+ {
+  "id": "w04",
+  "question": "R@1이 Spatial-Temporal Auxiliary Network보다 높은 방법을 MSR-VTT에서 찾아줘",
+  "intent": "comparison",
+  "kind": "higher",
+  "gold_kind": "set",
+  "gold_plan": {
+   "tool": "higher_than",
+   "method": "Spatial-Temporal Auxiliary Network",
+   "other_method": null,
+   "dataset": "msrvtt",
+   "metric": "R@1",
+   "direction": "text-to-video"
+  },
+  "judged": false
+ },
+ {
+  "id": "w05",
+  "question": "LSMDC에서 Expectation-Maximization Contrastive Learning의 R@5보다 점수가 높은 방법이 있으면 다 알려줘",
+  "intent": "comparison",
+  "kind": "higher",
+  "gold_kind": "set",
+  "gold_plan": {
+   "tool": "higher_than",
+   "method": "Expectation-Maximization Contrastive Learning",
+   "other_method": null,
+   "dataset": "lsmdc",
+   "metric": "R@5",
+   "direction": "text-to-video"
+  },
+  "judged": false
+ },
+ {
+  "id": "w06",
+  "question": "Flickr30K에서 Frozen in Time보다 R@1이 높은 방법 알려줘",
+  "intent": "comparison",
+  "kind": "higher",
+  "gold_kind": "set",
+  "gold_plan": {
+   "tool": "higher_than",
+   "method": "Frozen in Time",
+   "other_method": null,
+   "dataset": "flickr30k",
+   "metric": "R@1",
+   "direction": "text-to-video"
+  },
+  "judged": false
+ },
+ {
+  "id": "w07",
+  "question": "Querybank Normalisation보다 VATEX R@10 점수가 높은 방법들은 뭐야?",
+  "intent": "comparison",
+  "kind": "higher",
+  "gold_kind": "set",
+  "gold_plan": {
+   "tool": "higher_than",
+   "method": "Querybank Normalisation",
+   "other_method": null,
+   "dataset": "vatex",
+   "metric": "R@10",
+   "direction": "text-to-video"
+  },
+  "judged": false
+ },
+ {
+  "id": "w08",
+  "question": "MSCOCO R@1 기준으로 Contrastive Captioners보다 나은 방법을 모두 알려줘",
+  "intent": "comparison",
+  "kind": "higher",
+  "gold_kind": "set",
+  "gold_plan": {
+   "tool": "higher_than",
+   "method": "Contrastive Captioners",
+   "other_method": null,
+   "dataset": "mscoco",
+   "metric": "R@1",
+   "direction": "text-to-video"
+  },
+  "judged": false
+ },
+ {
+  "id": "w09",
+  "question": "R@5가 Hierarchical Banzhaf Interaction보다 높은 방법을 ActivityNet에서 찾아줘",
+  "intent": "comparison",
+  "kind": "higher",
+  "gold_kind": "set",
+  "gold_plan": {
+   "tool": "higher_than",
+   "method": "Hierarchical Banzhaf Interaction",
+   "other_method": null,
+   "dataset": "activitynet",
+   "metric": "R@5",
+   "direction": "text-to-video"
+  },
+  "judged": false
+ },
+ {
+  "id": "w10",
+  "question": "MSVD에서 UCoFiA의 R@5보다 점수가 높은 방법이 있으면 다 알려줘",
+  "intent": "comparison",
+  "kind": "higher",
+  "gold_kind": "set",
+  "gold_plan": {
+   "tool": "higher_than",
+   "method": "UCoFiA",
+   "other_method": null,
+   "dataset": "msvd",
+   "metric": "R@5",
+   "direction": "text-to-video"
+  },
+  "judged": false
+ },
+ {
+  "id": "w11",
+  "question": "DiDeMo에서 VLAB보다 R@5가 높은 방법 알려줘",
+  "intent": "comparison",
+  "kind": "higher",
+  "gold_kind": "set",
+  "gold_plan": {
+   "tool": "higher_than",
+   "method": "VLAB",
+   "other_method": null,
+   "dataset": "didemo",
+   "metric": "R@5",
+   "direction": "text-to-video"
+  },
+  "judged": false
+ },
+ {
+  "id": "w12",
+  "question": "X-CLIP보다 MSR-VTT R@10 점수가 높은 방법들은 뭐야?",
+  "intent": "comparison",
+  "kind": "higher",
+  "gold_kind": "set",
+  "gold_plan": {
+   "tool": "higher_than",
+   "method": "X-CLIP",
+   "other_method": null,
+   "dataset": "msrvtt",
+   "metric": "R@10",
+   "direction": "text-to-video"
+  },
+  "judged": false
+ },
+ {
+  "id": "w13",
+  "question": "LSMDC R@10 기준으로 Multiple Choice Questions보다 나은 방법을 모두 알려줘",
+  "intent": "comparison",
+  "kind": "higher",
+  "gold_kind": "set",
+  "gold_plan": {
+   "tool": "higher_than",
+   "method": "Multiple Choice Questions",
+   "other_method": null,
+   "dataset": "lsmdc",
+   "metric": "R@10",
+   "direction": "text-to-video"
+  },
+  "judged": false
+ },
+ {
+  "id": "w14",
+  "question": "R@1이 COTS보다 높은 방법을 Flickr30K에서 찾아줘",
+  "intent": "comparison",
+  "kind": "higher",
+  "gold_kind": "set",
+  "gold_plan": {
+   "tool": "higher_than",
+   "method": "COTS",
+   "other_method": null,
+   "dataset": "flickr30k",
+   "metric": "R@1",
+   "direction": "text-to-video"
+  },
+  "judged": false
+ },
+ {
+  "id": "w15",
+  "question": "VATEX에서 CLIP2Video의 R@10보다 점수가 높은 방법이 있으면 다 알려줘",
+  "intent": "comparison",
+  "kind": "higher",
+  "gold_kind": "set",
+  "gold_plan": {
+   "tool": "higher_than",
+   "method": "CLIP2Video",
+   "other_method": null,
+   "dataset": "vatex",
+   "metric": "R@10",
+   "direction": "text-to-video"
+  },
+  "judged": false
+ },
+ {
+  "id": "w16",
+  "question": "MSR-VTT에서 Cap4Video보다 R@1이 높은 방법 알려줘",
+  "intent": "comparison",
+  "kind": "higher",
+  "gold_kind": "set",
+  "gold_plan": {
+   "tool": "higher_than",
+   "method": "Cap4Video",
+   "other_method": null,
+   "dataset": "msrvtt",
+   "metric": "R@1",
+   "direction": "text-to-video"
+  },
+  "judged": false
+ },
+ {
+  "id": "w17",
+  "question": "CAMoE보다 MSVD R@10 점수가 높은 방법들은 뭐야?",
+  "intent": "comparison",
+  "kind": "higher",
+  "gold_kind": "set",
+  "gold_plan": {
+   "tool": "higher_than",
+   "method": "CAMoE",
+   "other_method": null,
+   "dataset": "msvd",
+   "metric": "R@10",
+   "direction": "text-to-video"
+  },
+  "judged": false
+ },
+ {
+  "id": "w18",
+  "question": "LSMDC R@10 기준으로 CenterCLIP보다 나은 방법을 모두 알려줘",
+  "intent": "comparison",
+  "kind": "higher",
+  "gold_kind": "set",
+  "gold_plan": {
+   "tool": "higher_than",
+   "method": "CenterCLIP",
+   "other_method": null,
+   "dataset": "lsmdc",
+   "metric": "R@10",
+   "direction": "text-to-video"
+  },
+  "judged": false
+ },
+ {
+  "id": "w19",
+  "question": "R@10이 Hierarchical Cross-Modal Interaction보다 높은 방법을 DiDeMo에서 찾아줘",
+  "intent": "comparison",
+  "kind": "higher",
+  "gold_kind": "set",
+  "gold_plan": {
+   "tool": "higher_than",
+   "method": "Hierarchical Cross-Modal Interaction",
+   "other_method": null,
+   "dataset": "didemo",
+   "metric": "R@10",
+   "direction": "text-to-video"
+  },
+  "judged": false
+ },
+ {
+  "id": "w20",
+  "question": "ActivityNet에서 disentangled representation의 R@1보다 점수가 높은 방법이 있으면 다 알려줘",
+  "intent": "comparison",
+  "kind": "higher",
+  "gold_kind": "set",
+  "gold_plan": {
+   "tool": "higher_than",
+   "method": "disentangled representation",
+   "other_method": null,
+   "dataset": "activitynet",
+   "metric": "R@1",
+   "direction": "text-to-video"
+  },
+  "judged": false
+ },
+ {
+  "id": "w21",
+  "question": "Flickr30K에서 Masked Contrastive Pre-Training보다 R@5가 높은 방법 알려줘",
+  "intent": "comparison",
+  "kind": "higher",
+  "gold_kind": "set",
+  "gold_plan": {
+   "tool": "higher_than",
+   "method": "Masked Contrastive Pre-Training",
+   "other_method": null,
+   "dataset": "flickr30k",
+   "metric": "R@5",
+   "direction": "text-to-video"
+  },
+  "judged": false
+ },
+ {
+  "id": "w22",
+  "question": "Contrastive Captioners보다 MSCOCO R@5 점수가 높은 방법들은 뭐야?",
+  "intent": "comparison",
+  "kind": "higher",
+  "gold_kind": "set",
+  "gold_plan": {
+   "tool": "higher_than",
+   "method": "Contrastive Captioners",
+   "other_method": null,
+   "dataset": "mscoco",
+   "metric": "R@5",
+   "direction": "text-to-video"
+  },
+  "judged": false
+ },
+ {
+  "id": "w23",
+  "question": "MSVD R@5 기준으로 S3MA보다 나은 방법을 모두 알려줘",
+  "intent": "comparison",
+  "kind": "higher",
+  "gold_kind": "set",
+  "gold_plan": {
+   "tool": "higher_than",
+   "method": "S3MA",
+   "other_method": null,
+   "dataset": "msvd",
+   "metric": "R@5",
+   "direction": "text-to-video"
+  },
+  "judged": false
+ },
+ {
+  "id": "w24",
+  "question": "R@10이 MDMMT보다 높은 방법을 LSMDC에서 찾아줘",
+  "intent": "comparison",
+  "kind": "higher",
+  "gold_kind": "set",
+  "gold_plan": {
+   "tool": "higher_than",
+   "method": "MDMMT",
+   "other_method": null,
+   "dataset": "lsmdc",
+   "metric": "R@10",
+   "direction": "text-to-video"
+  },
+  "judged": false
+ },
+ {
+  "id": "w25",
+  "question": "DiDeMo에서 DiffusionRet의 R@10보다 점수가 높은 방법이 있으면 다 알려줘",
+  "intent": "comparison",
+  "kind": "higher",
+  "gold_kind": "set",
+  "gold_plan": {
+   "tool": "higher_than",
+   "method": "DiffusionRet",
+   "other_method": null,
+   "dataset": "didemo",
+   "metric": "R@10",
+   "direction": "text-to-video"
+  },
+  "judged": false
+ },
+ {
+  "id": "w26",
+  "question": "MSR-VTT에서 MDMMT-2보다 R@10이 높은 방법 알려줘",
+  "intent": "comparison",
+  "kind": "higher",
+  "gold_kind": "set",
+  "gold_plan": {
+   "tool": "higher_than",
+   "method": "MDMMT-2",
+   "other_method": null,
+   "dataset": "msrvtt",
+   "metric": "R@10",
+   "direction": "text-to-video"
+  },
+  "judged": false
+ },
+ {
+  "id": "w27",
+  "question": "CLIP2TV보다 MSR-VTT R@10 점수가 높은 방법들은 뭐야?",
+  "intent": "comparison",
+  "kind": "higher",
+  "gold_kind": "set",
+  "gold_plan": {
+   "tool": "higher_than",
+   "method": "CLIP2TV",
+   "other_method": null,
+   "dataset": "msrvtt",
+   "metric": "R@10",
+   "direction": "text-to-video"
+  },
+  "judged": false
+ },
+ {
+  "id": "w28",
+  "question": "ActivityNet R@10 기준으로 MDMMT보다 나은 방법을 모두 알려줘",
+  "intent": "comparison",
+  "kind": "higher",
+  "gold_kind": "set",
+  "gold_plan": {
+   "tool": "higher_than",
+   "method": "MDMMT",
+   "other_method": null,
+   "dataset": "activitynet",
+   "metric": "R@10",
+   "direction": "text-to-video"
+  },
+  "judged": false
+ },
+ {
+  "id": "w29",
+  "question": "R@10이 Frozen in Time보다 높은 방법을 Flickr30K에서 찾아줘",
+  "intent": "comparison",
+  "kind": "higher",
+  "gold_kind": "set",
+  "gold_plan": {
+   "tool": "higher_than",
+   "method": "Frozen in Time",
+   "other_method": null,
+   "dataset": "flickr30k",
+   "metric": "R@10",
+   "direction": "text-to-video"
+  },
+  "judged": false
+ },
+ {
+  "id": "w30",
+  "question": "MSVD에서 Cap4Video의 R@5보다 점수가 높은 방법이 있으면 다 알려줘",
+  "intent": "comparison",
+  "kind": "higher",
+  "gold_kind": "set",
+  "gold_plan": {
+   "tool": "higher_than",
+   "method": "Cap4Video",
+   "other_method": null,
+   "dataset": "msvd",
+   "metric": "R@5",
+   "direction": "text-to-video"
+  },
+  "judged": false
+ },
+ {
+  "id": "z01",
+  "question": "ActBERT와 비교한 논문은 뭐가 있어?",
+  "intent": "relation",
+  "kind": "relation",
+  "gold_kind": "set",
+  "gold_plan": {
+   "tool": "papers_using_method_as_baseline",
+   "method": "ActBERT",
+   "other_method": null,
+   "dataset": null,
+   "metric": "R@1",
+   "direction": "text-to-video"
+  },
+  "judged": false
+ },
+ {
+  "id": "z02",
+  "question": "UniVL을 비교 대상으로 삼은 논문들을 알려줘",
+  "intent": "relation",
+  "kind": "relation",
+  "gold_kind": "set",
+  "gold_plan": {
+   "tool": "papers_using_method_as_baseline",
+   "method": "UniVL",
+   "other_method": null,
+   "dataset": null,
+   "metric": "R@1",
+   "direction": "text-to-video"
+  },
+  "judged": false
+ },
+ {
+  "id": "z03",
+  "question": "T2VLAD와 비교한 논문은?",
+  "intent": "relation",
+  "kind": "relation",
+  "gold_kind": "set",
+  "gold_plan": {
+   "tool": "papers_using_method_as_baseline",
+   "method": "T2VLAD",
+   "other_method": null,
+   "dataset": null,
+   "metric": "R@1",
+   "direction": "text-to-video"
+  },
+  "judged": false
+ },
+ {
+  "id": "z04",
+  "question": "ClipBERT를 비교 대상으로 쓴 논문 목록 보여줘",
+  "intent": "relation",
+  "kind": "relation",
+  "gold_kind": "set",
+  "gold_plan": {
+   "tool": "papers_using_method_as_baseline",
+   "method": "ClipBERT",
+   "other_method": null,
+   "dataset": null,
+   "metric": "R@1",
+   "direction": "text-to-video"
+  },
+  "judged": false
+ },
+ {
+  "id": "z05",
+  "question": "AVLnet과 비교한 논문을 찾아줘",
+  "intent": "relation",
+  "kind": "relation",
+  "gold_kind": "set",
+  "gold_plan": {
+   "tool": "papers_using_method_as_baseline",
+   "method": "AVLnet",
+   "other_method": null,
+   "dataset": null,
+   "metric": "R@1",
+   "direction": "text-to-video"
+  },
+  "judged": false
+ },
+ {
+  "id": "z06",
+  "question": "All-in-One과 비교한 논문은 어떤 거야?",
+  "intent": "relation",
+  "kind": "relation",
+  "gold_kind": "set",
+  "gold_plan": {
+   "tool": "papers_using_method_as_baseline",
+   "method": "All-in-One",
+   "other_method": null,
+   "dataset": null,
+   "metric": "R@1",
+   "direction": "text-to-video"
+  },
+  "judged": false
+ },
+ {
+  "id": "z07",
+  "question": "DiffusionRet은 어떤 방법들과 비교했어?",
+  "intent": "relation",
+  "kind": "relation",
+  "gold_kind": "set",
+  "gold_plan": {
+   "tool": "baselines_of_method",
+   "method": "DiffusionRet",
+   "other_method": null,
+   "dataset": null,
+   "metric": "R@1",
+   "direction": "text-to-video"
+  },
+  "judged": false
+ },
+ {
+  "id": "z08",
+  "question": "RoME 논문이 비교한 방법들을 알려줘",
+  "intent": "relation",
+  "kind": "relation",
+  "gold_kind": "set",
+  "gold_plan": {
+   "tool": "baselines_of_method",
+   "method": "RoME",
+   "other_method": null,
+   "dataset": null,
+   "metric": "R@1",
+   "direction": "text-to-video"
+  },
+  "judged": false
+ },
+ {
+  "id": "z09",
+  "question": "CLIP2Video는 어떤 방법들과 성능을 비교했어?",
+  "intent": "relation",
+  "kind": "relation",
+  "gold_kind": "set",
+  "gold_plan": {
+   "tool": "baselines_of_method",
+   "method": "CLIP2Video",
+   "other_method": null,
+   "dataset": null,
+   "metric": "R@1",
+   "direction": "text-to-video"
+  },
+  "judged": false
+ },
+ {
+  "id": "z10",
+  "question": "disentangled representation이 비교 대상으로 삼은 방법은?",
+  "intent": "relation",
+  "kind": "relation",
+  "gold_kind": "set",
+  "gold_plan": {
+   "tool": "baselines_of_method",
+   "method": "disentangled representation",
+   "other_method": null,
+   "dataset": null,
+   "metric": "R@1",
+   "direction": "text-to-video"
+  },
+  "judged": false
+ },
+ {
+  "id": "z11",
+  "question": "Hierarchical Banzhaf Interaction은 무엇을 기반으로 만들었어?",
+  "intent": "relation",
+  "kind": "relation",
+  "gold_kind": "set",
+  "gold_plan": {
+   "tool": "bases_of_method",
+   "method": "Hierarchical Banzhaf Interaction",
+   "other_method": null,
+   "dataset": null,
+   "metric": "R@1",
+   "direction": "text-to-video"
+  },
+  "judged": false
+ },
+ {
+  "id": "z12",
+  "question": "disentangled representation은 어떤 방법을 기반으로 해?",
+  "intent": "relation",
+  "kind": "relation",
+  "gold_kind": "set",
+  "gold_plan": {
+   "tool": "bases_of_method",
+   "method": "disentangled representation",
+   "other_method": null,
+   "dataset": null,
+   "metric": "R@1",
+   "direction": "text-to-video"
+  },
+  "judged": false
+ },
+ {
+  "id": "z13",
+  "question": "MDMMT는 무엇을 기반으로 한 방법이야?",
+  "intent": "relation",
+  "kind": "relation",
+  "gold_kind": "set",
+  "gold_plan": {
+   "tool": "bases_of_method",
+   "method": "MDMMT",
+   "other_method": null,
+   "dataset": null,
+   "metric": "R@1",
+   "direction": "text-to-video"
+  },
+  "judged": false
+ },
+ {
+  "id": "z14",
+  "question": "BERT를 기반으로 한 방법은 뭐가 있어?",
+  "intent": "relation",
+  "kind": "relation",
+  "gold_kind": "set",
+  "gold_plan": {
+   "tool": "methods_built_on_method",
+   "method": "BERT",
+   "other_method": null,
+   "dataset": null,
+   "metric": "R@1",
+   "direction": "text-to-video"
+  },
+  "judged": false
+ },
+ {
+  "id": "z15",
+  "question": "DistilBERT를 기반으로 만든 방법을 알려줘",
+  "intent": "relation",
+  "kind": "relation",
+  "gold_kind": "set",
+  "gold_plan": {
+   "tool": "methods_built_on_method",
+   "method": "DistilBERT",
+   "other_method": null,
+   "dataset": null,
+   "metric": "R@1",
+   "direction": "text-to-video"
+  },
+  "judged": false
+ },
+ {
+  "id": "e01",
+  "question": "CenterCLIP이 토큰을 줄이는 방법을 설명해줘",
+  "intent": "explanation",
+  "kind": "explain",
+  "gold_kind": null,
+  "gold_plan": {
+   "tool": "describe",
+   "method": "CenterCLIP",
+   "other_method": null,
+   "dataset": null,
+   "metric": "R@1",
+   "direction": "text-to-video"
+  },
+  "judged": false
+ },
+ {
+  "id": "e02",
+  "question": "X-Pool에서 텍스트가 프레임을 고르는 과정은 어떻게 돼?",
+  "intent": "explanation",
+  "kind": "explain",
+  "gold_kind": null,
+  "gold_plan": {
+   "tool": "describe",
+   "method": "X-Pool",
+   "other_method": null,
+   "dataset": null,
+   "metric": "R@1",
+   "direction": "text-to-video"
+  },
+  "judged": false
+ },
+ {
+  "id": "e03",
+  "question": "Cap4Video는 생성한 캡션을 어디에 써?",
+  "intent": "explanation",
+  "kind": "explain",
+  "gold_kind": null,
+  "gold_plan": {
+   "tool": "describe",
+   "method": "Cap4Video",
+   "other_method": null,
+   "dataset": null,
+   "metric": "R@1",
+   "direction": "text-to-video"
+  },
+  "judged": false
+ },
+ {
+  "id": "e04",
+  "question": "DiffusionRet이 확산 모델을 쓰는 이유가 뭐야?",
+  "intent": "explanation",
+  "kind": "explain",
+  "gold_kind": null,
+  "gold_plan": {
+   "tool": "describe",
+   "method": "DiffusionRet",
+   "other_method": null,
+   "dataset": null,
+   "metric": "R@1",
+   "direction": "text-to-video"
+  },
+  "judged": false
+ },
+ {
+  "id": "e05",
+  "question": "CAMoE의 dual softmax loss는 어떤 역할을 해?",
+  "intent": "explanation",
+  "kind": "explain",
+  "gold_kind": null,
+  "gold_plan": {
+   "tool": "describe",
+   "method": "CAMoE",
+   "other_method": null,
+   "dataset": null,
+   "metric": "R@1",
+   "direction": "text-to-video"
+  },
+  "judged": false
+ },
+ {
+  "id": "e06",
+  "question": "LAFF의 특징 결합 방식은 어떤 점이 가벼워?",
+  "intent": "explanation",
+  "kind": "explain",
+  "gold_kind": null,
+  "gold_plan": {
+   "tool": "describe",
+   "method": "LAFF",
+   "other_method": null,
+   "dataset": null,
+   "metric": "R@1",
+   "direction": "text-to-video"
+  },
+  "judged": false
+ },
+ {
+  "id": "e07",
+  "question": "RoME에서 전문가 모델들은 각각 무엇을 맡아?",
+  "intent": "explanation",
+  "kind": "explain",
+  "gold_kind": null,
+  "gold_plan": {
+   "tool": "describe",
+   "method": "RoME",
+   "other_method": null,
+   "dataset": null,
+   "metric": "R@1",
+   "direction": "text-to-video"
+  },
+  "judged": false
+ },
+ {
+  "id": "e08",
+  "question": "CLIP2TV는 학습할 때 어떤 식으로 증류를 써?",
+  "intent": "explanation",
+  "kind": "explain",
+  "gold_kind": null,
+  "gold_plan": {
+   "tool": "describe",
+   "method": "CLIP2TV",
+   "other_method": null,
+   "dataset": null,
+   "metric": "R@1",
+   "direction": "text-to-video"
+  },
+  "judged": false
+ },
+ {
+  "id": "e09",
+  "question": "Frozen in Time은 이미지와 비디오를 어떻게 함께 학습해?",
+  "intent": "explanation",
+  "kind": "explain",
+  "gold_kind": null,
+  "gold_plan": {
+   "tool": "describe",
+   "method": "Frozen in Time",
+   "other_method": null,
+   "dataset": null,
+   "metric": "R@1",
+   "direction": "text-to-video"
+  },
+  "judged": false
+ },
+ {
+  "id": "e10",
+  "question": "X-CLIP의 여러 단위 대조 학습을 설명해줘",
+  "intent": "explanation",
+  "kind": "explain",
+  "gold_kind": null,
+  "gold_plan": {
+   "tool": "describe",
+   "method": "X-CLIP",
+   "other_method": null,
+   "dataset": null,
+   "metric": "R@1",
+   "direction": "text-to-video"
+  },
+  "judged": false
+ },
+ {
+  "id": "e11",
+  "question": "UCoFiA는 거친 정렬과 세밀한 정렬을 어떻게 합쳐?",
+  "intent": "explanation",
+  "kind": "explain",
+  "gold_kind": null,
+  "gold_plan": {
+   "tool": "describe",
+   "method": "UCoFiA",
+   "other_method": null,
+   "dataset": null,
+   "metric": "R@1",
+   "direction": "text-to-video"
+  },
+  "judged": false
+ },
+ {
+  "id": "e12",
+  "question": "VLAB에서 특징 적응과 혼합은 어떤 구조야?",
+  "intent": "explanation",
+  "kind": "explain",
+  "gold_kind": null,
+  "gold_plan": {
+   "tool": "describe",
+   "method": "VLAB",
+   "other_method": null,
+   "dataset": null,
+   "metric": "R@1",
+   "direction": "text-to-video"
+  },
+  "judged": false
+ },
+ {
+  "id": "e13",
+  "question": "CLIP-ViP의 프록시 토큰은 무엇을 해?",
+  "intent": "explanation",
+  "kind": "explain",
+  "gold_kind": null,
+  "gold_plan": {
+   "tool": "describe",
+   "method": "CLIP-ViP",
+   "other_method": null,
+   "dataset": null,
+   "metric": "R@1",
+   "direction": "text-to-video"
+  },
+  "judged": false
+ },
+ {
+  "id": "e14",
+  "question": "S3MA의 희소 공간은 어떻게 만들어져?",
+  "intent": "explanation",
+  "kind": "explain",
+  "gold_kind": null,
+  "gold_plan": {
+   "tool": "describe",
+   "method": "S3MA",
+   "other_method": null,
+   "dataset": null,
+   "metric": "R@1",
+   "direction": "text-to-video"
+  },
+  "judged": false
+ },
+ {
+  "id": "e15",
+  "question": "COTS의 두 갈래 구조에서 상호작용은 어디서 일어나?",
+  "intent": "explanation",
+  "kind": "explain",
+  "gold_kind": null,
+  "gold_plan": {
+   "tool": "describe",
+   "method": "COTS",
+   "other_method": null,
+   "dataset": null,
+   "metric": "R@1",
+   "direction": "text-to-video"
+  },
+  "judged": false
+ }
+]

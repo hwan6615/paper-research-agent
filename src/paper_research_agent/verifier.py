@@ -295,18 +295,24 @@ def check(intent: str, question: str, plan: dict, rows: list, notes: list, answe
 # ---------- 예산을 다 쓴 뒤 ----------
 
 def salvage(answer: str, question: str, rows: list, notes: list, metric: str, given: list, pages: dict,
-            material: dict) -> tuple:
+            material: dict, pair: dict = None) -> tuple:
     """확인된 항목만 남긴 답과 (남긴 수, 제외한 수). 항목마다: 유효한 근거 id가 있고, 그 자료에 수치와 이름이 있고,
-    한자가 없고, 수치가 어떤 근거에도 있어야 남깁니다."""
+    한자가 없고, 수치가 어떤 근거에도 있어야 남깁니다. 번호가 없어도 되는 줄(kb_ask.follower_lines)은 근거를 주는 줄을 따릅니다."""
     body = model_body(answer)
     allowed = f"{material_text(material, notes)} {question}"
+    clean = lambda item: not (CJK.search(item) and not CJK.search(question)) and not numbers_outside(item, allowed)
+    good, free = {}, kb_ask.follower_lines(body, given)
+    lines = [(n, item, line) for n, line in enumerate(body.split("\n")) for item in kb_ask.answer_items(line)]
+    for n, item, _ in lines:
+        good[n, item] = bool([i for i in kb_ask.cited_ids(item) if i in material] and clean(item)
+                             and not kb_ask.unsupported(item, material, pair))
     kept, dropped = [], 0
-    for item in kb_ask.answer_items(body):
-        ids = [i for i in kb_ask.cited_ids(item) if i in material]
-        good = (ids and not (CJK.search(item) and not CJK.search(question)) and not kb_ask.unsupported(item, material)
-                and not numbers_outside(item, allowed))
-        if good:
-            kept.append(item)
+    for n, item, line in lines:
+        root = n
+        while root in free:  # 제목 아래의 제목처럼 이어질 수 있음
+            root = free[root]
+        if good[n, item] or (n in free and clean(item) and any(ok for (m, _), ok in good.items() if m == root)):
+            kept.append(line.rstrip() if n in free or kb_ask.FAIR_CHECKS and kb_ask.BULLET.match(line) else item)
         else:
             dropped += 1
     if not kept:

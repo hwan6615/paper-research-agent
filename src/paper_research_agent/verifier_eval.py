@@ -89,7 +89,7 @@ def recheck(intent: str, question: str, draft: dict, body: str, material: dict, 
     """본문을 근거 번호 점검과 근거 점검부터 다시 해서 Verifier에 넣습니다(에이전트가 답을 쓴 직후와 같은 순서).
     tail은 코드가 답 뒤에 붙이는 기준값 블록입니다(원본 그대로 다시 붙임)."""
     answer, check = kb_ask.attach_sources(body, draft["given"], draft["pages"])
-    check["unsupported"] = kb_ask.unsupported(body, material)
+    check["unsupported"] = kb_ask.unsupported(body, material, kb_ask.pair_numbers(draft["plan"], draft["given"]))
     return verifier.check(intent, question, draft["plan"], draft["given"], draft["notes"], body + tail, check, material, datasets)
 
 

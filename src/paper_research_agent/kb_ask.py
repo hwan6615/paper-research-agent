@@ -513,15 +513,89 @@ def numbers_in(text: str) -> set:
     return {float(x) for x in NUMBER.findall(re.sub(r"\d{4}\.\d{4,5}", " ", text))}
 
 
+# False면 고치기 전의 점검: 번호 뒤에서 문장을 끊고, 딸린 줄에도 번호를 요구하고, 설정 이름을 방법 이름으로 봅니다(비교 실험용)
+FAIR_CHECKS = True
+BULLET = re.compile(r"\s*([*\-•]|\d+\.)\s")
+IDS = r"\[(?:W?\d+\s*,\s*)*W?\d+\]"
+ID_GROUP = re.compile(rf"{IDS}(?:\s*{IDS})*")
+# 번호 바로 뒤에 그 번호의 값이 오는 꼴: 'VLAB [1] R@1: 57.5', 'VLAB [1] (57.5%)', 'VLAB [1] 이 57.5'
+VALUE_AFTER_ID = re.compile(rf"{IDS}\s*[:(]?\s*(?:[은는이가의]\s*)?(?:R@\d+|MdR|MnR)?\s*(?:점수|값)?\s*[은는이가:=]?\s*\d+\.\d")
+ITEM_END = re.compile(r"(?<=[.!?\]])\s+(?=[A-Z(가-힣])")
+NOTE_LINE = re.compile(r"\s*([*\-•]|\d+\.)\s+\W*(?:참고|주의|비고|note)\b\W*", re.I)
+# 방법이나 설정을 가리키는 낱말: 숫자나 중간 대문자가 있는 것(CLIP4Clip, 1k-A, 7k-Train)
+NAMED_WORD = re.compile(r"(?<![A-Za-z0-9])(?=[A-Za-z0-9\-/]*[A-Za-z])(?:[A-Za-z0-9][A-Za-z0-9\-/]*[A-Z0-9][A-Za-z0-9\-/]*|\d[A-Za-z0-9\-/]*)(?![A-Za-z0-9])")
+SETTING_WORDS = {"설정", "분할", "결과", "기준", "백본", "방향", "사용", "setting", "settings", "split", "backbone", "result", "results"}
+CLAIMS = re.compile(r"\bvs\b|보다|대비|높|낮|좋|나은|낫|앞서|앞선|뒤지|우수|최고|가장|\d\s*위", re.I)  # 순위나 비교를 말하는 줄
+COMPARES = re.compile(r"\bvs\b|보다|대비|반면|차이", re.I)
+
+
+def value_after_id(sentence: str) -> bool:
+    """값을 번호 뒤에 쓴 문장인가. 첫 번호 앞에 수치가 있으면 값을 번호 앞에 쓴 것으로 봅니다."""
+    first = ID_GROUP.search(sentence)
+    return bool(first and VALUE_AFTER_ID.match(sentence, first.start()) and not numbers_in(sentence[:first.start()]))
+
+
+def sentences(line: str) -> list:
+    """서술 줄을 문장으로. 값을 번호 뒤에 쓴 문장은 번호 뒤에서 끊지 않습니다."""
+    if not FAIR_CHECKS:
+        return ITEM_END.split(line)
+    out = []
+    for s in re.split(r"(?<=[.!?])\s+(?=[A-Z(가-힣])", line):
+        out += [s] if value_after_id(s) else ITEM_END.split(s)
+    return out
+
+
+def id_parts(sentence: str) -> list:
+    """값을 번호 뒤에 쓴 문장을 번호마다 나눕니다. 다음 번호가 나오기 전의 마지막 수치까지가 앞 번호의 것입니다.
+    'A [2] R@1: 40.4, B [3] R@1: 30.7' -> 'A [2] R@1: 40.4', ', B [3] R@1: 30.7'"""
+    if not (FAIR_CHECKS and not BULLET.match(sentence) and value_after_id(sentence)):
+        return [sentence]
+    masked = re.sub(r"\d{4}\.\d{4,5}", lambda m: "x" * len(m.group()), sentence)  # arXiv id는 수치가 아님
+    groups, cuts = list(ID_GROUP.finditer(masked)), [0]
+    for a, b in zip(groups, groups[1:]):
+        inside = [m.end() for m in NUMBER.finditer(masked, a.end(), b.start())]
+        if inside:
+            cuts.append(inside[-1])
+    return [sentence[i:j] for i, j in zip(cuts, cuts[1:] + [len(sentence)])]
+
+
 def answer_items(body: str) -> list:
     """목록 줄은 줄 하나, 서술은 문장 하나가 항목입니다."""
     items = []
     for line in [l.strip() for l in body.split("\n") if l.strip()]:
-        if re.match(r"([*\-•]|\d+\.)\s", line):
-            items.append(line)
-        else:
-            items += re.split(r"(?<=[.!?\]])\s+(?=[A-Z(가-힣])", line)
+        items += [line] if BULLET.match(line) else sentences(line)
     return items
+
+
+def follower_lines(body: str, rows: list) -> dict:
+    """근거 번호가 없어도 되는 목록 줄: {줄 번호: 근거를 주는 줄 번호}.
+    - 딸린 설명: 번호가 있는 항목 바로 아래의 더 들여 쓴 줄이나 '참고:', '주의:' 줄. 수치와 순위 이야기가 없고,
+      방법과 설정의 이름은 근거를 주는 행이나 물은 방법의 행에 있는 것만
+    - 제목: 수치 없이 콜론으로 끝나고 바로 아래에 더 들여 쓴 항목이 있는 줄"""
+    if not FAIR_CHECKS:
+        return {}
+    lines = body.split("\n")
+    bullets = [(n, len(l) - len(l.lstrip()), l) for n, l in enumerate(lines) if BULLET.match(l)]
+    found, parent = {}, None
+    refs = [r for r in rows if r.get("role") == REFERENCE_ROLE]
+
+    def known(line: str, sources: list) -> bool:
+        have = names.key(json.dumps(sources, ensure_ascii=False))
+        return all(names.key(w) in have for w in NAMED_WORD.findall(line))
+
+    for k, (n, indent, line) in enumerate(bullets):
+        if cited_ids(line):
+            ids = [int(i) for i in cited_ids(line) if i.isdigit() and 1 <= int(i) <= len(rows)]
+            parent = (n, indent, [rows[i - 1] for i in ids] + refs)
+            continue
+        below = bullets[k + 1] if k + 1 < len(bullets) else None
+        if numbers_in(line) or CLAIMS.search(line):
+            continue
+        if re.search(r":\W*$", line) and below and below[1] > indent and known(line, rows):
+            found[n] = below[0]
+        elif parent and (indent > parent[1] or NOTE_LINE.match(line)) and known(line, parent[2]):
+            found[n] = parent[0]
+    return found
 
 
 def item_name(item: str) -> str:
@@ -537,20 +611,51 @@ def item_name(item: str) -> str:
     return head
 
 
-def unsupported(answer: str, texts: dict) -> list:
+def names_setting(name: str, material: list) -> bool:
+    """방법이 아니라 인용한 행의 설정, 분할, 방향을 적은 이름인가('ViT-B/32, Text-to-Video', 'GT Proposals 설정').
+    낱말이 모두 인용한 행 하나에 있어야 합니다. 4자 이상이면 줄인 말도 봅니다(Proposals와 prop.)."""
+    words = [k for w in re.split(r"[\s,()]+", name) if w.lower() not in SETTING_WORDS and (k := names.key(w))]
+    for text in material if FAIR_CHECKS and words else []:
+        if not text.startswith("{"):
+            continue  # 위키 페이지에는 다른 방법의 이름도 많아 행만 봅니다
+        have = {names.key(w) for w in re.split(r'[\s,()":]+', text)} - {""}
+        if all(any(w == h or min(len(w), len(h)) >= 4 and (w.startswith(h) or h.startswith(w)) for h in have) for w in words):
+            return True
+    return False
+
+
+def pair_numbers(p: dict, rows: list) -> dict:
+    """두 방법을 비교하는 질의면 {방법 이름의 키: 그 방법의 물은 지표 값}. 아니면 빈 것."""
+    if not (FAIR_CHECKS and p.get("tool") == "results" and p.get("method") and p.get("other_method")):
+        return {}
+    found = {}
+    for r in rows:
+        if r.get(p["metric"]) is not None:
+            found.setdefault(names.key(PAPER_SUFFIX.sub("", r["method"])), set()).add(float(r[p["metric"]]))
+    return found
+
+
+def unsupported(answer: str, texts: dict, pair: dict = None) -> list:
     """답의 항목마다, 붙은 id의 자료에 항목의 수치와(목록 항목이면) 방법 이름이 있는지 봅니다.
     texts: id -> 그 id로 준 자료의 글(행이면 행 전체, 위키면 페이지, 발췌문이면 발췌문).
-    없는 것을 [{'item', 'cited', 'numbers', 'name'}]로 돌려줍니다. 수치는 소수만 봅니다."""
+    없는 것을 [{'item', 'cited', 'numbers', 'name'}]로 돌려줍니다. 수치는 소수만 봅니다.
+    pair(pair_numbers)가 있으면, 인용한 행의 수치를 바르게 쓴 비교 문장에 상대 방법의 값이 있어도 됩니다."""
     found = []
-    for item in answer_items(answer.split("\n\nSources\n")[0]):
+    for item in [x for i in answer_items(answer.split("\n\nSources\n")[0]) for x in id_parts(i)]:
         ids = [i for i in cited_ids(item) if i in texts]
         if not ids:
             continue
         material = " ".join(texts[i] for i in ids)
         have = numbers_in(material)
-        missing = sorted(n for n in numbers_in(re.sub(r"\[[^\]]*\]", " ", item)) if n not in have)
+        said = numbers_in(re.sub(r"\[[^\]]*\]", " ", item))
+        missing = sorted(n for n in said if n not in have)
+        if missing and pair and said & have:
+            key = names.key(item)
+            other = {n for m, values in pair.items() if COMPARES.search(item) or m in key for n in values}
+            missing = [n for n in missing if n not in other]
         name = item_name(item) if re.match(r"\s*([*\-•]|\d+\.)\s", item) else ""
-        name_missing = bool(names.key(name)) and len(names.key(name)) >= 3 and names.key(name) not in names.key(material)
+        name_missing = bool(names.key(name)) and len(names.key(name)) >= 3 and names.key(name) not in names.key(material) \
+            and not names_setting(name, [texts[i] for i in ids])
         if missing or name_missing:
             found.append({"item": item[:200], "cited": ids, "numbers": missing, "name": name if name_missing else ""})
     return found
@@ -567,8 +672,9 @@ def attach_sources(answer: str, rows: list, pages: dict) -> tuple:
         else:
             unknown.append(i)
     # 목록 항목인데 id가 없는 줄의 수. 근거가 빠진 것을 숫자로 봅니다.
-    items = [l for l in answer.split("\n") if re.match(r"\s*([*\-]|\d+\.)\s", l)]
-    uncited = sum(not cited_ids(l) for l in items)
+    lines, free = answer.split("\n"), follower_lines(answer, rows)
+    items = [l for l in lines if re.match(r"\s*([*\-]|\d+\.)\s", l)]
+    uncited = sum(not cited_ids(l) for n, l in enumerate(lines) if n not in free and re.match(r"\s*([*\-]|\d+\.)\s", l))
     check = {"cited": len(sources), "unknown_ids": unknown, "list_items": len(items), "uncited_items": uncited,
              "rows_given": len(rows), "pages_given": len(pages), "sources": dict(sources)}
     if sources:
@@ -625,9 +731,9 @@ def answer_with(question: str, p: dict, rows: list, papers: list, notes: list, w
     return {"answer": answer, "citations": check, "plan": p, "notes": notes, "rows": rows, "papers": papers}
 
 
-def flag_unsupported(answer: str, check: dict, texts: dict) -> str:
+def flag_unsupported(answer: str, check: dict, texts: dict, pair: dict = None) -> str:
     """근거 점검: 붙은 id의 자료에 없는 수치나 이름을 답에 표시하고 점검 기록에 남깁니다(다시 쓰게 하지는 않음)."""
-    problems = unsupported(answer, texts)
+    problems = unsupported(answer, texts, pair)
     check["unsupported"] = problems
     if not problems:
         return answer
@@ -639,12 +745,12 @@ def flag_unsupported(answer: str, check: dict, texts: dict) -> str:
     return f"{body}\n\n{block}{sep}{sources}"
 
 
-def compose(system: str, request: str, given: list, pages: dict, texts: dict = None) -> tuple:
+def compose(system: str, request: str, given: list, pages: dict, texts: dict = None, pair: dict = None) -> tuple:
     """답 쓰기, id 점검, 한 번의 다시 쓰기, 근거 점검. 사람 판정 시험의 RAG 조건도 같은 함수를 씁니다.
     texts: id -> 그 id로 준 자료의 글. 주면 답의 수치와 이름이 그 자료에 있는지 점검합니다."""
     answer, check = draft_and_retry(system, request, given, pages)
     if texts:
-        answer = flag_unsupported(answer, check, texts)
+        answer = flag_unsupported(answer, check, texts, pair)
     return answer, check
 
 

@@ -338,7 +338,8 @@ def build_agent(intent: str, client: KBClient, datasets: dict, hints: bool = Tru
                         "problems are fixed. Use only the given rows and wiki pages.")
         result = {"given": a["given"], "pages": a["pages"], "material": a["material"], "write_feedback": ""}
         try:
-            answer, check = kb_ask.compose(kb_ask.ANSWER_SYSTEM, request, a["given"], a["pages"], a["material"])
+            answer, check = kb_ask.compose(kb_ask.ANSWER_SYSTEM, request, a["given"], a["pages"], a["material"],
+                                           pair=kb_ask.pair_numbers(s["plan"], a["given"]))
             result.update(answer=kb_ask.with_reference(answer, s["rows"], s["plan"]["metric"]), citations=check, error="")
         except (RuntimeError, ValueError, KeyError) as e:  # 생성 실패(반복 한도, 잘림, JSON 오류)는 Verifier가 실패로 다룹니다
             result.update(answer="", citations={}, error=f"{type(e).__name__}: {e}"[:200])
@@ -525,7 +526,8 @@ class Agent:
     async def give_up(self, s: State) -> dict:
         t0, u0 = time.perf_counter(), dict(llm.USAGE)
         text, (kept, dropped) = verifier.salvage(s["answer"], s["question"], s["rows"], s["notes"], s["plan"]["metric"],
-                                                 s["given"], s["pages"], s["material"])
+                                                 s["given"], s["pages"], s["material"],
+                                                 pair=kb_ask.pair_numbers(s["plan"], s["given"]))
         status, listed = "partial" if kept else "unknown", 0
         if self.missing(s, text):
             text, status = verifier.list_rows(s["question"], s["plan"], s["given"], s["pages"]), "answered"
