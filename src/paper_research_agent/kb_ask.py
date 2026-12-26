@@ -6,14 +6,13 @@
 모델 호출은 질문당 두 번입니다(질의 고르기, 답 쓰기). 질의 실행과 이름 맞추기는 코드가 합니다.
 """
 import argparse
-import difflib
 import json
 import re
 import time
 
 from rdflib import Graph, Literal
 
-from . import llm, names, rank_metrics
+from . import llm, names, near, rank_metrics
 from .kbdefs import KB, KBN, METRICS, RANK_METRICS, RUNS, WIKI, dataset_node, node, page_body
 
 TOOLS = {
@@ -147,8 +146,8 @@ class KnowledgeBase:
         k = names.key(name)
         if k in self.alias:
             return self.alias[k]
-        close = difflib.get_close_matches(k, self.alias, n=1, cutoff=0.85)
-        return self.alias[close[0]] if close else None
+        close = near.closest(k, self.alias)
+        return self.alias[close] if close else None
 
     def reported_by(self, mid, notes: list = None):
         """이름만 같은 대상이 둘이고 mid가 결과를 낸 논문이 아니면, 같은 이름의 코퍼스 논문의 방법. 없으면 mid 그대로.

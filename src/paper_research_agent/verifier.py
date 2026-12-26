@@ -69,6 +69,10 @@ def model_body(answer: str) -> str:
     return answer[:min(cuts)] if cuts else answer
 
 
+# 조회한 자료가 하나도 없을 때만 '모른다'로 받아들이는 표현. 자료가 있을 때는 근거 검사를 건너뛰게 되므로 쓰지 않습니다.
+NO_MATERIAL = re.compile(r"(?:포함|수록|등록|기재|명시|나열)(?:되어|돼)?\s*(?:있지\s*않|되지\s*않)|(?:베이스|기반|자료|위키|데이터)에(?:는)?\s*없")
+
+
 def says_unknown(text: str) -> bool:
     """모른다는 답인가. 근거 번호가 붙은 문장이 하나라도 있으면 사실을 말하는 답이라 모른다로 보지 않습니다."""
     return bool(UNKNOWN.search(text)) and not kb_ask.cited_ids(text)
@@ -210,7 +214,7 @@ def answer_failures(intent: str, question: str, plan: dict, rows: list, notes: l
     if citations.get("unknown_ids"):
         out.append(Failure("unknown_id", f'The answer cites ids that were not given: {", ".join(citations["unknown_ids"])}.'))
     has_material = bool(citations.get("rows_given") or citations.get("pages_given"))
-    if not has_material and not unknown:
+    if not has_material and not unknown and not (NO_MATERIAL.search(body) and not kb_ask.cited_ids(body)):
         out.append(Failure("answered_without_material", "No rows or wiki pages were found for this question. "
                            "Say that you do not know instead of answering."))
     if has_material and not unknown:

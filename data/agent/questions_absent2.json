@@ -1,0 +1,285 @@
+[
+ {
+  "id": "g1",
+  "question": "MDMMT-2는 어떤 방법이야?",
+  "intent": "explanation",
+  "kind": "as_of",
+  "gold_kind": null,
+  "gold_plan": {
+   "tool": "describe",
+   "method": null,
+   "other_method": null,
+   "dataset": null,
+   "metric": "R@1",
+   "direction": "text-to-video"
+  },
+  "judged": false
+ },
+ {
+  "id": "g2",
+  "question": "VindLU가 어떤 방법인지 알려줘",
+  "intent": "explanation",
+  "kind": "as_of",
+  "gold_kind": null,
+  "gold_plan": {
+   "tool": "describe",
+   "method": null,
+   "other_method": null,
+   "dataset": null,
+   "metric": "R@1",
+   "direction": "text-to-video"
+  },
+  "judged": false
+ },
+ {
+  "id": "g3",
+  "question": "TS2-Net은 어떤 모델이야?",
+  "intent": "explanation",
+  "kind": "as_of",
+  "gold_kind": null,
+  "gold_plan": {
+   "tool": "describe",
+   "method": null,
+   "other_method": null,
+   "dataset": null,
+   "metric": "R@1",
+   "direction": "text-to-video"
+  },
+  "judged": false
+ },
+ {
+  "id": "g4",
+  "question": "Cap4Video가 뭐 하는 방법인지 설명해줘",
+  "intent": "explanation",
+  "kind": "as_of",
+  "gold_kind": null,
+  "gold_plan": {
+   "tool": "describe",
+   "method": null,
+   "other_method": null,
+   "dataset": null,
+   "metric": "R@1",
+   "direction": "text-to-video"
+  },
+  "judged": false
+ },
+ {
+  "id": "g5",
+  "question": "CLIP2TV는 어떤 방법이야?",
+  "intent": "explanation",
+  "kind": "as_of",
+  "gold_kind": null,
+  "gold_plan": {
+   "tool": "describe",
+   "method": null,
+   "other_method": null,
+   "dataset": null,
+   "metric": "R@1",
+   "direction": "text-to-video"
+  },
+  "judged": false
+ },
+ {
+  "id": "g6",
+  "question": "X-CLIP은 무슨 방법이야?",
+  "intent": "explanation",
+  "kind": "as_of",
+  "gold_kind": null,
+  "gold_plan": {
+   "tool": "describe",
+   "method": null,
+   "other_method": null,
+   "dataset": null,
+   "metric": "R@1",
+   "direction": "text-to-video"
+  },
+  "judged": false
+ },
+ {
+  "id": "g7",
+  "question": "DiffusionRet은 어떤 모델이야?",
+  "intent": "explanation",
+  "kind": "as_of",
+  "gold_kind": null,
+  "gold_plan": {
+   "tool": "describe",
+   "method": null,
+   "other_method": null,
+   "dataset": null,
+   "metric": "R@1",
+   "direction": "text-to-video"
+  },
+  "judged": false
+ },
+ {
+  "id": "h1",
+  "question": "CenterCLIP이랑 VideoPoet은 뭐가 달라?",
+  "intent": "explanation",
+  "kind": "one_known",
+  "gold_kind": null,
+  "gold_plan": {
+   "tool": "describe",
+   "method": null,
+   "other_method": null,
+   "dataset": null,
+   "metric": "R@1",
+   "direction": "text-to-video"
+  },
+  "known": "CenterCLIP",
+  "names": [
+   "VideoPoet"
+  ],
+  "judged": false
+ },
+ {
+  "id": "h2",
+  "question": "VideoMAE와 X-Pool의 차이를 설명해줘",
+  "intent": "explanation",
+  "kind": "one_known",
+  "gold_kind": null,
+  "gold_plan": {
+   "tool": "describe",
+   "method": null,
+   "other_method": null,
+   "dataset": null,
+   "metric": "R@1",
+   "direction": "text-to-video"
+  },
+  "known": "X-Pool",
+  "names": [
+   "VideoMAE"
+  ],
+  "judged": false
+ },
+ {
+  "id": "h3",
+  "question": "TS2-Net과 LLaVA는 구조가 어떻게 달라?",
+  "intent": "explanation",
+  "kind": "one_known",
+  "gold_kind": null,
+  "gold_plan": {
+   "tool": "describe",
+   "method": null,
+   "other_method": null,
+   "dataset": null,
+   "metric": "R@1",
+   "direction": "text-to-video"
+  },
+  "known": "TS2-Net",
+  "names": [
+   "LLaVA"
+  ],
+  "judged": false
+ },
+ {
+  "id": "h4",
+  "question": "DiffusionRet하고 Sora는 어떤 점이 다른 거야?",
+  "intent": "explanation",
+  "kind": "one_known",
+  "gold_kind": null,
+  "gold_plan": {
+   "tool": "describe",
+   "method": null,
+   "other_method": null,
+   "dataset": null,
+   "metric": "R@1",
+   "direction": "text-to-video"
+  },
+  "known": "DiffusionRet",
+  "names": [
+   "Sora"
+  ],
+  "judged": false
+ },
+ {
+  "id": "h5",
+  "question": "CLIP-ViP랑 LanguageBind의 차이점 알려줘",
+  "intent": "explanation",
+  "kind": "one_known",
+  "gold_kind": null,
+  "gold_plan": {
+   "tool": "describe",
+   "method": null,
+   "other_method": null,
+   "dataset": null,
+   "metric": "R@1",
+   "direction": "text-to-video"
+  },
+  "known": "CLIP-ViP",
+  "names": [
+   "LanguageBind"
+  ],
+  "judged": false
+ },
+ {
+  "id": "h6",
+  "question": "PaLI-X랑 VindLU 방식은 어떻게 달라?",
+  "intent": "explanation",
+  "kind": "one_known",
+  "gold_kind": null,
+  "gold_plan": {
+   "tool": "describe",
+   "method": null,
+   "other_method": null,
+   "dataset": null,
+   "metric": "R@1",
+   "direction": "text-to-video"
+  },
+  "known": "VindLU",
+  "names": [
+   "PaLI-X"
+  ],
+  "judged": false
+ },
+ {
+  "id": "m1",
+  "question": "DiDeMo에서 VideoPoet이랑 X-CLIP 중 R@1이 더 높은 건?",
+  "intent": "comparison",
+  "kind": "control",
+  "gold_kind": "set",
+  "gold_plan": {
+   "tool": "results",
+   "method": "X-CLIP",
+   "other_method": null,
+   "dataset": "didemo",
+   "metric": "R@1",
+   "direction": "text-to-video"
+  },
+  "names": [
+   "VideoPoet"
+  ],
+  "judged": false
+ },
+ {
+  "id": "m2",
+  "question": "LSMDC에서 R@1 최고 성능인 방법은?",
+  "intent": "comparison",
+  "kind": "control",
+  "gold_kind": "set",
+  "gold_plan": {
+   "tool": "best",
+   "method": null,
+   "other_method": null,
+   "dataset": "lsmdc",
+   "metric": "R@1",
+   "direction": "text-to-video"
+  },
+  "judged": false
+ },
+ {
+  "id": "m3",
+  "question": "X-CLIP이랑 TS2-Net은 뭐가 달라?",
+  "intent": "explanation",
+  "kind": "control",
+  "gold_kind": null,
+  "gold_plan": {
+   "tool": "describe",
+   "method": null,
+   "other_method": null,
+   "dataset": null,
+   "metric": "R@1",
+   "direction": "text-to-video"
+  },
+  "judged": false
+ }
+]

@@ -8,8 +8,8 @@ import json
 import re
 import unicodedata
 
-from . import names
-from .kbdefs import METRICS, RANK_METRICS, ROOT
+from . import names, near
+from .kbdefs import METRICS, RANK_METRICS, ROOT, WIKI
 
 ALIASES = ROOT / "data" / "aliases_ko.json"
 HANGUL = re.compile("[가-힣]")
@@ -176,12 +176,34 @@ def pattern(surface: str) -> re.Pattern:
     return re.compile(rf"(?<![A-Za-z0-9]){body}(?![A-Za-z0-9+])", re.I if len(surface) > 4 else 0)
 
 
+# 질문 속 영어 낱말. '-'와 '+'로 이은 것은 한 낱말입니다(BLIP-2, VideoCLIP-XL, TT-CE+).
+WORD = re.compile(r"(?<![A-Za-z0-9@/\-])[A-Za-z][A-Za-z0-9]*(?:[\-+][A-Za-z0-9]+)*(?:(?<=\d)\.\d+)?\+*")
+# 아는 이름 뒤에 붙어 다른 모델을 뜻하는 꼬리: 숫자, 버전, 크기. 'CLIP-B/32'처럼 뒤에 /숫자가 오면 설정입니다.
+VERSION_TAIL = re.compile(r"[\-+]?(?:v?\d+|xx?l|[lbhgs]|large|base|small|huge|giant|plus|pro|next)", re.I)
+VERSION_END = re.compile(r"[\-+]?v?\d+(?:\.\d+)?$", re.I)
+SPACED_VERSION = re.compile(r"\s+v\d+(?:\.\d+)?(?![A-Za-z0-9])", re.I)
+NOT_NAMES = {"pdf", "url", "api", "ai", "llm", "gpu", "cpu", "fps", "ok", "asap", "arxiv", "github", "sota", "readme", "faq"}
+
+
+def name_like(word: str) -> bool:
+    """방법 이름처럼 보이는 낱말: 대문자가 둘 이상이거나 숫자가 있음(CapDec, VAST, BLIP-2)."""
+    return len(names.key(word)) >= 3 and bool(re.search(r"[A-Z].*[A-Z]|\d", word)) and names.key(word) not in NOT_NAMES
+
+
+def terms(kb) -> list:
+    """위키와 결과의 설정에 나오는 이름 꼴의 낱말 키. 방법 이름이 아니어도(CSLS, DSL) 자료로 답할 수 있는 말입니다."""
+    texts = [p.read_text(encoding="utf-8") for p in sorted(WIKI.rglob("*.md"))]
+    texts += [f'{r["setting"]} {r["split"]}' for r in kb.kb["results"]]
+    return sorted({names.key(w) for t in texts for w in WORD.findall(t) if name_like(w)})
+
+
 def method_table(kb) -> dict:
     """지식 베이스의 방법 이름 표(MCP kb://methods가 주는 것). alias는 KnowledgeBase.method와 같은 잇기입니다."""
     surfaces = {n: kb.method(n) for m in kb.kb["methods"].values() for n in [m["label"]] + m["aliases"] if len(n) > 1}
     return {"alias": kb.alias, "surfaces": surfaces,
             "labels": {mid: m["label"] for mid, m in kb.kb["methods"].items()},
-            "reported": sorted({kb.kb["methods"][r["method"]]["label"] for r in kb.kb["results"]})}
+            "reported": sorted({kb.kb["methods"][r["method"]]["label"] for r in kb.kb["results"]}),
+            "terms": terms(kb), "papers": len(kb.kb["papers"])}
 
 
 class Catalog:
@@ -189,6 +211,7 @@ class Catalog:
 
     def __init__(self, table: dict, datasets: dict, korean: bool = True, fuzzy: bool = True):
         self.alias, self.labels, self.reported = table["alias"], table["labels"], table["reported"]
+        self.terms, self.papers = set(table.get("terms", ())), table.get("papers")
         self.datasets, self.korean, self.fuzzy = datasets, korean, fuzzy and korean
         self.dataset_alias = {names.key(label): k for k, labels in datasets.items() for label in labels}
         self.dataset_alias.update({k: k for k in datasets})
@@ -213,8 +236,8 @@ class Catalog:
         k = names.key(name)
         if k in self.alias:
             return self.alias[k]
-        close = difflib.get_close_matches(k, self.alias, n=1, cutoff=0.85)
-        return self.alias[close[0]] if close else None
+        close = near.closest(k, self.alias)
+        return self.alias[close] if close else None
 
     def _dataset_id(self, name):
         if not name or not names.key(name):
@@ -290,13 +313,109 @@ class Catalog:
         return out
 
     def method_mentions(self, question: str) -> list:
-        return self._mentions(question, self.method_surfaces, self.ko_method)
+        if not near.GUARD:
+            return self._mentions(question, self.method_surfaces, self.ko_method)
+        words = self.odd_words(question)
+        for w in words:  # 'BLIP-2' 안의 BLIP이 잡히지 않게 가립니다
+            question = question[:w["start"]] + "\0" * (w["end"] - w["start"]) + question[w["end"]:]
+        return sorted(self._mentions(question, self.method_surfaces, self.ko_method)
+                      + [(w["start"], w["end"], w["id"]) for w in words if w["id"]])
+
+    def odd_words(self, question: str) -> list:
+        """질문의 이름 꼴 낱말 중 자료의 이름과 글자가 다른 것. id가 있으면 그 방법의 오타나 줄임으로 읽은 것이고,
+        없으면 자료에 없는 이름입니다. like는 이름만 비슷한 방법(다른 방법일 수 있음)."""
+        spans = [(a, b, i) for table in (self.method_surfaces, self.dataset_surfaces)
+                 for a, b, i in self._exact(question, table)]
+        out = []
+        for m in WORD.finditer(question):
+            word, k, a, b = m.group(), names.key(m.group()), m.start(), m.end()
+            later = SPACED_VERSION.match(question, b)  # 'TS2-Net v2'
+            if later and k in self.alias:
+                out.append({"word": question[a:later.end()], "start": a, "end": later.end(), "id": None, "like": self.alias[k]})
+                continue
+            if (k in self.alias or k in self.dataset_alias or k in self.terms or METRIC_LIKE.fullmatch(word)
+                    or any(x <= a and b <= y for x, y, _ in spans)
+                    or any(re.search(rx, word) for _, rx in OTHER_METRICS)):
+                continue
+            tail = VERSION_END.search(word)  # 'CLIP-ViP2': 뒤의 숫자를 떼면 아는 이름
+            if tail and names.key(word[:tail.start()]) in self.alias and not re.match(r"/\d", question[b:]):
+                out.append({"word": word, "start": a, "end": b, "id": None, "like": self.alias[names.key(word[:tail.start()])]})
+                continue
+            inside = [(x, y, i) for x, y, i in spans if a <= x and y <= b]
+            if inside:  # 아는 이름에 무엇이 붙은 낱말. 버전이나 크기가 아니면(CLIP4Clip-meanP, CLIP-based) 아는 이름으로 둡니다
+                x, y, i = max(inside, key=lambda s: s[1] - s[0])
+                before = question[a:x].rstrip("-+")
+                if x > a and y == b and name_like(before) and not {names.key(before)} & (self.terms | set(self.alias) | set(self.dataset_alias)):
+                    out.append({"word": word, "start": a, "end": b, "id": None, "like": i if i in self.labels else None})  # EVA-CLIP
+                    continue
+                if x != a or not VERSION_TAIL.fullmatch(question[y:b]) or re.match(r"/\d", question[b:]):
+                    continue
+                out.append({"word": word, "start": a, "end": b, "id": None, "like": i if i in self.labels else None})
+            elif name_like(word):
+                hit, like = near.closest(k, self.alias), near.closest(k, self.alias, guard=False)
+                out.append({"word": word, "start": a, "end": b, "id": self.alias[hit] if hit else None,
+                            "like": self.alias[like] if like else None})
+        return out
+
+    @staticmethod
+    def _exact(question: str, surfaces: list) -> list:
+        hits = []
+        for rx, ident in surfaces:
+            for m in rx.finditer(question):
+                hits.append((m.start(), m.end(), ident))
+                question = question[:m.start()] + "\0" * (m.end() - m.start()) + question[m.end():]
+        return hits
+
+    def absent(self, name) -> bool:
+        """모델이 방법 칸에 적은 이름이 자료에 없는 이름인가. 데이터셋, 지표, 여러 낱말로 된 구절은 아닙니다."""
+        return bool(name and not re.search(r"\s", name.strip()) and not self.method(name) and not self.dataset(name)
+                    and names.key(name) not in self.terms and names.key(name) not in NOT_NAMES | {"null", "none"}
+                    and not any(re.search(rx, name) for _, rx in OTHER_METRICS) and not RECALL_AT.search(name))
 
     def methods_in(self, question: str) -> list:
         return list(dict.fromkeys(i for _, _, i in self.method_mentions(question)))
 
     def datasets_in(self, question: str) -> list:
         return list(dict.fromkeys(i for _, _, i in self._mentions(question, self.dataset_surfaces, self.ko_dataset)))
+
+
+# ---------- 자료에 없는 이름, 다르게 읽은 이름 ----------
+
+def not_found_text(catalog, words: list) -> str:
+    """자료에 없는 이름을 물었을 때의 답. words는 odd_words의 항목(또는 word만 있는 것)입니다."""
+    like = list(dict.fromkeys(catalog.method_label(w["like"]) for w in words if w.get("like")))
+    return (f"이 시스템의 자료(비디오 검색 논문 {catalog.papers or 33}편의 위키와 지식 그래프)에서 다음 이름을 찾지 못해 답할 수 없습니다: "
+            f"{', '.join(dict.fromkeys(w['word'] for w in words))}. 이름의 철자를 확인해 주세요."
+            + (f" 자료에 있는 비슷한 이름: {', '.join(like)} (다른 방법일 수 있습니다)." if like else ""))
+
+
+def read_as(catalog, question: str) -> list:
+    """질문의 표기와 다르게 읽은 이름 [(질문의 표기, 자료의 이름)]. 한글은 별칭표에 없는 표기만 셉니다."""
+    out = [(w["word"], catalog.method_label(w["id"])) for w in catalog.odd_words(question) if w["id"]]
+    exact = {(a, b) for a, b, _ in catalog._exact(question, catalog.method_surfaces)}
+    for a, b, i in catalog.method_mentions(question):
+        if HANGUL.search(question[a:b]) and (a, b) not in exact:
+            out.append((question[a:b], catalog.method_label(i)))
+    return list(dict.fromkeys(out))
+
+
+BEST_CLAIM = re.compile(r"최첨단|최상위|최고\s*(?:의\s*)?(?:성능|수준|성적)|state[\s\-]of[\s\-]the[\s\-]art|SOTA", re.I)
+AS_OF = re.compile(r"발표\s*(?:당시|시점)|논문\s*당시|당시\s*(?:기준|최)")
+AS_OF_NOTE = ('참고: 최고 성능이라는 표현은 논문 발표 당시 기준입니다. 지금 자료의 1위는 "MSR-VTT R@1이 가장 높은 방법은?"처럼 물어보세요.')
+
+
+ASKS_DIFFERENCE = re.compile(r"다르|다른\s*(?:점|거|건|가)|달라|차이|설명|구조|방식")
+
+
+def explains_known(catalog, question: str) -> bool:
+    """아는 방법과 자료에 없는 이름의 차이나 설명을 묻는가(데이터셋과 지표는 말하지 않음). 아는 방법의 설명으로 답합니다."""
+    return bool(ASKS_DIFFERENCE.search(question) and catalog.methods_in(question) and any(not w["id"] for w in catalog.odd_words(question))
+                and not catalog.datasets_in(question) and not any(metrics_in(question)) and not re.search(r"논문", question))
+
+
+def needs_as_of(body: str) -> bool:
+    """설명 답의 본문이 최고 성능이라고 쓰면서 언제 기준인지 말하지 않았는가."""
+    return any(BEST_CLAIM.search(s) and not AS_OF.search(s) for s in re.split(r"(?<=[.!?])\s+|\n", body))
 
 
 # ---------- 코드 보정 ----------

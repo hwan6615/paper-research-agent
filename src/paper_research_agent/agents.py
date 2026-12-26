@@ -160,6 +160,8 @@ WRITE_NOTES = {
     "both": ("Every row is a method whose paper compared against BOTH {a} and {b}; the rows were already filtered by code. "
              "Answer by listing the rows."),
     "found": ("The rows are the relations of {names}, the method found by an earlier lookup. Answer about that method."),
+    "known_only": ("The knowledge base has nothing about {names}; code already tells the user so. Do not compare and do not say "
+                   "anything about {names}. Describe {known} from its wiki page instead, with citations."),
 }
 # MdR, MnR은 낮을수록 좋아 후보 안내의 말을 바꿉니다.
 RANK_CANDIDATES = ("The rows are only the candidate methods found by an earlier lookup, ranked by {metric}, best (lowest) first. If "
@@ -263,13 +265,38 @@ def no_rank_value(s: dict, datasets: dict, catalog) -> bool:
                 and not verifier.plan_failures("comparison", s["question"], p, datasets, catalog))
 
 
+def absent_in_plan(s: dict, catalog) -> list:
+    """조회한 자료가 없고, 모델이 방법 칸에 적은 이름이 질문에 있는데 자료에 없으면 그 이름. 코드가 질문에서 읽지 못한 이름(한글 등)을 잡습니다."""
+    p = s.get("plan")
+    if not p or s.get("rows") or s.get("wiki") or s.get("among") is not None or s.get("entities"):
+        return []
+    asked = reading.ko_key(s["question"])
+    return [{"word": v} for v in (p.get("method"), p.get("other_method")) if catalog.absent(v) and reading.ko_key(v) in asked]
+
+
+def drop_absent(catalog, question: str, p: dict) -> dict:
+    """아는 방법과 자료에 없는 방법을 함께 물은 질문에서, 없는 이름(모델이 비슷한 방법으로 바꿔 적은 것 포함)을 질의에서 제외합니다."""
+    gone = [w for w in catalog.odd_words(question) if not w["id"]]
+    if not gone:
+        return p
+    asked, keys = set(catalog.methods_in(question)), {names.key(w["word"]) for w in gone}
+    like = {w["like"] for w in gone} - {None} - asked
+    bad = lambda v: bool(v) and (names.key(v) in keys or catalog.method(v) in like)
+    left = [v for v in (p.get("method"), p.get("other_method")) if v and not bad(v)]
+    if len(left) == sum(bool(p.get(k)) for k in ("method", "other_method")):
+        return p
+    left += [catalog.method_label(i) for i in asked if not left][:1]
+    tool = "results" if p["tool"] in INTENT_TOOLS["comparison"] else p["tool"]
+    return {**p, "tool": tool, "method": left[0] if left else None, "other_method": None}
+
+
 def plan_extra(catalog) -> dict:
     """catalog가 있으면 질의 고르기에 읽는 법과 방법 이름 목록을 덧붙입니다(5단계). 없으면 프롬프트가 예전과 같습니다."""
     return {"guide": kb_ask.reading_guide(catalog.reported)} if catalog else {}
 
 
 def build_agent(intent: str, client: KBClient, datasets: dict, hints: bool = True, chain: bool = False, lessons=None,
-                catalog=None, chain_rules: bool = False):
+                catalog=None, chain_rules: bool = False, name_check: bool = False):
     """의도 하나의 하위 그래프: plan -> query -> write. 다시 불렸을 때 plan_feedback이 있으면 plan부터, 없으면 write부터.
     hints가 False면 3-3b까지의 질의 선택(설명과 규칙 없음)입니다. chain이 True면 3-4의 섞인 질문 처리(후보 좁히기,
     관계 대상 넘기기, 두 방법의 관계 교집합)를 씁니다. lessons가 있으면(4단계 피드백 메모리) 질의 선택과 답 쓰기
@@ -298,6 +325,8 @@ def build_agent(intent: str, client: KBClient, datasets: dict, hints: bool = Tru
                 p = apply_relation(catalog, s["question"], p)
             corrected = sorted(k for k in p if p[k] != before.get(k))
             model_tool = before["tool"] if before["tool"] != p["tool"] else None
+        if name_check:
+            p = drop_absent(catalog, s["question"], p)
         if narrowed:  # 후보는 앞 조회가 찾은 것입니다(모델이 정하지 않음). 질문의 다른 방법 이름은 후보와 상관없음
             p = {**p, "among": s["among"], "other_method": None, **({"method": None} if p["tool"] == "best" else {})}
         return {"plan": p, "plan_feedback": "",
@@ -327,6 +356,10 @@ def build_agent(intent: str, client: KBClient, datasets: dict, hints: bool = Tru
                 request += f"\n\n# Lookup note\n{WRITE_NOTES['found'].format(names=', '.join(s['entities']))}"
             elif plan_["tool"] in RELATION_TOOLS and plan_.get("other_method"):
                 request += f"\n\n# Lookup note\n{WRITE_NOTES['both'].format(a=plan_['method'], b=plan_['other_method'])}"
+        if name_check and intent == "explanation" and s["plan"]["method"]:
+            gone = [w["word"] for w in catalog.odd_words(s["question"]) if not w["id"]]
+            if gone:
+                request += f"\n\n# Lookup note\n{WRITE_NOTES['known_only'].format(names=', '.join(gone), known=s['plan']['method'])}"
         used = []
         if lessons:
             lesson, used = lessons.for_write(s["plan"]["tool"])
@@ -356,7 +389,8 @@ def build_agent(intent: str, client: KBClient, datasets: dict, hints: bool = Tru
     g.add_node("write", write)
     g.add_conditional_edges(START, entry, {"plan": "plan", "write": "write"})
     g.add_edge("plan", "query")
-    g.add_conditional_edges("query", lambda s: END if no_rank_value(s, datasets, catalog) else "write", {END: END, "write": "write"})
+    g.add_conditional_edges("query", lambda s: END if no_rank_value(s, datasets, catalog) or (name_check and absent_in_plan(s, catalog))
+                            else "write", {END: END, "write": "write"})
     g.add_edge("write", END)
     return g.compile()
 
@@ -367,20 +401,23 @@ class Agent:
     def __init__(self, client: KBClient, datasets: dict, router: Optional[router_mod.Router], mode: str = "hybrid",
                  verify: bool = True, max_retries: int = MAX_RETRIES, judge: bool = False, judge_chat=None,
                  hints: bool = True, chain: bool = False, lessons=None, catalog=None, metric_guard: bool = True,
-                 chain_rules: bool = True, list_check: bool = True):
+                 chain_rules: bool = True, list_check: bool = True, name_check: bool = True):
         """metric_guard: 결과 표에 없는 지표(R@2, MdR 등)를 물은 비교 질문을 코드가 안내합니다. catalog가 있을 때만 씁니다.
         chain_rules: 두 단계 질문의 관계와 단계를 코드가 읽고, 답에서 빠진 방법을 검사합니다. chain과 catalog가 있을 때만 씁니다.
+        name_check: 자료에 없는 이름은 코드가 안내하고, 다르게 읽은 이름과 '최고 성능'의 기준 시점을 답에 적습니다. catalog가 있을 때만 씁니다.
         list_check: 한 단계 'X보다 높은 방법' 질문에서도 답에서 빠진 방법을 검사합니다. catalog가 있을 때만 씁니다."""
         self.catalog = catalog
         self.metric_guard = bool(catalog) and metric_guard
         self.chain_rules = bool(catalog) and chain and chain_rules
         self.list_check = bool(catalog) and list_check
+        self.name_check = bool(catalog) and name_check
         self.client, self.datasets, self.router, self.mode = client, datasets, router, mode
         self.lessons = lessons
         self.verify, self.max_retries = verify, max_retries
         self.use_judge, self.judge_chat = judge, judge_chat or llm.chat
         self.hints, self.chain = hints, chain
-        self.agents = {i: build_agent(i, client, datasets, hints, chain, lessons, catalog, self.chain_rules)
+        self.agents = {i: build_agent(i, client, datasets, hints, chain, lessons, catalog, self.chain_rules,
+                                      self.name_check)
                        for i in INTENT_TOOLS}
         self.graph = self._build()
 
@@ -394,6 +431,10 @@ class Agent:
                 d = replace(d, intent="comparison", action="route", source="metric", message=None, steps=["comparison"])
         if self.chain_rules and d.action == "route" and reading.two_steps(self.catalog, s["question"]):
             d = replace(d, intent="relation", steps=["relation", "comparison"])
+        if self.name_check and d.action != "route" and any(not w["id"] and w["like"] for w in self.catalog.odd_words(s["question"])):
+            d = replace(d, action="route", intent="explanation", steps=["explanation"], message=None, source="name")
+        if self.name_check and reading.explains_known(self.catalog, s["question"]):  # 'UCoFiA와 MetaCLIP은 뭐가 달라?'
+            d = replace(d, action="route", intent="explanation", steps=["explanation"], message=None, source="name")
         return {"decision": d.as_dict(), "intent": d.intent,
                 "trace": [span("route", t0, u0, intent=d.intent, action=d.action, source=d.source, steps=d.steps)]}
 
@@ -436,6 +477,31 @@ class Agent:
         if not self.metric_guard or d["action"] != "route" or "comparison" not in (d.get("steps") or [d["intent"]]):
             return [], []
         return reading.metrics_in(s["question"])
+
+    def absent_names(self, s: State) -> list:
+        """이 질문에 답할 수 없게 하는, 자료에 없는 이름. 아는 방법도 함께 물은 비교와 설명은 아는 쪽을 답하므로 빈 목록입니다."""
+        gone = [w for w in self.catalog.odd_words(s["question"]) if not w["id"]] if self.name_check else []
+        d = s["decision"]
+        if not gone or (self.catalog.methods_in(s["question"]) and d["intent"] != "relation" and len(d.get("steps") or []) < 2):
+            return []
+        return gone
+
+    async def not_found(self, s: State) -> dict:
+        words = self.absent_names(s) or absent_in_plan(s, self.catalog)
+        return {"final": {"status": "not_found", "answer": reading.not_found_text(self.catalog, words), "intent": s["intent"]}}
+
+    def with_name_notes(self, s: State, answer: str) -> str:
+        """자료에 없는 이름과 다르게 읽은 이름은 답 앞에, 최고 성능의 기준 시점은 본문 끝에 적습니다."""
+        if not self.name_check:
+            return answer
+        gone = [w["word"] for w in self.catalog.odd_words(s["question"]) if not w["id"]]
+        read = reading.read_as(self.catalog, s["question"])
+        body = verifier.model_body(answer)
+        if s["intent"] != "comparison" and reading.needs_as_of(body):  # 'VLAB은 어떤 방법이야?'는 관계로 가기도 함. 비교 답의 1위는 지금 자료 기준
+            answer = answer.replace(body, f"{body.rstrip()}\n\n{reading.AS_OF_NOTE}", 1)
+        lines = ([f"참고: 자료에서 다음 이름을 찾지 못해 이 이름에 대해서는 답하지 못합니다: {', '.join(gone)}"] if gone else [])
+        lines += ["참고: 질문의 이름을 이렇게 읽었습니다: " + ", ".join(f"{a} → {b}" for a, b in read)] if read else []
+        return "\n".join(lines) + f"\n\n{answer}" if lines else answer
 
     async def no_metric(self, s: State) -> dict:
         return {"final": {"status": "no_metric", "answer": reading.missing_metric_text(s["question"], self.missing_metrics(s)[1]),
@@ -520,7 +586,7 @@ class Agent:
                 "citations": {}, "among": None, "entities": None, "found_by": None, "trace": [span("reclassify", t0, u0, from_intent=s["intent"], to_intent=new)]}
 
     async def finish(self, s: State) -> dict:
-        return {"final": {"status": "answered", "answer": self.with_metric_note(s, s["answer"]), "intent": s["intent"],
+        return {"final": {"status": "answered", "answer": self.with_metric_note(s, self.with_name_notes(s, s["answer"])), "intent": s["intent"],
                           "attempts": s.get("attempts", 0), "reclassified": s.get("reclassified", False)}}
 
     async def give_up(self, s: State) -> dict:
@@ -532,7 +598,7 @@ class Agent:
         if self.missing(s, text):
             text, status = verifier.list_rows(s["question"], s["plan"], s["given"], s["pages"]), "answered"
             listed = len(self.missing(s, ""))
-        return {"final": {"status": status, "answer": self.with_metric_note(s, text), "intent": s["intent"], "attempts": s.get("attempts", 0),
+        return {"final": {"status": status, "answer": self.with_metric_note(s, self.with_name_notes(s, text)), "intent": s["intent"], "attempts": s.get("attempts", 0),
                           "reclassified": s.get("reclassified", False), "kept_items": kept, "dropped_items": dropped},
                 "trace": [span("give_up", t0, u0, kept=kept, dropped=dropped, **({"listed": listed} if listed else {}))]}
 
@@ -540,14 +606,15 @@ class Agent:
     def _build(self):
         g = StateGraph(State)
         for name, fn in (("route", self.route), ("lookup", self.lookup), ("ask_back", self.ask_back), ("reject", self.reject),
-                         ("no_metric", self.no_metric), ("no_value", self.no_value),
+                         ("no_metric", self.no_metric), ("no_value", self.no_value), ("not_found", self.not_found),
                          ("verify", self.verify_node), ("retry", self.retry), ("reclassify", self.reclassify),
                          ("finish", self.finish), ("give_up", self.give_up)):
             g.add_node(name, fn)
         for intent in INTENT_TOOLS:
             g.add_node(f"agent_{intent}", self.agent_node(intent))
             g.add_conditional_edges(f"agent_{intent}", lambda s: "no_value" if no_rank_value(s, self.datasets, self.catalog)
-                                    else "verify", {"no_value": "no_value", "verify": "verify"})
+                                    else "not_found" if self.name_check and absent_in_plan(s, self.catalog) else "verify",
+                                    {"no_value": "no_value", "not_found": "not_found", "verify": "verify"})
         agent_nodes = {f"agent_{i}": f"agent_{i}" for i in INTENT_TOOLS}
 
         def after_route(s: State) -> str:
@@ -555,6 +622,8 @@ class Agent:
             known, missing = self.missing_metrics(s)
             if missing and not known:
                 return "no_metric"
+            if action == "route" and self.absent_names(s):
+                return "not_found"
             if self.chain and action == "route" and len(s["decision"].get("steps") or []) == 2:
                 return "lookup"
             return {"ask_back": "ask_back", "reject": "reject"}.get(action, f"agent_{s['intent']}")
@@ -569,7 +638,7 @@ class Agent:
 
         g.add_edge(START, "route")
         g.add_conditional_edges("route", after_route, {"ask_back": "ask_back", "reject": "reject", "lookup": "lookup",
-                                                       "no_metric": "no_metric",
+                                                       "no_metric": "no_metric", "not_found": "not_found",
                                                        **agent_nodes})
 
         def after_lookup(s: State) -> str:
@@ -582,7 +651,7 @@ class Agent:
                                                          "reclassify": "reclassify"})
         g.add_conditional_edges("retry", lambda s: f"agent_{s['intent']}", agent_nodes)
         g.add_conditional_edges("reclassify", lambda s: f"agent_{s['intent']}", agent_nodes)
-        for end in ("ask_back", "reject", "no_metric", "no_value", "finish", "give_up"):
+        for end in ("ask_back", "reject", "no_metric", "no_value", "not_found", "finish", "give_up"):
             g.add_edge(end, END)
         return g.compile()
 

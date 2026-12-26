@@ -1,0 +1,846 @@
+[
+ {
+  "id": "a01",
+  "question": "VideoPrism이 어떤 방법인지 알려줘",
+  "intent": "explanation",
+  "kind": "absent",
+  "gold_kind": null,
+  "gold_plan": {
+   "tool": "describe",
+   "method": null,
+   "other_method": null,
+   "dataset": null,
+   "metric": "R@1",
+   "direction": "text-to-video"
+  },
+  "names": [
+   "VideoPrism"
+  ],
+  "judged": false
+ },
+ {
+  "id": "a02",
+  "question": "MSR-VTT에서 VALOR의 R@1 점수는?",
+  "intent": "comparison",
+  "kind": "absent",
+  "gold_kind": null,
+  "gold_plan": {
+   "tool": "describe",
+   "method": null,
+   "other_method": null,
+   "dataset": null,
+   "metric": "R@1",
+   "direction": "text-to-video"
+  },
+  "names": [
+   "VALOR"
+  ],
+  "judged": false
+ },
+ {
+  "id": "a03",
+  "question": "ImageBind랑 비교한 논문 있어?",
+  "intent": "relation",
+  "kind": "absent",
+  "gold_kind": null,
+  "gold_plan": {
+   "tool": "describe",
+   "method": null,
+   "other_method": null,
+   "dataset": null,
+   "metric": "R@1",
+   "direction": "text-to-video"
+  },
+  "names": [
+   "ImageBind"
+  ],
+  "judged": false
+ },
+ {
+  "id": "a04",
+  "question": "mPLUG는 무엇을 기반으로 만들었어?",
+  "intent": "relation",
+  "kind": "absent",
+  "gold_kind": null,
+  "gold_plan": {
+   "tool": "describe",
+   "method": null,
+   "other_method": null,
+   "dataset": null,
+   "metric": "R@1",
+   "direction": "text-to-video"
+  },
+  "names": [
+   "mPLUG"
+  ],
+  "judged": false
+ },
+ {
+  "id": "a05",
+  "question": "DiDeMo R@1이 EgoVLP보다 좋은 방법 알려줘",
+  "intent": "comparison",
+  "kind": "absent",
+  "gold_kind": null,
+  "gold_plan": {
+   "tool": "describe",
+   "method": null,
+   "other_method": null,
+   "dataset": null,
+   "metric": "R@1",
+   "direction": "text-to-video"
+  },
+  "names": [
+   "EgoVLP"
+  ],
+  "judged": false
+ },
+ {
+  "id": "a06",
+  "question": "LLaVA 구조 좀 설명해줘",
+  "intent": "explanation",
+  "kind": "absent",
+  "gold_kind": null,
+  "gold_plan": {
+   "tool": "describe",
+   "method": null,
+   "other_method": null,
+   "dataset": null,
+   "metric": "R@1",
+   "direction": "text-to-video"
+  },
+  "names": [
+   "LLaVA"
+  ],
+  "judged": false
+ },
+ {
+  "id": "a07",
+  "question": "VideoLLaMA는 영상을 어떻게 처리해?",
+  "intent": "explanation",
+  "kind": "absent",
+  "gold_kind": null,
+  "gold_plan": {
+   "tool": "describe",
+   "method": null,
+   "other_method": null,
+   "dataset": null,
+   "metric": "R@1",
+   "direction": "text-to-video"
+  },
+  "names": [
+   "VideoLLaMA"
+  ],
+  "judged": false
+ },
+ {
+  "id": "a08",
+  "question": "MSVD에서 SigLIP이랑 CLIP4Clip 중 R@1이 더 높은 건?",
+  "intent": "comparison",
+  "kind": "absent",
+  "gold_kind": null,
+  "gold_plan": {
+   "tool": "describe",
+   "method": null,
+   "other_method": null,
+   "dataset": null,
+   "metric": "R@1",
+   "direction": "text-to-video"
+  },
+  "names": [
+   "SigLIP"
+  ],
+  "judged": false
+ },
+ {
+  "id": "a09",
+  "question": "이미지바인드가 뭐야?",
+  "intent": "explanation",
+  "kind": "absent",
+  "gold_kind": null,
+  "gold_plan": {
+   "tool": "describe",
+   "method": null,
+   "other_method": null,
+   "dataset": null,
+   "metric": "R@1",
+   "direction": "text-to-video"
+  },
+  "names": [
+   "이미지바인드"
+  ],
+  "judged": false
+ },
+ {
+  "id": "a10",
+  "question": "비디오프리즘 설명해줘",
+  "intent": "explanation",
+  "kind": "absent",
+  "gold_kind": null,
+  "gold_plan": {
+   "tool": "describe",
+   "method": null,
+   "other_method": null,
+   "dataset": null,
+   "metric": "R@1",
+   "direction": "text-to-video"
+  },
+  "names": [
+   "비디오프리즘"
+  ],
+  "judged": false
+ },
+ {
+  "id": "a11",
+  "question": "videochat 어떤 모델이야?",
+  "intent": "explanation",
+  "kind": "absent",
+  "gold_kind": null,
+  "gold_plan": {
+   "tool": "describe",
+   "method": null,
+   "other_method": null,
+   "dataset": null,
+   "metric": "R@1",
+   "direction": "text-to-video"
+  },
+  "names": [
+   "videochat"
+  ],
+  "judged": false
+ },
+ {
+  "id": "a12",
+  "question": "UCoFiA랑 MetaCLIP은 뭐가 달라?",
+  "intent": "explanation",
+  "kind": "absent",
+  "gold_kind": null,
+  "gold_plan": {
+   "tool": "describe",
+   "method": null,
+   "other_method": null,
+   "dataset": null,
+   "metric": "R@1",
+   "direction": "text-to-video"
+  },
+  "names": [
+   "MetaCLIP"
+  ],
+  "judged": false
+ },
+ {
+  "id": "b01",
+  "question": "Cap4Video++는 뭐가 달라졌어?",
+  "intent": "explanation",
+  "kind": "variant",
+  "gold_kind": null,
+  "gold_plan": {
+   "tool": "describe",
+   "method": null,
+   "other_method": null,
+   "dataset": null,
+   "metric": "R@1",
+   "direction": "text-to-video"
+  },
+  "names": [
+   "Cap4Video++"
+  ],
+  "judged": false
+ },
+ {
+  "id": "b02",
+  "question": "MSR-VTT에서 TS2-Net3의 R@1은?",
+  "intent": "comparison",
+  "kind": "variant",
+  "gold_kind": null,
+  "gold_plan": {
+   "tool": "describe",
+   "method": null,
+   "other_method": null,
+   "dataset": null,
+   "metric": "R@1",
+   "direction": "text-to-video"
+  },
+  "names": [
+   "TS2-Net3"
+  ],
+  "judged": false
+ },
+ {
+  "id": "b03",
+  "question": "UCoFiA-2 설명해줘",
+  "intent": "explanation",
+  "kind": "variant",
+  "gold_kind": null,
+  "gold_plan": {
+   "tool": "describe",
+   "method": null,
+   "other_method": null,
+   "dataset": null,
+   "metric": "R@1",
+   "direction": "text-to-video"
+  },
+  "names": [
+   "UCoFiA-2"
+  ],
+  "judged": false
+ },
+ {
+  "id": "b04",
+  "question": "DiffusionRet-XL의 DiDeMo R@1 알려줘",
+  "intent": "comparison",
+  "kind": "variant",
+  "gold_kind": null,
+  "gold_plan": {
+   "tool": "describe",
+   "method": null,
+   "other_method": null,
+   "dataset": null,
+   "metric": "R@1",
+   "direction": "text-to-video"
+  },
+  "names": [
+   "DiffusionRet-XL"
+  ],
+  "judged": false
+ },
+ {
+  "id": "b05",
+  "question": "VIOLETv2와 비교한 논문은 뭐가 있어?",
+  "intent": "relation",
+  "kind": "variant",
+  "gold_kind": null,
+  "gold_plan": {
+   "tool": "describe",
+   "method": null,
+   "other_method": null,
+   "dataset": null,
+   "metric": "R@1",
+   "direction": "text-to-video"
+  },
+  "names": [
+   "VIOLETv2"
+  ],
+  "judged": false
+ },
+ {
+  "id": "b06",
+  "question": "ALPRO2는 어떤 방법이야?",
+  "intent": "explanation",
+  "kind": "variant",
+  "gold_kind": null,
+  "gold_plan": {
+   "tool": "describe",
+   "method": null,
+   "other_method": null,
+   "dataset": null,
+   "metric": "R@1",
+   "direction": "text-to-video"
+  },
+  "names": [
+   "ALPRO2"
+  ],
+  "judged": false
+ },
+ {
+  "id": "b07",
+  "question": "MSVD에서 CenterCLIP3보다 R@1이 높은 방법은?",
+  "intent": "comparison",
+  "kind": "variant",
+  "gold_kind": null,
+  "gold_plan": {
+   "tool": "describe",
+   "method": null,
+   "other_method": null,
+   "dataset": null,
+   "metric": "R@1",
+   "direction": "text-to-video"
+  },
+  "names": [
+   "CenterCLIP3"
+  ],
+  "judged": false
+ },
+ {
+  "id": "b08",
+  "question": "ClipBERT-Large를 기준선으로 쓴 논문 알려줘",
+  "intent": "relation",
+  "kind": "variant",
+  "gold_kind": null,
+  "gold_plan": {
+   "tool": "describe",
+   "method": null,
+   "other_method": null,
+   "dataset": null,
+   "metric": "R@1",
+   "direction": "text-to-video"
+  },
+  "names": [
+   "ClipBERT-Large"
+  ],
+  "judged": false
+ },
+ {
+  "id": "b09",
+  "question": "S3MA v3 설명해줘",
+  "intent": "explanation",
+  "kind": "variant",
+  "gold_kind": null,
+  "gold_plan": {
+   "tool": "describe",
+   "method": null,
+   "other_method": null,
+   "dataset": null,
+   "metric": "R@1",
+   "direction": "text-to-video"
+  },
+  "names": [
+   "S3MA v3"
+  ],
+  "judged": false
+ },
+ {
+  "id": "b10",
+  "question": "LSMDC에서 X-Pool2랑 X-Pool 중 뭐가 R@1이 높아?",
+  "intent": "comparison",
+  "kind": "variant",
+  "gold_kind": null,
+  "gold_plan": {
+   "tool": "describe",
+   "method": null,
+   "other_method": null,
+   "dataset": null,
+   "metric": "R@1",
+   "direction": "text-to-video"
+  },
+  "names": [
+   "X-Pool2"
+  ],
+  "judged": false
+ },
+ {
+  "id": "c01",
+  "question": "DifusionRet의 MSR-VTT R@1은 얼마야?",
+  "intent": "comparison",
+  "kind": "typo",
+  "gold_kind": "set",
+  "gold_plan": {
+   "tool": "results",
+   "method": "DiffusionRet",
+   "other_method": null,
+   "dataset": "msrvtt",
+   "metric": "R@1",
+   "direction": "text-to-video"
+  },
+  "reads": "DiffusionRet",
+  "judged": false
+ },
+ {
+  "id": "c02",
+  "question": "CLIP2Vdeo랑 비교한 논문 알려줘",
+  "intent": "relation",
+  "kind": "typo",
+  "gold_kind": "set",
+  "gold_plan": {
+   "tool": "papers_using_method_as_baseline",
+   "method": "CLIP2Video",
+   "other_method": null,
+   "dataset": null,
+   "metric": "R@1",
+   "direction": "text-to-video"
+  },
+  "reads": "CLIP2Video",
+  "judged": false
+ },
+ {
+  "id": "c03",
+  "question": "MSVD에서 CenterCILP보다 R@1 높은 방법은?",
+  "intent": "comparison",
+  "kind": "typo",
+  "gold_kind": "set",
+  "gold_plan": {
+   "tool": "higher_than",
+   "method": "CenterCLIP",
+   "other_method": null,
+   "dataset": "msvd",
+   "metric": "R@1",
+   "direction": "text-to-video"
+  },
+  "reads": "CenterCLIP",
+  "judged": false
+ },
+ {
+  "id": "c04",
+  "question": "VindLUU는 무엇을 기반으로 했어?",
+  "intent": "relation",
+  "kind": "typo",
+  "gold_kind": "set",
+  "gold_plan": {
+   "tool": "bases_of_method",
+   "method": "VindLU",
+   "other_method": null,
+   "dataset": null,
+   "metric": "R@1",
+   "direction": "text-to-video"
+  },
+  "reads": "VindLU",
+  "judged": false
+ },
+ {
+  "id": "c05",
+  "question": "Cap4Vdieo는 어떤 방법들과 비교했어?",
+  "intent": "relation",
+  "kind": "typo",
+  "gold_kind": "set",
+  "gold_plan": {
+   "tool": "baselines_of_method",
+   "method": "Cap4Video",
+   "other_method": null,
+   "dataset": null,
+   "metric": "R@1",
+   "direction": "text-to-video"
+  },
+  "reads": "Cap4Video",
+  "judged": false
+ },
+ {
+  "id": "c06",
+  "question": "ActivityNet에서 CLIP4Cip의 R@1은?",
+  "intent": "comparison",
+  "kind": "typo",
+  "gold_kind": "set",
+  "gold_plan": {
+   "tool": "results",
+   "method": "CLIP4Clip",
+   "other_method": null,
+   "dataset": "activitynet",
+   "metric": "R@1",
+   "direction": "text-to-video"
+  },
+  "reads": "CLIP4Clip",
+  "judged": false
+ },
+ {
+  "id": "c07",
+  "question": "캡포비데오의 VATEX R@1은 얼마야?",
+  "intent": "comparison",
+  "kind": "typo",
+  "gold_kind": "set",
+  "gold_plan": {
+   "tool": "results",
+   "method": "Cap4Video",
+   "other_method": null,
+   "dataset": "vatex",
+   "metric": "R@1",
+   "direction": "text-to-video"
+  },
+  "reads": "Cap4Video",
+  "judged": false
+ },
+ {
+  "id": "c08",
+  "question": "센터크립이 비교한 방법들 알려줘",
+  "intent": "relation",
+  "kind": "typo",
+  "gold_kind": "set",
+  "gold_plan": {
+   "tool": "baselines_of_method",
+   "method": "CenterCLIP",
+   "other_method": null,
+   "dataset": null,
+   "metric": "R@1",
+   "direction": "text-to-video"
+  },
+  "reads": "CenterCLIP",
+  "judged": false
+ },
+ {
+  "id": "c09",
+  "question": "DiDeMo에서 디퓨전랫의 R@1은?",
+  "intent": "comparison",
+  "kind": "typo",
+  "gold_kind": "set",
+  "gold_plan": {
+   "tool": "results",
+   "method": "DiffusionRet",
+   "other_method": null,
+   "dataset": "didemo",
+   "metric": "R@1",
+   "direction": "text-to-video"
+  },
+  "reads": "DiffusionRet",
+  "judged": false
+ },
+ {
+  "id": "c10",
+  "question": "클립투비데오를 비교 대상으로 쓴 논문은?",
+  "intent": "relation",
+  "kind": "typo",
+  "gold_kind": "set",
+  "gold_plan": {
+   "tool": "papers_using_method_as_baseline",
+   "method": "CLIP2Video",
+   "other_method": null,
+   "dataset": null,
+   "metric": "R@1",
+   "direction": "text-to-video"
+  },
+  "reads": "CLIP2Video",
+  "judged": false
+ },
+ {
+  "id": "d01",
+  "question": "CLIP-ViP가 어떤 방법인지 설명해줘",
+  "intent": "explanation",
+  "kind": "describe",
+  "gold_kind": null,
+  "gold_plan": {
+   "tool": "describe",
+   "method": null,
+   "other_method": null,
+   "dataset": null,
+   "metric": "R@1",
+   "direction": "text-to-video"
+  },
+  "judged": false
+ },
+ {
+  "id": "d02",
+  "question": "EMCL 논문 요약해줘",
+  "intent": "explanation",
+  "kind": "describe",
+  "gold_kind": null,
+  "gold_plan": {
+   "tool": "describe",
+   "method": null,
+   "other_method": null,
+   "dataset": null,
+   "metric": "R@1",
+   "direction": "text-to-video"
+  },
+  "judged": false
+ },
+ {
+  "id": "d03",
+  "question": "VLAB은 어떤 방법이야?",
+  "intent": "explanation",
+  "kind": "describe",
+  "gold_kind": null,
+  "gold_plan": {
+   "tool": "describe",
+   "method": null,
+   "other_method": null,
+   "dataset": null,
+   "metric": "R@1",
+   "direction": "text-to-video"
+  },
+  "judged": false
+ },
+ {
+  "id": "d04",
+  "question": "COTS에 대해 설명해줘",
+  "intent": "explanation",
+  "kind": "describe",
+  "gold_kind": null,
+  "gold_plan": {
+   "tool": "describe",
+   "method": null,
+   "other_method": null,
+   "dataset": null,
+   "metric": "R@1",
+   "direction": "text-to-video"
+  },
+  "judged": false
+ },
+ {
+  "id": "d05",
+  "question": "RoME 논문은 어떤 내용이야?",
+  "intent": "explanation",
+  "kind": "describe",
+  "gold_kind": null,
+  "gold_plan": {
+   "tool": "describe",
+   "method": null,
+   "other_method": null,
+   "dataset": null,
+   "metric": "R@1",
+   "direction": "text-to-video"
+  },
+  "judged": false
+ },
+ {
+  "id": "d06",
+  "question": "S3MA가 제안한 게 뭐야?",
+  "intent": "explanation",
+  "kind": "describe",
+  "gold_kind": null,
+  "gold_plan": {
+   "tool": "describe",
+   "method": null,
+   "other_method": null,
+   "dataset": null,
+   "metric": "R@1",
+   "direction": "text-to-video"
+  },
+  "judged": false
+ },
+ {
+  "id": "n01",
+  "question": "MSR-VTT에서 VLAB의 R@1은?",
+  "intent": "comparison",
+  "kind": "control",
+  "gold_kind": "set",
+  "gold_plan": {
+   "tool": "results",
+   "method": "VLAB",
+   "other_method": null,
+   "dataset": "msrvtt",
+   "metric": "R@1",
+   "direction": "text-to-video"
+  },
+  "judged": false
+ },
+ {
+  "id": "n02",
+  "question": "ActivityNet에서 X-CLIP보다 R@1이 높은 방법은?",
+  "intent": "comparison",
+  "kind": "control",
+  "gold_kind": "set",
+  "gold_plan": {
+   "tool": "higher_than",
+   "method": "X-CLIP",
+   "other_method": null,
+   "dataset": "activitynet",
+   "metric": "R@1",
+   "direction": "text-to-video"
+  },
+  "judged": false
+ },
+ {
+  "id": "n03",
+  "question": "BridgeFormer와 비교한 논문을 알려줘",
+  "intent": "relation",
+  "kind": "control",
+  "gold_kind": "set",
+  "gold_plan": {
+   "tool": "papers_using_method_as_baseline",
+   "method": "BridgeFormer",
+   "other_method": null,
+   "dataset": null,
+   "metric": "R@1",
+   "direction": "text-to-video"
+  },
+  "judged": false
+ },
+ {
+  "id": "n04",
+  "question": "EMCL은 어떤 방법들과 비교했어?",
+  "intent": "relation",
+  "kind": "control",
+  "gold_kind": "set",
+  "gold_plan": {
+   "tool": "baselines_of_method",
+   "method": "EMCL",
+   "other_method": null,
+   "dataset": null,
+   "metric": "R@1",
+   "direction": "text-to-video"
+  },
+  "judged": false
+ },
+ {
+  "id": "n05",
+  "question": "S3MA의 MSVD R@1은 얼마야?",
+  "intent": "comparison",
+  "kind": "control",
+  "gold_kind": "set",
+  "gold_plan": {
+   "tool": "results",
+   "method": "S3MA",
+   "other_method": null,
+   "dataset": "msvd",
+   "metric": "R@1",
+   "direction": "text-to-video"
+  },
+  "judged": false
+ },
+ {
+  "id": "n06",
+  "question": "QB-Norm이 비교한 방법을 알려줘",
+  "intent": "relation",
+  "kind": "control",
+  "gold_kind": "set",
+  "gold_plan": {
+   "tool": "baselines_of_method",
+   "method": "QB-Norm",
+   "other_method": null,
+   "dataset": null,
+   "metric": "R@1",
+   "direction": "text-to-video"
+  },
+  "judged": false
+ },
+ {
+  "id": "n07",
+  "question": "VATEX에서 CLIP2Video랑 QB-Norm 중 R@1이 높은 건?",
+  "intent": "comparison",
+  "kind": "control",
+  "gold_kind": "top",
+  "gold_plan": {
+   "tool": "results",
+   "method": "CLIP2Video",
+   "other_method": "QB-Norm",
+   "dataset": "vatex",
+   "metric": "R@1",
+   "direction": "text-to-video"
+  },
+  "judged": false
+ },
+ {
+  "id": "n08",
+  "question": "ViT를 기반으로 한 방법은 뭐가 있어?",
+  "intent": "relation",
+  "kind": "control",
+  "gold_kind": "set",
+  "gold_plan": {
+   "tool": "methods_built_on_method",
+   "method": "ViT",
+   "other_method": null,
+   "dataset": null,
+   "metric": "R@1",
+   "direction": "text-to-video"
+  },
+  "judged": false
+ },
+ {
+  "id": "n09",
+  "question": "CAMoE의 DSL은 어떤 역할을 해?",
+  "intent": "explanation",
+  "kind": "control",
+  "gold_kind": null,
+  "gold_plan": {
+   "tool": "describe",
+   "method": null,
+   "other_method": null,
+   "dataset": null,
+   "metric": "R@1",
+   "direction": "text-to-video"
+  },
+  "judged": false
+ },
+ {
+  "id": "n10",
+  "question": "CLIP4Clip의 meanP와 seqTransf는 뭐가 달라?",
+  "intent": "explanation",
+  "kind": "control",
+  "gold_kind": null,
+  "gold_plan": {
+   "tool": "describe",
+   "method": null,
+   "other_method": null,
+   "dataset": null,
+   "metric": "R@1",
+   "direction": "text-to-video"
+  },
+  "judged": false
+ }
+]
