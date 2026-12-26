@@ -41,7 +41,7 @@ FAILURES = {
     "direction_mismatch": "검색 방향이 질문과 다름", "metric_mismatch": "지표가 질문과 다름", "empty": "답이 비어 있음",
     "garbled": "글자가 깨짐", "hanja": "한자가 섞임", "method_missing": "방법 이름이 빠짐",
     "method_not_in_question": "질문에 없는 방법으로 조회함", "name_not_in_rows": "조회 결과에 없는 이름",
-    "name_not_in_wiki": "위키에 없는 이름", "no_citation": "근거 번호가 없음", "rows_missing": "맞는 방법을 빠뜨림",
+    "name_not_in_wiki": "위키에 없는 이름", "no_citation": "근거 번호가 없음", "rows_missing": "맞는 방법을 빠뜨림", "wrong_conclusion": "비교한 결론이 값과 다름",
     "number_not_in_material": "근거에 없는 수치",
     "reference_missing": "비교 기준값이 빠짐", "uncited_items": "근거 번호 없는 항목", "unknown_id": "없는 근거 번호",
     "unsupported": "인용한 근거와 맞지 않는 항목", "wiki_not_cited": "위키를 인용하지 않음", "generation_error": "답 생성 실패",
@@ -87,7 +87,7 @@ def step_view(t: dict) -> dict:
         detail = f'결과 {t["rows"]}행, 위키 {t["papers"]}편'
     elif node == "write":
         ok = False if t.get("error") else None
-        detail = "생성 실패" if t.get("error") else ("검증 의견을 보고 다시 씀" if t.get("rewrite") else "")
+        detail = "생성 실패" if t.get("error") else "모델 없이 코드가 씀" if t.get("by_code") else ("검증 의견을 보고 다시 씀" if t.get("rewrite") else "")
     elif node == "verify":
         ok = t["passed"]
         detail = "통과" if ok else ", ".join(FAILURES.get(k, k) for k in dict.fromkeys(t["failures"]))

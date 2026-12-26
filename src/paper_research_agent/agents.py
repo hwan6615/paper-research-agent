@@ -29,7 +29,7 @@ from typing import Annotated, Optional, TypedDict
 
 from langgraph.graph import END, START, StateGraph
 
-from . import judge as judge_mod, kb_ask, llm, memory as memory_mod, names, reading, router as router_mod, verifier
+from . import compare, judge as judge_mod, kb_ask, llm, memory as memory_mod, names, reading, router as router_mod, verifier
 from .kbdefs import RUNS
 from .mcp_client import KBClient
 
@@ -290,18 +290,26 @@ def drop_absent(catalog, question: str, p: dict) -> dict:
     return {**p, "tool": tool, "method": left[0] if left else None, "other_method": None}
 
 
+def pair_outcome(catalog, s: dict, intent: str, given: list) -> Optional[dict]:
+    """두 방법 비교의 결론을 조회한 행으로 계산한 것. 비교가 아니거나 섞인 질문이거나 설정을 지정한 질문이면 None."""
+    if intent != "comparison" or s["plan"].get("among") is not None or s.get("entities") or compare.SETTING.search(s["question"]):
+        return None
+    gone = [w["word"] for w in catalog.odd_words(s["question"]) if not w["id"]]
+    return compare.outcome(s["plan"], given, gone, catalog)
+
+
 def plan_extra(catalog) -> dict:
     """catalog가 있으면 질의 고르기에 읽는 법과 방법 이름 목록을 덧붙입니다(5단계). 없으면 프롬프트가 예전과 같습니다."""
     return {"guide": kb_ask.reading_guide(catalog.reported)} if catalog else {}
 
 
 def build_agent(intent: str, client: KBClient, datasets: dict, hints: bool = True, chain: bool = False, lessons=None,
-                catalog=None, chain_rules: bool = False, name_check: bool = False):
+                catalog=None, chain_rules: bool = False, name_check: bool = False, pair_write: bool = False):
     """의도 하나의 하위 그래프: plan -> query -> write. 다시 불렸을 때 plan_feedback이 있으면 plan부터, 없으면 write부터.
     hints가 False면 3-3b까지의 질의 선택(설명과 규칙 없음)입니다. chain이 True면 3-4의 섞인 질문 처리(후보 좁히기,
     관계 대상 넘기기, 두 방법의 관계 교집합)를 씁니다. lessons가 있으면(4단계 피드백 메모리) 질의 선택과 답 쓰기
     프롬프트에 교훈을 덧붙이고, 없으면 프롬프트가 예전과 같습니다. catalog(reading.Catalog)가 있으면 5단계의 질의 고르기
-    (읽는 법을 덧붙인 프롬프트와 코드 보정)를 씁니다."""
+    (읽는 법을 덧붙인 프롬프트와 코드 보정)를 씁니다. pair_write면 값만으로 답이 정해지는 비교는 코드가 씁니다."""
     holder = SimpleNamespace(kb={"datasets": datasets})
     tools = tool_set(intent, hints, chain)
     narrowed_tools = tool_set(intent, hints, chain, narrowed=True) if chain else tools
@@ -345,6 +353,11 @@ def build_agent(intent: str, client: KBClient, datasets: dict, hints: bool = Tru
     async def write(s: AgentState) -> dict:
         t0, u0 = time.perf_counter(), dict(llm.USAGE)
         a = kb_ask.answer_request(s["question"], s["plan"], s["rows"], s["papers"], list(s["notes"]), s["wiki"])
+        o = pair_outcome(catalog, s, intent, a["given"]) if pair_write else None
+        if pair_write and compare.settled(catalog, o, s["question"]):  # 조회한 값만으로 답이 정해지는 비교는 모델을 부르지 않음
+            answer, check = compare.written(o, a["given"], a["pages"], compare.BY_CODE)
+            return {"given": a["given"], "pages": a["pages"], "material": a["material"], "write_feedback": "", "answer": answer,
+                    "citations": check, "error": "", "trace": s["trace"] + [span("write", t0, u0, rewrite=False, error="", by_code=o["kind"])]}
         request = a["request"]
         if chain:
             plan_ = s["plan"]
@@ -401,7 +414,8 @@ class Agent:
     def __init__(self, client: KBClient, datasets: dict, router: Optional[router_mod.Router], mode: str = "hybrid",
                  verify: bool = True, max_retries: int = MAX_RETRIES, judge: bool = False, judge_chat=None,
                  hints: bool = True, chain: bool = False, lessons=None, catalog=None, metric_guard: bool = True,
-                 chain_rules: bool = True, list_check: bool = True, name_check: bool = True):
+                 chain_rules: bool = True, list_check: bool = True, name_check: bool = True,
+                 pair_check: bool = True):
         """metric_guard: 결과 표에 없는 지표(R@2, MdR 등)를 물은 비교 질문을 코드가 안내합니다. catalog가 있을 때만 씁니다.
         chain_rules: 두 단계 질문의 관계와 단계를 코드가 읽고, 답에서 빠진 방법을 검사합니다. chain과 catalog가 있을 때만 씁니다.
         name_check: 자료에 없는 이름은 코드가 안내하고, 다르게 읽은 이름과 '최고 성능'의 기준 시점을 답에 적습니다. catalog가 있을 때만 씁니다.
@@ -411,13 +425,14 @@ class Agent:
         self.chain_rules = bool(catalog) and chain and chain_rules
         self.list_check = bool(catalog) and list_check
         self.name_check = bool(catalog) and name_check
+        self.pair_check = bool(catalog) and pair_check  # 두 방법 비교의 결론을 코드가 계산한 것과 대조
         self.client, self.datasets, self.router, self.mode = client, datasets, router, mode
         self.lessons = lessons
         self.verify, self.max_retries = verify, max_retries
         self.use_judge, self.judge_chat = judge, judge_chat or llm.chat
         self.hints, self.chain = hints, chain
         self.agents = {i: build_agent(i, client, datasets, hints, chain, lessons, catalog, self.chain_rules,
-                                      self.name_check)
+                                      self.name_check, self.pair_check and verify)
                        for i in INTENT_TOOLS}
         self.graph = self._build()
 
@@ -541,6 +556,10 @@ class Agent:
         on = self.list_check if s["plan"].get("among") is None else self.chain_rules
         return verifier.missing_rows(s["question"], s["plan"], s["given"], answer) if on else []
 
+    def outcome(self, s: State) -> Optional[dict]:
+        """두 방법 비교의 결론을 조회한 행으로 계산한 것. 비교가 아니거나 섞인 질문이면 None."""
+        return pair_outcome(self.catalog, s, s["intent"], s["given"]) if self.pair_check else None
+
     async def verify_node(self, s: State) -> dict:
         t0, u0 = time.perf_counter(), dict(llm.USAGE)
         if s.get("error"):  # 답을 쓰지 못함. Verifier 없는 조건에서도 답이 없는 것으로 남습니다
@@ -553,6 +572,8 @@ class Agent:
                        if self.verify else verifier.Verdict())
             if self.verify:
                 verdict.failures += verifier.missing_rows_failure(self.missing(s, s["answer"]))
+                wrong = compare.problem(self.catalog, self.outcome(s), verifier.model_body(s["answer"]))
+                verdict.failures += [verifier.Failure("wrong_conclusion", wrong)] if wrong else []
         if self.verify and self.use_judge and verdict.passed and not s.get("error"):
             # 코드 검사를 통과한 답에만 판단 모델을 부릅니다. 판단 호출이 실패하면 코드 검사 결과를 따릅니다.
             try:
@@ -586,7 +607,9 @@ class Agent:
                 "citations": {}, "among": None, "entities": None, "found_by": None, "trace": [span("reclassify", t0, u0, from_intent=s["intent"], to_intent=new)]}
 
     async def finish(self, s: State) -> dict:
-        return {"final": {"status": "answered", "answer": self.with_metric_note(s, self.with_name_notes(s, s["answer"])), "intent": s["intent"],
+        note = compare.split_note(self.catalog, self.outcome(s), verifier.model_body(s["answer"])) if self.pair_check else ""
+        answer = f"{note}\n\n{s['answer']}" if note else s["answer"]
+        return {"final": {"status": "answered", "answer": self.with_metric_note(s, self.with_name_notes(s, answer)), "intent": s["intent"],
                           "attempts": s.get("attempts", 0), "reclassified": s.get("reclassified", False)}}
 
     async def give_up(self, s: State) -> dict:
@@ -598,6 +621,13 @@ class Agent:
         if self.missing(s, text):
             text, status = verifier.list_rows(s["question"], s["plan"], s["given"], s["pages"]), "answered"
             listed = len(self.missing(s, ""))
+        o = self.outcome(s)
+        if o:  # 확인된 항목만 남기면 맞는 결론도 지워지므로, 두 방법의 비교는 코드가 값과 결론을 씁니다
+            wrong = any(f["kind"] == "wrong_conclusion" for f in s["verdicts"][-1]["failures"])
+            by_code = (s.get("answer") or "").startswith(compare.BY_CODE)
+            notice = compare.WRITTEN if wrong else compare.BY_CODE if by_code else compare.WRITTEN_UNCHECKED
+            text = compare.written(o, s["given"], s["pages"], notice)[0]
+            status, kept, dropped = "answered", 0, 0
         return {"final": {"status": status, "answer": self.with_metric_note(s, self.with_name_notes(s, text)), "intent": s["intent"], "attempts": s.get("attempts", 0),
                           "reclassified": s.get("reclassified", False), "kept_items": kept, "dropped_items": dropped},
                 "trace": [span("give_up", t0, u0, kept=kept, dropped=dropped, **({"listed": listed} if listed else {}))]}

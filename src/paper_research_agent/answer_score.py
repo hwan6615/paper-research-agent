@@ -7,22 +7,16 @@ agent_eval.score는 답이 인용한 방법만 봅니다. 그래서 "A가 B보�
   value    방법 하나의 값. 유효한 값을 하나 이상 말하면 맞음. 그래프에 값이 없으면 수치 없이 없다고 해야 맞음
   compare  두 방법 비교. 정답은 각 방법의 가장 좋은 값끼리 견준 승자. 유효하지 않은 수치가 있으면 틀림. 결론을 말했으면 그 결론이
            맞아야 하고, 말하지 않았으면 두 방법의 가장 좋은 값이 모두 있어야 맞음. 한쪽 값이 그래프에 없으면, 있는 쪽의 유효한 값을
-           말하고 없는 쪽을 승자로 하지 않아야 맞음
+           말하고 어느 쪽이 높다고 하지 않아야 맞음
   top      1위 묻기(best와 여러 단계의 top). 1위로 내세운 방법이 정답이고 그 값이 유효하면 맞음. 2위 이하를 함께 적어도 됨
 답이 있는 질문에 모른다고 하면 틀림입니다.
 """
 import re
 
-from . import agent_eval as ev, kb_ask, reading, verifier
+from . import agent_eval as ev, compare, kb_ask, reading, verifier
 
 KINDS = ("value", "compare", "top")
-SENTENCE = re.compile(r"(?<=[.!?])\s+|\n")
-CITE = re.compile(r"\[[^\]]*\]")
-HIGH = r"높|좋|우세|나은|나아|나지|낫|앞서|앞선|큰|크[다고]|우수|뛰어"
-LOW = r"낮|뒤지|뒤처|떨어지|작[은다]|못"
-POLARITY = re.compile(rf"(?P<high>{HIGH})|(?P<low>{LOW})")
-NEGATED = re.compile(r"[가-힣]{0,2}\s*(?:(?:지\s*)?않|것은\s*아니|것은\s*아닙)")
-ALONE = re.compile(rf"(?:더|가장|제일)\s*(?:{HIGH})|(?:이|가)\s*(?:높습니다|우세)")
+SENTENCE = compare.SENTENCE
 TOP = re.compile(r"가장|1\s*위|최고|제일|선두|highest|\bbest\b", re.I)
 NEXT = re.compile(r"다음|2\s*위|second|이어서", re.I)
 TIE = re.compile(r"동일|동점|동등|같(?:은|습|다)|tie\b|equal", re.I)
@@ -54,8 +48,7 @@ class Scorer:
     def score(self, entry: dict, answer: str) -> dict:
         """{'kind', 'ok', 'why'}. value는 가장 좋은 값을 말했는지(best_given)도 냅니다."""
         kind, q = question_of(entry)
-        text = CITE.sub(" ", verifier.model_body(answer or "").replace(verifier.SALVAGE_NOTICE, "")).replace("*", "")
-        text = re.sub(r"(?<=\w)\+(?=[A-Za-z])", " +", text)  # 'CAMoE+DSL'처럼 설정이 붙은 이름도 CAMoE로 읽음
+        text = compare.clean(verifier.model_body(answer or "").replace(verifier.SALVAGE_NOTICE, "").replace(compare.WRITTEN, "").replace(compare.BY_CODE, "").replace(compare.WRITTEN_UNCHECKED, ""))
         if not text.strip():
             return {"kind": kind, "ok": False, "why": "답이 비었음"}
         return {"kind": kind, **getattr(self, f"_{kind}")(entry, q, text)}
@@ -78,13 +71,14 @@ class Scorer:
         odd = sorted(said - have[a] - have[b] - gaps)
         if odd:
             return {"ok": False, "why": f"유효하지 않은 수치 {odd[:3]}"}
-        claim = self.winner(text, a, b)
+        claim = self.winner(text, a, b, q["metric"])
         known = [m for m in (a, b) if have[m]]
         if len(known) < 2:
             if not known:
                 return {"ok": not said and claim is None, "why": "두 값이 모두 없는 질문"}
-            if claim not in (None, known[0]):
-                return {"ok": False, "why": "값이 없는 쪽을 승자로 함"}
+            lacking = [n for n, m in ((q["method"], a), (q["other_method"], b)) if m != known[0]]
+            if claim not in (None, known[0]) or compare.lone_claim(text, lacking):
+                return {"ok": False, "why": "값이 없는데 승자를 말함"}
             return {"ok": bool(have[known[0]] & said), "why": "있는 쪽의 값"}
         best = {m: self._best(have[m], q) for m in (a, b)}
         both = set(best.values()) <= said
@@ -96,44 +90,9 @@ class Scorer:
             return {"ok": both, "why": "결론 없이 값만" if both else "결론도 두 최고값도 없음"}
         return {"ok": claim == better, "why": "결론이 맞음" if claim == better else "결론이 틀림"}
 
-    def winner(self, text: str, a: str, b: str):
+    def winner(self, text: str, a: str, b: str, metric: str = "R@1"):
         """답이 더 좋다고 한 방법. 여러 번 말했으면 마지막 결론. 말하지 않았으면 None."""
-        claim = None
-        for s in SENTENCE.split(text):
-            at = [(i, j, m) for i, j, m in self.catalog.method_mentions(s) if m in (a, b)]
-            if at:
-                claim = self._claim(s, at, a, b) or claim
-        return claim
-
-    @staticmethod
-    def _claim(s: str, at: list, a: str, b: str):
-        other = {a: b, b: a}
-        found = None
-        for m in re.finditer("보다", s):  # 'X보다 ... 높다': X의 상대가 승자
-            before = [x for x in at if x[1] <= m.start()]
-            word = POLARITY.search(s, m.end())
-            if before and word:
-                high = bool(word["high"]) != bool(NEGATED.match(s, word.end()))
-                found = other[before[-1][2]] if high else before[-1][2]
-        if found:
-            return found
-        for m in re.finditer(r"(higher|better|greater|lower|worse)\b[^.]*?\bthan\b", s, re.I):
-            before, after = [x for x in at if x[1] <= m.start()], [x for x in at if x[0] >= m.end()]
-            if before and after and before[-1][2] != after[0][2]:
-                found = before[-1][2] if m[1].lower() in ("higher", "better", "greater") else after[0][2]
-        if found:
-            return found
-        if len(at) >= 2 and at[0][2] != at[1][2] and re.search(r"[<>]", s[at[0][1]:at[1][0]]):
-            return at[0][2] if ">" in s[at[0][1]:at[1][0]] else at[1][2]
-        m = re.search(r"highest", s, re.I)
-        if m:
-            after = [x for x in at if x[0] >= m.end()]
-            return (after or at)[-1][2]
-        for m in ALONE.finditer(s):
-            before = [x for x in at if x[1] <= m.start() + 1]
-            modified = [x for x in at if re.fullmatch(r"[은운난]?\s*", s[m.end():x[0]]) and x[0] >= m.end()]  # '가장 높은 X'
-            found = (modified or before[-1:] or at)[0][2]
-        return found
+        return compare.winner(self.catalog.method_mentions, text, a, b, metric)
 
     def _top(self, entry, q, text):
         want = {self.kb.method(kb_ask.PAPER_SUFFIX.sub("", r["method"])) for r in ev.gold(self.kb, entry)["rows"]}

@@ -1,0 +1,200 @@
+[
+ {
+  "id": "n01",
+  "question": "MSVD R@5는 EMCL이랑 S3MA 중 누가 더 잘 나와?",
+  "intent": "comparison",
+  "kind": "lack",
+  "gold_kind": "set",
+  "gold_plan": {
+   "tool": "results",
+   "method": "S3MA",
+   "other_method": "EMCL",
+   "dataset": "msvd",
+   "metric": "R@5",
+   "direction": "text-to-video"
+  },
+  "lack": "EMCL",
+  "judged": false
+ },
+ {
+  "id": "n02",
+  "question": "Is Cap4Video better than CLIP4Clip on ActivityNet R@1?",
+  "intent": "comparison",
+  "kind": "lack",
+  "gold_kind": "set",
+  "gold_plan": {
+   "tool": "results",
+   "method": "CLIP4Clip",
+   "other_method": "Cap4Video",
+   "dataset": "activitynet",
+   "metric": "R@1",
+   "direction": "text-to-video"
+  },
+  "lack": "Cap4Video",
+  "judged": false
+ },
+ {
+  "id": "n03",
+  "question": "DiDeMo R@1에서 UCoFiA가 Video-LLaVA를 이겨?",
+  "intent": "comparison",
+  "kind": "lack",
+  "gold_kind": "set",
+  "gold_plan": {
+   "tool": "results",
+   "method": "UCoFiA",
+   "other_method": "Video-LLaVA",
+   "dataset": "didemo",
+   "metric": "R@1",
+   "direction": "text-to-video"
+  },
+  "lack": "Video-LLaVA",
+  "absent": true,
+  "judged": false
+ },
+ {
+  "id": "n04",
+  "question": "VATEX R@5 성적은 Cap4Video하고 VideoPrism 중 어느 게 위야?",
+  "intent": "comparison",
+  "kind": "lack",
+  "gold_kind": "set",
+  "gold_plan": {
+   "tool": "results",
+   "method": "Cap4Video",
+   "other_method": "VideoPrism",
+   "dataset": "vatex",
+   "metric": "R@5",
+   "direction": "text-to-video"
+  },
+  "lack": "VideoPrism",
+  "absent": true,
+  "judged": false
+ },
+ {
+  "id": "n05",
+  "question": "DiDeMo R@10은 DiffusionRet이 앞서, Hierarchical Banzhaf Interaction이 앞서?",
+  "intent": "comparison",
+  "kind": "both",
+  "gold_kind": "set",
+  "gold_plan": {
+   "tool": "results",
+   "method": "DiffusionRet",
+   "other_method": "Hierarchical Banzhaf Interaction",
+   "dataset": "didemo",
+   "metric": "R@10",
+   "direction": "text-to-video"
+  },
+  "judged": false
+ },
+ {
+  "id": "n06",
+  "question": "MSVD에서 MdR이 더 우수한 건 STAN이야 CenterCLIP이야?",
+  "intent": "comparison",
+  "kind": "both",
+  "gold_kind": "set",
+  "gold_plan": {
+   "tool": "results",
+   "method": "STAN",
+   "other_method": "CenterCLIP",
+   "dataset": "msvd",
+   "metric": "MdR",
+   "direction": "text-to-video"
+  },
+  "judged": false
+ },
+ {
+  "id": "n07",
+  "question": "MSR-VTT R@10 점수는 CLIP-ViP랑 DiffusionRet 중 누가 위야?",
+  "intent": "comparison",
+  "kind": "both",
+  "gold_kind": "set",
+  "gold_plan": {
+   "tool": "results",
+   "method": "CLIP-ViP",
+   "other_method": "DiffusionRet",
+   "dataset": "msrvtt",
+   "metric": "R@10",
+   "direction": "text-to-video"
+  },
+  "judged": false
+ },
+ {
+  "id": "n08",
+  "question": "Does UCoFiA beat LAFF on MSR-VTT R@1?",
+  "intent": "comparison",
+  "kind": "both",
+  "gold_kind": "set",
+  "gold_plan": {
+   "tool": "results",
+   "method": "UCoFiA",
+   "other_method": "LAFF",
+   "dataset": "msrvtt",
+   "metric": "R@1",
+   "direction": "text-to-video"
+  },
+  "judged": false
+ },
+ {
+  "id": "n09",
+  "question": "MSR-VTT R@10으로 X-Pool과 CenterCLIP 가운데 하나를 고르면 뭐가 더 나아?",
+  "intent": "comparison",
+  "kind": "both",
+  "gold_kind": "set",
+  "gold_plan": {
+   "tool": "results",
+   "method": "X-Pool",
+   "other_method": "CenterCLIP",
+   "dataset": "msrvtt",
+   "metric": "R@10",
+   "direction": "text-to-video"
+  },
+  "judged": false
+ },
+ {
+  "id": "n10",
+  "question": "MSVD R@5는 STAN이 CenterCLIP을 앞질러?",
+  "intent": "comparison",
+  "kind": "both",
+  "gold_kind": "set",
+  "gold_plan": {
+   "tool": "results",
+   "method": "STAN",
+   "other_method": "CenterCLIP",
+   "dataset": "msvd",
+   "metric": "R@5",
+   "direction": "text-to-video"
+  },
+  "judged": false
+ },
+ {
+  "id": "n11",
+  "question": "ActivityNet에서 R@5 점수가 위인 쪽은 Hierarchical Banzhaf Interaction이야, UCoFiA야?",
+  "intent": "comparison",
+  "kind": "both",
+  "gold_kind": "set",
+  "gold_plan": {
+   "tool": "results",
+   "method": "Hierarchical Banzhaf Interaction",
+   "other_method": "UCoFiA",
+   "dataset": "activitynet",
+   "metric": "R@5",
+   "direction": "text-to-video"
+  },
+  "judged": false
+ },
+ {
+  "id": "n12",
+  "question": "LSMDC R@10은 MDMMT랑 CAMoE 중에 어느 게 더 잘 나와?",
+  "intent": "comparison",
+  "kind": "both",
+  "gold_kind": "set",
+  "gold_plan": {
+   "tool": "results",
+   "method": "MDMMT",
+   "other_method": "CAMoE",
+   "dataset": "lsmdc",
+   "metric": "R@10",
+   "direction": "text-to-video"
+  },
+  "judged": false
+ }
+]

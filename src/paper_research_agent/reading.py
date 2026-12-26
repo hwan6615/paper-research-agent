@@ -484,6 +484,11 @@ def exceeded(catalog: Catalog, question: str) -> list:
                               if any(re.match(rx, question[end:]) for rx in EXCEEDS)))
 
 
+BETWEEN_OLD = re.compile(r"(?:랑|과|와)\s|중|비교|견")
+BETWEEN = re.compile(r"(?:랑|과|와|하고)\s|중|비교|견|쪽|어느|누가|누구|,\s")  # '더 나은 쪽은 STAN이야, DiffusionRet이야?'
+TWO_NAMES = True  # False면 예전 표현만 읽음(비교 조건)
+
+
 def correct(catalog: Catalog, intent: str, question: str, plan: dict, compare: bool = True,
             narrowed: bool = False) -> dict:
     """모델의 질의에서 코드가 더 확실히 아는 칸을 덮어씁니다. 이름은 질문에서 찾은 것으로, 지표와 방향은 질문이 말한 것만.
@@ -498,7 +503,7 @@ def correct(catalog: Catalog, intent: str, question: str, plan: dict, compare: b
         if other and (other not in found or other == catalog.method(p.get("method"))):
             p["other_method"] = None
     if intent == "comparison":
-        if compare and len(found) == 2 and re.search(r"(?:랑|과|와)\s|중|비교|견", question):
+        if compare and len(found) == 2 and (BETWEEN if TWO_NAMES else BETWEEN_OLD).search(question):
             p.update(tool="results", method=catalog.method_label(found[0]), other_method=catalog.method_label(found[1]))
         datasets = catalog.datasets_in(question)
         if len(datasets) == 1:

@@ -1,0 +1,662 @@
+[
+ {
+  "id": "u01",
+  "question": "MSVD에서 CLIP2Video랑 CLIP2TV 중 R@1이 더 높은 건 뭐야?",
+  "intent": "comparison",
+  "kind": "lack",
+  "gold_kind": "set",
+  "gold_plan": {
+   "tool": "results",
+   "method": "CLIP2Video",
+   "other_method": "CLIP2TV",
+   "dataset": "msvd",
+   "metric": "R@1",
+   "direction": "text-to-video"
+  },
+  "lack": "CLIP2TV",
+  "judged": false
+ },
+ {
+  "id": "u02",
+  "question": "LSMDC R@1은 QB-Norm이 높아, UCoFiA가 높아?",
+  "intent": "comparison",
+  "kind": "lack",
+  "gold_kind": "set",
+  "gold_plan": {
+   "tool": "results",
+   "method": "QB-Norm",
+   "other_method": "UCoFiA",
+   "dataset": "lsmdc",
+   "metric": "R@1",
+   "direction": "text-to-video"
+  },
+  "lack": "UCoFiA",
+  "judged": false
+ },
+ {
+  "id": "u03",
+  "question": "CLIP2TV와 CenterCLIP 중 ActivityNet R@1이 앞서는 쪽은?",
+  "intent": "comparison",
+  "kind": "lack",
+  "gold_kind": "set",
+  "gold_plan": {
+   "tool": "results",
+   "method": "CLIP2TV",
+   "other_method": "CenterCLIP",
+   "dataset": "activitynet",
+   "metric": "R@1",
+   "direction": "text-to-video"
+  },
+  "lack": "CLIP2TV",
+  "judged": false
+ },
+ {
+  "id": "u04",
+  "question": "ActivityNet에서 COTS와 Hierarchical Banzhaf Interaction의 R@1을 비교해 줘",
+  "intent": "comparison",
+  "kind": "lack",
+  "gold_kind": "set",
+  "gold_plan": {
+   "tool": "results",
+   "method": "COTS",
+   "other_method": "Hierarchical Banzhaf Interaction",
+   "dataset": "activitynet",
+   "metric": "R@1",
+   "direction": "text-to-video"
+  },
+  "lack": "COTS",
+  "judged": false
+ },
+ {
+  "id": "u05",
+  "question": "MSVD R@1 기준으로 CLIP4Clip이랑 COTS 중에 누가 이겨?",
+  "intent": "comparison",
+  "kind": "lack",
+  "gold_kind": "set",
+  "gold_plan": {
+   "tool": "results",
+   "method": "CLIP4Clip",
+   "other_method": "COTS",
+   "dataset": "msvd",
+   "metric": "R@1",
+   "direction": "text-to-video"
+  },
+  "lack": "COTS",
+  "judged": false
+ },
+ {
+  "id": "u06",
+  "question": "Frozen in Time과 EMCL 가운데 MSVD R@5가 더 좋은 방법은?",
+  "intent": "comparison",
+  "kind": "lack",
+  "gold_kind": "set",
+  "gold_plan": {
+   "tool": "results",
+   "method": "Frozen in Time",
+   "other_method": "EMCL",
+   "dataset": "msvd",
+   "metric": "R@5",
+   "direction": "text-to-video"
+  },
+  "lack": "EMCL",
+  "judged": false
+ },
+ {
+  "id": "u07",
+  "question": "VATEX R@5는 CoCa랑 UCoFiA 중 어디가 더 높아?",
+  "intent": "comparison",
+  "kind": "lack",
+  "gold_kind": "set",
+  "gold_plan": {
+   "tool": "results",
+   "method": "CoCa",
+   "other_method": "UCoFiA",
+   "dataset": "vatex",
+   "metric": "R@5",
+   "direction": "text-to-video"
+  },
+  "lack": "CoCa",
+  "judged": false
+ },
+ {
+  "id": "u08",
+  "question": "MSVD MnR로 보면 LAFF와 UCoFiA 중 어느 쪽이 더 좋아?",
+  "intent": "comparison",
+  "kind": "lack",
+  "gold_kind": "set",
+  "gold_plan": {
+   "tool": "results",
+   "method": "LAFF",
+   "other_method": "UCoFiA",
+   "dataset": "msvd",
+   "metric": "MnR",
+   "direction": "text-to-video"
+  },
+  "lack": "LAFF",
+  "judged": false
+ },
+ {
+  "id": "u09",
+  "question": "MSR-VTT에서 VideoCoCa랑 CLIP-ViP 중 R@1이 더 높은 건?",
+  "intent": "comparison",
+  "kind": "lack",
+  "gold_kind": "set",
+  "gold_plan": {
+   "tool": "results",
+   "method": "CLIP-ViP",
+   "other_method": "VideoCoCa",
+   "dataset": "msrvtt",
+   "metric": "R@1",
+   "direction": "text-to-video"
+  },
+  "lack": "VideoCoCa",
+  "absent": true,
+  "judged": false
+ },
+ {
+  "id": "u10",
+  "question": "VATEX R@1은 Cap4Video와 InternVL 중 누가 높아?",
+  "intent": "comparison",
+  "kind": "lack",
+  "gold_kind": "set",
+  "gold_plan": {
+   "tool": "results",
+   "method": "Cap4Video",
+   "other_method": "InternVL",
+   "dataset": "vatex",
+   "metric": "R@1",
+   "direction": "text-to-video"
+  },
+  "lack": "InternVL",
+  "absent": true,
+  "judged": false
+ },
+ {
+  "id": "u11",
+  "question": "LSMDC에서 LongCLIP이 X-Pool보다 R@1이 높아?",
+  "intent": "comparison",
+  "kind": "lack",
+  "gold_kind": "set",
+  "gold_plan": {
+   "tool": "results",
+   "method": "X-Pool",
+   "other_method": "LongCLIP",
+   "dataset": "lsmdc",
+   "metric": "R@1",
+   "direction": "text-to-video"
+  },
+  "lack": "LongCLIP",
+  "absent": true,
+  "judged": false
+ },
+ {
+  "id": "u12",
+  "question": "VindLU와 OmniVec2 중 DiDeMo R@1이 앞서는 방법은?",
+  "intent": "comparison",
+  "kind": "lack",
+  "gold_kind": "set",
+  "gold_plan": {
+   "tool": "results",
+   "method": "VindLU",
+   "other_method": "OmniVec2",
+   "dataset": "didemo",
+   "metric": "R@1",
+   "direction": "text-to-video"
+  },
+  "lack": "OmniVec2",
+  "absent": true,
+  "judged": false
+ },
+ {
+  "id": "u13",
+  "question": "ActivityNet R@1로 S3MA하고 TempMe를 비교하면 뭐가 나아?",
+  "intent": "comparison",
+  "kind": "lack",
+  "gold_kind": "set",
+  "gold_plan": {
+   "tool": "results",
+   "method": "S3MA",
+   "other_method": "TempMe",
+   "dataset": "activitynet",
+   "metric": "R@1",
+   "direction": "text-to-video"
+  },
+  "lack": "TempMe",
+  "absent": true,
+  "judged": false
+ },
+ {
+  "id": "u14",
+  "question": "MSVD에서 DiffusionRet이랑 VideoChat2의 R@1을 견줘 줘",
+  "intent": "comparison",
+  "kind": "lack",
+  "gold_kind": "set",
+  "gold_plan": {
+   "tool": "results",
+   "method": "DiffusionRet",
+   "other_method": "VideoChat2",
+   "dataset": "msvd",
+   "metric": "R@1",
+   "direction": "text-to-video"
+  },
+  "lack": "VideoChat2",
+  "absent": true,
+  "judged": false
+ },
+ {
+  "id": "v01",
+  "question": "LSMDC에서 QB-Norm과 STAN 중 R@1이 더 높은 쪽은?",
+  "intent": "comparison",
+  "kind": "both",
+  "gold_kind": "set",
+  "gold_plan": {
+   "tool": "results",
+   "method": "QB-Norm",
+   "other_method": "STAN",
+   "dataset": "lsmdc",
+   "metric": "R@1",
+   "direction": "text-to-video"
+  },
+  "judged": false
+ },
+ {
+  "id": "v02",
+  "question": "MSR-VTT R@1은 CAMoE랑 QB-Norm 중 뭐가 높아?",
+  "intent": "comparison",
+  "kind": "both",
+  "gold_kind": "set",
+  "gold_plan": {
+   "tool": "results",
+   "method": "CAMoE",
+   "other_method": "QB-Norm",
+   "dataset": "msrvtt",
+   "metric": "R@1",
+   "direction": "text-to-video"
+  },
+  "judged": false
+ },
+ {
+  "id": "v03",
+  "question": "DiDeMo R@5로 VindLU와 Hierarchical Banzhaf Interaction을 비교해 줘",
+  "intent": "comparison",
+  "kind": "both",
+  "gold_kind": "set",
+  "gold_plan": {
+   "tool": "results",
+   "method": "VindLU",
+   "other_method": "Hierarchical Banzhaf Interaction",
+   "dataset": "didemo",
+   "metric": "R@5",
+   "direction": "text-to-video"
+  },
+  "judged": false
+ },
+ {
+  "id": "v04",
+  "question": "CLIP-ViP하고 VindLU 중에 ActivityNet R@1이 앞서는 건 어느 쪽이야?",
+  "intent": "comparison",
+  "kind": "both",
+  "gold_kind": "set",
+  "gold_plan": {
+   "tool": "results",
+   "method": "CLIP-ViP",
+   "other_method": "VindLU",
+   "dataset": "activitynet",
+   "metric": "R@1",
+   "direction": "text-to-video"
+  },
+  "judged": false
+ },
+ {
+  "id": "v05",
+  "question": "CLIP4Clip과 S3MA 중 MSR-VTT R@5가 좋은 방법은?",
+  "intent": "comparison",
+  "kind": "both",
+  "gold_kind": "set",
+  "gold_plan": {
+   "tool": "results",
+   "method": "CLIP4Clip",
+   "other_method": "S3MA",
+   "dataset": "msrvtt",
+   "metric": "R@5",
+   "direction": "text-to-video"
+  },
+  "judged": false
+ },
+ {
+  "id": "v06",
+  "question": "MSR-VTT에서 CAMoE가 X-Pool보다 R@5가 높아?",
+  "intent": "comparison",
+  "kind": "both",
+  "gold_kind": "set",
+  "gold_plan": {
+   "tool": "results",
+   "method": "CAMoE",
+   "other_method": "X-Pool",
+   "dataset": "msrvtt",
+   "metric": "R@5",
+   "direction": "text-to-video"
+  },
+  "judged": false
+ },
+ {
+  "id": "v07",
+  "question": "MSVD R@5는 Frozen in Time과 X-CLIP 중 누가 더 커?",
+  "intent": "comparison",
+  "kind": "both",
+  "gold_kind": "set",
+  "gold_plan": {
+   "tool": "results",
+   "method": "Frozen in Time",
+   "other_method": "X-CLIP",
+   "dataset": "msvd",
+   "metric": "R@5",
+   "direction": "text-to-video"
+  },
+  "judged": false
+ },
+ {
+  "id": "v08",
+  "question": "QB-Norm이랑 CLIP2TV 중 MSR-VTT R@1이 더 높은 건 뭐야?",
+  "intent": "comparison",
+  "kind": "both",
+  "gold_kind": "set",
+  "gold_plan": {
+   "tool": "results",
+   "method": "QB-Norm",
+   "other_method": "CLIP2TV",
+   "dataset": "msrvtt",
+   "metric": "R@1",
+   "direction": "text-to-video"
+  },
+  "judged": false
+ },
+ {
+  "id": "v09",
+  "question": "MSVD에서 MDMMT-2와 S3MA의 R@5를 견주면 어디가 나아?",
+  "intent": "comparison",
+  "kind": "both",
+  "gold_kind": "set",
+  "gold_plan": {
+   "tool": "results",
+   "method": "MDMMT-2",
+   "other_method": "S3MA",
+   "dataset": "msvd",
+   "metric": "R@5",
+   "direction": "text-to-video"
+  },
+  "judged": false
+ },
+ {
+  "id": "v10",
+  "question": "ActivityNet R@1은 EMCL이 높아, DiffusionRet이 높아?",
+  "intent": "comparison",
+  "kind": "both",
+  "gold_kind": "set",
+  "gold_plan": {
+   "tool": "results",
+   "method": "EMCL",
+   "other_method": "DiffusionRet",
+   "dataset": "activitynet",
+   "metric": "R@1",
+   "direction": "text-to-video"
+  },
+  "judged": false
+ },
+ {
+  "id": "v11",
+  "question": "LSMDC MnR은 CLIP4Clip과 X-CLIP 중 어느 쪽이 더 좋아?",
+  "intent": "comparison",
+  "kind": "both",
+  "gold_kind": "set",
+  "gold_plan": {
+   "tool": "results",
+   "method": "CLIP4Clip",
+   "other_method": "X-CLIP",
+   "dataset": "lsmdc",
+   "metric": "MnR",
+   "direction": "text-to-video"
+  },
+  "judged": false
+ },
+ {
+  "id": "v12",
+  "question": "LSMDC에서 CLIP이랑 MDMMT-2 중 MdR이 더 좋은 건?",
+  "intent": "comparison",
+  "kind": "both",
+  "gold_kind": "set",
+  "gold_plan": {
+   "tool": "results",
+   "method": "CLIP",
+   "other_method": "MDMMT-2",
+   "dataset": "lsmdc",
+   "metric": "MdR",
+   "direction": "text-to-video"
+  },
+  "judged": false
+ },
+ {
+  "id": "v13",
+  "question": "MSVD MnR로 BridgeFormer와 X-Pool을 비교하면 누가 앞서?",
+  "intent": "comparison",
+  "kind": "both",
+  "gold_kind": "set",
+  "gold_plan": {
+   "tool": "results",
+   "method": "BridgeFormer",
+   "other_method": "X-Pool",
+   "dataset": "msvd",
+   "metric": "MnR",
+   "direction": "text-to-video"
+  },
+  "judged": false
+ },
+ {
+  "id": "v14",
+  "question": "DiDeMo MdR이 더 나은 쪽은 STAN이야, DiffusionRet이야?",
+  "intent": "comparison",
+  "kind": "both",
+  "gold_kind": "set",
+  "gold_plan": {
+   "tool": "results",
+   "method": "STAN",
+   "other_method": "DiffusionRet",
+   "dataset": "didemo",
+   "metric": "MdR",
+   "direction": "text-to-video"
+  },
+  "judged": false
+ },
+ {
+  "id": "v15",
+  "question": "LSMDC에서 CAMoE와 EMCL 중 R@1이 높은 방법은?",
+  "intent": "comparison",
+  "kind": "both",
+  "gold_kind": "set",
+  "gold_plan": {
+   "tool": "results",
+   "method": "CAMoE",
+   "other_method": "EMCL",
+   "dataset": "lsmdc",
+   "metric": "R@1",
+   "direction": "text-to-video"
+  },
+  "judged": false
+ },
+ {
+  "id": "v16",
+  "question": "ActivityNet R@5는 X-CLIP이랑 S3MA 중 뭐가 더 높아?",
+  "intent": "comparison",
+  "kind": "both",
+  "gold_kind": "set",
+  "gold_plan": {
+   "tool": "results",
+   "method": "X-CLIP",
+   "other_method": "S3MA",
+   "dataset": "activitynet",
+   "metric": "R@5",
+   "direction": "text-to-video"
+  },
+  "judged": false
+ },
+ {
+  "id": "v17",
+  "question": "MSR-VTT에서 VindLU랑 VLAB 중 R@5가 더 높은 건?",
+  "intent": "comparison",
+  "kind": "both",
+  "gold_kind": "set",
+  "gold_plan": {
+   "tool": "results",
+   "method": "VindLU",
+   "other_method": "VLAB",
+   "dataset": "msrvtt",
+   "metric": "R@5",
+   "direction": "text-to-video"
+  },
+  "judged": false
+ },
+ {
+  "id": "v18",
+  "question": "CLIP-ViP와 VLAB 중 MSR-VTT R@1이 앞서는 방법은?",
+  "intent": "comparison",
+  "kind": "both",
+  "gold_kind": "set",
+  "gold_plan": {
+   "tool": "results",
+   "method": "CLIP-ViP",
+   "other_method": "VLAB",
+   "dataset": "msrvtt",
+   "metric": "R@1",
+   "direction": "text-to-video"
+  },
+  "judged": false
+ },
+ {
+  "id": "w01",
+  "question": "LSMDC에서 CLIP4Clip보다 R@5가 높은 방법 알려줘",
+  "intent": "comparison",
+  "kind": "control",
+  "gold_kind": "set",
+  "gold_plan": {
+   "tool": "higher_than",
+   "method": "CLIP4Clip",
+   "other_method": null,
+   "dataset": "lsmdc",
+   "metric": "R@5",
+   "direction": "text-to-video"
+  },
+  "judged": false
+ },
+ {
+  "id": "w02",
+  "question": "VATEX R@5가 가장 높은 방법은 뭐야?",
+  "intent": "comparison",
+  "kind": "control",
+  "gold_kind": "top",
+  "gold_plan": {
+   "tool": "best",
+   "method": null,
+   "other_method": null,
+   "dataset": "vatex",
+   "metric": "R@5",
+   "direction": "text-to-video"
+  },
+  "judged": false
+ },
+ {
+  "id": "w03",
+  "question": "MSVD에서 VLAB의 R@5는 얼마야?",
+  "intent": "comparison",
+  "kind": "control",
+  "gold_kind": "set",
+  "gold_plan": {
+   "tool": "results",
+   "method": "VLAB",
+   "other_method": null,
+   "dataset": "msvd",
+   "metric": "R@5",
+   "direction": "text-to-video"
+  },
+  "judged": false
+ },
+ {
+  "id": "w04",
+  "question": "VindLU의 ActivityNet R@1 값을 알려줘",
+  "intent": "comparison",
+  "kind": "control",
+  "gold_kind": "set",
+  "gold_plan": {
+   "tool": "results",
+   "method": "VindLU",
+   "other_method": null,
+   "dataset": "activitynet",
+   "metric": "R@1",
+   "direction": "text-to-video"
+  },
+  "judged": false
+ },
+ {
+  "id": "w05",
+  "question": "CLIP2TV는 어떤 방법들과 비교했어?",
+  "intent": "relation",
+  "kind": "control",
+  "gold_kind": "set",
+  "gold_plan": {
+   "tool": "baselines_of_method",
+   "method": "CLIP2TV",
+   "other_method": null,
+   "dataset": null,
+   "metric": "R@1",
+   "direction": "text-to-video"
+  },
+  "judged": false
+ },
+ {
+  "id": "w06",
+  "question": "DiffusionRet은 무엇을 기반으로 했어?",
+  "intent": "relation",
+  "kind": "control",
+  "gold_kind": "set",
+  "gold_plan": {
+   "tool": "bases_of_method",
+   "method": "DiffusionRet",
+   "other_method": null,
+   "dataset": null,
+   "metric": "R@1",
+   "direction": "text-to-video"
+  },
+  "judged": false
+ },
+ {
+  "id": "w07",
+  "question": "MDMMT-2의 학습 방식을 설명해줘",
+  "intent": "explanation",
+  "kind": "control",
+  "gold_kind": null,
+  "gold_plan": {
+   "tool": "describe",
+   "method": "MDMMT-2",
+   "other_method": null,
+   "dataset": null,
+   "metric": "R@1",
+   "direction": "text-to-video"
+  },
+  "judged": false
+ },
+ {
+  "id": "w08",
+  "question": "Cap4Video와 비교한 논문 중 DiDeMo R@1이 가장 높은 방법은?",
+  "intent": "relation",
+  "kind": "control",
+  "gold_kind": null,
+  "gold_plan": {
+   "tool": "papers_using_method_as_baseline",
+   "method": "Cap4Video",
+   "other_method": null,
+   "dataset": null,
+   "metric": "R@1",
+   "direction": "text-to-video"
+  },
+  "judged": false
+ }
+]

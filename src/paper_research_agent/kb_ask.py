@@ -397,6 +397,24 @@ def candidate_keys(p: dict, notes: list):
     return keys
 
 
+PAIR_ROWS = True  # False면 두 방법의 행을 앞에서 15개만 줌(비교 조건)
+
+
+def pair_rows(rows: list, metric: str, limit: int = 15) -> list:
+    """두 방법의 행이 상한보다 많으면 분할마다 각 방법의 가장 좋은 행을 먼저 남깁니다.
+    Querybank Normalisation처럼 행이 26개인 방법이 앞에 오면 다른 방법의 행이 모두 잘리던 것을 막습니다."""
+    if len(rows) <= limit:
+        return rows
+    best = {}
+    for n, r in enumerate(rows):
+        k = (r["role"], r.get("split_group"))
+        if k not in best or score(r, metric) > score(rows[best[k]], metric):
+            best[k] = n
+    keep = set(best.values())
+    keep |= set([n for n in range(len(rows)) if n not in keep][:max(0, limit - len(keep))])
+    return [r for n, r in enumerate(rows) if n in keep]
+
+
 def run(kb: KnowledgeBase, p: dict) -> tuple:
     """(질의 결과, 위키를 읽을 논문 목록, 메모)."""
     mid, dataset = kb.method(p["method"]), kb.dataset(p["dataset"])
@@ -436,7 +454,7 @@ def run(kb: KnowledgeBase, p: dict) -> tuple:
                      "same; values from different splits or zero-shot are not directly comparable")
         own += [kb.kb["methods"][other]["paper"]] if kb.kb["methods"][other]["paper"] else []
         papers = list(dict.fromkeys(own + [r["paper"] for r in rows if r.get("paper")]))[:3]
-        return rows[:15], papers, notes
+        return (pair_rows(rows, metric) if PAIR_ROWS else rows[:15]), papers, notes
     if tool == "results":
         rows = kb.results(mid, dataset, ranks=ranks) if (mid or dataset) else []
         if ranked:  # 다른 지표만 있는 행을 물은 지표의 답으로 쓰지 않게, 값이 있는 행만 줍니다.

@@ -1,0 +1,333 @@
+[
+ {
+  "id": "x01",
+  "question": "MSVD R@5는 LAFF가 높아, COTS가 높아?",
+  "intent": "comparison",
+  "kind": "lack",
+  "gold_kind": "set",
+  "gold_plan": {
+   "tool": "results",
+   "method": "LAFF",
+   "other_method": "COTS",
+   "dataset": "msvd",
+   "metric": "R@5",
+   "direction": "text-to-video"
+  },
+  "lack": "COTS",
+  "judged": false
+ },
+ {
+  "id": "x02",
+  "question": "LSMDC에서 MDMMT-2하고 Hierarchical Cross-Modal Interaction 중 MnR이 더 좋은 쪽은?",
+  "intent": "comparison",
+  "kind": "lack",
+  "gold_kind": "set",
+  "gold_plan": {
+   "tool": "results",
+   "method": "MDMMT-2",
+   "other_method": "Hierarchical Cross-Modal Interaction",
+   "dataset": "lsmdc",
+   "metric": "MnR",
+   "direction": "text-to-video"
+  },
+  "lack": "Hierarchical Cross-Modal Interaction",
+  "judged": false
+ },
+ {
+  "id": "x03",
+  "question": "ActivityNet R@1에서 UCoFiA가 CLIP을 앞서?",
+  "intent": "comparison",
+  "kind": "lack",
+  "gold_kind": "set",
+  "gold_plan": {
+   "tool": "results",
+   "method": "UCoFiA",
+   "other_method": "CLIP",
+   "dataset": "activitynet",
+   "metric": "R@1",
+   "direction": "text-to-video"
+  },
+  "lack": "CLIP",
+  "judged": false
+ },
+ {
+  "id": "x04",
+  "question": "DiDeMo MdR은 Frozen in Time이랑 Hierarchical Cross-Modal Interaction 중 어디가 나아?",
+  "intent": "comparison",
+  "kind": "lack",
+  "gold_kind": "set",
+  "gold_plan": {
+   "tool": "results",
+   "method": "Frozen in Time",
+   "other_method": "Hierarchical Cross-Modal Interaction",
+   "dataset": "didemo",
+   "metric": "MdR",
+   "direction": "text-to-video"
+  },
+  "lack": "Hierarchical Cross-Modal Interaction",
+  "judged": false
+ },
+ {
+  "id": "x05",
+  "question": "VATEX MdR로 QB-Norm과 Hierarchical Banzhaf Interaction을 비교해 줘",
+  "intent": "comparison",
+  "kind": "lack",
+  "gold_kind": "set",
+  "gold_plan": {
+   "tool": "results",
+   "method": "QB-Norm",
+   "other_method": "Hierarchical Banzhaf Interaction",
+   "dataset": "vatex",
+   "metric": "MdR",
+   "direction": "text-to-video"
+  },
+  "lack": "Hierarchical Banzhaf Interaction",
+  "judged": false
+ },
+ {
+  "id": "x06",
+  "question": "CenterCLIP이랑 MovieCLIP 중 LSMDC R@1이 앞서는 건 누구야?",
+  "intent": "comparison",
+  "kind": "lack",
+  "gold_kind": "set",
+  "gold_plan": {
+   "tool": "results",
+   "method": "CenterCLIP",
+   "other_method": "MovieCLIP",
+   "dataset": "lsmdc",
+   "metric": "R@1",
+   "direction": "text-to-video"
+  },
+  "lack": "MovieCLIP",
+  "absent": true,
+  "judged": false
+ },
+ {
+  "id": "x07",
+  "question": "MSVD에서 성능이 더 좋은 쪽은 VLAB이야, VideoGPT야? R@1로 알려줘",
+  "intent": "comparison",
+  "kind": "lack",
+  "gold_kind": "set",
+  "gold_plan": {
+   "tool": "results",
+   "method": "VLAB",
+   "other_method": "VideoGPT",
+   "dataset": "msvd",
+   "metric": "R@1",
+   "direction": "text-to-video"
+  },
+  "lack": "VideoGPT",
+  "absent": true,
+  "judged": false
+ },
+ {
+  "id": "x08",
+  "question": "MSR-VTT R@1 기준으로 Qwen-VL이 CAMoE보다 나아?",
+  "intent": "comparison",
+  "kind": "lack",
+  "gold_kind": "set",
+  "gold_plan": {
+   "tool": "results",
+   "method": "CAMoE",
+   "other_method": "Qwen-VL",
+   "dataset": "msrvtt",
+   "metric": "R@1",
+   "direction": "text-to-video"
+  },
+  "lack": "Qwen-VL",
+  "absent": true,
+  "judged": false
+ },
+ {
+  "id": "y01",
+  "question": "LSMDC R@1은 QB-Norm이랑 disentangled representation 중 뭐가 앞서?",
+  "intent": "comparison",
+  "kind": "both",
+  "gold_kind": "set",
+  "gold_plan": {
+   "tool": "results",
+   "method": "QB-Norm",
+   "other_method": "disentangled representation",
+   "dataset": "lsmdc",
+   "metric": "R@1",
+   "direction": "text-to-video"
+  },
+  "judged": false
+ },
+ {
+  "id": "y02",
+  "question": "LSMDC에서 R@5가 더 높은 쪽은 CLIP4Clip이야, QB-Norm이야?",
+  "intent": "comparison",
+  "kind": "both",
+  "gold_kind": "set",
+  "gold_plan": {
+   "tool": "results",
+   "method": "CLIP4Clip",
+   "other_method": "QB-Norm",
+   "dataset": "lsmdc",
+   "metric": "R@5",
+   "direction": "text-to-video"
+  },
+  "judged": false
+ },
+ {
+  "id": "y03",
+  "question": "MSR-VTT R@5로 CLIP4Clip과 Hierarchical Banzhaf Interaction 중 누가 이겨?",
+  "intent": "comparison",
+  "kind": "both",
+  "gold_kind": "set",
+  "gold_plan": {
+   "tool": "results",
+   "method": "CLIP4Clip",
+   "other_method": "Hierarchical Banzhaf Interaction",
+   "dataset": "msrvtt",
+   "metric": "R@5",
+   "direction": "text-to-video"
+  },
+  "judged": false
+ },
+ {
+  "id": "y04",
+  "question": "QB-Norm하고 X-CLIP 중에 MSR-VTT R@1이 좋은 건 어느 쪽이야?",
+  "intent": "comparison",
+  "kind": "both",
+  "gold_kind": "set",
+  "gold_plan": {
+   "tool": "results",
+   "method": "QB-Norm",
+   "other_method": "X-CLIP",
+   "dataset": "msrvtt",
+   "metric": "R@1",
+   "direction": "text-to-video"
+  },
+  "judged": false
+ },
+ {
+  "id": "y05",
+  "question": "DiDeMo R@1은 BridgeFormer가 높아, CLIP-ViP가 높아?",
+  "intent": "comparison",
+  "kind": "both",
+  "gold_kind": "set",
+  "gold_plan": {
+   "tool": "results",
+   "method": "BridgeFormer",
+   "other_method": "CLIP-ViP",
+   "dataset": "didemo",
+   "metric": "R@1",
+   "direction": "text-to-video"
+  },
+  "judged": false
+ },
+ {
+  "id": "y06",
+  "question": "MSVD에서 disentangled representation이랑 DiffusionRet의 R@1을 견주면 뭐가 나아?",
+  "intent": "comparison",
+  "kind": "both",
+  "gold_kind": "set",
+  "gold_plan": {
+   "tool": "results",
+   "method": "disentangled representation",
+   "other_method": "DiffusionRet",
+   "dataset": "msvd",
+   "metric": "R@1",
+   "direction": "text-to-video"
+  },
+  "judged": false
+ },
+ {
+  "id": "y07",
+  "question": "Cap4Video와 DiffusionRet 중 MSVD MdR이 더 좋은 방법은?",
+  "intent": "comparison",
+  "kind": "both",
+  "gold_kind": "set",
+  "gold_plan": {
+   "tool": "results",
+   "method": "Cap4Video",
+   "other_method": "DiffusionRet",
+   "dataset": "msvd",
+   "metric": "MdR",
+   "direction": "text-to-video"
+  },
+  "judged": false
+ },
+ {
+  "id": "y08",
+  "question": "MSVD R@5는 QB-Norm과 UCoFiA 가운데 어디가 더 높아?",
+  "intent": "comparison",
+  "kind": "both",
+  "gold_kind": "set",
+  "gold_plan": {
+   "tool": "results",
+   "method": "QB-Norm",
+   "other_method": "UCoFiA",
+   "dataset": "msvd",
+   "metric": "R@5",
+   "direction": "text-to-video"
+  },
+  "judged": false
+ },
+ {
+  "id": "y09",
+  "question": "VindLU랑 UCoFiA 중 MSR-VTT R@5가 앞서는 쪽은?",
+  "intent": "comparison",
+  "kind": "both",
+  "gold_kind": "set",
+  "gold_plan": {
+   "tool": "results",
+   "method": "VindLU",
+   "other_method": "UCoFiA",
+   "dataset": "msrvtt",
+   "metric": "R@5",
+   "direction": "text-to-video"
+  },
+  "judged": false
+ },
+ {
+  "id": "y10",
+  "question": "MSR-VTT에서 BridgeFormer가 QB-Norm보다 R@1이 높아?",
+  "intent": "comparison",
+  "kind": "both",
+  "gold_kind": "set",
+  "gold_plan": {
+   "tool": "results",
+   "method": "QB-Norm",
+   "other_method": "BridgeFormer",
+   "dataset": "msrvtt",
+   "metric": "R@1",
+   "direction": "text-to-video"
+  },
+  "judged": false
+ },
+ {
+  "id": "z01",
+  "question": "ActivityNet MdR이 가장 좋은 방법은 뭐야?",
+  "intent": "comparison",
+  "kind": "control",
+  "gold_kind": "top",
+  "gold_plan": {
+   "tool": "best",
+   "method": null,
+   "other_method": null,
+   "dataset": "activitynet",
+   "metric": "MdR",
+   "direction": "text-to-video"
+  },
+  "judged": false
+ },
+ {
+  "id": "z02",
+  "question": "ActivityNet에서 CLIP-ViP의 R@5는 얼마야?",
+  "intent": "comparison",
+  "kind": "control",
+  "gold_kind": "set",
+  "gold_plan": {
+   "tool": "results",
+   "method": "CLIP-ViP",
+   "other_method": null,
+   "dataset": "activitynet",
+   "metric": "R@5",
+   "direction": "text-to-video"
+  },
+  "judged": false
+ }
+]
