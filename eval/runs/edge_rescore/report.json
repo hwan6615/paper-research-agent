@@ -1,0 +1,5056 @@
+{
+ "3-4 전체": {
+  "doc": [
+   0.2637965961207375,
+   0.8513451892384861,
+   0.5875485931177485
+  ],
+  "A": {
+   "n": 43,
+   "first": 0.2637965961207375,
+   "second": 0.8513451892384861,
+   "diff": 0.5875485931177485,
+   "ci": [
+    0.4564116422133558,
+    0.7157579466636994
+   ],
+   "verdict": "높음"
+  },
+  "L": {
+   "n": 43,
+   "first": 0.2637965961207375,
+   "second": 0.8513451892384861,
+   "diff": 0.5875485931177485,
+   "ci": [
+    0.4564116422133558,
+    0.7157579466636994
+   ],
+   "verdict": "높음"
+  },
+  "B": {
+   "n": 42,
+   "first": 0.2366298965093746,
+   "second": 0.7771706040613603,
+   "diff": 0.5405407075519858,
+   "ci": [
+    0.4093989935155349,
+    0.671077630946052
+   ],
+   "verdict": "높음"
+  },
+  "C": {
+   "n": 35,
+   "first": 0.2129024847578585,
+   "second": 0.811087511927848,
+   "diff": 0.5981850271699896,
+   "ci": [
+    0.45589537446680306,
+    0.7343063285920428
+   ],
+   "verdict": "높음"
+  },
+  "changed_gold": [
+   "y02",
+   "y22",
+   "y24",
+   "y31",
+   "y34",
+   "y35",
+   "y36",
+   "y37"
+  ],
+  "earlier_gold": [
+   "y14",
+   "y27",
+   "y39"
+  ],
+  "empty_gold": [
+   "y34"
+  ],
+  "cap_gold": [],
+  "moved": {
+   "y02": [
+    [
+     0.0,
+     0.0,
+     0.0
+    ],
+    [
+     1.0,
+     1.0,
+     0.0
+    ]
+   ],
+   "y14": [
+    [
+     0.26666666666666666,
+     0.26666666666666666,
+     0.375
+    ],
+    [
+     1.0,
+     1.0,
+     0.8571428571428571
+    ]
+   ],
+   "y22": [
+    [
+     0.0,
+     0.0,
+     0.0
+    ],
+    [
+     1.0,
+     1.0,
+     0.9090909090909091
+    ]
+   ],
+   "y27": [
+    [
+     0.0,
+     0.0,
+     0.0
+    ],
+    [
+     1.0,
+     1.0,
+     0.9230769230769231
+    ]
+   ],
+   "y31": [
+    [
+     0.0,
+     0.0,
+     0.0
+    ],
+    [
+     1.0,
+     1.0,
+     0.8571428571428571
+    ]
+   ],
+   "y34": [
+    [
+     1.0,
+     1.0,
+     0.0
+    ],
+    [
+     1.0,
+     1.0,
+     0.0
+    ]
+   ],
+   "y35": [
+    [
+     1.0,
+     1.0,
+     0.8
+    ],
+    [
+     1.0,
+     1.0,
+     0.8
+    ]
+   ],
+   "y36": [
+    [
+     1.0,
+     1.0,
+     0.7777777777777778
+    ],
+    [
+     1.0,
+     1.0,
+     0.7777777777777778
+    ]
+   ],
+   "y37": [
+    [
+     1.0,
+     1.0,
+     0.9090909090909091
+    ],
+    [
+     1.0,
+     1.0,
+     0.9090909090909091
+    ]
+   ],
+   "y39": [
+    [
+     0.0,
+     0.0,
+     0.0
+    ],
+    [
+     1.0,
+     1.0,
+     0.0
+    ]
+   ]
+  },
+  "why": {
+   "y02": {
+    "question": "CLIP을 비교 대상으로 삼은 논문 가운데 LSMDC에서 R@1이 제일 높은 방법은 뭐야?",
+    "added": [
+     "spatialtemporalauxiliarynetwork230111116"
+    ],
+    "removed": [
+     "mdmmt2220307086"
+    ],
+    "said_added": [
+     [],
+     []
+    ],
+    "said_removed": [
+     [],
+     [
+      "mdmmt2220307086"
+     ]
+    ]
+   },
+   "y14": {
+    "question": "MDMMT와 비교한 논문 중 ActivityNet에서 MDMMT보다 텍스트-비디오 R@1이 높은 방법은?",
+    "added": [
+     "disentangledrepresentation220307111"
+    ],
+    "removed": [],
+    "said_added": [
+     [
+      "disentangledrepresentation220307111"
+     ],
+     []
+    ],
+    "said_removed": [
+     [],
+     []
+    ]
+   },
+   "y22": {
+    "question": "CAMoE와 비교한 논문들이 MSVD에서 낸 텍스트-비디오 R@1을 알려줘.",
+    "added": [
+     "dualmodalattentionenhancedtextvideoretrievalwithtripletpartialmargincontrastivelearning230911082"
+    ],
+    "removed": [],
+    "said_added": [
+     [],
+     []
+    ],
+    "said_removed": [
+     [],
+     []
+    ]
+   },
+   "y27": {
+    "question": "MDMMT와 비교한 논문들의 LSMDC 텍스트-비디오 R@1은 얼마야?",
+    "added": [
+     "disentangledrepresentation220307111"
+    ],
+    "removed": [],
+    "said_added": [
+     [],
+     []
+    ],
+    "said_removed": [
+     [],
+     []
+    ]
+   },
+   "y31": {
+    "question": "CAMoE와 CenterCLIP을 둘 다 비교한 논문을 찾아줘.",
+    "added": [
+     "dualmodalattentionenhancedtextvideoretrievalwithtripletpartialmargincontrastivelearning230911082"
+    ],
+    "removed": [],
+    "said_added": [
+     [],
+     []
+    ],
+    "said_removed": [
+     [],
+     []
+    ]
+   },
+   "y34": {
+    "question": "Contrastive Captioners는 무엇을 기반으로 했어?",
+    "added": [],
+    "removed": [
+     "dualencodercontrastivelearning",
+     "encoderdecoderimagecaptioning",
+     "singleencoderclassificationpretraining"
+    ],
+    "said_added": [
+     [],
+     []
+    ],
+    "said_removed": [
+     [
+      "dualencodercontrastivelearning",
+      "encoderdecoderimagecaptioning",
+      "singleencoderclassificationpretraining"
+     ],
+     [
+      "dualencodercontrastivelearning",
+      "encoderdecoderimagecaptioning",
+      "singleencoderclassificationpretraining"
+     ]
+    ]
+   },
+   "y35": {
+    "question": "Querybank Normalisation과 비교한 논문은 어떤 게 있어?",
+    "added": [
+     "dualmodalattentionenhancedtextvideoretrievalwithtripletpartialmargincontrastivelearning230911082"
+    ],
+    "removed": [],
+    "said_added": [
+     [],
+     []
+    ],
+    "said_removed": [
+     [],
+     []
+    ]
+   },
+   "y36": {
+    "question": "CLIP과 비교한 논문은 무엇이 있어?",
+    "added": [
+     "centerclip220500823",
+     "querybanknormalisation211212777",
+     "spatialtemporalauxiliarynetwork230111116"
+    ],
+    "removed": [
+     "clip2tv211105610"
+    ],
+    "said_added": [
+     [],
+     []
+    ],
+    "said_removed": [
+     [
+      "clip2tv211105610"
+     ],
+     [
+      "clip2tv211105610"
+     ]
+    ]
+   },
+   "y37": {
+    "question": "CAMoE가 비교한 방법은 뭐야?",
+    "added": [
+     "ce"
+    ],
+    "removed": [],
+    "said_added": [
+     [],
+     []
+    ],
+    "said_removed": [
+     [],
+     []
+    ]
+   },
+   "y39": {
+    "question": "VATEX에서 LAFF와 CLIP2Video 중 텍스트-비디오 R@1이 더 높은 쪽은?",
+    "added": [
+     "laff211201832"
+    ],
+    "removed": [
+     "clip2video210611097"
+    ],
+    "said_added": [
+     [],
+     []
+    ],
+    "said_removed": [
+     [],
+     [
+      "clip2video210611097"
+     ]
+    ]
+   }
+  },
+  "kept": true
+ },
+ "3-4 mixed": {
+  "doc": [
+   0.1298609241192973,
+   0.8424242424242424,
+   0.7125633183049451
+  ],
+  "A": {
+   "n": 33,
+   "first": 0.1298609241192973,
+   "second": 0.8424242424242424,
+   "diff": 0.7125633183049451,
+   "ci": [
+    0.5793169793169793,
+    0.8379946652673925
+   ],
+   "verdict": "높음"
+  },
+  "L": {
+   "n": 33,
+   "first": 0.1298609241192973,
+   "second": 0.8424242424242424,
+   "diff": 0.7125633183049451,
+   "ci": [
+    0.5793169793169793,
+    0.8379946652673925
+   ],
+   "verdict": "높음"
+  },
+  "B": {
+   "n": 33,
+   "first": 0.1331437524021256,
+   "second": 0.798377380195562,
+   "diff": 0.6652336277934364,
+   "ci": [
+    0.5286521514990414,
+    0.7939617178851628
+   ],
+   "verdict": "높음"
+  },
+  "C": {
+   "n": 29,
+   "first": 0.15150840790586706,
+   "second": 0.84759378552482,
+   "diff": 0.696085377618953,
+   "ci": [
+    0.558357829909554,
+    0.8247700071656514
+   ],
+   "verdict": "높음"
+  },
+  "changed_gold": [
+   "y02",
+   "y22",
+   "y24",
+   "y31"
+  ],
+  "earlier_gold": [
+   "y14",
+   "y27"
+  ],
+  "empty_gold": [],
+  "cap_gold": [],
+  "moved": {
+   "y02": [
+    [
+     0.0,
+     0.0,
+     0.0
+    ],
+    [
+     1.0,
+     1.0,
+     0.0
+    ]
+   ],
+   "y14": [
+    [
+     0.26666666666666666,
+     0.26666666666666666,
+     0.375
+    ],
+    [
+     1.0,
+     1.0,
+     0.8571428571428571
+    ]
+   ],
+   "y22": [
+    [
+     0.0,
+     0.0,
+     0.0
+    ],
+    [
+     1.0,
+     1.0,
+     0.9090909090909091
+    ]
+   ],
+   "y27": [
+    [
+     0.0,
+     0.0,
+     0.0
+    ],
+    [
+     1.0,
+     1.0,
+     0.9230769230769231
+    ]
+   ],
+   "y31": [
+    [
+     0.0,
+     0.0,
+     0.0
+    ],
+    [
+     1.0,
+     1.0,
+     0.8571428571428571
+    ]
+   ]
+  },
+  "why": {
+   "y02": {
+    "question": "CLIP을 비교 대상으로 삼은 논문 가운데 LSMDC에서 R@1이 제일 높은 방법은 뭐야?",
+    "added": [
+     "spatialtemporalauxiliarynetwork230111116"
+    ],
+    "removed": [
+     "mdmmt2220307086"
+    ],
+    "said_added": [
+     [],
+     []
+    ],
+    "said_removed": [
+     [],
+     [
+      "mdmmt2220307086"
+     ]
+    ]
+   },
+   "y14": {
+    "question": "MDMMT와 비교한 논문 중 ActivityNet에서 MDMMT보다 텍스트-비디오 R@1이 높은 방법은?",
+    "added": [
+     "disentangledrepresentation220307111"
+    ],
+    "removed": [],
+    "said_added": [
+     [
+      "disentangledrepresentation220307111"
+     ],
+     []
+    ],
+    "said_removed": [
+     [],
+     []
+    ]
+   },
+   "y22": {
+    "question": "CAMoE와 비교한 논문들이 MSVD에서 낸 텍스트-비디오 R@1을 알려줘.",
+    "added": [
+     "dualmodalattentionenhancedtextvideoretrievalwithtripletpartialmargincontrastivelearning230911082"
+    ],
+    "removed": [],
+    "said_added": [
+     [],
+     []
+    ],
+    "said_removed": [
+     [],
+     []
+    ]
+   },
+   "y27": {
+    "question": "MDMMT와 비교한 논문들의 LSMDC 텍스트-비디오 R@1은 얼마야?",
+    "added": [
+     "disentangledrepresentation220307111"
+    ],
+    "removed": [],
+    "said_added": [
+     [],
+     []
+    ],
+    "said_removed": [
+     [],
+     []
+    ]
+   },
+   "y31": {
+    "question": "CAMoE와 CenterCLIP을 둘 다 비교한 논문을 찾아줘.",
+    "added": [
+     "dualmodalattentionenhancedtextvideoretrievalwithtripletpartialmargincontrastivelearning230911082"
+    ],
+    "removed": [],
+    "said_added": [
+     [],
+     []
+    ],
+    "said_removed": [
+     [],
+     []
+    ]
+   }
+  },
+  "kept": true
+ },
+ "3-4 control": {
+  "doc": [
+   0.7057843137254902,
+   0.8807843137254903,
+   0.175
+  ],
+  "A": {
+   "n": 10,
+   "first": 0.7057843137254902,
+   "second": 0.8807843137254903,
+   "diff": 0.175,
+   "ci": [
+    0.0,
+    0.425
+   ],
+   "verdict": "차이 없음"
+  },
+  "L": {
+   "n": 10,
+   "first": 0.7057843137254902,
+   "second": 0.8807843137254903,
+   "diff": 0.175,
+   "ci": [
+    0.0,
+    0.425
+   ],
+   "verdict": "차이 없음"
+  },
+  "B": {
+   "n": 9,
+   "first": 0.6160790915692876,
+   "second": 0.6994124249026209,
+   "diff": 0.08333333333333333,
+   "ci": [
+    0.0,
+    0.25
+   ],
+   "verdict": "차이 없음"
+  },
+  "C": {
+   "n": 6,
+   "first": 0.509640522875817,
+   "second": 0.634640522875817,
+   "diff": 0.125,
+   "ci": [
+    0.0,
+    0.375
+   ],
+   "verdict": "차이 없음"
+  },
+  "changed_gold": [
+   "y34",
+   "y35",
+   "y36",
+   "y37"
+  ],
+  "earlier_gold": [
+   "y39"
+  ],
+  "empty_gold": [
+   "y34"
+  ],
+  "cap_gold": [],
+  "moved": {
+   "y34": [
+    [
+     1.0,
+     1.0,
+     0.0
+    ],
+    [
+     1.0,
+     1.0,
+     0.0
+    ]
+   ],
+   "y35": [
+    [
+     1.0,
+     1.0,
+     0.8
+    ],
+    [
+     1.0,
+     1.0,
+     0.8
+    ]
+   ],
+   "y36": [
+    [
+     1.0,
+     1.0,
+     0.7777777777777778
+    ],
+    [
+     1.0,
+     1.0,
+     0.7777777777777778
+    ]
+   ],
+   "y37": [
+    [
+     1.0,
+     1.0,
+     0.9090909090909091
+    ],
+    [
+     1.0,
+     1.0,
+     0.9090909090909091
+    ]
+   ],
+   "y39": [
+    [
+     0.0,
+     0.0,
+     0.0
+    ],
+    [
+     1.0,
+     1.0,
+     0.0
+    ]
+   ]
+  },
+  "why": {
+   "y34": {
+    "question": "Contrastive Captioners는 무엇을 기반으로 했어?",
+    "added": [],
+    "removed": [
+     "dualencodercontrastivelearning",
+     "encoderdecoderimagecaptioning",
+     "singleencoderclassificationpretraining"
+    ],
+    "said_added": [
+     [],
+     []
+    ],
+    "said_removed": [
+     [
+      "dualencodercontrastivelearning",
+      "encoderdecoderimagecaptioning",
+      "singleencoderclassificationpretraining"
+     ],
+     [
+      "dualencodercontrastivelearning",
+      "encoderdecoderimagecaptioning",
+      "singleencoderclassificationpretraining"
+     ]
+    ]
+   },
+   "y35": {
+    "question": "Querybank Normalisation과 비교한 논문은 어떤 게 있어?",
+    "added": [
+     "dualmodalattentionenhancedtextvideoretrievalwithtripletpartialmargincontrastivelearning230911082"
+    ],
+    "removed": [],
+    "said_added": [
+     [],
+     []
+    ],
+    "said_removed": [
+     [],
+     []
+    ]
+   },
+   "y36": {
+    "question": "CLIP과 비교한 논문은 무엇이 있어?",
+    "added": [
+     "centerclip220500823",
+     "querybanknormalisation211212777",
+     "spatialtemporalauxiliarynetwork230111116"
+    ],
+    "removed": [
+     "clip2tv211105610"
+    ],
+    "said_added": [
+     [],
+     []
+    ],
+    "said_removed": [
+     [
+      "clip2tv211105610"
+     ],
+     [
+      "clip2tv211105610"
+     ]
+    ]
+   },
+   "y37": {
+    "question": "CAMoE가 비교한 방법은 뭐야?",
+    "added": [
+     "ce"
+    ],
+    "removed": [],
+    "said_added": [
+     [],
+     []
+    ],
+    "said_removed": [
+     [],
+     []
+    ]
+   },
+   "y39": {
+    "question": "VATEX에서 LAFF와 CLIP2Video 중 텍스트-비디오 R@1이 더 높은 쪽은?",
+    "added": [
+     "laff211201832"
+    ],
+    "removed": [
+     "clip2video210611097"
+    ],
+    "said_added": [
+     [],
+     []
+    ],
+    "said_removed": [
+     [],
+     [
+      "clip2video210611097"
+     ]
+    ]
+   }
+  },
+  "kept": true
+ },
+ "3-4b 전체": {
+  "doc": [
+   0.5343165606323501,
+   0.7812415654520918,
+   0.24692500481974167
+  ],
+  "A": {
+   "n": 38,
+   "first": 0.5343165606323501,
+   "second": 0.7812415654520918,
+   "diff": 0.24692500481974167,
+   "ci": [
+    0.07605552342394449,
+    0.41754385964912283
+   ],
+   "verdict": "높음"
+  },
+  "L": {
+   "n": 38,
+   "first": 0.5343165606323501,
+   "second": 0.7812415654520918,
+   "diff": 0.24692500481974167,
+   "ci": [
+    0.07605552342394449,
+    0.41754385964912283
+   ],
+   "verdict": "높음"
+  },
+  "B": {
+   "n": 38,
+   "first": 0.515192044797308,
+   "second": 0.7561596298438404,
+   "diff": 0.24096758504653243,
+   "ci": [
+    0.07529619503303714,
+    0.4080200501253133
+   ],
+   "verdict": "높음"
+  },
+  "C": {
+   "n": 32,
+   "first": 0.5228937728937729,
+   "second": 0.771474358974359,
+   "diff": 0.24858058608058609,
+   "ci": [
+    0.07596153846153847,
+    0.4238782051282051
+   ],
+   "verdict": "높음"
+  },
+  "changed_gold": [
+   "z06",
+   "z10",
+   "z11",
+   "z33",
+   "z35",
+   "z36"
+  ],
+  "earlier_gold": [],
+  "empty_gold": [],
+  "cap_gold": [],
+  "moved": {
+   "z06": [
+    [
+     0.5714285714285714,
+     0.5714285714285714,
+     0.6363636363636364
+    ],
+    [
+     1.0,
+     1.0,
+     0.9333333333333333
+    ]
+   ],
+   "z10": [
+    [
+     0.0,
+     0.0,
+     0.0
+    ],
+    [
+     1.0,
+     1.0,
+     0.8571428571428571
+    ]
+   ],
+   "z11": [
+    [
+     0.0,
+     0.0,
+     0.0
+    ],
+    [
+     1.0,
+     1.0,
+     0.9230769230769231
+    ]
+   ],
+   "z33": [
+    [
+     1.0,
+     1.0,
+     0.6666666666666666
+    ],
+    [
+     1.0,
+     1.0,
+     0.6666666666666666
+    ]
+   ],
+   "z35": [
+    [
+     1.0,
+     1.0,
+     0.6666666666666666
+    ],
+    [
+     1.0,
+     1.0,
+     0.6666666666666666
+    ]
+   ],
+   "z36": [
+    [
+     1.0,
+     1.0,
+     0.875
+    ],
+    [
+     0.0,
+     0.0,
+     0.0
+    ]
+   ]
+  },
+  "why": {
+   "z06": {
+    "question": "CAMoE와 비교한 논문 중 MSRVTT에서 CAMoE보다 텍스트-비디오 R@1이 높은 방법을 알려줘.",
+    "added": [
+     "dualmodalattentionenhancedtextvideoretrievalwithtripletpartialmargincontrastivelearning230911082"
+    ],
+    "removed": [],
+    "said_added": [
+     [
+      "dualmodalattentionenhancedtextvideoretrievalwithtripletpartialmargincontrastivelearning230911082"
+     ],
+     []
+    ],
+    "said_removed": [
+     [],
+     []
+    ]
+   },
+   "z10": {
+    "question": "CAMoE와 비교한 논문들이 ActivityNet에서 낸 R@1을 보여줘.",
+    "added": [
+     "dualmodalattentionenhancedtextvideoretrievalwithtripletpartialmargincontrastivelearning230911082"
+    ],
+    "removed": [],
+    "said_added": [
+     [],
+     []
+    ],
+    "said_removed": [
+     [],
+     []
+    ]
+   },
+   "z11": {
+    "question": "Frozen in Time과 CLIP2Video를 둘 다 비교한 논문은 무엇인가요?",
+    "added": [
+     "prototypebasedaleatoricuncertaintyquantification230917093"
+    ],
+    "removed": [],
+    "said_added": [
+     [],
+     []
+    ],
+    "said_removed": [
+     [],
+     []
+    ]
+   },
+   "z33": {
+    "question": "UCoFiA는 무엇을 기반으로 했어?",
+    "added": [
+     "clip",
+     "ts2net"
+    ],
+    "removed": [
+     "gpt2",
+     "tokenshiftmodule"
+    ],
+    "said_added": [
+     [
+      "ts2net"
+     ],
+     [
+      "ts2net"
+     ]
+    ],
+    "said_removed": [
+     [
+      "gpt2"
+     ],
+     [
+      "gpt2"
+     ]
+    ]
+   },
+   "z35": {
+    "question": "Frozen in Time은 무엇을 기반으로 했는지 알려줘.",
+    "added": [
+     "distilbert",
+     "vit"
+    ],
+    "removed": [],
+    "said_added": [
+     [],
+     []
+    ],
+    "said_removed": [
+     [],
+     []
+    ]
+   },
+   "z36": {
+    "question": "VindLU가 비교한 방법을 알려줘.",
+    "added": [
+     "frozenbilm",
+     "hero",
+     "merlot",
+     "vqat"
+    ],
+    "removed": [],
+    "said_added": [
+     [],
+     []
+    ],
+    "said_removed": [
+     [],
+     []
+    ]
+   }
+  },
+  "kept": true
+ },
+ "3-4b mixed": {
+  "doc": [
+   0.16422466422466422,
+   0.8405982905982906,
+   0.6763736263736263
+  ],
+  "A": {
+   "n": 12,
+   "first": 0.16422466422466422,
+   "second": 0.8405982905982906,
+   "diff": 0.6763736263736263,
+   "ci": [
+    0.343040293040293,
+    0.9523809523809524
+   ],
+   "verdict": "높음"
+  },
+  "L": {
+   "n": 12,
+   "first": 0.16422466422466422,
+   "second": 0.8405982905982906,
+   "diff": 0.6763736263736263,
+   "ci": [
+    0.343040293040293,
+    0.9523809523809524
+   ],
+   "verdict": "높음"
+  },
+  "B": {
+   "n": 12,
+   "first": 0.16963591963591962,
+   "second": 0.8167277167277168,
+   "diff": 0.6470917970917971,
+   "ci": [
+    0.31412476412476414,
+    0.9102564102564102
+   ],
+   "verdict": "높음"
+  },
+  "C": {
+   "n": 9,
+   "first": 0.15547415547415547,
+   "second": 0.7874643874643874,
+   "diff": 0.631990231990232,
+   "ci": [
+    0.188034188034188,
+    0.9396825396825397
+   ],
+   "verdict": "높음"
+  },
+  "changed_gold": [
+   "z06",
+   "z10",
+   "z11"
+  ],
+  "earlier_gold": [],
+  "empty_gold": [],
+  "cap_gold": [],
+  "moved": {
+   "z06": [
+    [
+     0.5714285714285714,
+     0.5714285714285714,
+     0.6363636363636364
+    ],
+    [
+     1.0,
+     1.0,
+     0.9333333333333333
+    ]
+   ],
+   "z10": [
+    [
+     0.0,
+     0.0,
+     0.0
+    ],
+    [
+     1.0,
+     1.0,
+     0.8571428571428571
+    ]
+   ],
+   "z11": [
+    [
+     0.0,
+     0.0,
+     0.0
+    ],
+    [
+     1.0,
+     1.0,
+     0.9230769230769231
+    ]
+   ]
+  },
+  "why": {
+   "z06": {
+    "question": "CAMoE와 비교한 논문 중 MSRVTT에서 CAMoE보다 텍스트-비디오 R@1이 높은 방법을 알려줘.",
+    "added": [
+     "dualmodalattentionenhancedtextvideoretrievalwithtripletpartialmargincontrastivelearning230911082"
+    ],
+    "removed": [],
+    "said_added": [
+     [
+      "dualmodalattentionenhancedtextvideoretrievalwithtripletpartialmargincontrastivelearning230911082"
+     ],
+     []
+    ],
+    "said_removed": [
+     [],
+     []
+    ]
+   },
+   "z10": {
+    "question": "CAMoE와 비교한 논문들이 ActivityNet에서 낸 R@1을 보여줘.",
+    "added": [
+     "dualmodalattentionenhancedtextvideoretrievalwithtripletpartialmargincontrastivelearning230911082"
+    ],
+    "removed": [],
+    "said_added": [
+     [],
+     []
+    ],
+    "said_removed": [
+     [],
+     []
+    ]
+   },
+   "z11": {
+    "question": "Frozen in Time과 CLIP2Video를 둘 다 비교한 논문은 무엇인가요?",
+    "added": [
+     "prototypebasedaleatoricuncertaintyquantification230917093"
+    ],
+    "removed": [],
+    "said_added": [
+     [],
+     []
+    ],
+    "said_removed": [
+     [],
+     []
+    ]
+   }
+  },
+  "kept": true
+ },
+ "3-4b control": {
+  "doc": [
+   0.7051282051282051,
+   0.7538461538461539,
+   0.04871794871794872
+  ],
+  "A": {
+   "n": 26,
+   "first": 0.7051282051282051,
+   "second": 0.7538461538461539,
+   "diff": 0.04871794871794872,
+   "ci": [
+    -0.10769230769230768,
+    0.20512820512820512
+   ],
+   "verdict": "차이 없음"
+  },
+  "L": {
+   "n": 26,
+   "first": 0.7051282051282051,
+   "second": 0.7538461538461539,
+   "diff": 0.04871794871794872,
+   "ci": [
+    -0.10769230769230768,
+    0.20512820512820512
+   ],
+   "verdict": "차이 없음"
+  },
+  "B": {
+   "n": 26,
+   "first": 0.6746794871794872,
+   "second": 0.7282051282051282,
+   "diff": 0.05352564102564102,
+   "ci": [
+    -0.09551282051282052,
+    0.2099358974358974
+   ],
+   "verdict": "차이 없음"
+  },
+  "C": {
+   "n": 23,
+   "first": 0.6666666666666667,
+   "second": 0.7652173913043478,
+   "diff": 0.09855072463768115,
+   "ci": [
+    -0.04347826086956521,
+    0.2608695652173913
+   ],
+   "verdict": "차이 없음"
+  },
+  "changed_gold": [
+   "z33",
+   "z35",
+   "z36"
+  ],
+  "earlier_gold": [],
+  "empty_gold": [],
+  "cap_gold": [],
+  "moved": {
+   "z33": [
+    [
+     1.0,
+     1.0,
+     0.6666666666666666
+    ],
+    [
+     1.0,
+     1.0,
+     0.6666666666666666
+    ]
+   ],
+   "z35": [
+    [
+     1.0,
+     1.0,
+     0.6666666666666666
+    ],
+    [
+     1.0,
+     1.0,
+     0.6666666666666666
+    ]
+   ],
+   "z36": [
+    [
+     1.0,
+     1.0,
+     0.875
+    ],
+    [
+     0.0,
+     0.0,
+     0.0
+    ]
+   ]
+  },
+  "why": {
+   "z33": {
+    "question": "UCoFiA는 무엇을 기반으로 했어?",
+    "added": [
+     "clip",
+     "ts2net"
+    ],
+    "removed": [
+     "gpt2",
+     "tokenshiftmodule"
+    ],
+    "said_added": [
+     [
+      "ts2net"
+     ],
+     [
+      "ts2net"
+     ]
+    ],
+    "said_removed": [
+     [
+      "gpt2"
+     ],
+     [
+      "gpt2"
+     ]
+    ]
+   },
+   "z35": {
+    "question": "Frozen in Time은 무엇을 기반으로 했는지 알려줘.",
+    "added": [
+     "distilbert",
+     "vit"
+    ],
+    "removed": [],
+    "said_added": [
+     [],
+     []
+    ],
+    "said_removed": [
+     [],
+     []
+    ]
+   },
+   "z36": {
+    "question": "VindLU가 비교한 방법을 알려줘.",
+    "added": [
+     "frozenbilm",
+     "hero",
+     "merlot",
+     "vqat"
+    ],
+    "removed": [],
+    "said_added": [
+     [],
+     []
+    ],
+    "said_removed": [
+     [],
+     []
+    ]
+   }
+  },
+  "kept": true
+ },
+ "4 전체": {
+  "doc": [
+   0.783423266873971,
+   0.8036746117732033,
+   0.020251344899232224
+  ],
+  "A": {
+   "n": 71,
+   "first": 0.783423266873971,
+   "second": 0.8036746117732033,
+   "diff": 0.020251344899232224,
+   "ci": [
+    -0.060423144930187175,
+    0.10074315356005498
+   ],
+   "verdict": "차이 없음"
+  },
+  "L": {
+   "n": 71,
+   "first": 0.7817331260289007,
+   "second": 0.8032051282051281,
+   "diff": 0.02147200217622753,
+   "ci": [
+    -0.058646986816000904,
+    0.10132309005548441
+   ],
+   "verdict": "차이 없음"
+  },
+  "B": {
+   "n": 71,
+   "first": 0.7753019463582844,
+   "second": 0.7967739485345119,
+   "diff": 0.02147200217622753,
+   "ci": [
+    -0.058646986816000904,
+    0.10132309005548441
+   ],
+   "verdict": "차이 없음"
+  },
+  "C": {
+   "n": 66,
+   "first": 0.7955007870916961,
+   "second": 0.8185994560994561,
+   "diff": 0.023098669007759916,
+   "ci": [
+    -0.06285315694406603,
+    0.10880861562679744
+   ],
+   "verdict": "차이 없음"
+  },
+  "changed_gold": [
+   "t29",
+   "t33",
+   "t34",
+   "t53",
+   "t56"
+  ],
+  "earlier_gold": [],
+  "empty_gold": [],
+  "cap_gold": [
+   "t55"
+  ],
+  "moved": {
+   "t34": [
+    [
+     1.0,
+     1.0,
+     0.8
+    ],
+    [
+     1.0,
+     1.0,
+     0.8
+    ]
+   ],
+   "t53": [
+    [
+     1.0,
+     1.0,
+     0.9285714285714286
+    ],
+    [
+     1.0,
+     1.0,
+     0.9285714285714286
+    ]
+   ],
+   "t55": [
+    [
+     1.0,
+     0.88,
+     0.88
+    ],
+    [
+     0.16666666666666666,
+     0.13333333333333333,
+     0.13333333333333333
+    ]
+   ],
+   "t56": [
+    [
+     1.0,
+     1.0,
+     0.8148148148148148
+    ],
+    [
+     1.0,
+     1.0,
+     0.8148148148148148
+    ]
+   ]
+  },
+  "why": {
+   "t34": {
+    "question": "CenterCLIP는 무엇을 기반으로 만들어졌어?",
+    "added": [
+     "vit"
+    ],
+    "removed": [],
+    "said_added": [
+     [],
+     []
+    ],
+    "said_removed": [
+     [],
+     []
+    ]
+   },
+   "t53": {
+    "question": "CLIP2TV가 비교한 방법을 알려줘.",
+    "added": [
+     "clip210212443"
+    ],
+    "removed": [
+     "clip"
+    ],
+    "said_added": [
+     [],
+     []
+    ],
+    "said_removed": [
+     [
+      "clip"
+     ],
+     [
+      "clip"
+     ]
+    ]
+   },
+   "t55": {
+    "question": "DiDeMo에서 Frozen in Time보다 텍스트-비디오 R@10이 높다고 보고한 방법을 알려줘.",
+    "added": [
+     "clip4clip210408860",
+     "maskedcontrastivepretraining221200986",
+     "querybanknormalisation211212777"
+    ],
+    "removed": [],
+    "said_added": [
+     [],
+     []
+    ],
+    "said_removed": [
+     [],
+     []
+    ]
+   },
+   "t56": {
+    "question": "CenterCLIP가 비교한 방법을 알려줘.",
+    "added": [
+     "avlnet",
+     "clip",
+     "ht100m",
+     "temporalshift",
+     "tokenshift"
+    ],
+    "removed": [],
+    "said_added": [
+     [],
+     []
+    ],
+    "said_removed": [
+     [],
+     []
+    ]
+   }
+  },
+  "kept": true
+ },
+ "4 video_to_text": {
+  "doc": [
+   0.6051136363636364,
+   0.7916666666666666,
+   0.1865530303030303
+  ],
+  "A": {
+   "n": 16,
+   "first": 0.6051136363636364,
+   "second": 0.7916666666666666,
+   "diff": 0.1865530303030303,
+   "ci": [
+    -0.0009469696969696961,
+    0.38257575757575757
+   ],
+   "verdict": "차이 없음"
+  },
+  "L": {
+   "n": 16,
+   "first": 0.6051136363636364,
+   "second": 0.7916666666666666,
+   "diff": 0.1865530303030303,
+   "ci": [
+    -0.0009469696969696961,
+    0.38257575757575757
+   ],
+   "verdict": "차이 없음"
+  },
+  "B": {
+   "n": 16,
+   "first": 0.6051136363636364,
+   "second": 0.7916666666666666,
+   "diff": 0.1865530303030303,
+   "ci": [
+    -0.0009469696969696961,
+    0.38257575757575757
+   ],
+   "verdict": "차이 없음"
+  },
+  "C": {
+   "n": 16,
+   "first": 0.6051136363636364,
+   "second": 0.7916666666666666,
+   "diff": 0.1865530303030303,
+   "ci": [
+    -0.0009469696969696961,
+    0.38257575757575757
+   ],
+   "verdict": "차이 없음"
+  },
+  "changed_gold": [],
+  "earlier_gold": [],
+  "empty_gold": [],
+  "cap_gold": [],
+  "moved": {},
+  "why": {},
+  "kept": true
+ },
+ "4 other": {
+  "doc": [
+   0.8352951593860685,
+   0.8071678321678322,
+   -0.028127327218236308
+  ],
+  "A": {
+   "n": 55,
+   "first": 0.8352951593860685,
+   "second": 0.8071678321678322,
+   "diff": -0.028127327218236308,
+   "ci": [
+    -0.11523476523476522,
+    0.05264402264402265
+   ],
+   "verdict": "차이 없음"
+  },
+  "L": {
+   "n": 55,
+   "first": 0.8331133412042503,
+   "second": 0.8065617715617716,
+   "diff": -0.02655156964247873,
+   "ci": [
+    -0.11301565101565102,
+    0.05316804407713499
+   ],
+   "verdict": "차이 없음"
+  },
+  "B": {
+   "n": 55,
+   "first": 0.824811272902182,
+   "second": 0.7982597032597033,
+   "diff": -0.02655156964247873,
+   "ci": [
+    -0.11301565101565102,
+    0.05316804407713499
+   ],
+   "verdict": "차이 없음"
+  },
+  "C": {
+   "n": 50,
+   "first": 0.8564246753246754,
+   "second": 0.8272179487179487,
+   "diff": -0.029206726606726602,
+   "ci": [
+    -0.12213053613053614,
+    0.059721944721944725
+   ],
+   "verdict": "차이 없음"
+  },
+  "changed_gold": [
+   "t29",
+   "t33",
+   "t34",
+   "t53",
+   "t56"
+  ],
+  "earlier_gold": [],
+  "empty_gold": [],
+  "cap_gold": [
+   "t55"
+  ],
+  "moved": {
+   "t34": [
+    [
+     1.0,
+     1.0,
+     0.8
+    ],
+    [
+     1.0,
+     1.0,
+     0.8
+    ]
+   ],
+   "t53": [
+    [
+     1.0,
+     1.0,
+     0.9285714285714286
+    ],
+    [
+     1.0,
+     1.0,
+     0.9285714285714286
+    ]
+   ],
+   "t55": [
+    [
+     1.0,
+     0.88,
+     0.88
+    ],
+    [
+     0.16666666666666666,
+     0.13333333333333333,
+     0.13333333333333333
+    ]
+   ],
+   "t56": [
+    [
+     1.0,
+     1.0,
+     0.8148148148148148
+    ],
+    [
+     1.0,
+     1.0,
+     0.8148148148148148
+    ]
+   ]
+  },
+  "why": {
+   "t34": {
+    "question": "CenterCLIP는 무엇을 기반으로 만들어졌어?",
+    "added": [
+     "vit"
+    ],
+    "removed": [],
+    "said_added": [
+     [],
+     []
+    ],
+    "said_removed": [
+     [],
+     []
+    ]
+   },
+   "t53": {
+    "question": "CLIP2TV가 비교한 방법을 알려줘.",
+    "added": [
+     "clip210212443"
+    ],
+    "removed": [
+     "clip"
+    ],
+    "said_added": [
+     [],
+     []
+    ],
+    "said_removed": [
+     [
+      "clip"
+     ],
+     [
+      "clip"
+     ]
+    ]
+   },
+   "t55": {
+    "question": "DiDeMo에서 Frozen in Time보다 텍스트-비디오 R@10이 높다고 보고한 방법을 알려줘.",
+    "added": [
+     "clip4clip210408860",
+     "maskedcontrastivepretraining221200986",
+     "querybanknormalisation211212777"
+    ],
+    "removed": [],
+    "said_added": [
+     [],
+     []
+    ],
+    "said_removed": [
+     [],
+     []
+    ]
+   },
+   "t56": {
+    "question": "CenterCLIP가 비교한 방법을 알려줘.",
+    "added": [
+     "avlnet",
+     "clip",
+     "ht100m",
+     "temporalshift",
+     "tokenshift"
+    ],
+    "removed": [],
+    "said_added": [
+     [],
+     []
+    ],
+    "said_removed": [
+     [],
+     []
+    ]
+   }
+  },
+  "kept": true
+ },
+ "4 전체 (결론 채점)": {
+  "doc": [
+   0.8606746539845131,
+   0.8107168652943301,
+   -0.04995778869018306
+  ],
+  "A": {
+   "n": 71,
+   "first": 0.8606746539845131,
+   "second": 0.8107168652943301,
+   "diff": -0.04995778869018306,
+   "ci": [
+    -0.12212154043139958,
+    0.019056295816859196
+   ],
+   "verdict": "차이 없음"
+  },
+  "L": {
+   "n": 71,
+   "first": 0.8589845131394427,
+   "second": 0.8102473817262549,
+   "diff": -0.04873713141318776,
+   "ci": [
+    -0.12031531848433256,
+    0.019553216736315326
+   ],
+   "verdict": "차이 없음"
+  },
+  "B": {
+   "n": 71,
+   "first": 0.8525533334688264,
+   "second": 0.8038162020556386,
+   "diff": -0.04873713141318776,
+   "ci": [
+    -0.12031531848433256,
+    0.019553216736315326
+   ],
+   "verdict": "차이 없음"
+  },
+  "C": {
+   "n": 66,
+   "first": 0.878604552013643,
+   "second": 0.8261752136752136,
+   "diff": -0.05242933833842925,
+   "ci": [
+    -0.12927416018325108,
+    0.019014319014319013
+   ],
+   "verdict": "차이 없음"
+  },
+  "changed_gold": [
+   "t29",
+   "t33",
+   "t34",
+   "t53",
+   "t56"
+  ],
+  "earlier_gold": [],
+  "empty_gold": [],
+  "cap_gold": [
+   "t55"
+  ],
+  "moved": {
+   "t34": [
+    [
+     1.0,
+     1.0,
+     0.8
+    ],
+    [
+     1.0,
+     1.0,
+     0.8
+    ]
+   ],
+   "t53": [
+    [
+     1.0,
+     1.0,
+     0.9285714285714286
+    ],
+    [
+     1.0,
+     1.0,
+     0.9285714285714286
+    ]
+   ],
+   "t55": [
+    [
+     1.0,
+     0.88,
+     0.88
+    ],
+    [
+     0.16666666666666666,
+     0.13333333333333333,
+     0.13333333333333333
+    ]
+   ],
+   "t56": [
+    [
+     1.0,
+     1.0,
+     0.8148148148148148
+    ],
+    [
+     1.0,
+     1.0,
+     0.8148148148148148
+    ]
+   ]
+  },
+  "why": {
+   "t34": {
+    "question": "CenterCLIP는 무엇을 기반으로 만들어졌어?",
+    "added": [
+     "vit"
+    ],
+    "removed": [],
+    "said_added": [
+     [],
+     []
+    ],
+    "said_removed": [
+     [],
+     []
+    ]
+   },
+   "t53": {
+    "question": "CLIP2TV가 비교한 방법을 알려줘.",
+    "added": [
+     "clip210212443"
+    ],
+    "removed": [
+     "clip"
+    ],
+    "said_added": [
+     [],
+     []
+    ],
+    "said_removed": [
+     [
+      "clip"
+     ],
+     [
+      "clip"
+     ]
+    ]
+   },
+   "t55": {
+    "question": "DiDeMo에서 Frozen in Time보다 텍스트-비디오 R@10이 높다고 보고한 방법을 알려줘.",
+    "added": [
+     "clip4clip210408860",
+     "maskedcontrastivepretraining221200986",
+     "querybanknormalisation211212777"
+    ],
+    "removed": [],
+    "said_added": [
+     [],
+     []
+    ],
+    "said_removed": [
+     [],
+     []
+    ]
+   },
+   "t56": {
+    "question": "CenterCLIP가 비교한 방법을 알려줘.",
+    "added": [
+     "avlnet",
+     "clip",
+     "ht100m",
+     "temporalshift",
+     "tokenshift"
+    ],
+    "removed": [],
+    "said_added": [
+     [],
+     []
+    ],
+    "said_removed": [
+     [],
+     []
+    ]
+   }
+  },
+  "kept": true
+ },
+ "5b 전체": {
+  "doc": [
+   0.7121875415606066,
+   0.8657597194462856,
+   0.15357217788567903
+  ],
+  "A": {
+   "n": 66,
+   "first": 0.7121875415606066,
+   "second": 0.8657597194462856,
+   "diff": 0.15357217788567903,
+   "ci": [
+    0.060602345785412154,
+    0.2522512765647777
+   ],
+   "verdict": "높음"
+  },
+  "L": {
+   "n": 66,
+   "first": 0.7056483649587341,
+   "second": 0.8493093188027543,
+   "diff": 0.1436609538440202,
+   "ci": [
+    0.05447900053163211,
+    0.2387641598167914
+   ],
+   "verdict": "높음"
+  },
+  "B": {
+   "n": 66,
+   "first": 0.6916676487052905,
+   "second": 0.831967721006611,
+   "diff": 0.1403000723013205,
+   "ci": [
+    0.05295048385957477,
+    0.23286290599583714
+   ],
+   "verdict": "높음"
+  },
+  "C": {
+   "n": 59,
+   "first": 0.7373919562815217,
+   "second": 0.8472499724460189,
+   "diff": 0.10985801616449718,
+   "ci": [
+    0.025631876300921796,
+    0.20113337450536378
+   ],
+   "verdict": "높음"
+  },
+  "changed_gold": [
+   "m02",
+   "m06",
+   "m07",
+   "m10",
+   "m14",
+   "m15",
+   "m20"
+  ],
+  "earlier_gold": [
+   "m01",
+   "m12"
+  ],
+  "empty_gold": [],
+  "cap_gold": [
+   "h03",
+   "h12",
+   "h16",
+   "h21",
+   "h23",
+   "h24"
+  ],
+  "moved": {
+   "h03": [
+    [
+     0.923076923076923,
+     0.8571428571428571,
+     0.8571428571428571
+    ],
+    [
+     0.923076923076923,
+     0.8571428571428571,
+     0.8571428571428571
+    ]
+   ],
+   "h12": [
+    [
+     0.2857142857142857,
+     0.16666666666666666,
+     0.16666666666666666
+    ],
+    [
+     0.9565217391304349,
+     0.6666666666666666,
+     0.6666666666666666
+    ]
+   ],
+   "h16": [
+    [
+     0.0,
+     0.0,
+     0.0
+    ],
+    [
+     1.0,
+     0.9166666666666666,
+     0.9166666666666666
+    ]
+   ],
+   "h21": [
+    [
+     1.0,
+     0.9655172413793104,
+     0.9655172413793104
+    ],
+    [
+     1.0,
+     0.9655172413793104,
+     0.9655172413793104
+    ]
+   ],
+   "h23": [
+    [
+     0.0,
+     0.0,
+     0.0
+    ],
+    [
+     1.0,
+     0.6,
+     0.6
+    ]
+   ],
+   "h24": [
+    [
+     1.0,
+     0.7878787878787877,
+     0.7878787878787877
+    ],
+    [
+     1.0,
+     0.7878787878787877,
+     0.7878787878787877
+    ]
+   ],
+   "m01": [
+    [
+     1.0,
+     1.0,
+     0.9333333333333332
+    ],
+    [
+     1.0,
+     1.0,
+     0.9333333333333332
+    ]
+   ],
+   "m02": [
+    [
+     1.0,
+     1.0,
+     0.7272727272727272
+    ],
+    [
+     1.0,
+     1.0,
+     0.7272727272727272
+    ]
+   ],
+   "m06": [
+    [
+     0.8571428571428571,
+     0.8571428571428571,
+     0.75
+    ],
+    [
+     0.8571428571428571,
+     0.8571428571428571,
+     0.75
+    ]
+   ],
+   "m07": [
+    [
+     0.0,
+     0.0,
+     0.0
+    ],
+    [
+     1.0,
+     1.0,
+     0.9090909090909091
+    ]
+   ],
+   "m12": [
+    [
+     1.0,
+     1.0,
+     0.8571428571428571
+    ],
+    [
+     1.0,
+     1.0,
+     0.8571428571428571
+    ]
+   ],
+   "m14": [
+    [
+     0.0,
+     0.0,
+     0.0
+    ],
+    [
+     1.0,
+     1.0,
+     0.9090909090909091
+    ]
+   ],
+   "m15": [
+    [
+     0.0,
+     0.0,
+     0.0
+    ],
+    [
+     1.0,
+     1.0,
+     0.96
+    ]
+   ],
+   "m20": [
+    [
+     1.0,
+     1.0,
+     0.6666666666666666
+    ],
+    [
+     1.0,
+     1.0,
+     0.6666666666666666
+    ]
+   ]
+  },
+  "why": {
+   "h03": {
+    "question": "MSVD R@1에서 CLIP2Video를 앞서는 방법에는 어떤 것들이 있어?",
+    "added": [
+     "prototypebasedaleatoricuncertaintyquantification230917093",
+     "xpool220315086"
+    ],
+    "removed": [],
+    "said_added": [
+     [],
+     []
+    ],
+    "said_removed": [
+     [],
+     []
+    ]
+   },
+   "h12": {
+    "question": "MSR-VTT R@5가 CLIP4Clip보다 큰 방법은?",
+    "added": [
+     "camoe210904290",
+     "centerclip220500823",
+     "clip2video210611097",
+     "diffusionret230309867",
+     "hierarchicalbanzhafinteraction230314369",
+     "prototypebasedaleatoricuncertaintyquantification230917093",
+     "querybanknormalisation211212777",
+     "ucofia230910091",
+     "vindlu221205051",
+     "xpool220315086"
+    ],
+    "removed": [],
+    "said_added": [
+     [],
+     []
+    ],
+    "said_removed": [
+     [],
+     []
+    ]
+   },
+   "h16": {
+    "question": "MSR-VTT에서 빈들루를 R@1로 누를 수 있는 방법은 뭐가 있어?",
+    "added": [
+     "diffusionret230309867",
+     "xclip220707285"
+    ],
+    "removed": [],
+    "said_added": [
+     [],
+     []
+    ],
+    "said_removed": [
+     [],
+     []
+    ]
+   },
+   "h21": {
+    "question": "ActivityNet에서 Frozen in Time의 성적을 뛰어넘는 방법은? 지표는 R@1이야.",
+    "added": [
+     "maskedcontrastivepretraining221200986"
+    ],
+    "removed": [],
+    "said_added": [
+     [],
+     []
+    ],
+    "said_removed": [
+     [],
+     []
+    ]
+   },
+   "h23": {
+    "question": "DiDeMo R@1이 Querybank Normalisation보다 좋은 모델은?",
+    "added": [
+     "cap4video230100184",
+     "clip4clip210408860",
+     "diffusionret230309867",
+     "disentangledrepresentation220307111",
+     "hierarchicalbanzhafinteraction230314369",
+     "prototypebasedaleatoricuncertaintyquantification230917093",
+     "ucofia230910091",
+     "xclip220707285"
+    ],
+    "removed": [],
+    "said_added": [
+     [],
+     []
+    ],
+    "said_removed": [
+     [],
+     []
+    ]
+   },
+   "h24": {
+    "question": "MSVD에서 Masked Contrastive Pre-Training보다 R@5가 높은 방법은?",
+    "added": [
+     "clip2video210611097",
+     "clip4clip210408860",
+     "diffusionret230309867",
+     "laff211201832",
+     "prototypebasedaleatoricuncertaintyquantification230917093",
+     "ucofia230910091",
+     "xpool220315086"
+    ],
+    "removed": [],
+    "said_added": [
+     [],
+     []
+    ],
+    "said_removed": [
+     [],
+     []
+    ]
+   },
+   "m01": {
+    "question": "MDMMT와 비교한 논문들의 MSVD 텍스트-비디오 R@1을 정리해 줘.",
+    "added": [
+     "disentangledrepresentation220307111"
+    ],
+    "removed": [],
+    "said_added": [
+     [],
+     []
+    ],
+    "said_removed": [
+     [],
+     []
+    ]
+   },
+   "m02": {
+    "question": "CLIP을 비교 대상으로 삼은 방법들은 LSMDC에서 R@1이 각각 얼마야?",
+    "added": [
+     "centerclip220500823",
+     "querybanknormalisation211212777",
+     "spatialtemporalauxiliarynetwork230111116"
+    ],
+    "removed": [],
+    "said_added": [
+     [],
+     []
+    ],
+    "said_removed": [
+     [],
+     []
+    ]
+   },
+   "m06": {
+    "question": "disentangled representation과 비교 실험을 한 방법들의 MSVD R@1을 알려줘.",
+    "added": [
+     "vlab230513167"
+    ],
+    "removed": [],
+    "said_added": [
+     [],
+     []
+    ],
+    "said_removed": [
+     [],
+     []
+    ]
+   },
+   "m07": {
+    "question": "CAMoE를 비교 대상에 넣은 방법들, DiDeMo R@1이 어떻게 되는지 보여줘.",
+    "added": [
+     "dualmodalattentionenhancedtextvideoretrievalwithtripletpartialmargincontrastivelearning230911082"
+    ],
+    "removed": [],
+    "said_added": [
+     [],
+     []
+    ],
+    "said_removed": [
+     [],
+     []
+    ]
+   },
+   "m12": {
+    "question": "MDMMT와 비교한 논문들 중에서 ActivityNet R@1로 MDMMT를 넘은 방법은?",
+    "added": [
+     "disentangledrepresentation220307111"
+    ],
+    "removed": [],
+    "said_added": [
+     [],
+     []
+    ],
+    "said_removed": [
+     [],
+     []
+    ]
+   },
+   "m14": {
+    "question": "disentangled representation과 비교한 논문 중 DiDeMo R@1이 그것보다 높은 방법은?",
+    "added": [
+     "vlab230513167"
+    ],
+    "removed": [],
+    "said_added": [
+     [],
+     []
+    ],
+    "said_removed": [
+     [],
+     []
+    ]
+   },
+   "m15": {
+    "question": "CLIP4Clip과 비교한 연구들에서 DiDeMo R@1이 CLIP4Clip을 웃도는 방법을 알려줘.",
+    "added": [
+     "vlab230513167"
+    ],
+    "removed": [],
+    "said_added": [
+     [],
+     []
+    ],
+    "said_removed": [
+     [],
+     []
+    ]
+   },
+   "m20": {
+    "question": "CLIP과 비교한 논문들 중 ActivityNet R@1 최고는 어떤 방법이야?",
+    "added": [
+     "centerclip220500823"
+    ],
+    "removed": [],
+    "said_added": [
+     [],
+     []
+    ],
+    "said_removed": [
+     [],
+     []
+    ]
+   }
+  },
+  "kept": true
+ },
+ "5b higher": {
+  "doc": [
+   0.7061347869107157,
+   0.9617916094296665,
+   0.25565682251895067
+  ],
+  "A": {
+   "n": 24,
+   "first": 0.7061347869107157,
+   "second": 0.9617916094296665,
+   "diff": 0.25565682251895067,
+   "ci": [
+    0.10103951000690133,
+    0.4247187785517305
+   ],
+   "verdict": "높음"
+  },
+  "L": {
+   "n": 24,
+   "first": 0.6881520512555662,
+   "second": 0.9165530076599552,
+   "diff": 0.22840095640438893,
+   "ci": [
+    0.0896948160535117,
+    0.3830305452874103
+   ],
+   "verdict": "높음"
+  },
+  "B": {
+   "n": 24,
+   "first": 0.6881520512555662,
+   "second": 0.9165530076599552,
+   "diff": 0.22840095640438893,
+   "ci": [
+    0.0896948160535117,
+    0.3830305452874103
+   ],
+   "verdict": "높음"
+  },
+  "C": {
+   "n": 24,
+   "first": 0.6881520512555662,
+   "second": 0.9165530076599552,
+   "diff": 0.22840095640438893,
+   "ci": [
+    0.0896948160535117,
+    0.3830305452874103
+   ],
+   "verdict": "높음"
+  },
+  "changed_gold": [],
+  "earlier_gold": [],
+  "empty_gold": [],
+  "cap_gold": [
+   "h03",
+   "h12",
+   "h16",
+   "h21",
+   "h23",
+   "h24"
+  ],
+  "moved": {
+   "h03": [
+    [
+     0.923076923076923,
+     0.8571428571428571,
+     0.8571428571428571
+    ],
+    [
+     0.923076923076923,
+     0.8571428571428571,
+     0.8571428571428571
+    ]
+   ],
+   "h12": [
+    [
+     0.2857142857142857,
+     0.16666666666666666,
+     0.16666666666666666
+    ],
+    [
+     0.9565217391304349,
+     0.6666666666666666,
+     0.6666666666666666
+    ]
+   ],
+   "h16": [
+    [
+     0.0,
+     0.0,
+     0.0
+    ],
+    [
+     1.0,
+     0.9166666666666666,
+     0.9166666666666666
+    ]
+   ],
+   "h21": [
+    [
+     1.0,
+     0.9655172413793104,
+     0.9655172413793104
+    ],
+    [
+     1.0,
+     0.9655172413793104,
+     0.9655172413793104
+    ]
+   ],
+   "h23": [
+    [
+     0.0,
+     0.0,
+     0.0
+    ],
+    [
+     1.0,
+     0.6,
+     0.6
+    ]
+   ],
+   "h24": [
+    [
+     1.0,
+     0.7878787878787877,
+     0.7878787878787877
+    ],
+    [
+     1.0,
+     0.7878787878787877,
+     0.7878787878787877
+    ]
+   ]
+  },
+  "why": {
+   "h03": {
+    "question": "MSVD R@1에서 CLIP2Video를 앞서는 방법에는 어떤 것들이 있어?",
+    "added": [
+     "prototypebasedaleatoricuncertaintyquantification230917093",
+     "xpool220315086"
+    ],
+    "removed": [],
+    "said_added": [
+     [],
+     []
+    ],
+    "said_removed": [
+     [],
+     []
+    ]
+   },
+   "h12": {
+    "question": "MSR-VTT R@5가 CLIP4Clip보다 큰 방법은?",
+    "added": [
+     "camoe210904290",
+     "centerclip220500823",
+     "clip2video210611097",
+     "diffusionret230309867",
+     "hierarchicalbanzhafinteraction230314369",
+     "prototypebasedaleatoricuncertaintyquantification230917093",
+     "querybanknormalisation211212777",
+     "ucofia230910091",
+     "vindlu221205051",
+     "xpool220315086"
+    ],
+    "removed": [],
+    "said_added": [
+     [],
+     []
+    ],
+    "said_removed": [
+     [],
+     []
+    ]
+   },
+   "h16": {
+    "question": "MSR-VTT에서 빈들루를 R@1로 누를 수 있는 방법은 뭐가 있어?",
+    "added": [
+     "diffusionret230309867",
+     "xclip220707285"
+    ],
+    "removed": [],
+    "said_added": [
+     [],
+     []
+    ],
+    "said_removed": [
+     [],
+     []
+    ]
+   },
+   "h21": {
+    "question": "ActivityNet에서 Frozen in Time의 성적을 뛰어넘는 방법은? 지표는 R@1이야.",
+    "added": [
+     "maskedcontrastivepretraining221200986"
+    ],
+    "removed": [],
+    "said_added": [
+     [],
+     []
+    ],
+    "said_removed": [
+     [],
+     []
+    ]
+   },
+   "h23": {
+    "question": "DiDeMo R@1이 Querybank Normalisation보다 좋은 모델은?",
+    "added": [
+     "cap4video230100184",
+     "clip4clip210408860",
+     "diffusionret230309867",
+     "disentangledrepresentation220307111",
+     "hierarchicalbanzhafinteraction230314369",
+     "prototypebasedaleatoricuncertaintyquantification230917093",
+     "ucofia230910091",
+     "xclip220707285"
+    ],
+    "removed": [],
+    "said_added": [
+     [],
+     []
+    ],
+    "said_removed": [
+     [],
+     []
+    ]
+   },
+   "h24": {
+    "question": "MSVD에서 Masked Contrastive Pre-Training보다 R@5가 높은 방법은?",
+    "added": [
+     "clip2video210611097",
+     "clip4clip210408860",
+     "diffusionret230309867",
+     "laff211201832",
+     "prototypebasedaleatoricuncertaintyquantification230917093",
+     "ucofia230910091",
+     "xpool220315086"
+    ],
+    "removed": [],
+    "said_added": [
+     [],
+     []
+    ],
+    "said_removed": [
+     [],
+     []
+    ]
+   }
+  },
+  "kept": true
+ },
+ "5b control": {
+  "doc": [
+   0.8074074074074074,
+   0.8629629629629629,
+   0.05555555555555555
+  ],
+  "A": {
+   "n": 18,
+   "first": 0.8074074074074074,
+   "second": 0.8629629629629629,
+   "diff": 0.05555555555555555,
+   "ci": [
+    -0.03703703703703704,
+    0.1851851851851852
+   ],
+   "verdict": "차이 없음"
+  },
+  "L": {
+   "n": 18,
+   "first": 0.8074074074074074,
+   "second": 0.8629629629629629,
+   "diff": 0.05555555555555555,
+   "ci": [
+    -0.03703703703703704,
+    0.1851851851851852
+   ],
+   "verdict": "차이 없음"
+  },
+  "B": {
+   "n": 18,
+   "first": 0.8074074074074074,
+   "second": 0.8629629629629629,
+   "diff": 0.05555555555555555,
+   "ci": [
+    -0.03703703703703704,
+    0.1851851851851852
+   ],
+   "verdict": "차이 없음"
+  },
+  "C": {
+   "n": 18,
+   "first": 0.8074074074074074,
+   "second": 0.8629629629629629,
+   "diff": 0.05555555555555555,
+   "ci": [
+    -0.03703703703703704,
+    0.1851851851851852
+   ],
+   "verdict": "차이 없음"
+  },
+  "changed_gold": [],
+  "earlier_gold": [],
+  "empty_gold": [],
+  "cap_gold": [],
+  "moved": {},
+  "why": {},
+  "kept": true
+ },
+ "5b chain": {
+  "doc": [
+   0.6468253968253969,
+   0.7718253968253969,
+   0.125
+  ],
+  "A": {
+   "n": 24,
+   "first": 0.6468253968253969,
+   "second": 0.7718253968253969,
+   "diff": 0.125,
+   "ci": [
+    -0.041666666666666664,
+    0.2916666666666667
+   ],
+   "verdict": "차이 없음"
+  },
+  "L": {
+   "n": 24,
+   "first": 0.6468253968253969,
+   "second": 0.7718253968253969,
+   "diff": 0.125,
+   "ci": [
+    -0.041666666666666664,
+    0.2916666666666667
+   ],
+   "verdict": "차이 없음"
+  },
+  "B": {
+   "n": 24,
+   "first": 0.608378427128427,
+   "second": 0.7241360028860028,
+   "diff": 0.11575757575757577,
+   "ci": [
+    -0.04545454545454545,
+    0.2812121212121212
+   ],
+   "verdict": "차이 없음"
+  },
+  "C": {
+   "n": 17,
+   "first": 0.7327731092436975,
+   "second": 0.7327731092436975,
+   "diff": 0.0,
+   "ci": [
+    -0.17647058823529413,
+    0.17647058823529413
+   ],
+   "verdict": "차이 없음"
+  },
+  "changed_gold": [
+   "m02",
+   "m06",
+   "m07",
+   "m10",
+   "m14",
+   "m15",
+   "m20"
+  ],
+  "earlier_gold": [
+   "m01",
+   "m12"
+  ],
+  "empty_gold": [],
+  "cap_gold": [],
+  "moved": {
+   "m01": [
+    [
+     1.0,
+     1.0,
+     0.9333333333333332
+    ],
+    [
+     1.0,
+     1.0,
+     0.9333333333333332
+    ]
+   ],
+   "m02": [
+    [
+     1.0,
+     1.0,
+     0.7272727272727272
+    ],
+    [
+     1.0,
+     1.0,
+     0.7272727272727272
+    ]
+   ],
+   "m06": [
+    [
+     0.8571428571428571,
+     0.8571428571428571,
+     0.75
+    ],
+    [
+     0.8571428571428571,
+     0.8571428571428571,
+     0.75
+    ]
+   ],
+   "m07": [
+    [
+     0.0,
+     0.0,
+     0.0
+    ],
+    [
+     1.0,
+     1.0,
+     0.9090909090909091
+    ]
+   ],
+   "m12": [
+    [
+     1.0,
+     1.0,
+     0.8571428571428571
+    ],
+    [
+     1.0,
+     1.0,
+     0.8571428571428571
+    ]
+   ],
+   "m14": [
+    [
+     0.0,
+     0.0,
+     0.0
+    ],
+    [
+     1.0,
+     1.0,
+     0.9090909090909091
+    ]
+   ],
+   "m15": [
+    [
+     0.0,
+     0.0,
+     0.0
+    ],
+    [
+     1.0,
+     1.0,
+     0.96
+    ]
+   ],
+   "m20": [
+    [
+     1.0,
+     1.0,
+     0.6666666666666666
+    ],
+    [
+     1.0,
+     1.0,
+     0.6666666666666666
+    ]
+   ]
+  },
+  "why": {
+   "m01": {
+    "question": "MDMMT와 비교한 논문들의 MSVD 텍스트-비디오 R@1을 정리해 줘.",
+    "added": [
+     "disentangledrepresentation220307111"
+    ],
+    "removed": [],
+    "said_added": [
+     [],
+     []
+    ],
+    "said_removed": [
+     [],
+     []
+    ]
+   },
+   "m02": {
+    "question": "CLIP을 비교 대상으로 삼은 방법들은 LSMDC에서 R@1이 각각 얼마야?",
+    "added": [
+     "centerclip220500823",
+     "querybanknormalisation211212777",
+     "spatialtemporalauxiliarynetwork230111116"
+    ],
+    "removed": [],
+    "said_added": [
+     [],
+     []
+    ],
+    "said_removed": [
+     [],
+     []
+    ]
+   },
+   "m06": {
+    "question": "disentangled representation과 비교 실험을 한 방법들의 MSVD R@1을 알려줘.",
+    "added": [
+     "vlab230513167"
+    ],
+    "removed": [],
+    "said_added": [
+     [],
+     []
+    ],
+    "said_removed": [
+     [],
+     []
+    ]
+   },
+   "m07": {
+    "question": "CAMoE를 비교 대상에 넣은 방법들, DiDeMo R@1이 어떻게 되는지 보여줘.",
+    "added": [
+     "dualmodalattentionenhancedtextvideoretrievalwithtripletpartialmargincontrastivelearning230911082"
+    ],
+    "removed": [],
+    "said_added": [
+     [],
+     []
+    ],
+    "said_removed": [
+     [],
+     []
+    ]
+   },
+   "m12": {
+    "question": "MDMMT와 비교한 논문들 중에서 ActivityNet R@1로 MDMMT를 넘은 방법은?",
+    "added": [
+     "disentangledrepresentation220307111"
+    ],
+    "removed": [],
+    "said_added": [
+     [],
+     []
+    ],
+    "said_removed": [
+     [],
+     []
+    ]
+   },
+   "m14": {
+    "question": "disentangled representation과 비교한 논문 중 DiDeMo R@1이 그것보다 높은 방법은?",
+    "added": [
+     "vlab230513167"
+    ],
+    "removed": [],
+    "said_added": [
+     [],
+     []
+    ],
+    "said_removed": [
+     [],
+     []
+    ]
+   },
+   "m15": {
+    "question": "CLIP4Clip과 비교한 연구들에서 DiDeMo R@1이 CLIP4Clip을 웃도는 방법을 알려줘.",
+    "added": [
+     "vlab230513167"
+    ],
+    "removed": [],
+    "said_added": [
+     [],
+     []
+    ],
+    "said_removed": [
+     [],
+     []
+    ]
+   },
+   "m20": {
+    "question": "CLIP과 비교한 논문들 중 ActivityNet R@1 최고는 어떤 방법이야?",
+    "added": [
+     "centerclip220500823"
+    ],
+    "removed": [],
+    "said_added": [
+     [],
+     []
+    ],
+    "said_removed": [
+     [],
+     []
+    ]
+   }
+  },
+  "kept": true
+ },
+ "5b 전체 (결론 채점)": {
+  "doc": [
+   0.7192582486313137,
+   0.8879819416685079,
+   0.1687236930371942
+  ],
+  "A": {
+   "n": 66,
+   "first": 0.7192582486313137,
+   "second": 0.8879819416685079,
+   "diff": 0.1687236930371942,
+   "ci": [
+    0.07376973395280031,
+    0.26840842859149494
+   ],
+   "verdict": "높음"
+  },
+  "L": {
+   "n": 66,
+   "first": 0.7127190720294412,
+   "second": 0.8715315410249765,
+   "diff": 0.15881246899553536,
+   "ci": [
+    0.06843434343434343,
+    0.2548126041261053
+   ],
+   "verdict": "높음"
+  },
+  "B": {
+   "n": 66,
+   "first": 0.7037888608265026,
+   "second": 0.8592404482793383,
+   "diff": 0.15545158745283563,
+   "ci": [
+    0.06670720583764062,
+    0.25023960137128437
+   ],
+   "verdict": "높음"
+  },
+  "C": {
+   "n": 59,
+   "first": 0.7453015608012957,
+   "second": 0.8721087295081658,
+   "diff": 0.12680716870687006,
+   "ci": [
+    0.03818094212346239,
+    0.2246429519749149
+   ],
+   "verdict": "높음"
+  },
+  "changed_gold": [
+   "m02",
+   "m06",
+   "m07",
+   "m10",
+   "m14",
+   "m15",
+   "m20"
+  ],
+  "earlier_gold": [
+   "m01",
+   "m12"
+  ],
+  "empty_gold": [],
+  "cap_gold": [
+   "h03",
+   "h12",
+   "h16",
+   "h21",
+   "h23",
+   "h24"
+  ],
+  "moved": {
+   "h03": [
+    [
+     0.923076923076923,
+     0.8571428571428571,
+     0.8571428571428571
+    ],
+    [
+     0.923076923076923,
+     0.8571428571428571,
+     0.8571428571428571
+    ]
+   ],
+   "h12": [
+    [
+     0.2857142857142857,
+     0.16666666666666666,
+     0.16666666666666666
+    ],
+    [
+     0.9565217391304349,
+     0.6666666666666666,
+     0.6666666666666666
+    ]
+   ],
+   "h16": [
+    [
+     0.0,
+     0.0,
+     0.0
+    ],
+    [
+     1.0,
+     0.9166666666666666,
+     0.9166666666666666
+    ]
+   ],
+   "h21": [
+    [
+     1.0,
+     0.9655172413793104,
+     0.9655172413793104
+    ],
+    [
+     1.0,
+     0.9655172413793104,
+     0.9655172413793104
+    ]
+   ],
+   "h23": [
+    [
+     0.0,
+     0.0,
+     0.0
+    ],
+    [
+     1.0,
+     0.6,
+     0.6
+    ]
+   ],
+   "h24": [
+    [
+     1.0,
+     0.7878787878787877,
+     0.7878787878787877
+    ],
+    [
+     1.0,
+     0.7878787878787877,
+     0.7878787878787877
+    ]
+   ],
+   "m01": [
+    [
+     1.0,
+     1.0,
+     0.9333333333333332
+    ],
+    [
+     1.0,
+     1.0,
+     0.9333333333333332
+    ]
+   ],
+   "m02": [
+    [
+     1.0,
+     1.0,
+     0.7272727272727272
+    ],
+    [
+     1.0,
+     1.0,
+     0.7272727272727272
+    ]
+   ],
+   "m06": [
+    [
+     0.8571428571428571,
+     0.8571428571428571,
+     0.75
+    ],
+    [
+     0.8571428571428571,
+     0.8571428571428571,
+     0.75
+    ]
+   ],
+   "m07": [
+    [
+     0.0,
+     0.0,
+     0.0
+    ],
+    [
+     1.0,
+     1.0,
+     0.9090909090909091
+    ]
+   ],
+   "m12": [
+    [
+     1.0,
+     1.0,
+     0.8571428571428571
+    ],
+    [
+     1.0,
+     1.0,
+     0.8571428571428571
+    ]
+   ],
+   "m14": [
+    [
+     0.0,
+     0.0,
+     0.0
+    ],
+    [
+     1.0,
+     1.0,
+     0.9090909090909091
+    ]
+   ],
+   "m15": [
+    [
+     0.0,
+     0.0,
+     0.0
+    ],
+    [
+     1.0,
+     1.0,
+     0.96
+    ]
+   ]
+  },
+  "why": {
+   "h03": {
+    "question": "MSVD R@1에서 CLIP2Video를 앞서는 방법에는 어떤 것들이 있어?",
+    "added": [
+     "prototypebasedaleatoricuncertaintyquantification230917093",
+     "xpool220315086"
+    ],
+    "removed": [],
+    "said_added": [
+     [],
+     []
+    ],
+    "said_removed": [
+     [],
+     []
+    ]
+   },
+   "h12": {
+    "question": "MSR-VTT R@5가 CLIP4Clip보다 큰 방법은?",
+    "added": [
+     "camoe210904290",
+     "centerclip220500823",
+     "clip2video210611097",
+     "diffusionret230309867",
+     "hierarchicalbanzhafinteraction230314369",
+     "prototypebasedaleatoricuncertaintyquantification230917093",
+     "querybanknormalisation211212777",
+     "ucofia230910091",
+     "vindlu221205051",
+     "xpool220315086"
+    ],
+    "removed": [],
+    "said_added": [
+     [],
+     []
+    ],
+    "said_removed": [
+     [],
+     []
+    ]
+   },
+   "h16": {
+    "question": "MSR-VTT에서 빈들루를 R@1로 누를 수 있는 방법은 뭐가 있어?",
+    "added": [
+     "diffusionret230309867",
+     "xclip220707285"
+    ],
+    "removed": [],
+    "said_added": [
+     [],
+     []
+    ],
+    "said_removed": [
+     [],
+     []
+    ]
+   },
+   "h21": {
+    "question": "ActivityNet에서 Frozen in Time의 성적을 뛰어넘는 방법은? 지표는 R@1이야.",
+    "added": [
+     "maskedcontrastivepretraining221200986"
+    ],
+    "removed": [],
+    "said_added": [
+     [],
+     []
+    ],
+    "said_removed": [
+     [],
+     []
+    ]
+   },
+   "h23": {
+    "question": "DiDeMo R@1이 Querybank Normalisation보다 좋은 모델은?",
+    "added": [
+     "cap4video230100184",
+     "clip4clip210408860",
+     "diffusionret230309867",
+     "disentangledrepresentation220307111",
+     "hierarchicalbanzhafinteraction230314369",
+     "prototypebasedaleatoricuncertaintyquantification230917093",
+     "ucofia230910091",
+     "xclip220707285"
+    ],
+    "removed": [],
+    "said_added": [
+     [],
+     []
+    ],
+    "said_removed": [
+     [],
+     []
+    ]
+   },
+   "h24": {
+    "question": "MSVD에서 Masked Contrastive Pre-Training보다 R@5가 높은 방법은?",
+    "added": [
+     "clip2video210611097",
+     "clip4clip210408860",
+     "diffusionret230309867",
+     "laff211201832",
+     "prototypebasedaleatoricuncertaintyquantification230917093",
+     "ucofia230910091",
+     "xpool220315086"
+    ],
+    "removed": [],
+    "said_added": [
+     [],
+     []
+    ],
+    "said_removed": [
+     [],
+     []
+    ]
+   },
+   "m01": {
+    "question": "MDMMT와 비교한 논문들의 MSVD 텍스트-비디오 R@1을 정리해 줘.",
+    "added": [
+     "disentangledrepresentation220307111"
+    ],
+    "removed": [],
+    "said_added": [
+     [],
+     []
+    ],
+    "said_removed": [
+     [],
+     []
+    ]
+   },
+   "m02": {
+    "question": "CLIP을 비교 대상으로 삼은 방법들은 LSMDC에서 R@1이 각각 얼마야?",
+    "added": [
+     "centerclip220500823",
+     "querybanknormalisation211212777",
+     "spatialtemporalauxiliarynetwork230111116"
+    ],
+    "removed": [],
+    "said_added": [
+     [],
+     []
+    ],
+    "said_removed": [
+     [],
+     []
+    ]
+   },
+   "m06": {
+    "question": "disentangled representation과 비교 실험을 한 방법들의 MSVD R@1을 알려줘.",
+    "added": [
+     "vlab230513167"
+    ],
+    "removed": [],
+    "said_added": [
+     [],
+     []
+    ],
+    "said_removed": [
+     [],
+     []
+    ]
+   },
+   "m07": {
+    "question": "CAMoE를 비교 대상에 넣은 방법들, DiDeMo R@1이 어떻게 되는지 보여줘.",
+    "added": [
+     "dualmodalattentionenhancedtextvideoretrievalwithtripletpartialmargincontrastivelearning230911082"
+    ],
+    "removed": [],
+    "said_added": [
+     [],
+     []
+    ],
+    "said_removed": [
+     [],
+     []
+    ]
+   },
+   "m12": {
+    "question": "MDMMT와 비교한 논문들 중에서 ActivityNet R@1로 MDMMT를 넘은 방법은?",
+    "added": [
+     "disentangledrepresentation220307111"
+    ],
+    "removed": [],
+    "said_added": [
+     [],
+     []
+    ],
+    "said_removed": [
+     [],
+     []
+    ]
+   },
+   "m14": {
+    "question": "disentangled representation과 비교한 논문 중 DiDeMo R@1이 그것보다 높은 방법은?",
+    "added": [
+     "vlab230513167"
+    ],
+    "removed": [],
+    "said_added": [
+     [],
+     []
+    ],
+    "said_removed": [
+     [],
+     []
+    ]
+   },
+   "m15": {
+    "question": "CLIP4Clip과 비교한 연구들에서 DiDeMo R@1이 CLIP4Clip을 웃도는 방법을 알려줘.",
+    "added": [
+     "vlab230513167"
+    ],
+    "removed": [],
+    "said_added": [
+     [],
+     []
+    ],
+    "said_removed": [
+     [],
+     []
+    ]
+   }
+  },
+  "kept": true
+ },
+ "새 두 단계 질문": {
+  "doc": [
+   0.810515873015873,
+   0.9095238095238095,
+   0.0990079365079365
+  ],
+  "A": {
+   "n": 48,
+   "first": 0.810515873015873,
+   "second": 0.9095238095238095,
+   "diff": 0.0990079365079365,
+   "ci": [
+    0.0005952380952381001,
+    0.20595238095238097
+   ],
+   "verdict": "높음"
+  },
+  "L": {
+   "n": 48,
+   "first": 0.810515873015873,
+   "second": 0.9095238095238095,
+   "diff": 0.0990079365079365,
+   "ci": [
+    0.0005952380952381001,
+    0.20595238095238097
+   ],
+   "verdict": "높음"
+  },
+  "B": {
+   "n": 48,
+   "first": 0.7832098457098456,
+   "second": 0.8792415917415917,
+   "diff": 0.09603174603174604,
+   "ci": [
+    -0.0009920634920634896,
+    0.20119047619047617
+   ],
+   "verdict": "차이 없음"
+  },
+  "C": {
+   "n": 44,
+   "first": 0.8142690642690642,
+   "second": 0.8995504495504495,
+   "diff": 0.08528138528138528,
+   "ci": [
+    -0.01428571428571428,
+    0.19307359307359306
+   ],
+   "verdict": "차이 없음"
+  },
+  "changed_gold": [
+   "n13",
+   "n19",
+   "n38",
+   "n42"
+  ],
+  "earlier_gold": [
+   "n24"
+  ],
+  "empty_gold": [],
+  "cap_gold": [],
+  "moved": {
+   "n13": [
+    [
+     1.0,
+     1.0,
+     0.0
+    ],
+    [
+     1.0,
+     1.0,
+     0.0
+    ]
+   ],
+   "n19": [
+    [
+     1.0,
+     1.0,
+     0.8571428571428571
+    ],
+    [
+     1.0,
+     1.0,
+     0.8571428571428571
+    ]
+   ],
+   "n24": [
+    [
+     1.0,
+     1.0,
+     0.9230769230769231
+    ],
+    [
+     1.0,
+     1.0,
+     0.9230769230769231
+    ]
+   ],
+   "n38": [
+    [
+     1.0,
+     1.0,
+     0.9090909090909091
+    ],
+    [
+     1.0,
+     1.0,
+     0.9090909090909091
+    ]
+   ],
+   "n42": [
+    [
+     0.0,
+     0.0,
+     0.0
+    ],
+    [
+     1.0,
+     1.0,
+     0.8571428571428571
+    ]
+   ]
+  },
+  "why": {
+   "n13": {
+    "question": "BERT를 토대로 만든 방법 중 MSR-VTT R@1이 가장 높은 방법을 알려줘.",
+    "added": [
+     "vlab230513167"
+    ],
+    "removed": [
+     "disentangledrepresentation220307111"
+    ],
+    "said_added": [
+     [],
+     []
+    ],
+    "said_removed": [
+     [
+      "disentangledrepresentation220307111"
+     ],
+     [
+      "disentangledrepresentation220307111"
+     ]
+    ]
+   },
+   "n19": {
+    "question": "disentangled representation을 기준선으로 둔 논문 중 MSVD R@1이 그보다 높은 방법은 뭐가 있어?",
+    "added": [
+     "vlab230513167"
+    ],
+    "removed": [],
+    "said_added": [
+     [],
+     []
+    ],
+    "said_removed": [
+     [],
+     []
+    ]
+   },
+   "n24": {
+    "question": "MDMMT를 비교에 포함한 논문 중 LSMDC R@1이 MDMMT보다 높은 방법들은?",
+    "added": [
+     "disentangledrepresentation220307111"
+    ],
+    "removed": [],
+    "said_added": [
+     [],
+     []
+    ],
+    "said_removed": [
+     [],
+     []
+    ]
+   },
+   "n38": {
+    "question": "UniVL과 견준 논문들이 LSMDC에서 낸 R@1을 모아 줘.",
+    "added": [
+     "mdmmt2220307086"
+    ],
+    "removed": [],
+    "said_added": [
+     [],
+     []
+    ],
+    "said_removed": [
+     [],
+     []
+    ]
+   },
+   "n42": {
+    "question": "BERT를 기반으로 만든 방법들의 LSMDC R@1 성적을 보여줘.",
+    "added": [],
+    "removed": [
+     "mdmmt2220307086"
+    ],
+    "said_added": [
+     [],
+     []
+    ],
+    "said_removed": [
+     [],
+     [
+      "mdmmt2220307086"
+     ]
+    ]
+   }
+  },
+  "kept": false
+ },
+ "새 한 단계 질문": {
+  "doc": [
+   0.9504985754985755,
+   0.9921652421652422,
+   0.041666666666666664
+  ],
+  "A": {
+   "n": 24,
+   "first": 0.9504985754985755,
+   "second": 0.9921652421652422,
+   "diff": 0.041666666666666664,
+   "ci": [
+    0.0,
+    0.125
+   ],
+   "verdict": "차이 없음"
+  },
+  "L": {
+   "n": 24,
+   "first": 0.9317129629629629,
+   "second": 0.9733796296296297,
+   "diff": 0.041666666666666664,
+   "ci": [
+    0.0,
+    0.125
+   ],
+   "verdict": "차이 없음"
+  },
+  "B": {
+   "n": 24,
+   "first": 0.9247443218479804,
+   "second": 0.9664109885146471,
+   "diff": 0.041666666666666664,
+   "ci": [
+    0.0,
+    0.125
+   ],
+   "verdict": "차이 없음"
+  },
+  "C": {
+   "n": 22,
+   "first": 0.9255050505050505,
+   "second": 0.9709595959595959,
+   "diff": 0.045454545454545456,
+   "ci": [
+    0.0,
+    0.13636363636363635
+   ],
+   "verdict": "차이 없음"
+  },
+  "changed_gold": [
+   "k03",
+   "k08"
+  ],
+  "earlier_gold": [],
+  "empty_gold": [],
+  "cap_gold": [
+   "k09",
+   "k10"
+  ],
+  "moved": {
+   "k03": [
+    [
+     1.0,
+     1.0,
+     0.975609756097561
+    ],
+    [
+     1.0,
+     1.0,
+     0.975609756097561
+    ]
+   ],
+   "k08": [
+    [
+     1.0,
+     1.0,
+     0.8571428571428571
+    ],
+    [
+     1.0,
+     1.0,
+     0.8571428571428571
+    ]
+   ],
+   "k09": [
+    [
+     0.9230769230769231,
+     0.8888888888888888,
+     0.8888888888888888
+    ],
+    [
+     0.9230769230769231,
+     0.8888888888888888,
+     0.8888888888888888
+    ]
+   ],
+   "k10": [
+    [
+     1.0,
+     0.5833333333333334,
+     0.5833333333333334
+    ],
+    [
+     1.0,
+     0.5833333333333334,
+     0.5833333333333334
+    ]
+   ]
+  },
+  "why": {
+   "k03": {
+    "question": "Cap4Video가 비교한 방법들은 뭐야?",
+    "added": [],
+    "removed": [
+     "zeroshotvideocaptioning"
+    ],
+    "said_added": [
+     [],
+     []
+    ],
+    "said_removed": [
+     [
+      "zeroshotvideocaptioning"
+     ],
+     [
+      "zeroshotvideocaptioning"
+     ]
+    ]
+   },
+   "k08": {
+    "question": "disentangled representation을 기준선으로 쓴 연구는 뭐가 있어?",
+    "added": [
+     "hierarchicalbanzhafinteraction230314369",
+     "vlab230513167"
+    ],
+    "removed": [],
+    "said_added": [
+     [],
+     []
+    ],
+    "said_removed": [
+     [],
+     []
+    ]
+   },
+   "k09": {
+    "question": "MSVD에서 X-Pool과 비교했을 때 R@1이 더 높은 방법은?",
+    "added": [
+     "prototypebasedaleatoricuncertaintyquantification230917093"
+    ],
+    "removed": [],
+    "said_added": [
+     [],
+     []
+    ],
+    "said_removed": [
+     [],
+     []
+    ]
+   },
+   "k10": {
+    "question": "MSR-VTT에서 CenterCLIP과 비교하면 R@1이 더 좋은 방법은 뭐가 있어?",
+    "added": [
+     "cap4video230100184",
+     "clip2tv211105610",
+     "diffusionret230309867",
+     "expectationmaximizationcontrastivelearning221111427",
+     "hierarchicalbanzhafinteraction230314369",
+     "mdmmt2220307086",
+     "prototypebasedaleatoricuncertaintyquantification230917093",
+     "ucofia230910091",
+     "vindlu221205051",
+     "xclip220707285"
+    ],
+    "removed": [],
+    "said_added": [
+     [],
+     []
+    ],
+    "said_removed": [
+     [],
+     []
+    ]
+   }
+  },
+  "kept": true
+ },
+ "이미 쓴 두 단계 질문": {
+  "doc": [
+   0.9584957264957265,
+   0.9866666666666667,
+   0.02817094017094017
+  ],
+  "A": {
+   "n": 75,
+   "first": 0.9584957264957265,
+   "second": 0.9866666666666667,
+   "diff": 0.02817094017094017,
+   "ci": [
+    0.0008888888888888887,
+    0.06673504273504273
+   ],
+   "verdict": "높음"
+  },
+  "L": {
+   "n": 75,
+   "first": 0.9584957264957265,
+   "second": 0.9866666666666667,
+   "diff": 0.02817094017094017,
+   "ci": [
+    0.0008888888888888887,
+    0.06673504273504273
+   ],
+   "verdict": "높음"
+  },
+  "B": {
+   "n": 75,
+   "first": 0.928051948051948,
+   "second": 0.9562228882228881,
+   "diff": 0.02817094017094017,
+   "ci": [
+    0.0008888888888888887,
+    0.06673504273504273
+   ],
+   "verdict": "높음"
+  },
+  "C": {
+   "n": 64,
+   "first": 0.9635531135531136,
+   "second": 0.9965659340659341,
+   "diff": 0.033012820512820513,
+   "ci": [
+    0.0010416666666666664,
+    0.07884615384615384
+   ],
+   "verdict": "높음"
+  },
+  "changed_gold": [
+   "y02",
+   "y22",
+   "y24",
+   "y31",
+   "z06",
+   "z10",
+   "z11",
+   "t29",
+   "t33",
+   "x11",
+   "x12"
+  ],
+  "earlier_gold": [
+   "y14",
+   "y27"
+  ],
+  "empty_gold": [],
+  "cap_gold": [],
+  "moved": {
+   "y02": [
+    [
+     1.0,
+     1.0,
+     0.0
+    ],
+    [
+     1.0,
+     1.0,
+     0.0
+    ]
+   ],
+   "y14": [
+    [
+     1.0,
+     1.0,
+     0.8571428571428571
+    ],
+    [
+     1.0,
+     1.0,
+     0.8571428571428571
+    ]
+   ],
+   "y22": [
+    [
+     1.0,
+     1.0,
+     0.9090909090909091
+    ],
+    [
+     1.0,
+     1.0,
+     0.9090909090909091
+    ]
+   ],
+   "y24": [
+    [
+     1.0,
+     1.0,
+     0.8333333333333334
+    ],
+    [
+     1.0,
+     1.0,
+     0.8333333333333334
+    ]
+   ],
+   "y27": [
+    [
+     1.0,
+     1.0,
+     0.9230769230769231
+    ],
+    [
+     1.0,
+     1.0,
+     0.9230769230769231
+    ]
+   ],
+   "y31": [
+    [
+     1.0,
+     1.0,
+     0.8571428571428571
+    ],
+    [
+     1.0,
+     1.0,
+     0.8571428571428571
+    ]
+   ],
+   "z06": [
+    [
+     1.0,
+     1.0,
+     0.9333333333333333
+    ],
+    [
+     1.0,
+     1.0,
+     0.9333333333333333
+    ]
+   ],
+   "z10": [
+    [
+     1.0,
+     1.0,
+     0.8571428571428571
+    ],
+    [
+     1.0,
+     1.0,
+     0.8571428571428571
+    ]
+   ],
+   "z11": [
+    [
+     1.0,
+     1.0,
+     0.9230769230769231
+    ],
+    [
+     1.0,
+     1.0,
+     0.9230769230769231
+    ]
+   ],
+   "t29": [
+    [
+     1.0,
+     1.0,
+     0.9090909090909091
+    ],
+    [
+     1.0,
+     1.0,
+     0.9090909090909091
+    ]
+   ],
+   "x11": [
+    [
+     1.0,
+     1.0,
+     0.8571428571428571
+    ],
+    [
+     1.0,
+     1.0,
+     0.8571428571428571
+    ]
+   ],
+   "x12": [
+    [
+     1.0,
+     1.0,
+     0.8571428571428571
+    ],
+    [
+     1.0,
+     1.0,
+     0.8571428571428571
+    ]
+   ]
+  },
+  "why": {
+   "y02": {
+    "question": "CLIP을 비교 대상으로 삼은 논문 가운데 LSMDC에서 R@1이 제일 높은 방법은 뭐야?",
+    "added": [
+     "spatialtemporalauxiliarynetwork230111116"
+    ],
+    "removed": [
+     "mdmmt2220307086"
+    ],
+    "said_added": [
+     [],
+     []
+    ],
+    "said_removed": [
+     [
+      "mdmmt2220307086"
+     ],
+     [
+      "mdmmt2220307086"
+     ]
+    ]
+   },
+   "y14": {
+    "question": "MDMMT와 비교한 논문 중 ActivityNet에서 MDMMT보다 텍스트-비디오 R@1이 높은 방법은?",
+    "added": [
+     "disentangledrepresentation220307111"
+    ],
+    "removed": [],
+    "said_added": [
+     [],
+     []
+    ],
+    "said_removed": [
+     [],
+     []
+    ]
+   },
+   "y22": {
+    "question": "CAMoE와 비교한 논문들이 MSVD에서 낸 텍스트-비디오 R@1을 알려줘.",
+    "added": [
+     "dualmodalattentionenhancedtextvideoretrievalwithtripletpartialmargincontrastivelearning230911082"
+    ],
+    "removed": [],
+    "said_added": [
+     [],
+     []
+    ],
+    "said_removed": [
+     [],
+     []
+    ]
+   },
+   "y24": {
+    "question": "disentangled representation과 비교한 논문들이 DiDeMo에서 낸 R@1을 보여줘.",
+    "added": [
+     "hierarchicalbanzhafinteraction230314369",
+     "vlab230513167"
+    ],
+    "removed": [],
+    "said_added": [
+     [],
+     []
+    ],
+    "said_removed": [
+     [],
+     []
+    ]
+   },
+   "y27": {
+    "question": "MDMMT와 비교한 논문들의 LSMDC 텍스트-비디오 R@1은 얼마야?",
+    "added": [
+     "disentangledrepresentation220307111"
+    ],
+    "removed": [],
+    "said_added": [
+     [],
+     []
+    ],
+    "said_removed": [
+     [],
+     []
+    ]
+   },
+   "y31": {
+    "question": "CAMoE와 CenterCLIP을 둘 다 비교한 논문을 찾아줘.",
+    "added": [
+     "dualmodalattentionenhancedtextvideoretrievalwithtripletpartialmargincontrastivelearning230911082"
+    ],
+    "removed": [],
+    "said_added": [
+     [],
+     []
+    ],
+    "said_removed": [
+     [],
+     []
+    ]
+   },
+   "z06": {
+    "question": "CAMoE와 비교한 논문 중 MSRVTT에서 CAMoE보다 텍스트-비디오 R@1이 높은 방법을 알려줘.",
+    "added": [
+     "dualmodalattentionenhancedtextvideoretrievalwithtripletpartialmargincontrastivelearning230911082"
+    ],
+    "removed": [],
+    "said_added": [
+     [],
+     []
+    ],
+    "said_removed": [
+     [],
+     []
+    ]
+   },
+   "z10": {
+    "question": "CAMoE와 비교한 논문들이 ActivityNet에서 낸 R@1을 보여줘.",
+    "added": [
+     "dualmodalattentionenhancedtextvideoretrievalwithtripletpartialmargincontrastivelearning230911082"
+    ],
+    "removed": [],
+    "said_added": [
+     [],
+     []
+    ],
+    "said_removed": [
+     [],
+     []
+    ]
+   },
+   "z11": {
+    "question": "Frozen in Time과 CLIP2Video를 둘 다 비교한 논문은 무엇인가요?",
+    "added": [
+     "prototypebasedaleatoricuncertaintyquantification230917093"
+    ],
+    "removed": [],
+    "said_added": [
+     [],
+     []
+    ],
+    "said_removed": [
+     [],
+     []
+    ]
+   },
+   "t29": {
+    "question": "CAMoE와 비교한 논문들이 DiDeMo에서 낸 텍스트-비디오 R@1은?",
+    "added": [
+     "dualmodalattentionenhancedtextvideoretrievalwithtripletpartialmargincontrastivelearning230911082"
+    ],
+    "removed": [],
+    "said_added": [
+     [],
+     []
+    ],
+    "said_removed": [
+     [],
+     []
+    ]
+   },
+   "x11": {
+    "question": "CLIP4Clip과 X-CLIP을 둘 다 비교한 논문은 어떤 게 있어?",
+    "added": [
+     "vlab230513167"
+    ],
+    "removed": [],
+    "said_added": [
+     [],
+     []
+    ],
+    "said_removed": [
+     [],
+     []
+    ]
+   },
+   "x12": {
+    "question": "CAMoE와 X-Pool을 모두 비교 대상으로 삼은 논문을 알려줘.",
+    "added": [
+     "dualmodalattentionenhancedtextvideoretrievalwithtripletpartialmargincontrastivelearning230911082"
+    ],
+    "removed": [],
+    "said_added": [
+     [],
+     []
+    ],
+    "said_removed": [
+     [],
+     []
+    ]
+   }
+  },
+  "kept": true
+ },
+ "상한: 잘리는 질문": {
+  "doc": [
+   0.7732349885866994,
+   1.0,
+   0.22676501141330058
+  ],
+  "A": {
+   "n": 30,
+   "first": 0.7732349885866994,
+   "second": 1.0,
+   "diff": 0.22676501141330058,
+   "ci": [
+    0.16281948388892264,
+    0.30268796472977594
+   ],
+   "verdict": "높음"
+  },
+  "L": {
+   "n": 30,
+   "first": 0.7732349885866994,
+   "second": 1.0,
+   "diff": 0.22676501141330058,
+   "ci": [
+    0.16281948388892264,
+    0.30268796472977594
+   ],
+   "verdict": "높음"
+  },
+  "B": {
+   "n": 30,
+   "first": 0.7732349885866994,
+   "second": 1.0,
+   "diff": 0.22676501141330058,
+   "ci": [
+    0.16281948388892264,
+    0.30268796472977594
+   ],
+   "verdict": "높음"
+  },
+  "C": {
+   "n": 30,
+   "first": 0.7732349885866994,
+   "second": 1.0,
+   "diff": 0.22676501141330058,
+   "ci": [
+    0.16281948388892264,
+    0.30268796472977594
+   ],
+   "verdict": "높음"
+  },
+  "changed_gold": [],
+  "earlier_gold": [],
+  "empty_gold": [],
+  "cap_gold": [],
+  "moved": {},
+  "why": {},
+  "kept": true
+ },
+ "상한: 부작용을 보는 새 질문": {
+  "doc": [
+   0.9554778554778556,
+   0.9615384615384616,
+   0.0060606060606060615
+  ],
+  "A": {
+   "n": 26,
+   "first": 0.9554778554778556,
+   "second": 0.9615384615384616,
+   "diff": 0.0060606060606060615,
+   "ci": [
+    0.0,
+    0.01561771561771562
+   ],
+   "verdict": "차이 없음"
+  },
+  "L": {
+   "n": 26,
+   "first": 0.9554778554778556,
+   "second": 0.9615384615384616,
+   "diff": 0.0060606060606060615,
+   "ci": [
+    0.0,
+    0.01561771561771562
+   ],
+   "verdict": "차이 없음"
+  },
+  "B": {
+   "n": 26,
+   "first": 0.942775851599381,
+   "second": 0.948836457659987,
+   "diff": 0.0060606060606060615,
+   "ci": [
+    0.0,
+    0.01561771561771562
+   ],
+   "verdict": "차이 없음"
+  },
+  "C": {
+   "n": 24,
+   "first": 0.94931669637552,
+   "second": 0.9558823529411765,
+   "diff": 0.006565656565656566,
+   "ci": [
+    0.0,
+    0.01691919191919192
+   ],
+   "verdict": "차이 없음"
+  },
+  "changed_gold": [
+   "r14",
+   "r15"
+  ],
+  "earlier_gold": [
+   "r16"
+  ],
+  "empty_gold": [],
+  "cap_gold": [],
+  "moved": {
+   "r14": [
+    [
+     1.0,
+     1.0,
+     0.9285714285714286
+    ],
+    [
+     1.0,
+     1.0,
+     0.9285714285714286
+    ]
+   ],
+   "r15": [
+    [
+     1.0,
+     1.0,
+     0.8
+    ],
+    [
+     1.0,
+     1.0,
+     0.8
+    ]
+   ],
+   "r16": [
+    [
+     1.0,
+     1.0,
+     0.9411764705882353
+    ],
+    [
+     1.0,
+     1.0,
+     0.9411764705882353
+    ]
+   ]
+  },
+  "why": {
+   "r14": {
+    "question": "CLIP2TV는 어떤 방법들과 성능을 비교했어?",
+    "added": [
+     "clip210212443"
+    ],
+    "removed": [
+     "clip"
+    ],
+    "said_added": [
+     [],
+     []
+    ],
+    "said_removed": [
+     [
+      "clip"
+     ],
+     [
+      "clip"
+     ]
+    ]
+   },
+   "r15": {
+    "question": "CenterCLIP은 어떤 방법 위에 만들어졌어?",
+    "added": [
+     "vit"
+    ],
+    "removed": [],
+    "said_added": [
+     [],
+     []
+    ],
+    "said_removed": [
+     [],
+     []
+    ]
+   },
+   "r16": {
+    "question": "MDMMT를 기준선으로 삼은 논문을 알려줘.",
+    "added": [
+     "disentangledrepresentation220307111"
+    ],
+    "removed": [],
+    "said_added": [
+     [],
+     []
+    ],
+    "said_removed": [
+     [],
+     []
+    ]
+   }
+  },
+  "kept": true
+ },
+ "Verifier: 채점하는 질문": {
+  "doc": [
+   0.9619047619047619,
+   0.9809523809523809,
+   0.01904761904761905
+  ],
+  "A": {
+   "n": 105,
+   "first": 0.9619047619047619,
+   "second": 0.9809523809523809,
+   "diff": 0.01904761904761905,
+   "ci": [
+    0.0,
+    0.047619047619047616
+   ],
+   "verdict": "차이 없음"
+  },
+  "L": {
+   "n": 105,
+   "first": 0.9619047619047619,
+   "second": 0.9809523809523809,
+   "diff": 0.01904761904761905,
+   "ci": [
+    0.0,
+    0.047619047619047616
+   ],
+   "verdict": "차이 없음"
+  },
+  "B": {
+   "n": 105,
+   "first": 0.9497827172827172,
+   "second": 0.9688303363303363,
+   "diff": 0.01904761904761905,
+   "ci": [
+    0.0,
+    0.047619047619047616
+   ],
+   "verdict": "차이 없음"
+  },
+  "C": {
+   "n": 96,
+   "first": 0.9583333333333334,
+   "second": 0.9791666666666666,
+   "diff": 0.020833333333333332,
+   "ci": [
+    0.0,
+    0.052083333333333336
+   ],
+   "verdict": "차이 없음"
+  },
+  "changed_gold": [
+   "z02",
+   "z04",
+   "z05",
+   "z08",
+   "z09",
+   "z11",
+   "z13",
+   "z14",
+   "z15"
+  ],
+  "earlier_gold": [
+   "z10"
+  ],
+  "empty_gold": [],
+  "cap_gold": [],
+  "moved": {
+   "z02": [
+    [
+     1.0,
+     1.0,
+     0.9090909090909091
+    ],
+    [
+     1.0,
+     1.0,
+     0.9090909090909091
+    ]
+   ],
+   "z04": [
+    [
+     1.0,
+     1.0,
+     0.9375
+    ],
+    [
+     1.0,
+     1.0,
+     0.9375
+    ]
+   ],
+   "z05": [
+    [
+     1.0,
+     1.0,
+     0.875
+    ],
+    [
+     1.0,
+     1.0,
+     0.875
+    ]
+   ],
+   "z09": [
+    [
+     1.0,
+     1.0,
+     0.9696969696969697
+    ],
+    [
+     1.0,
+     1.0,
+     0.9696969696969697
+    ]
+   ],
+   "z11": [
+    [
+     1.0,
+     1.0,
+     0.8
+    ],
+    [
+     1.0,
+     1.0,
+     0.8
+    ]
+   ],
+   "z13": [
+    [
+     1.0,
+     1.0,
+     0.6666666666666666
+    ],
+    [
+     1.0,
+     1.0,
+     0.6666666666666666
+    ]
+   ],
+   "z14": [
+    [
+     1.0,
+     1.0,
+     0.7692307692307693
+    ],
+    [
+     1.0,
+     1.0,
+     0.7692307692307693
+    ]
+   ],
+   "z15": [
+    [
+     1.0,
+     1.0,
+     0.8
+    ],
+    [
+     1.0,
+     1.0,
+     0.8
+    ]
+   ]
+  },
+  "why": {
+   "z02": {
+    "question": "UniVL을 비교 대상으로 삼은 논문들을 알려줘",
+    "added": [
+     "mdmmt2220307086",
+     "rome220612845"
+    ],
+    "removed": [],
+    "said_added": [
+     [],
+     []
+    ],
+    "said_removed": [
+     [],
+     []
+    ]
+   },
+   "z04": {
+    "question": "ClipBERT를 비교 대상으로 쓴 논문 목록 보여줘",
+    "added": [
+     "ucofia230910091",
+     "xclip220707285"
+    ],
+    "removed": [],
+    "said_added": [
+     [],
+     []
+    ],
+    "said_removed": [
+     [],
+     []
+    ]
+   },
+   "z05": {
+    "question": "AVLnet과 비교한 논문을 찾아줘",
+    "added": [
+     "centerclip220500823",
+     "mdmmt210310699"
+    ],
+    "removed": [],
+    "said_added": [
+     [],
+     []
+    ],
+    "said_removed": [
+     [],
+     []
+    ]
+   },
+   "z09": {
+    "question": "CLIP2Video는 어떤 방법들과 성능을 비교했어?",
+    "added": [
+     "vse++"
+    ],
+    "removed": [],
+    "said_added": [
+     [],
+     []
+    ],
+    "said_removed": [
+     [],
+     []
+    ]
+   },
+   "z11": {
+    "question": "Hierarchical Banzhaf Interaction은 무엇을 기반으로 만들었어?",
+    "added": [
+     "vit"
+    ],
+    "removed": [],
+    "said_added": [
+     [],
+     []
+    ],
+    "said_removed": [
+     [],
+     []
+    ]
+   },
+   "z13": {
+    "question": "MDMMT는 무엇을 기반으로 한 방법이야?",
+    "added": [
+     "clip",
+     "ircsn152ig65m"
+    ],
+    "removed": [],
+    "said_added": [
+     [],
+     []
+    ],
+    "said_removed": [
+     [],
+     []
+    ]
+   },
+   "z14": {
+    "question": "BERT를 기반으로 한 방법은 뭐가 있어?",
+    "added": [
+     "maskedcontrastivepretraining221200986",
+     "vlab230513167"
+    ],
+    "removed": [
+     "mdmmt2220307086"
+    ],
+    "said_added": [
+     [],
+     []
+    ],
+    "said_removed": [
+     [
+      "mdmmt2220307086"
+     ],
+     [
+      "mdmmt2220307086"
+     ]
+    ]
+   },
+   "z15": {
+    "question": "DistilBERT를 기반으로 만든 방법을 알려줘",
+    "added": [
+     "frozenintime210400650"
+    ],
+    "removed": [],
+    "said_added": [
+     [],
+     []
+    ],
+    "said_removed": [
+     [],
+     []
+    ]
+   }
+  },
+  "kept": true
+ },
+ "이름: LAFF와 CLIP": {
+  "doc": [
+   0.08333333333333333,
+   0.9166666666666666,
+   0.8333333333333334
+  ],
+  "A": {
+   "n": 24,
+   "first": 0.08333333333333333,
+   "second": 0.9166666666666666,
+   "diff": 0.8333333333333334,
+   "ci": [
+    0.6666666666666666,
+    0.9583333333333334
+   ],
+   "verdict": "높음"
+  },
+  "L": {
+   "n": 24,
+   "first": 0.08333333333333333,
+   "second": 0.9166666666666666,
+   "diff": 0.8333333333333334,
+   "ci": [
+    0.6666666666666666,
+    0.9583333333333334
+   ],
+   "verdict": "높음"
+  },
+  "B": {
+   "n": 24,
+   "first": 0.08333333333333333,
+   "second": 0.9166666666666666,
+   "diff": 0.8333333333333334,
+   "ci": [
+    0.6666666666666666,
+    0.9583333333333334
+   ],
+   "verdict": "높음"
+  },
+  "C": {
+   "n": 23,
+   "first": 0.08695652173913043,
+   "second": 0.9565217391304348,
+   "diff": 0.8695652173913043,
+   "ci": [
+    0.7391304347826086,
+    1.0
+   ],
+   "verdict": "높음"
+  },
+  "changed_gold": [
+   "l11"
+  ],
+  "earlier_gold": [],
+  "empty_gold": [],
+  "cap_gold": [],
+  "moved": {},
+  "why": {},
+  "kept": true
+ },
+ "이름: 달라지면 안 되는 질문": {
+  "doc": [
+   1.0,
+   1.0,
+   0.0
+  ],
+  "A": {
+   "n": 6,
+   "first": 1.0,
+   "second": 1.0,
+   "diff": 0.0,
+   "ci": [
+    0.0,
+    0.0
+   ],
+   "verdict": "차이 없음"
+  },
+  "L": {
+   "n": 6,
+   "first": 1.0,
+   "second": 1.0,
+   "diff": 0.0,
+   "ci": [
+    0.0,
+    0.0
+   ],
+   "verdict": "차이 없음"
+  },
+  "B": {
+   "n": 6,
+   "first": 0.9326599326599326,
+   "second": 0.9326599326599326,
+   "diff": 0.0,
+   "ci": [
+    0.0,
+    0.0
+   ],
+   "verdict": "차이 없음"
+  },
+  "C": {
+   "n": 3,
+   "first": 1.0,
+   "second": 1.0,
+   "diff": 0.0,
+   "ci": [
+    0.0,
+    0.0
+   ],
+   "verdict": "차이 없음"
+  },
+  "changed_gold": [
+   "o01",
+   "o02",
+   "o03"
+  ],
+  "earlier_gold": [],
+  "empty_gold": [],
+  "cap_gold": [],
+  "moved": {
+   "o01": [
+    [
+     1.0,
+     1.0,
+     0.9090909090909091
+    ],
+    [
+     1.0,
+     1.0,
+     0.9090909090909091
+    ]
+   ],
+   "o02": [
+    [
+     1.0,
+     1.0,
+     0.9090909090909091
+    ],
+    [
+     1.0,
+     1.0,
+     0.9090909090909091
+    ]
+   ],
+   "o03": [
+    [
+     1.0,
+     1.0,
+     0.7777777777777778
+    ],
+    [
+     1.0,
+     1.0,
+     0.7777777777777778
+    ]
+   ]
+  },
+  "why": {
+   "o01": {
+    "question": "CLIP 위에 만들어진 방법을 나열해 줘.",
+    "added": [
+     "clip2video210611097",
+     "clip4clip210408860",
+     "mdmmt210310699",
+     "ucofia230910091"
+    ],
+    "removed": [],
+    "said_added": [
+     [],
+     []
+    ],
+    "said_removed": [
+     [],
+     []
+    ]
+   },
+   "o02": {
+    "question": "CLIP을 바탕으로 한 방법에는 어떤 게 있어?",
+    "added": [
+     "clip2video210611097",
+     "clip4clip210408860",
+     "mdmmt210310699",
+     "ucofia230910091"
+    ],
+    "removed": [],
+    "said_added": [
+     [],
+     []
+    ],
+    "said_removed": [
+     [],
+     []
+    ]
+   },
+   "o03": {
+    "question": "CLIP을 비교 표에 넣은 논문을 알려줘.",
+    "added": [
+     "centerclip220500823",
+     "querybanknormalisation211212777",
+     "spatialtemporalauxiliarynetwork230111116"
+    ],
+    "removed": [
+     "clip2tv211105610"
+    ],
+    "said_added": [
+     [],
+     []
+    ],
+    "said_removed": [
+     [
+      "clip2tv211105610"
+     ],
+     [
+      "clip2tv211105610"
+     ]
+    ]
+   }
+  },
+  "kept": true
+ }
+}
